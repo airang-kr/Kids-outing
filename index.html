@@ -542,7 +542,8 @@
       left: 50%;
       bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);
       transform: translate(-50%, 8px);
-      z-index: 60;
+      /* 공유 받은 한 장(.pick-viewer, 80) 위에서도 보이게 */
+      z-index: 90;
       max-width: min(92vw, 420px);
       background: var(--text);
       color: var(--bg);
@@ -1344,6 +1345,102 @@
     .suggest-cta-t { font-size: 13px; font-weight: 800; }
     .suggest-cta-s { font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
 
+    /* ── 🎲 이번 주말 딱 한 곳 — 뽑기 배너 · 결과 카드 · 공유 받은 한 장 ── */
+    .pick-banner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 13px 14px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1b6b4a 0%, #2f8f68 100%);
+      color: #fff;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(27, 107, 74, 0.22);
+    }
+    .pick-banner:active { transform: scale(0.995); }
+    .pick-banner-emoji { font-size: 23px; line-height: 1; flex-shrink: 0; }
+    .pick-banner-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+    .pick-banner-text b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .pick-banner-text small { font-size: 11.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
+    .pick-banner-go { font-size: 12.5px; font-weight: 800; flex-shrink: 0; white-space: nowrap; }
+
+    .pick-sub { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-sub); }
+    .pick-chips { margin-top: -2px; }
+    .pick-card-box { display: flex; flex-direction: column; gap: 10px; }
+    .pick-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pick-media {
+      height: 190px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .pick-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pick-media.img-fail { display: none; }
+    .pick-body { display: flex; flex-direction: column; gap: 9px; padding: 14px; }
+    .pick-title { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.28; letter-spacing: -0.01em; }
+    .pick-why {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pick-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pick-fact {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text-sub);
+    }
+    .pick-fact.fee { background: var(--warm-soft); color: var(--warm); }
+    .pick-fact.env { background: var(--blue-soft); color: var(--blue); }
+    .pick-fact.park { background: var(--accent-soft); color: var(--accent); }
+    .pick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pick-links .btn-primary, .pick-links .btn-secondary { font-size: 12px; padding: 10px 6px; }
+    .pick-links .wide { grid-column: 1 / -1; }
+    .pick-share-btn { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+    .pick-detail-btn { width: 100%; border: 1px solid var(--border); font-family: inherit; cursor: pointer; }
+    .pick-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); text-align: center; }
+    .pick-empty { margin: 0; padding: 22px 8px; text-align: center; font-size: 13px; color: var(--text-sub); }
+
+    /* 공유 링크(?pick=)로 들어온 사람에게 먼저 보이는 한 장 — 로그인 없이 이 화면만 뜬다. */
+    .pick-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      color: var(--text);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .pick-viewer-inner { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .pick-viewer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pick-viewer-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--accent); }
+    .pick-viewer-lead { margin: 6px 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+    .pick-viewer-sub { margin: 0 0 4px; font-size: 12.5px; line-height: 1.55; color: var(--text-sub); }
+    .pick-viewer-actions { display: grid; gap: 8px; margin-top: 2px; }
+    .pick-viewer-actions .btn-primary, .pick-viewer-actions .btn-secondary { cursor: pointer; font-family: inherit; }
+    .pick-viewer-foot { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); text-align: center; }
+
     /* 제보 시트 안 탭(➕ 장소 추천 / 💬 불편·오류 제보) */
     .sg-tabs { margin-bottom: -2px; }
     .sg-tabs .seg-btn { font-size: 12px; padding: 9px 6px; white-space: nowrap; }
@@ -1514,6 +1611,15 @@
   </header>
 
   <main class="main">
+    <button class="pick-banner" id="pickOneBtn" type="button" aria-haspopup="dialog" aria-controls="pickSheet">
+      <span class="pick-banner-emoji" aria-hidden="true">🎲</span>
+      <span class="pick-banner-text">
+        <b>이번 주말 딱 한 곳</b>
+        <small>고민 끝 — 지금 갈 수 있는 곳 중 한 곳만 뽑아 드려요</small>
+      </span>
+      <span class="pick-banner-go" aria-hidden="true">뽑기 ›</span>
+    </button>
+
     <div class="filter-group" id="filterGroup">
       <div class="chip-row" id="regionChips">
         <button class="chip active" data-val="all">전국 전체</button>
@@ -1769,6 +1875,47 @@
     </div>
   </section>
 
+  <!-- 🎲 이번 주말 딱 한 곳 뽑기 시트 -->
+  <div class="backdrop" id="pickBackdrop"></div>
+  <section class="sheet pick-sheet" id="pickSheet" aria-modal="true" role="dialog" aria-labelledby="pickTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="pickTitle">🎲 이번 주말 딱 한 곳</h3>
+          <p class="pick-sub" id="pickSub">지금 갈 수 있는 곳(진행 중·상시) 중에서 한 곳만 뽑아요. 조건을 고르면 그 안에서 다시 뽑습니다.</p>
+        </div>
+        <button class="sheet-close" id="pickClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="chip-row pick-chips" id="pickChips" role="group" aria-label="뽑기 조건">
+        <button class="chip active" type="button" data-pick-mode="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-pick-mode="indoor" aria-pressed="false">🏠 실내 위주</button>
+        <button class="chip" type="button" data-pick-mode="outdoor" aria-pressed="false">🌳 야외 위주</button>
+        <button class="chip" type="button" data-pick-mode="free" aria-pressed="false">🎟️ 무료 위주</button>
+      </div>
+      <div class="pick-card-box" id="pickCard"></div>
+      <button class="btn-secondary" id="pickAgainBtn" type="button">🔄 다른 곳 뽑기</button>
+      <p class="pick-note">뽑힌 곳은 지도·주차·요금까지 한 장에 담았어요. 마음에 안 들면 몇 번이든 다시 뽑아 보세요.</p>
+    </div>
+  </section>
+
+  <!-- 공유 링크(?pick=장소ID)로 들어온 사람에게 먼저 보이는 한 장 -->
+  <section class="pick-viewer" id="pickViewer" hidden aria-label="공유받은 이번 주말 한 곳">
+    <div class="pick-viewer-inner">
+      <div class="pick-viewer-top">
+        <span class="pick-viewer-brand">🎲 아이랑폴짝</span>
+        <button class="sheet-close" id="pickViewerClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="pick-viewer-lead">이번 주말 여기 어때요?</p>
+      <p class="pick-viewer-sub">가족·지인이 보내 준 추천 한 곳이에요. 앱 설치나 로그인 없이 바로 보실 수 있어요.</p>
+      <div class="pick-card-box" id="pickViewerCard"></div>
+      <div class="pick-viewer-actions">
+        <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
+      </div>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 149곳을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- 방문자끼리 별점·후기를 나눈다(Supabase). anon(publishable) 키는 공개돼도 되는 키이고,
@@ -1778,7 +1925,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=12"></script>
+  <script src="assets/core.js?v=13"></script>
   <script src="data/tourapi.js"></script>
   <script>
     const FESTIVALS = [
@@ -8033,20 +8180,292 @@
         });
     }
 
+    /* ───────── 🎲 이번 주말 딱 한 곳 뽑기 ─────────
+     * 후보·가중치·공유 URL 같은 계산은 assets/core.js(순수 함수)에 있고,
+     * 여기서는 고른 결과를 카드로 그리고 시트·공유·받은 사람 화면만 다룬다.
+     */
+    const pickUi = { open: false, mode: "all", currentId: "", drawn: 0, viewer: false };
+
+    // 출발지(내 위치 또는 고른 출발 지역) — 있으면 가까운 곳이 더 자주 뽌힌다.
+    function pickOrigin() {
+      if (!userLoc) return null;
+      const lat = Number(userLoc.lat), lng = Number(userLoc.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+      return { lat, lng, label: String(userLoc.label || "") };
+    }
+
+    // GA4 — gtag가 없거나 막힌 환경(오프라인·광고차단)에서도 화면은 멈추지 않는다.
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+      } catch (err) { /* 통계는 없어도 된다 */ }
+    }
+
+    // 요금·주차·예약·수유실처럼 부모가 먼저 보는 것만 배지로. 확인 안 된 항목은 빼서 지저분하지 않게.
+    function pickFacilityChips(item) {
+      const fac = facilitiesOf(item, detailCache[item.id] || null);
+      const parkText = { "무료": "무료", "유료": "유료", "무료·유료": "무료·유료", "공영": "공영", "있음": "가능", "없음": "없음", "안내": "안내 있음" };
+      const bookText = { "없음": "예약 없음", "필수": "예약 필수", "현장": "현장 발권", "있음": "예약 있음" };
+      const chips = [];
+      if (fac.parking !== "unknown") {
+        chips.push(`<span class="pick-fact park">🅿️ 주차 ${escapeHtml(parkText[fac.parking] || "확인")}</span>`);
+      }
+      if (fac.booking !== "unknown") {
+        chips.push(`<span class="pick-fact">📅 ${escapeHtml(bookText[fac.booking] || "예약 확인")}</span>`);
+      }
+      if (fac.nursing === "yes") chips.push(`<span class="pick-fact">🍼 수유실</span>`);
+      if (fac.diaper === "yes") chips.push(`<span class="pick-fact">🚼 기저귀교환대</span>`);
+      return chips.join("");
+    }
+
+    // 결과 카드 한 장 — 사진 · 장소명 · 지역/거리 · 핵심 매력 · 요금·편의 배지 · 안내·길찾기 · 공유
+    function pickCardHtml(item, opts) {
+      const options = opts || {};
+      if (!item) {
+        return `<p class="pick-empty">지금 조건에 맞는 곳을 찾지 못했어요. 조건을 바꿔 다시 뽑아 보세요.</p>`;
+      }
+      const detail = detailCache[item.id] || null;
+      const photo = itemImage(item, detail);
+      const dist = itemDistance(item);
+      const official = (window.KidsCore && KidsCore.officialUrl)
+        ? KidsCore.officialUrl(item, detail) : String(item.url || "");
+      const search = (window.KidsCore && KidsCore.searchUrl) ? KidsCore.searchUrl(item, detail) : "";
+      const routes = (window.KidsCore && KidsCore.routeLinks) ? KidsCore.routeLinks(item, pickOrigin()) : null;
+      const statusBadge = item.statusLabel
+        ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${escapeHtml(item.statusLabel)}</span>`
+        : `<span class="badge live">상시 운영</span>`;
+      const reviewBadge = ratingBadgeHtml(item.id);
+      const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
+      const fee = String(item.fee || "").trim();
+      const why = (window.KidsCore && KidsCore.pickWhy) ? KidsCore.pickWhy(item) : String(item.period || "");
+      const month = String(item.freeChild || "").trim();
+
+      const facts = [
+        `<span class="pick-fact env">${item.env === "indoor" ? "🏠 실내" : "🌳 야외"}</span>`,
+        fee ? `<span class="pick-fact fee">🎟️ ${escapeHtml(fee)}</span>` : "",
+        month ? `<span class="pick-fact">👶 ${escapeHtml(month)}</span>` : "",
+        pickFacilityChips(item)
+      ].join("");
+
+      const officialLink = official
+        ? `<a class="btn-secondary wide" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
+        : (search ? `<a class="btn-secondary wide" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : "");
+      const routeLinks = routes
+        ? `<a class="btn-secondary" href="${escapeHtml(routes.kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>`
+          + `<a class="btn-secondary" href="${escapeHtml(routes.naver)}" target="_blank" rel="noopener">🗺️ 네이버지도</a>`
+        : "";
+
+      return `<article class="pick-card" data-pick-id="${escapeHtml(item.id)}">
+          ${photo ? `<div class="pick-media">${imageTag(photo, item.title, "pick-img")}</div>` : ""}
+          <div class="pick-body">
+            <div class="badges">
+              ${ticketBadge}${statusBadge}${reviewBadge}
+              ${dist == null ? "" : `<span class="badge dist">📍 ${escapeHtml(fmtDistance(dist))}</span>`}
+            </div>
+            <h4 class="pick-title">${escapeHtml(item.title)}</h4>
+            <div class="card-loc">${escapeHtml(item.regionLabel || "")}</div>
+            ${why ? `<p class="pick-why">${escapeHtml(why)}</p>` : ""}
+            <div class="pick-facts">${facts}</div>
+            <div class="pick-links">
+              ${officialLink}${routeLinks}
+            </div>
+            <button class="btn-primary pick-share-btn" type="button" data-pick-share="${escapeHtml(item.id)}">📤 가족·지인에게 보내기</button>
+            <button class="btn-secondary pick-detail-btn" type="button" data-pick-detail="${escapeHtml(item.id)}">${options.viewer ? "📖 상세·주차 꿀팁 보기" : "📖 주차·꿀팁 자세히"}</button>
+          </div>
+        </article>`;
+    }
+
+    function renderPickChips() {
+      const chips = document.querySelectorAll("#pickChips .chip");
+      if (!chips || !chips.forEach) return;
+      chips.forEach((chip) => {
+        const on = chip.dataset.pickMode === pickUi.mode;
+        chip.classList.toggle("active", on);
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    // 뽑기 한 번 → #pickCard에 그린다. item을 주면 그 장소를 그대로, 안 주면 새로 뽑는다.
+    function renderPickCard(item, opts) {
+      const picked = item || ((window.KidsCore && KidsCore.pickOne)
+        ? KidsCore.pickOne(ALL_ITEMS, { mode: pickUi.mode, origin: pickOrigin(), exclude: pickUi.currentId })
+        : null);
+      const box = document.getElementById("pickCard");
+      if (box) box.innerHTML = pickCardHtml(picked, opts);
+      if (picked) pickUi.currentId = picked.id;
+      return picked;
+    }
+
+    function openPickSheet() {
+      if (pickUi.open) return null;
+      pickUi.open = true;
+      renderPickChips();
+      const item = renderPickCard(null, {});
+      document.getElementById("pickBackdrop").classList.add("open");
+      const sheet = document.getElementById("pickSheet");
+      sheet.classList.add("open");
+      sheet.setAttribute("aria-hidden", "false");
+      trackEvent("pick_one_draw", {
+        mode: pickUi.mode,
+        place_id: item ? item.id : "",
+        has_origin: !!pickOrigin(),
+        first: pickUi.drawn === 0
+      });
+      pickUi.drawn += 1;
+      return item;
+    }
+
+    function closePickSheet() {
+      if (!pickUi.open) return;
+      pickUi.open = false;
+      document.getElementById("pickBackdrop").classList.remove("open");
+      const sheet = document.getElementById("pickSheet");
+      sheet.classList.remove("open");
+      sheet.setAttribute("aria-hidden", "true");
+    }
+
+    // 조건 칩 — 바꾸면 그 자리에서 그 조건으로 다시 뽑는다(예전 결과를 그대로 두지 않는다).
+    function setPickMode(mode) {
+      const next = (window.KidsCore && KidsCore.pickMode) ? KidsCore.pickMode(mode) : String(mode || "all");
+      if (next === pickUi.mode) return null;
+      pickUi.mode = next;
+      renderPickChips();
+      const item = renderPickCard(null, {});
+      trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item ? item.id : "", reason: "mode" });
+      return item;
+    }
+
+    function drawPickAgain() {
+      const item = renderPickCard(null, {});
+      trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item ? item.id : "", reason: "again" });
+      pickUi.drawn += 1;
+      return item;
+    }
+
+    // 공유: 로그인 없는 ?pick=장소ID 링크. 폰이면 공유 시트, 아니면 문구+링크 복사.
+    function sharePick(item) {
+      if (!item) return Promise.resolve(false);
+      const base = String(location.href || "").split("#")[0].split("?")[0];
+      const url = (window.KidsCore && KidsCore.pickUrl) ? KidsCore.pickUrl(base, item.id) : placeLink(item.id);
+      const title = (window.KidsCore && KidsCore.pickShareTitle) ? KidsCore.pickShareTitle(item) : item.title;
+      const text = (window.KidsCore && KidsCore.pickShareText) ? KidsCore.pickShareText(item) : String(item.title || "");
+      const canShare = !!(navigator && typeof navigator.share === "function");
+      trackEvent("pick_one_share", { place_id: item.id, method: canShare ? "share" : "copy" });
+      return shareTarget(title, url, text);
+    }
+
+    // 카드 안 버튼(공유·상세)은 한 번만 건 클릭 위임이 받는다(카드를 다시 그려도 그대로 동작).
+    function handlePickCardClick(ev) {
+      const node = ev && ev.target && typeof ev.target.closest === "function" ? ev.target : null;
+      if (!node) return;
+      const shareBtn = node.closest("[data-pick-share]");
+      if (shareBtn) {
+        const id = (shareBtn.dataset && shareBtn.dataset.pickShare) || pickUi.currentId;
+        const item = ALL_ITEMS.find((x) => x.id === id);
+        if (item) sharePick(item);
+        return;
+      }
+      const detailBtn = node.closest("[data-pick-detail]");
+      if (detailBtn) {
+        const id = (detailBtn.dataset && detailBtn.dataset.pickDetail) || pickUi.currentId;
+        openPickDetail(id);
+      }
+    }
+
+    // 뽑힌 곳을 상세 시트로 이어 본다(뽑기 시트/공유 화면이 떠 있으면 닫고).
+    function openPickDetail(id) {
+      if (!id || !ALL_ITEMS.some((x) => x.id === id)) return false;
+      closePickSheet();
+      closePickViewer();
+      openDetail(id);
+      return true;
+    }
+
+    /* ── 공유 링크(?pick=장소ID)로 들어온 사람 화면 ── */
+    function pickTargetFromQuery() {
+      const id = (window.KidsCore && KidsCore.pickIdFromSearch) ? KidsCore.pickIdFromSearch(location.search) : "";
+      if (!id) return null;
+      return ALL_ITEMS.find((x) => x.id === id) || null;
+    }
+
+    function openPickViewer(item) {
+      if (!item) return false;
+      const viewer = document.getElementById("pickViewer");
+      if (!viewer) return false;
+      const box = document.getElementById("pickViewerCard");
+      if (box) box.innerHTML = pickCardHtml(item, { viewer: true });
+      viewer.hidden = false;
+      pickUi.viewer = true;
+      pickUi.currentId = item.id;
+      try { document.title = item.title + " — 이번 주말 어때요? | 아이랑폴짝"; } catch (err) { /* 제목은 못 바꿔도 된다 */ }
+      trackEvent("pick_one_open", { place_id: item.id });
+      return true;
+    }
+
+    function closePickViewer() {
+      const viewer = document.getElementById("pickViewer");
+      if (viewer) viewer.hidden = true;
+      pickUi.viewer = false;
+      try {
+        const clean = String(location.href || "").split("#")[0].split("?")[0];
+        if (clean && typeof history !== "undefined" && history && typeof history.replaceState === "function") {
+          history.replaceState(null, "", clean);
+        }
+        document.title = "아이랑폴짝 — 전국 아이 축제·나들이";
+      } catch (err) { /* 주소를 못 바꿔도 화면은 닫는다 */ }
+    }
+
+    const pickBackdropEl = document.getElementById("pickBackdrop");
+    if (pickBackdropEl) pickBackdropEl.addEventListener("click", closePickSheet);
+    const pickCloseBtn = document.getElementById("pickClose");
+    if (pickCloseBtn) pickCloseBtn.addEventListener("click", closePickSheet);
+    const pickAgainBtn = document.getElementById("pickAgainBtn");
+    if (pickAgainBtn) pickAgainBtn.addEventListener("click", drawPickAgain);
+    const pickChipsEl = document.getElementById("pickChips");
+    if (pickChipsEl) {
+      pickChipsEl.addEventListener("click", (e) => {
+        const chip = e && e.target && typeof e.target.closest === "function" ? e.target.closest("[data-pick-mode]") : null;
+        if (!chip) return;
+        setPickMode(chip.dataset.pickMode);
+      });
+    }
+    const pickCardBoxEl = document.getElementById("pickCard");
+    if (pickCardBoxEl) pickCardBoxEl.addEventListener("click", handlePickCardClick);
+    const pickViewerCardEl = document.getElementById("pickViewerCard");
+    if (pickViewerCardEl) pickViewerCardEl.addEventListener("click", handlePickCardClick);
+    const pickViewerListEl = document.getElementById("pickViewerList");
+    if (pickViewerListEl) {
+      pickViewerListEl.addEventListener("click", () => {
+        closePickViewer();
+        try { if (typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (err) { /* */ }
+      });
+    }
+    const pickViewerCloseEl = document.getElementById("pickViewerClose");
+    if (pickViewerCloseEl) pickViewerCloseEl.addEventListener("click", closePickViewer);
+    if (document.addEventListener) {
+      document.addEventListener("keydown", (e) => {
+        if (!e || e.key !== "Escape") return;
+        if (pickUi.open) closePickSheet();
+      });
+    }
+
     /* ───────── 공유 · 장소 딥링크 · 서비스워커 ───────── */
     function placeLink(id) {
       return location.href.split("#")[0] + "#p=" + encodeURIComponent(id);
     }
 
-    // navigator.share가 있는 폰이면 공유 시트를, 없으면 주소 복사로 넘어간다.
-    function shareTarget(titleText, url) {
+    // navigator.share가 있는 폰이면 공유 시트를, 없으면 문구+주소 복사로 넘어간다.
+    function shareTarget(titleText, url, bodyText) {
+      const body = bodyText ? String(bodyText) : "";
       if (navigator && typeof navigator.share === "function") {
-        return Promise.resolve(navigator.share({ title: titleText, text: titleText, url: url }))
+        return Promise.resolve()
+          .then(() => navigator.share({ title: titleText, text: body || titleText, url: url }))
           .then(() => true)
           .catch(() => false);
       }
-      const ok = legacyCopyText(url);
-      showToast(ok ? "링크를 복사했어요. 붙여넣기만 하면 돼요." : "주소를 길게 눌러 복사해 주세요.", 2400);
+      const ok = legacyCopyText(body ? body + "\n" + url : url);
+      showToast(ok ? (body ? "추천 문구와 링크를 복사했어요. 붙여넣기만 하면 돼요." : "링크를 복사했어요. 붙여넣기만 하면 돼요.")
+        : "복사가 안 되면 주소를 길게 눌러 복사해 주세요: " + url, 2600);
       return Promise.resolve(ok);
     }
 
@@ -8054,6 +8473,15 @@
     if (shareAppBtn) {
       shareAppBtn.addEventListener("click", () => shareTarget("아이랑폴짝 — 전국 아이 나들이", location.href.split("#")[0]));
     }
+
+    const pickOneBtn = document.getElementById("pickOneBtn");
+    if (pickOneBtn) pickOneBtn.addEventListener("click", () => { openPickSheet(); });
+
+    // ?pick=장소ID 로 들어오면 로그인 없이 그 한 곳 카드를 먼저 띄운다(없는 ID면 조용히 일반 화면).
+    const pickViewerEl = document.getElementById("pickViewer");
+    if (pickViewerEl) pickViewerEl.hidden = true;
+    const pickSharedItem = pickTargetFromQuery();
+    if (pickSharedItem) openPickViewer(pickSharedItem);
 
     // 공유 링크(#p=장소ID)로 들어오면 그 장소를 바로 연다.
     function openFromHash() {

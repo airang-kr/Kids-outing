@@ -875,6 +875,147 @@
     return localReviews(options.storage || (typeof localStorage !== "undefined" ? localStorage : null));
   }
 
+  /* ───────── 🎲 이번 주말 딱 한 곳 뽑기 ───────── */
+  // '지금 갈 수 있는 곳' = 진행 중 축제(live) + 상시 나들이(regular).
+  // 개막 전(soon)은 이번 주말에 갈 수 없으니 후보에서 뺀다.
+  var PICK_MODES = ["all", "indoor", "outdoor", "free"];
+
+  function pickMode(value) {
+    var mode = String(value == null ? "" : value).toLowerCase();
+    return PICK_MODES.indexOf(mode) > -1 ? mode : "all";
+  }
+
+  function pickableNow(item) {
+    if (!item || !item.id) return false;
+    if (item.kind === "regular") return true; // always — 상시 운영
+    return item.status === "live"; // ongoing — 지금 진행 중
+  }
+
+  function pickIsFree(item) {
+    return /무료/.test(String(item && item.fee ? item.fee : ""));
+  }
+
+  // 칩 조건으로 좁힌 후보. 그 조건에 맞는 곳이 하나도 없으면
+  // (예: 무료 & 진행 중이 0곳) '지금 갈 수 있는 곳' 전체로 되돌려 뽑기가 비지 않게 한다.
+  function pickPool(items, mode) {
+    var list = Array.isArray(items) ? items.filter(pickableNow) : [];
+    var picked = pickMode(mode);
+    if (picked === "indoor") list = list.filter(function (x) { return x.env === "indoor"; });
+    else if (picked === "outdoor") list = list.filter(function (x) { return x.env === "outdoor"; });
+    else if (picked === "free") list = list.filter(pickIsFree);
+    if (!list.length && picked !== "all") return (Array.isArray(items) ? items : []).filter(pickableNow);
+    return list;
+  }
+
+  function pickDistanceKm(lat1, lng1, lat2, lng2) {
+    var R = 6371;
+    var rad = function (deg) { return (Number(deg) * Math.PI) / 180; };
+    var dLat = rad(lat2 - lat1);
+    var dLng = rad(lng2 - lng1);
+    var a = Math.pow(Math.sin(dLat / 2), 2)
+      + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.pow(Math.sin(dLng / 2), 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  // 가까울수록 자주 뽑히게 하는 무게(0km 4.0 → 15km 2.5 → 100km 1.39).
+  // 출발지를 모르면 모두 같은 무게라서 전국에서 고르게 뽑힌다.
+  function pickWeight(item, origin) {
+    if (!item) return 0;
+    var weight = 1;
+    if (origin && hasCoord(origin) && hasCoord(item)) {
+      var km = pickDistanceKm(origin.lat, origin.lng, item.lat, item.lng);
+      weight += 3 / (1 + km / 15);
+    }
+    if (item.status === "live") weight *= 1.1; // 진행 중을 살짝 더 자주
+    return weight;
+  }
+
+  // 무게 비례로 하나 뽑는다. rand를 넘기면 테스트에서 결과를 고정할 수 있다.
+  function weightedPick(items, weightOf, rand) {
+    var list = Array.isArray(items) ? items.filter(function (x) { return !!x; }) : [];
+    if (!list.length) return null;
+    var weights = list.map(function (item) {
+      var w = Number(weightOf ? weightOf(item) : 1);
+      return isFinite(w) && w > 0 ? w : 0;
+    });
+    var total = weights.reduce(function (sum, w) { return sum + w; }, 0);
+    if (!(total > 0)) return list[0];
+    var r = typeof rand === "function" ? Number(rand()) : Math.random();
+    if (!isFinite(r)) r = 0;
+    r = Math.min(Math.max(r, 0), 0.999999999);
+    var at = r * total;
+    for (var i = 0; i < list.length; i += 1) {
+      at -= weights[i];
+      if (at < 0) return list[i];
+    }
+    return list[list.length - 1];
+  }
+
+  // 뽑기 한 번. exclude(지금 보고 있는 곳)가 있으면 그곳은 빼고 뽑아 '다른 곳 뽑기'가 늘 바뀐다.
+  function pickOne(items, opts) {
+    var options = opts || {};
+    var pool = pickPool(items, options.mode);
+    var exclude = String(options.exclude == null ? "" : options.exclude);
+    var narrowed = exclude ? pool.filter(function (x) { return x.id !== exclude; }) : pool;
+    if (!narrowed.length) narrowed = pool;
+    var origin = options.origin || null;
+    return weightedPick(narrowed, function (item) { return pickWeight(item, origin); }, options.rand);
+  }
+
+  // ?pick=장소ID 읽기(URLSearchParams가 없는 환경도 있다). 없으면 빈 문자열.
+  function pickIdFromSearch(search) {
+    var raw = String(search == null ? "" : search).replace(/^\?/, "");
+    if (!raw) return "";
+    var found = "";
+    raw.split("&").forEach(function (pair) {
+      if (!pair) return;
+      var eq = pair.indexOf("=");
+      var key = eq < 0 ? pair : pair.slice(0, eq);
+      var value = eq < 0 ? "" : pair.slice(eq + 1);
+      var decode = function (text) {
+        try { return decodeURIComponent(text.replace(/\+/g, " ")); } catch (err) { return text; }
+      };
+      if (decode(key) === "pick") found = decode(value);
+    });
+    return found.trim();
+  }
+
+  // 공유 링크: https://airang-kr.github.io/Kids-outing/?pick=장소ID (로그인 없이 열린다).
+  function pickUrl(baseUrl, id) {
+    var base = String(baseUrl == null ? "" : baseUrl).split("#")[0].split("?")[0];
+    if (!/^https?:\/\//i.test(base) && base) base = "https://airang-kr.github.io/Kids-outing/";
+    if (!base) base = "https://airang-kr.github.io/Kids-outing/";
+    return base + "?pick=" + encodeURIComponent(String(id == null ? "" : id));
+  }
+
+  function pickShareTitle(item) {
+    var title = String(item && item.title ? item.title : "").trim();
+    return title ? "이번 주말엔 " + title + " 어때요?" : "이번 주말 아이랑 딱 한 곳";
+  }
+
+  // 공유 문구: 받은 사람이 링크를 열기 전에 무엇인지 알 수 있게.
+  function pickShareText(item) {
+    if (!item) return "";
+    var title = String(item.title || "").trim();
+    var where = String(item.regionLabel || "").trim();
+    var line = where ? title + " (" + where + ")" : title;
+    return "이번 주말 여기 어때요? " + line;
+  }
+
+  // 카드에 한 줄로 보여 줄 핵심 매력 — 실제 메모(kidTips)를 먼저 쓰고, 없으면 기간·예약 안내.
+  function pickWhy(item) {
+    if (!item) return "";
+    var tips = Array.isArray(item.kidTips) ? item.kidTips : [];
+    for (var i = 0; i < tips.length; i += 1) {
+      var text = String(tips[i] == null ? "" : tips[i]).trim();
+      if (text.length < 12) continue;
+      if (/^(문의|전화|위치|주소|오시는)[^:：\n]{0,8}[:：]/.test(text)) continue;
+      if (/^[\d\-\s]+$/.test(text)) continue;
+      return text;
+    }
+    return String(item.period || item.booking || "").trim();
+  }
+
   var api = {
     REVIEW_KEY: REVIEW_KEY,
     REVIEW_MAX: REVIEW_MAX,
@@ -920,7 +1061,19 @@
     suggestionHasLink: suggestionHasLink,
     suggestionCheck: suggestionCheck,
     suggestionRow: suggestionRow,
-    createSuggestions: createSuggestions
+    createSuggestions: createSuggestions,
+    PICK_MODES: PICK_MODES,
+    pickMode: pickMode,
+    pickableNow: pickableNow,
+    pickPool: pickPool,
+    pickWeight: pickWeight,
+    weightedPick: weightedPick,
+    pickOne: pickOne,
+    pickIdFromSearch: pickIdFromSearch,
+    pickUrl: pickUrl,
+    pickShareTitle: pickShareTitle,
+    pickShareText: pickShareText,
+    pickWhy: pickWhy
   };
 
   global.KidsCore = api;
