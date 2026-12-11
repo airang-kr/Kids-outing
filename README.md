@@ -42,6 +42,12 @@ python3 -m http.server 8000
 python3 tests/verify.py
 ```
 
+## 검색 등록(SEO)
+
+- `robots.txt` — 전체 허용 + `Sitemap` 위치
+- `sitemap.xml` — 홈 1개 URL(`lastmod 2026-12-11`, `changefreq daily`, `priority 1.0`)
+- `index.html`의 `<link rel="canonical">`·`og:url`·`og:image`는 실제 배포 주소(`/Kids-outing/`)와 대소문자까지 일치
+
 ## 배포
 
 어디든 **빌드 없이 이 폴더를 그대로** 올리면 됩니다. (`npm install` 없음)
