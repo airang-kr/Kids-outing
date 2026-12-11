@@ -12,7 +12,7 @@
     gtag('config', 'G-0G1LJBPDSL');
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 112곳. 주차 꿀팁·월령 배지·최종 확인일·지도까지 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 149곳. 주차 꿀팁·월령 배지·최종 확인일·지도까지 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -343,7 +343,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
-      /* 전국 103곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
+      /* 전국 149곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
       max-height: min(46vh, 430px);
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -428,6 +428,63 @@
       min-width: 0;
     }
     .card:active { transform: scale(0.99); }
+
+    /* 카드·상세 사진 — 사진이 없거나 실패하면 자리만 사라지고 글이 그대로 보인다(엑박 금지). */
+    .card-media {
+      margin: -15px -15px 0;
+      height: 152px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border-radius: 15px 15px 0 0;
+    }
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-media.img-fail { display: none; }
+
+    .sheet-media {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .sheet-media img {
+      display: block;
+      width: 100%;
+      height: 208px;
+      object-fit: cover;
+    }
+    .sheet-media.img-fail { display: none; }
+    .img-credit {
+      margin: 6px 2px 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .ml-media {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .ml-media img {
+      display: block;
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+    }
+    .ml-media.img-fail { display: none; }
+    .mp-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-2);
+    }
+    .mp-thumb.img-fail { display: none; }
 
     .card-top {
       display: flex;
@@ -1721,12 +1778,13 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=11"></script>
+  <script src="assets/core.js?v=12"></script>
   <script src="data/tourapi.js"></script>
   <script>
     const FESTIVALS = [
       {
             "id": "fest-gwangju-pokemon",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/78/4106478_image2_1.jpg",
             "lat": 35.2296488,
             "lng": 126.8500641,
             "kind": "festival",
@@ -1764,6 +1822,7 @@
       },
       {
             "id": "fest-seoul-lantern",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/35/4147235_image2_1.jpg",
             "lat": 37.56921579999999,
             "lng": 126.9775407,
             "kind": "festival",
@@ -1795,6 +1854,7 @@
       },
       {
             "id": "fest-incheon-ohslow",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/24/4136124_image2_1.jpg",
             "lat": 37.476568523978,
             "lng": 126.614429172796,
             "kind": "festival",
@@ -1826,6 +1886,7 @@
       },
       {
             "id": "fest-legoland-xmas",
+            "image": "https://www.legoland.kr/media/po3c0144/img_2606.jpg?format=jpg",
             "lat": 37.8847787,
             "lng": 127.6970027,
             "kind": "festival",
@@ -1856,6 +1917,7 @@
       },
       {
             "id": "fest-cheongju-sled",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg",
             "lat": 36.6392572,
             "lng": 127.4831941,
             "kind": "festival",
@@ -1886,6 +1948,7 @@
       },
       {
             "id": "fest-acc-winter",
+            "image": "https://www.acc.go.kr/resources/upload/2392/20261112134918_1503120096.jpg",
             "lat": 35.1467193,
             "lng": 126.9202542,
             "kind": "festival",
@@ -1917,6 +1980,7 @@
       },
       {
             "id": "fest-hampyeong-light",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/51/4159151_image2_1.jpg",
             "lat": 35.0561270114039,
             "lng": 126.519906337065,
             "kind": "festival",
@@ -1948,6 +2012,7 @@
       },
       {
             "id": "fest-yeongju-sunbee",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg",
             "lat": 36.9311404,
             "lng": 128.5850569,
             "kind": "festival",
@@ -1978,6 +2043,7 @@
       },
       {
             "id": "fest-busan-village",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/49/4130849_image2_1.png",
             "lat": 35.1711671,
             "lng": 129.1271917,
             "kind": "festival",
@@ -2009,6 +2075,7 @@
       },
       {
             "id": "fest-jeju-beach",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg",
             "lat": 33.5434231,
             "lng": 126.6697752,
             "kind": "festival",
@@ -2040,6 +2107,7 @@
       },
       {
             "id": "hangang-snow-sled-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/95/1985295_image2_1.jpg",
             "lat": 37.52935069999999,
             "lng": 127.0699562,
             "kind": "festival",
@@ -2072,6 +2140,7 @@
       },
       {
             "id": "slp-childrens-hall-sled-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/68/4105268_image2_1.jpg",
             "lat": 37.5469,
             "lng": 127.078044,
             "kind": "festival",
@@ -2104,6 +2173,7 @@
       },
       {
             "id": "nowon-hwarangdae-sled-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/16/3573216_image2_1.jpg",
             "lat": 37.624622,
             "lng": 127.0933843,
             "kind": "festival",
@@ -2136,6 +2206,7 @@
       },
       {
             "id": "everland-christmas-wish-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/68/3486468_image2_1.jpg",
             "lat": 37.2939104,
             "lng": 127.2025664,
             "kind": "festival",
@@ -2168,6 +2239,7 @@
       },
       {
             "id": "seoulland-christmas-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg",
             "lat": 37.4341563,
             "lng": 127.0201267,
             "kind": "festival",
@@ -2200,6 +2272,7 @@
       },
       {
             "id": "lotteworld-cookierun-winter-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg",
             "lat": 37.5056205,
             "lng": 127.1152992,
             "kind": "festival",
@@ -2264,6 +2337,7 @@
       },
       {
             "id": "siheung-geobukseom-skate-2026",
+            "image": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026111715334629888_1.jpg",
             "lat": 37.3210624467371,
             "lng": 126.683677558517,
             "kind": "festival",
@@ -2303,6 +2377,7 @@
       },
       {
             "id": "incheon-childrens-science-magnet",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/17/3516517_image2_1.jpg",
             "lat": 37.5516519,
             "lng": 126.7398994,
             "kind": "festival",
@@ -2336,6 +2411,7 @@
       },
       {
             "id": "seoul-robot-ai-andersen",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/50/4060650_image2_1.jpg",
             "lat": 37.6556079,
             "lng": 127.0493796,
             "kind": "festival",
@@ -2369,6 +2445,7 @@
       },
       {
             "id": "seoul-baekje-dima",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/43/3502843_image2_1.jpg",
             "lat": 37.5238038,
             "lng": 127.1244332,
             "kind": "festival",
@@ -2402,6 +2479,7 @@
       },
       {
             "id": "seoul-botanic-winter-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/23/4078223_image2_1.jpg",
             "lat": 37.5694132,
             "lng": 126.8350252,
             "kind": "festival",
@@ -2435,6 +2513,7 @@
       },
       {
             "id": "natl-science-museum-yangsim",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg",
             "lat": 36.3755897,
             "lng": 127.3766119,
             "kind": "festival",
@@ -2468,6 +2547,7 @@
       },
       {
             "id": "daejeon-oworld-redmagic",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg",
             "lat": 36.2886167,
             "lng": 127.3969124,
             "kind": "festival",
@@ -2501,6 +2581,7 @@
       },
       {
             "id": "cheongju-nangchugol-sled-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg",
             "lat": 36.5982415,
             "lng": 127.6173879,
             "kind": "festival",
@@ -2533,6 +2614,7 @@
       },
       {
             "id": "cheongju-saengmyeongnuri-sled-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/57/3503857_image2_1.jpg",
             "lat": 36.6810168,
             "lng": 127.4803107,
             "kind": "festival",
@@ -2602,6 +2684,7 @@
       },
       {
             "id": "cheongyang-chilgapsan-ice-fountain",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg",
             "lat": 36.4133678,
             "lng": 126.884288,
             "kind": "festival",
@@ -2634,6 +2717,7 @@
       },
       {
             "id": "gangneung-christmas-winter-2026",
+            "image": "https://img4.yna.co.kr/photo/yna/YH/2024/11/24/PYH2024112407680006200_P4.jpg",
             "lat": 37.7534233,
             "lng": 128.900185,
             "kind": "festival",
@@ -2667,6 +2751,7 @@
       },
       {
             "id": "hoengseong-twinkle-christmas-garden",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/50/4181750_image2_1.jpg",
             "lat": 37.4908333,
             "lng": 127.9769444,
             "kind": "festival",
@@ -2700,6 +2785,7 @@
       },
       {
             "id": "fest-gwangju-yangnim-christmas",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/54/4118454_image2_1.jpg",
             "lat": 35.1403006,
             "lng": 126.9156193,
             "kind": "festival",
@@ -2731,6 +2817,7 @@
       },
       {
             "id": "fest-gwangju-bitgoeul-winter",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg",
             "lat": 35.1368882,
             "lng": 126.9199965,
             "kind": "festival",
@@ -2762,6 +2849,7 @@
       },
       {
             "id": "fest-suncheon-garden-christmas",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg",
             "lat": 34.9311721,
             "lng": 127.5097577,
             "kind": "festival",
@@ -2793,6 +2881,7 @@
       },
       {
             "id": "fest-yeosu-laterrace-winter-village",
+            "image": "https://gonylab-image.com/laterrace/winter/1.jpg",
             "lat": 34.7087484,
             "lng": 127.7566594,
             "kind": "festival",
@@ -2823,6 +2912,7 @@
       },
       {
             "id": "fest-namwon-baraebong-sled",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/89/3516989_image2_1.jpg",
             "lat": 35.433858,
             "lng": 127.5486393,
             "kind": "festival",
@@ -2853,6 +2943,7 @@
       },
       {
             "id": "fest-imsil-santa",
+            "image": "https://www.imsil.go.kr/upload_data/board_data/BBS_0000008/179481819131510.jpg",
             "lat": 35.632596,
             "lng": 127.30144,
             "kind": "festival",
@@ -2883,6 +2974,7 @@
       },
       {
             "id": "fest-jeonju-bunker-christmas",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/26/3492126_image2_1.jpg",
             "lat": 35.8087917646305,
             "lng": 127.144119218306,
             "kind": "festival",
@@ -2913,6 +3005,7 @@
       },
       {
             "id": "fest-jeju-christmas-village",
+            "image": "https://cdn.imweb.me/upload/S20250314112b119b4a2d5/71a2586559060.png",
             "lat": 33.4811111,
             "lng": 126.5416667,
             "kind": "festival",
@@ -2944,6 +3037,7 @@
       },
       {
             "id": "fest-jeju-hueree-camellia",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg",
             "lat": 33.3087565,
             "lng": 126.6337938,
             "kind": "festival",
@@ -2975,6 +3069,7 @@
       },
       {
             "id": "fest-daegu-suseong-light",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/58/4173758_image2_1.JPG",
             "lat": 35.827639,
             "lng": 128.6177205,
             "kind": "festival",
@@ -3006,6 +3101,7 @@
       },
       {
             "id": "fest-daegu-eworld-lightsup",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg",
             "lat": 35.8541627,
             "lng": 128.5614641,
             "kind": "festival",
@@ -3036,6 +3132,7 @@
       },
       {
             "id": "fest-busan-haeundae-light",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/41/4155841_image2_1.jpg",
             "lat": 35.1586975,
             "lng": 129.1603842,
             "kind": "festival",
@@ -3067,6 +3164,7 @@
       },
       {
             "id": "fest-busan-sciport-buildup",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg",
             "lat": 35.2046875,
             "lng": 129.212689,
             "kind": "festival",
@@ -3098,6 +3196,7 @@
       },
       {
             "id": "fest-busan-gwangbokro-tree",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/83/4182583_image2_1.JPG",
             "lat": 35.099256293461,
             "lng": 129.030438486926,
             "kind": "festival",
@@ -3129,6 +3228,7 @@
       },
       {
             "id": "fest-ulsan-seongnam-snow",
+            "image": "https://ulsansnow.com/img/poster1.jpg",
             "lat": 35.5563004,
             "lng": 129.3216683,
             "kind": "festival",
@@ -3160,6 +3260,7 @@
       },
       {
             "id": "fest-ulsan-christmas-market",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg",
             "lat": 35.5312623,
             "lng": 129.2934273,
             "kind": "festival",
@@ -3191,6 +3292,7 @@
       },
       {
             "id": "fest-gyeongju-exwinter",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg",
             "lat": 35.8312589,
             "lng": 129.2893624,
             "kind": "festival",
@@ -3253,6 +3355,7 @@
       },
       {
             "id": "fest-hwacheon-sancheoneo-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/46/4071246_image2_1.jpg",
             "lat": 38.1087286,
             "lng": 127.7115939,
             "kind": "festival",
@@ -3284,6 +3387,7 @@
       },
       {
             "id": "fest-pyeongchang-trout-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG",
             "lat": 37.6331225,
             "lng": 128.5569903,
             "kind": "festival",
@@ -3322,6 +3426,7 @@
       },
       {
             "id": "fest-hongcheon-kkongkkong-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG",
             "lat": 37.6898098,
             "lng": 127.8856259,
             "kind": "festival",
@@ -3352,6 +3457,7 @@
       },
       {
             "id": "fest-cheorwon-hantangang-ice-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/18/4016918_image2_1.jpg",
             "lat": 38.1852381,
             "lng": 127.2879559,
             "kind": "festival",
@@ -3381,6 +3487,7 @@
       },
       {
             "id": "fest-taebaeksan-snow-2027",
+            "image": "https://www.taebaeksnow.com/assets/images/door-2027.jpg",
             "lat": 37.11626520000001,
             "lng": 128.9493199,
             "kind": "festival",
@@ -3412,6 +3519,7 @@
       },
       {
             "id": "fest-daegwallyeong-snow-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/89/3588789_image2_1.JPG",
             "lat": 37.67332469999999,
             "lng": 128.7100274,
             "kind": "festival",
@@ -3443,6 +3551,7 @@
       },
       {
             "id": "fest-pocheon-dongjanggun-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/21/3580521_image2_1.jpg",
             "lat": 38.0677801,
             "lng": 127.4162355,
             "kind": "festival",
@@ -3473,6 +3582,7 @@
       },
       {
             "id": "fest-gwacheon-sheep-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/92/4065392_image2_1.jpg",
             "lat": 37.4381228,
             "lng": 127.0057768,
             "kind": "festival",
@@ -3505,6 +3615,7 @@
       },
       {
             "id": "fest-kintex-boardgame-family-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/47/4092847_image2_1.jpg",
             "lat": 37.6689863,
             "lng": 126.745887,
             "kind": "festival",
@@ -3536,6 +3647,7 @@
       },
       {
             "id": "fest-jecheon-winter-kingdom-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG",
             "lat": 37.1304716,
             "lng": 128.210557,
             "kind": "festival",
@@ -3567,6 +3679,7 @@
       },
       {
             "id": "fest-gongju-gunbam-2027",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg",
             "lat": 36.4676713,
             "lng": 127.1306499,
             "kind": "festival",
@@ -3598,6 +3711,7 @@
       },
       {
             "id": "fest-boryeong-winter-sea-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg",
             "lat": 36.3055967,
             "lng": 126.5160485,
             "kind": "festival",
@@ -3628,6 +3742,7 @@
       },
       {
             "id": "fest-damyang-santa-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/36/4017136_image2_1.jpg",
             "lat": 35.3234593,
             "lng": 126.9907812,
             "kind": "festival",
@@ -3660,6 +3775,7 @@
       },
       {
             "id": "fest-busan-oncheoncheon-light-2026",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/35/4130035_image2_1.jpg",
             "lat": 35.19158609999999,
             "lng": 129.1019612,
             "kind": "festival",
@@ -3695,6 +3811,7 @@
     const REGULARS = [
       {
         id: "seoul-nat-museum",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/10/3505410_image2_1.jpg",
         "lat": 37.5238506,
         "lng": 126.9804702,
         kind: "regular",
@@ -3714,6 +3831,7 @@
       },
       {
         id: "gwacheon-science",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/92/4065392_image2_1.jpg",
         "lat": 37.4381228,
         "lng": 127.0057768,
         kind: "regular",
@@ -3733,6 +3851,7 @@
       },
       {
         id: "seoul-sangsang",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/64/3539964_image2_1.jpg",
         "lat": 37.550431,
         "lng": 127.0774945,
         kind: "regular",
@@ -3752,6 +3871,7 @@
       },
       {
         id: "daejeon-science",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg",
         "lat": 36.3755897,
         "lng": 127.3766119,
         kind: "regular",
@@ -3771,6 +3891,7 @@
       },
       {
         id: "sejong-arbor",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/89/4065589_image2_1.jpg",
         "lat": 36.4978379,
         "lng": 127.2854901,
         kind: "regular",
@@ -3790,6 +3911,7 @@
       },
       {
         id: "gwangju-science",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/78/4106478_image2_1.jpg",
         "lat": 35.2296488,
         "lng": 126.8500641,
         kind: "regular",
@@ -3809,6 +3931,7 @@
       },
       {
         id: "gwangju-museum",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/01/4106501_image2_1.jpg",
         "lat": 35.1890691,
         "lng": 126.8830839,
         kind: "regular",
@@ -3828,6 +3951,7 @@
       },
       {
         id: "jeju-aerospace",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/84/3546884_image2_1.jpg",
         "lat": 33.3043901,
         "lng": 126.2997019,
         kind: "regular",
@@ -3847,6 +3971,7 @@
       },
       {
         id: "busan-science",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg",
         "lat": 35.2046875,
         "lng": 129.212689,
         kind: "regular",
@@ -3866,6 +3991,7 @@
       },
       {
         id: "daegu-science",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/09/4062409_image2_1.jpg",
         "lat": 35.686998,
         "lng": 128.465466,
         kind: "regular",
@@ -3885,6 +4011,7 @@
       },
         {
           "id": "seoul-nat-childrens-science",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/12/2545812_image2_1.jpg",
           "lat": 37.5817737,
           "lng": 126.996784,
           "kind": "regular",
@@ -3915,6 +4042,7 @@
         },
         {
           "id": "seoul-city-science",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/60/3068960_image2_1.jpg",
           "lat": 37.6418172,
           "lng": 127.076598,
           "kind": "regular",
@@ -3944,6 +4072,7 @@
         },
         {
           "id": "seoul-energy-dream",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/50/3350450_image2_1.jpg",
           "lat": 37.5630319,
           "lng": 126.8914523,
           "kind": "regular",
@@ -3972,6 +4101,7 @@
         },
         {
           "id": "seoul-nfm-kids",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/88/3512688_image2_1.jpg",
           "lat": 37.5816745,
           "lng": 126.97889,
           "kind": "regular",
@@ -4001,6 +4131,7 @@
         },
         {
           "id": "seoul-hangeul-museum",
+          "image": "https://www.hangeul.go.kr/api/image-download/MAIN_BANNER_T_202609140330311640.jpg",
           "lat": 37.52115,
           "lng": 126.980937,
           "kind": "regular",
@@ -4029,6 +4160,7 @@
         },
         {
           "id": "seoul-aviation-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/14/3569014_image2_1.jpg",
           "lat": 37.5568698,
           "lng": 126.8088724,
           "kind": "regular",
@@ -4058,6 +4190,7 @@
         },
         {
           "id": "suwon-namuk",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/95/4056595_image2_1.jpg",
           "lat": 37.2746442,
           "lng": 126.9826716,
           "kind": "regular",
@@ -4087,6 +4220,7 @@
         },
         {
           "id": "incheon-kids-science",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/17/3516517_image2_1.jpg",
           "lat": 37.5515712,
           "lng": 126.7399488,
           "kind": "regular",
@@ -4115,6 +4249,7 @@
         },
         {
           "id": "incheon-nibr",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/62/3527262_image2_1.jpg",
           "lat": 37.5649018,
           "lng": 126.6377483,
           "kind": "regular",
@@ -4144,6 +4279,7 @@
         },
         {
           "id": "pocheon-kna-forest",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/63/3493563_image2_1.jpg",
           "lat": 37.7595384,
           "lng": 127.1689221,
           "kind": "regular",
@@ -4174,6 +4310,7 @@
         },
         {
           "id": "gwacheon-grandpark-zoo",
+          "image": "https://tong.visitkorea.or.kr/cms/resource_photo/23/3539123_image2_1.jpg",
           "lat": 37.428604,
           "lng": 127.015913,
           "kind": "regular",
@@ -4204,6 +4341,7 @@
         },
         {
           "id": "uiwang-rail-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/00/4097700_image2_1.jpg",
           "lat": 37.3140112,
           "lng": 126.9500326,
           "kind": "regular",
@@ -4260,6 +4398,7 @@
         },
         {
           "id": "yeongwol-byeolmaro",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/41/3499341_image2_1.jpg",
           "lat": 37.198366,
           "lng": 128.486777,
           "kind": "regular",
@@ -4289,6 +4428,7 @@
         },
         {
           "id": "taebaek-coal-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/67/3514067_image2_1.jpg",
           "lat": 37.1173801,
           "lng": 128.950533,
           "kind": "regular",
@@ -4317,6 +4457,7 @@
         },
         {
           "id": "chuncheon-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/48/4067048_image2_1.jpg",
           "lat": 37.8638389,
           "lng": 127.753826,
           "kind": "regular",
@@ -4347,6 +4488,7 @@
         },
         {
           "id": "seocheon-nie-ecorium",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg",
           "lat": 36.0296645,
           "lng": 126.7246546,
           "kind": "regular",
@@ -4376,6 +4518,7 @@
         },
         {
           "id": "seocheon-mabik",
+          "image": "https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg",
           "lat": 36.0174522,
           "lng": 126.6693641,
           "kind": "regular",
@@ -4404,6 +4547,7 @@
         },
         {
           "id": "daejeon-hanbat-arboretum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/72/4108472_image2_1.jpg",
           "lat": 36.3685826,
           "lng": 127.3862516,
           "kind": "regular",
@@ -4433,6 +4577,7 @@
         },
         {
           "id": "cheongju-museum-kids",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg",
           "lat": 36.6496733,
           "lng": 127.5119512,
           "kind": "regular",
@@ -4462,6 +4607,7 @@
         },
         {
           "id": "daejeon-planetarium",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg",
           "lat": 36.3814916,
           "lng": 127.3535961,
           "kind": "regular",
@@ -4491,6 +4637,7 @@
         },
         {
           "id": "mokpo-kids-ocean",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/98/3534298_image2_1.jpg",
           "lat": 34.7820019,
           "lng": 126.3888846,
           "kind": "regular",
@@ -4519,6 +4666,7 @@
         },
         {
           "id": "mokpo-underwater-heritage",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/12/3533712_image2_1.jpg",
           "lat": 34.791838,
           "lng": 126.421656,
           "kind": "regular",
@@ -4547,6 +4695,7 @@
         },
         {
           "id": "jeonju-eco-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/86/3536986_image2_1.jpg",
           "lat": 35.8115926,
           "lng": 127.1625872,
           "kind": "regular",
@@ -4575,6 +4724,7 @@
         },
         {
           "id": "jeonju-museum-kids",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/67/4111167_image2_1.jpg",
           "lat": 35.8012787,
           "lng": 127.0897035,
           "kind": "regular",
@@ -4604,6 +4754,7 @@
         },
         {
           "id": "gwangju-energy-park",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/02/3442402_image2_1.jpg",
           "lat": 35.1562484,
           "lng": 126.8421932,
           "kind": "regular",
@@ -4633,6 +4784,7 @@
         },
         {
           "id": "busan-climate-center",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/07/3442507_image2_1.jpeg",
           "lat": 35.2329165,
           "lng": 129.0081355,
           "kind": "regular",
@@ -4661,6 +4813,7 @@
         },
         {
           "id": "busan-national-maritime",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/50/4111450_image2_1.jpg",
           "lat": 35.0785003,
           "lng": 129.080291,
           "kind": "regular",
@@ -4690,6 +4843,7 @@
         },
         {
           "id": "busan-marine-natural-history",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/17/3492317_image2_1.jpg",
           "lat": 35.2219278,
           "lng": 129.0759652,
           "kind": "regular",
@@ -4719,6 +4873,7 @@
         },
         {
           "id": "daegu-weather-science",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/19/4177319_image2_1.jpg",
           "lat": 35.8789762,
           "lng": 128.6505002,
           "kind": "regular",
@@ -4747,6 +4902,7 @@
         },
         {
           "id": "gyeongju-museum-kids",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/06/4097506_image2_1.JPG",
           "lat": 35.8304797,
           "lng": 129.2283704,
           "kind": "regular",
@@ -4775,6 +4931,7 @@
         },
         {
           "id": "ulsan-museum-kids",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg",
           "lat": 35.5271157,
           "lng": 129.3086793,
           "kind": "regular",
@@ -4803,6 +4960,7 @@
         },
         {
           "id": "pohang-lighthouse-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/91/3512491_image2_1.JPG",
           "lat": 36.0777943,
           "lng": 129.5682279,
           "kind": "regular",
@@ -4831,6 +4989,7 @@
         },
         {
           "id": "jeju-nexon-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/73/2721573_image2_1.png",
           "lat": 33.4721323,
           "lng": 126.4857591,
           "kind": "regular",
@@ -4859,6 +5018,7 @@
         },
         {
           "id": "jeju-star-park",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/87/4234487_image2_1.jpg",
           "lat": 33.4445761,
           "lng": 126.5491861,
           "kind": "regular",
@@ -4888,6 +5048,7 @@
         },
         {
           "id": "jeju-folklore-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/32/4110132_image2_1.jpeg",
           "lat": 33.50614,
           "lng": 126.531824,
           "kind": "regular",
@@ -4917,6 +5078,7 @@
         },
         {
           "id": "jeju-haenyeo-museum",
+          "image": "https://tong.visitkorea.or.kr/cms/resource/96/4145596_image2_1.jpg",
           "lat": 33.5235519,
           "lng": 126.8634367,
           "kind": "regular",
@@ -5075,7 +5237,7 @@
       { key: "chung", label: "충청·강원" },
       { key: "yeong", label: "영남·제주" }
     ];
-    // 좌표는 각 시·군·구청(또는 대표 중심지)의 실좌표. 103곳 · 권역 4개.
+    // 좌표는 각 시·군·구청(또는 대표 중심지)의 실좌표. 23곳 · 권역 8개.
     const DEPART_PRESETS = [
       // ── 수도권 · 서울 17 ──
       { id: "seoul-gangnam", group: "capital", label: "서울 강남", area: "강남역·역삼", lat: 37.4979, lng: 127.0276 },
@@ -5580,6 +5742,47 @@
       return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => (
         { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
       ));
+    }
+
+    /* ───────── 장소 사진 ─────────
+     * 수기 109곳은 데이터에 image(공식·공공 이미지)가 있고, TourAPI 56건은 상세(details)의 image를 쓴다.
+     * http 주소는 https로 바꿔 혼합 콘텐츠 차단을 막고, 로드에 실패하면 onerror가 사진 칸만 접어
+     * 엑박 아이콘 없이 글이 그대로 보이게 한다. */
+    function normalizeImageUrl(value) {
+      let url = String(value == null ? "" : value).trim();
+      if (!url) return "";
+      if (url.slice(0, 7).toLowerCase() === "http://") url = "https://" + url.slice(7);
+      if (url.slice(0, 8).toLowerCase() !== "https://") return ""; // javascript:·data: 등은 쓰지 않는다
+      return url;
+    }
+
+    function tourApiImage(item, detail) {
+      const id = item && item.id ? String(item.id) : "";
+      const key = id.indexOf("tourapi-") === 0 ? id.slice(8) : id;
+      const fromBundle = key && TOURAPI_DETAILS[key] ? TOURAPI_DETAILS[key].image : "";
+      const fromDetail = detail && detail.image ? detail.image : "";
+      return fromDetail || fromBundle || "";
+    }
+
+    // 화면에 띄울 대표 사진 주소(https만). 없으면 빈 문자열 → 사진 칸을 그리지 않는다.
+    function itemImage(item, detail) {
+      if (!item) return "";
+      return normalizeImageUrl(item.image || item.thumb || tourApiImage(item, detail));
+    }
+
+    function imageTag(url, alt, cls, failSelf) {
+      const src = normalizeImageUrl(url);
+      if (!src) return "";
+      const onerror = failSelf
+        ? "this.remove()"
+        : "this.parentNode.classList.add('img-fail');this.remove()";
+      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
+    }
+
+    // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·지자체 이미지).
+    function imageCreditHtml(url) {
+      if (!normalizeImageUrl(url)) return "";
+      return `<p class="img-credit">사진: 한국관광공사 TourAPI · 각 지자체 공식 안내</p>`;
     }
 
     /* ───────── 다녀옴 스탬프 · 예매 오픈 찜 (localStorage) ───────── */
@@ -6508,8 +6711,10 @@
         ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${item.statusLabel}</span>`
         : `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const dist = itemDistance(item);
+      const photo = itemImage(item);
       box.hidden = false;
       box.innerHTML = `
+        ${photo ? imageTag(photo, item.title, "mp-thumb", true) : ""}
         <div class="mp-body">
           <div class="badges" style="margin:0">${statusBadge}<span class="badge free">${item.freeChild}</span></div>
           <div class="mp-title">${item.title}</div>
@@ -6604,7 +6809,9 @@
       const navLink = official
         ? `<a class="btn-secondary" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내</a>`
         : (search ? `<a class="btn-secondary" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : "");
+      const photo = itemImage(item, detail);
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
+        ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
         ${kidFitHtml(item, detail)}
         ${detailFactsHtml(item, detail)}
         ${detailBoxesHtml(item, detail)}
@@ -6825,9 +7032,12 @@
     }
 
     function renderDetailSheet(item, detail) {
+      // 상세가 도착하기 전에도 번들 상세의 사진을 쓰고, 도착하면 그 사진으로 다시 그린다.
+      const photo = itemImage(item, detail);
       // 월령·편의시설 4배지·최종 확인일은 상세가 도착하기 전부터 고정으로 보여 준다.
       document.getElementById("sheetDetail").innerHTML =
-        kidFitHtml(item, detail) + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
+        (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
+        + kidFitHtml(item, detail) + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
         + `<div id="reviewMount"></div>`;
       renderReviewSection(item);
     }
@@ -7176,9 +7386,11 @@
       const visitBadge = isVisited(item.id) ? `<span class="badge visited">✅ 다녀옴</span>` : "";
       const reviewBadge = ratingBadgeHtml(item.id);
       const dist = itemDistance(item);
+      const photo = itemImage(item);
 
       return `
             <article class="card" data-open="${item.id}">
+              ${photo ? `<div class="card-media">${imageTag(photo, item.title, "card-img")}</div>` : ""}
               <div class="card-top">
                 <div>
                   <div class="badges">
