@@ -1053,6 +1053,26 @@
       border-color: transparent;
       font-family: inherit;
     }
+    .ml-row.open { border-color: var(--accent); background: var(--accent-soft); }
+    .ml-caret { margin-left: 6px; color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
+    .ml-row.open .ml-caret { color: var(--accent); }
+    /* 누른 목록 항목 바로 아래에 펼쳐지는 상세(스크롤을 위로 올릴 필요 없게) */
+    .ml-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: -2px 0 6px;
+      padding: 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .ml-detail .kidfit,
+    .ml-detail .sheet-facts { margin: 0; }
+    .ml-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ml-detail-actions .btn-primary,
+    .ml-detail-actions .btn-secondary { flex: 1 1 45%; padding: 10px 8px; font-size: 12.5px; }
 
     /* ── 아이 맞춤 배지 · 예매 오픈 · 한 줄 후기 ── */
     .badge.ticket {
@@ -3761,6 +3781,9 @@
     let mapSelected = null;
     let mapClusterSelected = null;
     let mapListExpanded = false;
+    // 지도 목록에서 누른 항목은 그 행 바로 아래에 상세를 펼친다(위로 스크롤하지 않게).
+    let inlineDetailId = null;
+    let lastMapListArgs = null;
 
     /* ───────── 내 위치 · 출발 지역 · 거리순 ───────── */
     // 위치는 사용자가 직접 눌렀을 때만 묻는다. 받은 좌표는 같은 세션에서만 재사용한다.
@@ -4796,8 +4819,17 @@
       badge.style.display = label ? "" : "none";
     }
 
-    function renderReviewSection(item) {
-      const mount = document.getElementById("reviewMount");
+    // mountEl을 주면 그 자리에 그리고(지도 목록 안 펼침), 없으면 상세 시트의 후기 영역에 그린다.
+    function defaultReviewMount() {
+      if (!activeDetailId && inlineDetailId) {
+        const mount = document.querySelector(`#mapList .ml-review-mount[data-review="${inlineDetailId}"]`);
+        if (mount) return mount;
+      }
+      return document.getElementById("reviewMount");
+    }
+
+    function renderReviewSection(item, mountEl) {
+      const mount = mountEl || defaultReviewMount();
       if (!mount || !item) return;
       mount.innerHTML = ""; // 우리가 짠 정적 틀만 비운다. 글은 아래에서 DOM 노드로 붙인다.
 
@@ -5035,6 +5067,7 @@
       mapSelected = null;
       mapClusterSelected = null;
       mapListExpanded = false;
+      inlineDetailId = null;
     }
 
     function getCurrentBounds() {
@@ -5154,6 +5187,7 @@
           group.addEventListener("click", (e) => {
             e.stopPropagation();
             mapSelected = null;
+            inlineDetailId = null;
             mapClusterSelected = { key: groupKey, items: arr.map((p) => p.it) };
             mapListExpanded = true;
 
@@ -5187,6 +5221,7 @@
       group.addEventListener("click", (e) => {
         e.stopPropagation();
         mapClusterSelected = null;
+        inlineDetailId = null;
         mapSelected = mapSelected === item.id ? null : item.id;
         renderMap();
       });
@@ -5196,7 +5231,8 @@
     function renderMapPreview() {
       const box = document.getElementById("mapPreview");
       const item = mapSelected ? ALL_ITEMS.find((x) => x.id === mapSelected) : null;
-      if (!item) {
+      // 목록에서 펼친 상세가 있으면 위쪽 미리보기는 띄우지 않는다(그 자리에서 바로 보이니).
+      if (!item || inlineDetailId) {
         box.hidden = true;
         box.innerHTML = "";
         box.onclick = null;
@@ -5238,15 +5274,22 @@
       const shown = mapListExpanded ? sorted : sorted.slice(0, LIMIT);
       const moreCount = sorted.length - shown.length;
 
+      lastMapListArgs = { items: items, hiddenCount: hiddenCount };
+      // 펼쳐 둔 곳이 지금 목록에 없으면(필터·확대 변경) 접는다.
+      if (inlineDetailId && !shown.some((x) => x.id === inlineDetailId)) inlineDetailId = null;
+
       box.innerHTML = shown
         .map((item) => {
           const dist = itemDistance(item);
-          return `<div class="ml-row${mapSelected === item.id ? " sel" : ""}" data-open="${item.id}">
+          const open = inlineDetailId === item.id;
+          const row = `<div class="ml-row${mapSelected === item.id ? " sel" : ""}${open ? " open" : ""}" data-open="${item.id}" role="button" tabindex="0" aria-expanded="${open ? "true" : "false"}">
             <span class="ml-dot ${pinState(item)}"></span>
             <span class="ml-title">${item.title}</span>
             <span class="ml-region">${item.regionLabel}</span>
             ${dist == null ? "" : `<span class="ml-dist">${fmtDistance(dist)}</span>`}
+            <span class="ml-caret" aria-hidden="true">${open ? "▾" : "›"}</span>
           </div>`;
+          return open ? row + inlineDetailHtml(item) : row;
         })
         .join("")
         + (moreCount > 0
@@ -5254,17 +5297,26 @@
           : "");
 
       box.querySelectorAll("[data-open]").forEach((row) => {
-        row.addEventListener("click", () => {
-          mapSelected = row.dataset.open;
-          document.querySelectorAll("#mapList .ml-row").forEach((r) => {
-            r.classList.toggle("sel", r.dataset.open === mapSelected);
-          });
-          document.querySelectorAll("#pinLayer .pin").forEach((p) => {
-            p.classList.toggle("sel", p.dataset.pin === mapSelected);
-          });
-          renderMapPreview();
+        const toggle = () => toggleInlineDetail(row.dataset.open);
+        row.addEventListener("click", (e) => {
+          // 펼친 상세 안의 버튼(후기·후기 자랑·공식 안내 등)을 누른 것은 접기가 아니다.
+          if (e && e.target && e.target.closest && e.target.closest(".ml-detail")) return;
+          toggle();
+        });
+        row.addEventListener("keydown", (e) => {
+          if (e && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            toggle();
+          }
         });
       });
+
+      // 펼친 상세의 후기 영역은 DOM을 직접 그리는 부분이라 매번 다시 붙여 준다.
+      if (inlineDetailId) {
+        const openItem = shown.find((x) => x.id === inlineDetailId);
+        const mount = openItem && box.querySelector(`.ml-review-mount[data-review="${openItem.id}"]`);
+        if (openItem && mount) renderReviewSection(openItem, mount);
+      }
 
       const moreBtn = document.getElementById("mapListMore");
       if (moreBtn) {
@@ -5273,6 +5325,74 @@
           renderMapList(items, hiddenCount);
         });
       }
+    }
+
+    /* ───────── 지도 목록 안에서 바로 펼치는 상세 ───────── */
+    // 아래쪽 항목을 누를 때마다 화면을 위로 올려야 했던 문제를 없애려고, 목록 행 아래에
+    // 상세 시트와 같은 내용(월령·4배지·예매 오픈·캘린더·길찾기·공식 링크·후기)을 그대로 펼진다.
+    function inlineDetailHtml(item) {
+      const detail = detailCache[item.id] || null;
+      const routes = (window.KidsCore && KidsCore.routeLinks) ? KidsCore.routeLinks(item, userLoc) : null;
+      const official = (window.KidsCore && KidsCore.officialUrl) ? KidsCore.officialUrl(item, detail) : String(item.url || "");
+      const search = (window.KidsCore && KidsCore.searchUrl) ? KidsCore.searchUrl(item, detail) : "";
+      const navLink = official
+        ? `<a class="btn-secondary" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내</a>`
+        : (search ? `<a class="btn-secondary" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : "");
+      return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
+        ${kidFitHtml(item, detail)}
+        ${detailFactsHtml(item, detail)}
+        ${detailBoxesHtml(item, detail)}
+        <div class="ml-detail-actions">
+          ${routes ? `<a class="btn-primary" href="${escapeHtml(routes.kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>` : ""}
+          ${routes ? `<a class="btn-secondary" href="${escapeHtml(routes.naver)}" target="_blank" rel="noopener">🗺️ 네이버지도</a>` : ""}
+          ${navLink}
+          <button class="btn-secondary" type="button" data-inline-close="${escapeHtml(item.id)}">접기</button>
+        </div>
+        <div class="ml-review-mount" data-review="${escapeHtml(item.id)}"></div>
+      </div>`;
+    }
+
+    function setInlineDetail(id) {
+      inlineDetailId = id || null;
+      mapSelected = inlineDetailId;
+      if (lastMapListArgs) renderMapList(lastMapListArgs.items, lastMapListArgs.hiddenCount);
+      renderMapPreview();
+      if (!inlineDetailId) return;
+      const item = ALL_ITEMS.find((x) => x.id === inlineDetailId);
+      if (!item) return;
+      // 펼친 자리가 화면 밖이면 그 행까지만 살짝 당겨 준다(위로 되돌리지 않는다).
+      const box = document.getElementById("mapList");
+      const detailEl = box && box.querySelector ? box.querySelector(`.ml-detail[data-inline="${inlineDetailId}"]`) : null;
+      if (detailEl && typeof detailEl.scrollIntoView === "function") {
+        detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      // TourAPI 항목은 상세를 뒤늦게 받아 와서 그 자리에서 다시 그린다.
+      if (isTourApiItem(item) && !detailCache[item.id]) {
+        loadDetail(item).then((data) => {
+          if (data && inlineDetailId === item.id && lastMapListArgs) {
+            renderMapList(lastMapListArgs.items, lastMapListArgs.hiddenCount);
+          }
+        });
+      }
+    }
+
+    function toggleInlineDetail(id) {
+      if (!id) return;
+      setInlineDetail(inlineDetailId === id ? null : id);
+    }
+
+    // 목록 안 상세의 버튼(캘린더·주소 복사·접기)을 한 곳에서 받는다.
+    function handleInlineAction(ev) {
+      if (!ev || !ev.target) return false;
+      const node = ev.target;
+      const closeBtn = node.closest ? node.closest("[data-inline-close]") : null;
+      if (closeBtn) {
+        if (typeof ev.preventDefault === "function") ev.preventDefault();
+        setInlineDetail(null);
+        return true;
+      }
+      if (handleCalendarIcsClick(ev)) return true;
+      return handleCopyUrlClick(ev);
     }
 
     /* ───────── 상세 바텀시트 ───────── */
@@ -6107,6 +6227,10 @@
       sheetDetailBox.addEventListener("click", handleCopyUrlClick);
       sheetDetailBox.addEventListener("click", handleCalendarIcsClick);
     }
+
+    // 지도 탭 목록 안에서 펼친 상세의 버튼(캘린더·주소 복사·접기)도 같은 방식으로 받는다.
+    const mapListBox = document.getElementById("mapList");
+    if (mapListBox) mapListBox.addEventListener("click", handleInlineAction);
 
     render();
 
