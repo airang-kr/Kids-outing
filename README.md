@@ -1,0 +1,151 @@
+# 아이랑 어디가지 — 독립 웹앱(PWA)
+
+전국 아이 축제·특별전과 상시 나들이 **124곳**(수기 72곳 + TourAPI 68건 중 중복 16건 제외)을
+목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
+목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
+
+- 미니앱(`mini-apps/kids-outing/`)과 화면은 같지만, 미니앱 런타임 제약(고유 링크 100개,
+  `prompt:` 링크, `embed/` 지도, 백엔드 필수)을 모두 걷어낸 배포용 버전입니다.
+- 나중에 Capacitor로 감싸 스토어에 올릴 수 있게 파일을 상대경로로만 엮었습니다.
+
+## 폴더
+
+```
+webapp/kids-outing/
+├── index.html            화면 + 앱 로직 (수기 데이터 72곳 포함)
+├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 후기 저장소
+├── data/tourapi.js       TourAPI 목록 68건 + 상세 68건 + 최종 확인일 (자동 생성)
+├── manifest.json         PWA 매니페스트
+├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
+├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
+├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
+├── tools/make_icons.py   아이콘 다시 그리기
+├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록
+└── tests/verify.py       검증 스크립트(브라우저 없이 실행)
+```
+
+## 로컬에서 보기
+
+`index.html`을 더블클릭해도 화면은 뜨지만, 서비스워커·매니페스트는 `http://`에서만 동작합니다.
+
+```bash
+cd webapp/kids-outing
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+검증(브라우저 불필요, quickjs + 최소 DOM 스텁):
+
+```bash
+python3 tests/verify.py
+```
+
+## 배포
+
+어디든 **빌드 없이 이 폴더를 그대로** 올리면 됩니다. (`npm install` 없음)
+
+### GitHub Pages
+
+1. 이 폴더를 저장소에 올립니다(예: `docs/` 아래에 두면 설정이 간단합니다).
+2. 저장소 → Settings → Pages → Source `Deploy from a branch`, Branch `main` / 폴더 `/docs`(또는 `/root`).
+3. `https://<아이디>.github.io/<저장소>/` 로 열립니다. 상대경로만 써서 하위 경로 배포도 그대로 동작합니다.
+
+### Vercel
+
+1. `vercel` CLI 또는 대시보드에서 저장소를 연결합니다.
+2. Framework Preset `Other`, Build Command 비움, Output Directory를 이 폴더로 지정합니다.
+3. 커스텀 도메인을 붙이면 https가 자동입니다.
+
+### Cloudflare Pages
+
+1. 저장소 연결 → Framework preset `None` → Build command 비움 → Build output directory `webapp/kids-outing`.
+2. 배포 후 `*.pages.dev` 주소가 나옵니다.
+
+### 홈 화면에 설치
+
+- **iPhone(Safari)**: 공유 → 홈 화면에 추가
+- **Android(Chrome)**: 주소창 오른쪽 메뉴 → 앱 설치
+
+배포 주소가 나오면 `index.html`의 `og:image`를 `https://내주소/icons/icon-512.png` 같은 **절대 주소**로
+바꿔 주세요. 상대경로로 두면 카카오톡·SNS 미리보기에 썸네일이 뜨지 않습니다.
+
+## 데이터 갱신
+
+TourAPI 원본은 미니앱의 파이썬 모듈입니다. 그쪽을 고친 뒤 아래를 다시 돌립니다.
+
+```bash
+python3 tools/export_data.py          # data/tourapi.js 갱신
+python3 tools/export_data.py --json   # data/tourapi.json도 함께 필요할 때
+python3 tests/verify.py               # 건수·링크 다시 확인
+```
+
+`data/tourapi.js`는 fetch가 아니라 `<script>`로 읽습니다. 그래서 CORS·`file://` 문제가 없고,
+서비스워커가 캐시하면 비행기 모드에서도 상세가 열립니다.
+
+## 백엔드 연결(선택)
+
+지금은 **정적 모드**입니다. 상세는 번들에서, 한 줄 후기는 이 기기 `localStorage`에 저장됩니다
+(`kidsout_reviews_v1`). 후기를 방문자끼리 나누려면 백엔드를 붙입니다.
+
+1. `index.html`에서 `assets/core.js` 스크립트 **앞**에 한 줄을 추가합니다.
+
+   ```html
+   <script>window.KIDS_API_BASE = "https://api.example.com";</script>
+   ```
+
+2. 서버가 아래 경로를 구현합니다(미니앱 `app.py`가 그대로 이 규격입니다).
+
+   | 경로 | 용도 |
+   | --- | --- |
+   | `GET /api/detail?id=tourapi-<contentId>` | 상세(없으면 번들 상세 사용) |
+   | `GET /api/reviews?counts=1` | 장소별 후기 수 |
+   | `GET /api/reviews?place_id=<id>` | 장소 후기 목록 |
+   | `POST /api/review` | 후기 등록 `{place_id, nickname, months, text}` |
+   | `GET /api/owner/check` | 오너 확인(`X-User-Role: owner`) |
+   | `GET·POST /api/owner/feedback` | 오너 요청·Q&A |
+
+`API_BASE`가 비어 있으면 모든 요청이 생략되고 화면은 로컬 데이터로 계속 동작합니다.
+
+## 오너 전용 요청·Q&A 탭
+
+일반 방문자에게는 **보이지 않습니다.** `?owner=1`로 열고, 그때도 `KIDS_API_BASE`가 설정돼
+있어야 합니다(`/api/owner/check`가 오너로 확인해 줄 때만 탭이 나타납니다).
+백엔드 없이 `?owner=1`만 붙이면 아무 일도 일어나지 않습니다.
+
+## 아이콘
+
+```bash
+python3 tools/make_icons.py
+```
+
+초록 바탕 + 흰 별(앱 상단 로고와 같은 모양)을 코드로 그립니다. 색을 바꾸려면
+`GREEN`/`GREEN_DARK` 값과 `SVG` 문자열을 함께 고쳐 주세요.
+
+## 나중에 앱스토어(Capacitor)로 감쌀 때
+
+```bash
+npm init -y
+npm i @capacitor/core @capacitor/cli
+npx cap init "아이랑 어디가지" kr.onepick.kidsouting --web-dir=.
+npx cap add ios
+npx cap add android
+npx cap sync
+```
+
+- `webDir`는 이 폴더입니다. 상대경로만 쓰므로 그대로 복사됩니다.
+- 앱 아이콘은 `icons/icon-1024.png` 규격이 필요합니다. `tools/make_icons.py`의
+  `draw_icon(1024, ...)`을 한 번 더 돌려 `npx @capacitor/assets generate`에 넘기면 됩니다.
+- **서비스워커는 Capacitor 웹뷰(`capacitor://`)에서 등록되지 않습니다.** 앱 안에서는
+  이미 파일이 기기에 있으니 오프라인 동작에 문제가 없고, 등록 실패는 조용히 넘어가게 해 두었습니다.
+- 스토어 등록에는 개인정보처리방침 URL, 스크린샷, 개발자 계정이 필요합니다
+  (구글 1회 $25, 애플 연 $99).
+
+## 지금 상태와 한계
+
+- 데이터는 **2026-12-11 스냅샷**입니다. 자동 갱신은 없고, 갱신은 `tools/export_data.py` 재실행입니다.
+- 상세 지도는 키 없이 쓰는 구글 지도 임베드(`maps.google.com/…&output=embed`)입니다.
+  길찾기는 카카오맵·네이버지도 공식 링크로 넘깁니다.
+- 출발 지역을 고르면 그곳에서 출발하는 경로로 링크가 만들어집니다(카카오 `from/to`, 네이버 `/p/directions`).
+- 후기는 백엔드가 없으면 기기에만 남습니다. 공유 링크(`#p=장소ID`)로 특정 장소를 바로 열 수 있습니다.
+- 공식 홈페이지가 없는 TourAPI 5곳은 '공식 안내 보기' 대신 '검색으로 찾기'로 표시합니다
+  (네이버 검색 주소를 공식 안내로 오해하지 않도록).
