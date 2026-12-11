@@ -694,6 +694,29 @@
   var SUGGEST_URL_MAX = 200;
   var SUGGEST_LINK_RE = /https?:\/\//i;
   var SUGGEST_HTTPS_RE = /^https:\/\//i;
+  // 💬 불편·오류 제보는 같은 제보함(place_suggestions)을 그대로 쓴다(표를 하나 더 만들지 않는다).
+  // 오너가 목록에서 바로 알아보도록 place_name 앞에 표시를 붙이고, 표의 칸 길이(40자)에 맞춘다.
+  // 화면 입력칸은 35자까지 받고, 붙인 결과가 40자를 넘으면 뒤를 잘라 낸다.
+  var SUGGEST_FEEDBACK_PREFIX = "[불편제보] ";
+  var SUGGEST_FEEDBACK_NAME = { min: 2, max: 35 };
+  var SUGGEST_PLACE_NAME_MAX = 40; // supabase/schema.sql 의 place_name check 와 같은 값
+
+  function suggestionKind(payload) {
+    var body = payload || {};
+    return String(body.kind || "").toLowerCase() === "feedback" ? "feedback" : "place";
+  }
+
+  // 화면·장소 이름 → DB에 넣을 place_name. 접두사를 붙이고 40자에 맞춘다.
+  function feedbackPlaceName(name) {
+    var text = suggestText(name);
+    var room = SUGGEST_PLACE_NAME_MAX - SUGGEST_FEEDBACK_PREFIX.length;
+    if (text.length > room) {
+      text = text.slice(0, room);
+      // 이모지 등 두 칸짜리 글자가 잘려 반쪽만 남지 않게 한다.
+      if (/[\uD800-\uDBFF]$/.test(text)) text = text.slice(0, -1);
+    }
+    return text ? SUGGEST_FEEDBACK_PREFIX + text : text;
+  }
 
   // 입력값을 한 줄로 정리한다. 자르지 않는다 — 길이 검사가 정확해야 하기 때문.
   function suggestText(value) {
@@ -709,30 +732,57 @@
 
   // 화면과 DB(supabase/schema.sql)가 같은 기준으로 검사한다.
   // 실패하면 어느 칸인지(field)와 이유(code)를 돌려주어 그 자리에 안내할 수 있게 한다.
+  // kind: "place"(장소 추천, 기본) / "feedback"(불편·오류 제보 — 같은 표에 접두사를 붙여 넣는다)
   function suggestionCheck(payload) {
     var body = payload || {};
+    var kind = suggestionKind(body);
+    var feedback = kind === "feedback";
     var name = suggestText(body.place_name !== undefined ? body.place_name : body.placeName);
     var region = suggestText(body.region);
     var reason = suggestText(body.reason);
     var url = suggestText(body.official_url !== undefined ? body.official_url : body.officialUrl);
+    var nameLimit = feedback ? SUGGEST_FEEDBACK_NAME : SUGGEST_NAME;
 
     function bad(field, code, message) {
-      return { ok: false, field: field, code: code, message: message };
+      return { ok: false, kind: kind, field: field, code: code, message: message };
     }
 
-    if (!name) return bad("place_name", "required", "장소·축제 이름을 적어 주세요.");
-    if (name.length < SUGGEST_NAME.min) return bad("place_name", "too_short", "이름은 2자 이상 적어 주세요.");
-    if (name.length > SUGGEST_NAME.max) return bad("place_name", "too_long", "이름은 40자까지 적을 수 있어요.");
+    if (!name) {
+      return bad("place_name", "required", feedback
+        ? "어느 화면이나 장소가 불편했는지 적어 주세요."
+        : "장소·축제 이름을 적어 주세요.");
+    }
+    if (name.length < nameLimit.min) return bad("place_name", "too_short", "2자 이상 적어 주세요.");
+    if (name.length > nameLimit.max) return bad("place_name", "too_long", nameLimit.max + "자까지 적을 수 있어요.");
 
-    if (!region) return bad("region", "required", "지역을 적어 주세요. 예) 광주 서구");
+    if (!region) {
+      return bad("region", "required", feedback
+        ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 광주 서구"
+        : "지역을 적어 주세요. 예) 광주 서구");
+    }
     if (region.length < SUGGEST_REGION.min) return bad("region", "too_short", "지역은 2자 이상 적어 주세요.");
     if (region.length > SUGGEST_REGION.max) return bad("region", "too_long", "지역은 30자까지 적을 수 있어요.");
 
-    if (!reason) return bad("reason", "required", "추천 이유를 적어 주세요.");
-    if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "추천 이유는 5자 이상 적어 주세요.");
-    if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "추천 이유는 120자까지 적을 수 있어요.");
+    if (!reason) {
+      return bad("reason", "required", feedback
+        ? "불편하거나 고쳤으면 하는 점을 적어 주세요."
+        : "추천 이유를 적어 주세요.");
+    }
+    if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "5자 이상 적어 주세요.");
+    if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "120자까지 적을 수 있어요.");
     if (suggestionHasLink(reason)) {
-      return bad("reason", "link", "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.");
+      return bad("reason", "link", feedback
+        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
+        : "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.");
+    }
+
+    if (feedback) {
+      // 불편 제보는 공식 홈페이지 칸을 쓰지 않는다(같은 표의 칸이라 null로 보낸다).
+      return {
+        ok: true,
+        kind: kind,
+        row: { place_name: feedbackPlaceName(name), region: region, reason: reason, official_url: null }
+      };
     }
 
     if (url) {
@@ -742,6 +792,7 @@
 
     return {
       ok: true,
+      kind: kind,
       row: { place_name: name, region: region, reason: reason, official_url: url || null }
     };
   }
@@ -860,6 +911,12 @@
     SUGGEST_REASON_MIN: SUGGEST_REASON.min,
     SUGGEST_REASON_MAX: SUGGEST_REASON.max,
     SUGGEST_URL_MAX: SUGGEST_URL_MAX,
+    SUGGEST_FEEDBACK_PREFIX: SUGGEST_FEEDBACK_PREFIX,
+    SUGGEST_FEEDBACK_NAME_MIN: SUGGEST_FEEDBACK_NAME.min,
+    SUGGEST_FEEDBACK_NAME_MAX: SUGGEST_FEEDBACK_NAME.max,
+    SUGGEST_PLACE_NAME_MAX: SUGGEST_PLACE_NAME_MAX,
+    suggestionKind: suggestionKind,
+    feedbackPlaceName: feedbackPlaceName,
     suggestionHasLink: suggestionHasLink,
     suggestionCheck: suggestionCheck,
     suggestionRow: suggestionRow,

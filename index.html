@@ -1240,21 +1240,32 @@
     }
     .live-pill.warm-pill { background: var(--warm-soft); color: var(--warm); }
     .live-pill:active { opacity: 0.75; }
-    /* 좁은 폰에서는 상단 로고 옆 문구를 접어 두 버튼이 한 줄에 들어가게 한다 */
+    /* 좁은 폰에서는 상단 로고 옆 문구를 접어 세 버튼이 한 줄에 들어가게 한다 */
+    .live-pill.fb-pill { background: var(--surface-2); color: var(--text-sub); font-weight: 700; }
+    .fb-pill-short { display: none; }
     @media (max-width: 380px) {
       .brand-sub { display: none; }
       .live-pill.add-pill { padding: 5px 8px; }
+      .live-pill.fb-pill { padding: 5px 8px; }
+      .fb-pill-full { display: none; }
+      .fb-pill-short { display: inline; }
     }
 
-    .suggest-cta {
+    /* 목록 끝: 찾는 곳 / 불편한 점 두 갈래 입구 */
+    .suggest-cta-row {
       grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .suggest-cta {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 2px;
       width: 100%;
-      margin-top: 4px;
-      padding: 14px 15px;
+      padding: 13px 13px;
       border: 1px dashed var(--border);
       border-radius: 14px;
       background: var(--surface);
@@ -1264,8 +1275,13 @@
       cursor: pointer;
     }
     .suggest-cta:active { background: var(--surface-2); }
-    .suggest-cta-t { font-size: 13.5px; font-weight: 800; }
+    .suggest-cta-t { font-size: 13px; font-weight: 800; }
     .suggest-cta-s { font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
+
+    /* 제보 시트 안 탭(➕ 장소 추천 / 💬 불편·오류 제보) */
+    .sg-tabs { margin-bottom: -2px; }
+    .sg-tabs .seg-btn { font-size: 12px; padding: 9px 6px; white-space: nowrap; }
+    .sg-mode { display: flex; flex-direction: column; gap: 14px; }
 
     .sg-field { display: flex; flex-direction: column; gap: 5px; }
     .sg-label { font-size: 12px; font-weight: 800; color: var(--text-sub); }
@@ -1412,6 +1428,9 @@
           <button class="live-pill add-pill" id="suggestOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
             ➕ 장소 추천
           </button>
+          <button class="live-pill fb-pill" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="불편·오류 제보" title="불편·오류 제보">
+            <span aria-hidden="true">💬</span><span class="fb-pill-full">불편 제보</span><span class="fb-pill-short">제보</span>
+          </button>
           <button class="live-pill" id="shareAppBtn" type="button" aria-label="앱 링크 공유">
             🔗 공유
           </button>
@@ -1456,10 +1475,16 @@
 
     <div class="grid" id="cardGrid"></div>
 
-    <button class="suggest-cta" id="suggestCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
-      <span class="suggest-cta-t">찾는 곳이 없나요?</span>
-      <span class="suggest-cta-s">아이랑 가 본 곳을 알려 주세요 · 확인 후 목록에 올려요</span>
-    </button>
+    <div class="suggest-cta-row">
+      <button class="suggest-cta" id="suggestCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
+        <span class="suggest-cta-t">찾는 곳이 없나요?</span>
+        <span class="suggest-cta-s">가 본 곳을 알려 주세요 · 확인 후 반영</span>
+      </button>
+      <button class="suggest-cta" id="feedbackCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
+        <span class="suggest-cta-t">불편한 점이 있나요?</span>
+        <span class="suggest-cta-s">오류·고칠 점을 알려 주세요</span>
+      </button>
+    </div>
 
     <section class="map-panel" id="mapPanel" hidden>
       <div class="map-stage">
@@ -1608,34 +1633,62 @@
       <div class="sheet-head">
         <div>
           <h3 class="sheet-title" id="suggestTitle">➕ 장소 추천하기</h3>
-          <p class="sg-hint">목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.</p>
+          <p class="sg-hint" id="suggestHint">목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.</p>
         </div>
         <button class="sheet-close" id="suggestClose" type="button" aria-label="닫기">✕</button>
       </div>
 
-      <div class="sg-field">
-        <label class="sg-label" for="sgName">장소·축제 이름 <span class="req">필수</span></label>
-        <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 광주 어린이과학관" autocomplete="off" />
+      <div class="seg sg-tabs" id="sgTabs" role="tablist" aria-label="제보 종류">
+        <button class="seg-btn active" id="sgTabPlace" type="button" role="tab" data-sgmode="place" aria-selected="true">➕ 장소 추천</button>
+        <button class="seg-btn" id="sgTabFeedback" type="button" role="tab" data-sgmode="feedback" aria-selected="false">💬 불편·오류 제보</button>
       </div>
 
-      <div class="sg-field">
-        <label class="sg-label" for="sgRegion">지역 (시·도 / 시·군·구) <span class="req">필수</span></label>
-        <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 광주 서구" autocomplete="off" />
-      </div>
+      <div class="sg-mode" id="sgPlaceFields" data-sgmode="place">
+        <div class="sg-field">
+          <label class="sg-label" for="sgName">장소·축제 이름 <span class="req">필수</span></label>
+          <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 광주 어린이과학관" autocomplete="off" />
+        </div>
 
-      <div class="sg-field">
-        <label class="sg-label" for="sgReason">추천 이유 · 아이와 좋았던 점 <span class="req">필수</span></label>
-        <textarea class="sg-input sg-area" id="sgReason" maxlength="120" placeholder="예) 29개월인데 물놀이장이 얕아서 혼자 놀기 좋았어요"></textarea>
-        <div class="sg-row">
-          <span class="sg-error" id="sgReasonWarn" role="alert" hidden></span>
-          <span class="sg-count" id="sgReasonCount">0/120</span>
+        <div class="sg-field">
+          <label class="sg-label" for="sgRegion">지역 (시·도 / 시·군·구) <span class="req">필수</span></label>
+          <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 광주 서구" autocomplete="off" />
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="sgReason">추천 이유 · 아이와 좋았던 점 <span class="req">필수</span></label>
+          <textarea class="sg-input sg-area" id="sgReason" maxlength="120" placeholder="예) 29개월인데 물놀이장이 얕아서 혼자 놀기 좋았어요"></textarea>
+          <div class="sg-row">
+            <span class="sg-error" id="sgReasonWarn" role="alert" hidden></span>
+            <span class="sg-count" id="sgReasonCount">0/120</span>
+          </div>
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="sgUrl">공식 홈페이지 링크 (선택)</label>
+          <input class="sg-input" id="sgUrl" type="text" inputmode="url" maxlength="200" placeholder="https://" autocomplete="off" />
+          <p class="sg-hint">주소를 넣을 때는 https:// 로 시작해야 해요.</p>
         </div>
       </div>
 
-      <div class="sg-field">
-        <label class="sg-label" for="sgUrl">공식 홈페이지 링크 (선택)</label>
-        <input class="sg-input" id="sgUrl" type="text" inputmode="url" maxlength="200" placeholder="https://" autocomplete="off" />
-        <p class="sg-hint">주소를 넣을 때는 https:// 로 시작해야 해요.</p>
+      <div class="sg-mode" id="sgFeedbackFields" data-sgmode="feedback" hidden>
+        <div class="sg-field">
+          <label class="sg-label" for="fbWhere">어느 화면/장소가 불편했나요? <span class="req">필수</span></label>
+          <input class="sg-input" id="fbWhere" type="text" maxlength="35" placeholder="예) 지도 화면, 포켓몬 화석 박물관 상세" autocomplete="off" />
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="fbDevice">사용 기기 또는 지역 <span class="req">필수</span></label>
+          <input class="sg-input" id="fbDevice" type="text" maxlength="30" placeholder="예) 아이폰 / 광주 서구" autocomplete="off" />
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="fbDetail">불편·수정 내용 <span class="req">필수</span></label>
+          <textarea class="sg-input sg-area" id="fbDetail" maxlength="120" placeholder="예) 길찾기를 눌러도 아무 반응이 없어요"></textarea>
+          <div class="sg-row">
+            <span class="sg-error" id="fbDetailWarn" role="alert" hidden></span>
+            <span class="sg-count" id="fbDetailCount">0/120</span>
+          </div>
+        </div>
       </div>
 
       <!-- 봇 차단용 허니팟. 사람에게는 보이지 않고 탭으로도 닿지 않는다. -->
@@ -1644,7 +1697,7 @@
         <input id="sgSite" type="text" tabindex="-1" autocomplete="off" />
       </div>
 
-      <p class="sg-note">보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)</p>
+      <p class="sg-note" id="sgNote">보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)</p>
       <button class="btn-primary sg-submit" id="sgSubmit" type="button">추천 보내기</button>
       <p class="sg-form-msg" id="sgFormMsg" role="status" aria-live="polite"></p>
     </div>
@@ -1659,7 +1712,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=9"></script>
+  <script src="assets/core.js?v=10"></script>
   <script src="data/tourapi.js"></script>
   <script>
     const FESTIVALS = [
@@ -7410,19 +7463,33 @@
       }, { passive: true });
     })();
 
-    // ➕ 장소 추천 시트 열기·닫기·보내기
+    // ➕ 장소 추천 / 💬 불편·오류 제보 시트 열기·닫기·보내기 (같은 시트, 탭으로 전환)
     const suggestOpenBtn = document.getElementById("suggestOpenBtn");
-    if (suggestOpenBtn) suggestOpenBtn.addEventListener("click", openSuggestSheet);
+    if (suggestOpenBtn) suggestOpenBtn.addEventListener("click", () => openSuggestSheet("place"));
     const suggestCtaBtn = document.getElementById("suggestCtaBtn");
-    if (suggestCtaBtn) suggestCtaBtn.addEventListener("click", openSuggestSheet);
+    if (suggestCtaBtn) suggestCtaBtn.addEventListener("click", () => openSuggestSheet("place"));
+    const feedbackOpenBtn = document.getElementById("feedbackOpenBtn");
+    if (feedbackOpenBtn) feedbackOpenBtn.addEventListener("click", () => openSuggestSheet("feedback"));
+    const feedbackCtaBtn = document.getElementById("feedbackCtaBtn");
+    if (feedbackCtaBtn) feedbackCtaBtn.addEventListener("click", () => openSuggestSheet("feedback"));
     const suggestCloseBtn = document.getElementById("suggestClose");
     if (suggestCloseBtn) suggestCloseBtn.addEventListener("click", closeSuggestSheet);
     const suggestBackdropEl = document.getElementById("suggestBackdrop");
     if (suggestBackdropEl) suggestBackdropEl.addEventListener("click", closeSuggestSheet);
     const sgSubmitBtn = document.getElementById("sgSubmit");
     if (sgSubmitBtn) sgSubmitBtn.addEventListener("click", () => { submitSuggestionForm(); });
+    const sgTabsEl = document.getElementById("sgTabs");
+    if (sgTabsEl) {
+      sgTabsEl.addEventListener("click", (e) => {
+        const btn = e && e.target && typeof e.target.closest === "function" ? e.target.closest(".seg-btn") : null;
+        if (!btn || !btn.dataset || !btn.dataset.sgmode) return;
+        setSuggestMode(btn.dataset.sgmode, { focus: true });
+      });
+    }
     const sgReasonEl = document.getElementById("sgReason");
     if (sgReasonEl) sgReasonEl.addEventListener("input", refreshSuggestReason);
+    const fbDetailEl = document.getElementById("fbDetail");
+    if (fbDetailEl) fbDetailEl.addEventListener("input", refreshSuggestReason);
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
         if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
@@ -7472,12 +7539,32 @@
       });
     }
 
-    /* ───────── ➕ 나들이 장소 추천(제보) ───────── */
-    // 보낸 추천은 이 화면에 다시 그리지 않는다(다른 사람이 쓴 글 → innerHTML 금지, textContent만).
+    /* ───────── ➕ 나들이 장소 추천 · 💬 불편·오류 제보 ───────── */
+    // 보낸 제보는 이 화면에 다시 그리지 않는다(다른 사람이 쓴 글 → innerHTML 금지, textContent만).
     // DB(place_suggestions)에는 insert만 되고 select 권한이 없어서 등록 응답도 받지 않는다.
+    // 두 종류는 표를 하나 더 만들지 않고 같은 시트·같은 제보함을 쓴다.
+    // 불편 제보는 place_name 앞에 [불편제보] 를 붙여 보낸다(오너가 표에서 바로 구분).
     const SUGGEST_COOLDOWN_MS = 60 * 1000;
     const SUGGEST_COOLDOWN_KEY = "kidsout_suggest_last";
-    const suggestUi = { open: false, busy: false, lastBlocked: "" };
+    const suggestUi = { open: false, busy: false, lastBlocked: "", mode: "place" };
+
+    // 탭을 바꿀 때 제목·안내·보내기 글자만 갈아 끼운다(입력칸은 감싸는 묶음을 숨기고 보인다).
+    const SUGGEST_MODES = {
+      place: {
+        title: "➕ 장소 추천하기",
+        hint: "목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.",
+        note: "보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)",
+        submit: "추천 보내기",
+        first: "sgName"
+      },
+      feedback: {
+        title: "💬 불편·오류 제보",
+        hint: "불편했던 화면이나 틀린 정보를 알려 주세요. 확인하고 바로 고칠게요.",
+        note: "보내 주신 불편사항·수정 제보는 확인 후 바로 개선에 반영할게요.",
+        submit: "제보 보내기",
+        first: "fbWhere"
+      }
+    };
 
     const suggestStore = (window.KidsCore && KidsCore.createSuggestions)
       ? KidsCore.createSuggestions({ supabaseUrl: SUPABASE_URL, supabaseKey: SUPABASE_KEY })
@@ -7485,41 +7572,98 @@
 
     function byId(id) { return document.getElementById(id); }
 
+    function suggestModeOf(value) {
+      return String(value == null ? "" : value).toLowerCase() === "feedback" ? "feedback" : "place";
+    }
+
+    function fieldValue(id) {
+      const el = byId(id);
+      return String(el && el.value != null ? el.value : "");
+    }
+
     function suggestFormMsg(text) {
       const el = byId("sgFormMsg");
       if (el) el.textContent = text || "";
     }
 
-    function suggestReasonWarn(text) {
-      const el = byId("sgReasonWarn");
+    function warnBox(id, text) {
+      const el = byId(id);
       if (!el) return;
       el.textContent = text || "";
       el.hidden = !text;
     }
+
+    function suggestReasonWarn(text) { warnBox("sgReasonWarn", text); }
+    function feedbackDetailWarn(text) { warnBox("fbDetailWarn", text); }
 
     function suggestHasLink(text) {
       if (window.KidsCore && KidsCore.suggestionHasLink) return KidsCore.suggestionHasLink(text);
       return /https?:\/\//i.test(String(text == null ? "" : text));
     }
 
-    // 입력하는 순간 링크가 보이면 바로 알려 준다(제출도 막힌다).
-    function refreshSuggestReason() {
-      const box = byId("sgReason");
-      const text = String(box ? box.value : "");
-      const counter = byId("sgReasonCount");
+    // 입력하는 순간 링크가 보이면 바로 알려 준다(제출도 막힌다). 두 모드의 본문 칸 모두.
+    function refreshSuggestTextField(boxId, warnId, countId) {
+      const text = fieldValue(boxId);
+      const counter = byId(countId);
       if (counter) counter.textContent = `${text.length}/120`;
-      suggestReasonWarn(suggestHasLink(text)
-        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
-        : "");
+      const el = byId(warnId);
+      if (!el) return;
+      el.textContent = suggestHasLink(text) ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요." : "";
+      el.hidden = !el.textContent;
     }
 
-    function openSuggestSheet() {
+    function refreshSuggestReason() {
+      refreshSuggestTextField("sgReason", "sgReasonWarn", "sgReasonCount");
+      refreshSuggestTextField("fbDetail", "fbDetailWarn", "fbDetailCount");
+    }
+
+    function setSuggestMode(value, opts) {
+      const mode = suggestModeOf(value);
+      const text = SUGGEST_MODES[mode];
+      suggestUi.mode = mode;
+
+      const sheet = byId("suggestSheet");
+      if (sheet) sheet.setAttribute("data-mode", mode);
+      const placeBox = byId("sgPlaceFields");
+      const feedBox = byId("sgFeedbackFields");
+      if (placeBox) placeBox.hidden = mode !== "place";
+      if (feedBox) feedBox.hidden = mode !== "feedback";
+
+      const placeTab = byId("sgTabPlace");
+      const feedTab = byId("sgTabFeedback");
+      if (placeTab) {
+        placeTab.classList.toggle("active", mode === "place");
+        placeTab.setAttribute("aria-selected", mode === "place" ? "true" : "false");
+      }
+      if (feedTab) {
+        feedTab.classList.toggle("active", mode === "feedback");
+        feedTab.setAttribute("aria-selected", mode === "feedback" ? "true" : "false");
+      }
+
+      const title = byId("suggestTitle");
+      if (title) title.textContent = text.title;
+      const hint = byId("suggestHint");
+      if (hint) hint.textContent = text.hint;
+      const note = byId("sgNote");
+      if (note) note.textContent = text.note;
+      const submit = byId("sgSubmit");
+      if (submit) submit.textContent = text.submit;
+
+      suggestFormMsg("");
+      refreshSuggestReason();
+
+      if (opts && opts.focus) {
+        const first = byId(text.first);
+        if (first && typeof first.focus === "function") first.focus();
+      }
+    }
+
+    function openSuggestSheet(mode) {
+      setSuggestMode(mode);
       suggestUi.open = true;
       suggestUi.lastBlocked = "";
       suggestFormMsg("");
-      suggestReasonWarn(suggestHasLink((byId("sgReason") || {}).value)
-        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
-        : "");
+      refreshSuggestReason();
       const sheet = byId("suggestSheet");
       const back = byId("suggestBackdrop");
       if (back) back.classList.add("open");
@@ -7527,7 +7671,7 @@
         sheet.classList.add("open");
         sheet.setAttribute("aria-hidden", "false");
       }
-      const first = byId("sgName");
+      const first = byId(SUGGEST_MODES[suggestUi.mode].first);
       if (first && typeof first.focus === "function") first.focus();
     }
 
@@ -7543,6 +7687,7 @@
     }
 
     // 1분 안에 또 보내지 못하게 한다(같은 폰 기준). 성공했을 때만 시각을 적는다.
+    // 장소 추천과 불편 제보는 같은 시계를 쓴다(한 사람이 한 번에 두 번 보낼 일은 없다).
     function suggestCooldownLeft() {
       const last = Number(lsGet(SUGGEST_COOLDOWN_KEY));
       if (!Number.isFinite(last) || last <= 0) return 0;
@@ -7551,14 +7696,36 @@
     }
 
     function clearSuggestForm() {
-      ["sgName", "sgRegion", "sgReason", "sgUrl", "sgSite"].forEach((id) => {
+      ["sgName", "sgRegion", "sgReason", "sgUrl", "fbWhere", "fbDevice", "fbDetail", "sgSite"].forEach((id) => {
         const el = byId(id);
         if (el) el.value = "";
       });
       suggestReasonWarn("");
-      const counter = byId("sgReasonCount");
-      if (counter) counter.textContent = "0/120";
+      feedbackDetailWarn("");
+      ["sgReasonCount", "fbDetailCount"].forEach((id) => {
+        const counter = byId(id);
+        if (counter) counter.textContent = "0/120";
+      });
       suggestFormMsg("");
+    }
+
+    // 모드별로 보낼 칸을 고른다. 불편 제보는 kind로 알려 core.js가 [불편제보] 를 붙인다.
+    function suggestPayload() {
+      if (suggestUi.mode === "feedback") {
+        return {
+          kind: "feedback",
+          place_name: fieldValue("fbWhere"),
+          region: fieldValue("fbDevice"),
+          reason: fieldValue("fbDetail"),
+          official_url: null
+        };
+      }
+      return {
+        place_name: fieldValue("sgName"),
+        region: fieldValue("sgRegion"),
+        reason: fieldValue("sgReason"),
+        official_url: fieldValue("sgUrl")
+      };
     }
 
     function submitSuggestionForm() {
@@ -7573,12 +7740,9 @@
         return Promise.resolve(false);
       }
 
-      const payload = {
-        place_name: String((byId("sgName") || {}).value || ""),
-        region: String((byId("sgRegion") || {}).value || ""),
-        reason: String((byId("sgReason") || {}).value || ""),
-        official_url: String((byId("sgUrl") || {}).value || "")
-      };
+      const isFeedback = suggestUi.mode === "feedback";
+      const word = isFeedback ? "제보" : "추천";
+      const payload = suggestPayload();
 
       // core.js가 옛 캐시여도 폼이 멈추지 않게 여기서 한 번 더 확인한다.
       const checked = (window.KidsCore && KidsCore.suggestionCheck)
@@ -7586,7 +7750,10 @@
         : { ok: false, code: "stale", message: "앱을 새로 고친 뒤 다시 시도해 주세요." };
       if (!checked.ok) {
         suggestUi.lastBlocked = checked.code || "invalid";
-        if (checked.field === "reason" && checked.code === "link") suggestReasonWarn(checked.message);
+        if (checked.field === "reason" && checked.code === "link") {
+          if (isFeedback) feedbackDetailWarn(checked.message);
+          else suggestReasonWarn(checked.message);
+        }
         suggestFormMsg(checked.message);
         showToast(checked.message, 2600);
         return Promise.resolve(false);
@@ -7595,7 +7762,7 @@
       const left = suggestCooldownLeft();
       if (left > 0) {
         suggestUi.lastBlocked = "cooldown";
-        const text = `방금 추천을 보냈어요. ${Math.ceil(left / 1000)}초 뒤에 다시 보낼 수 있어요.`;
+        const text = `방금 ${word}를 보냈어요. ${Math.ceil(left / 1000)}초 뒤에 다시 보낼 수 있어요.`;
         suggestFormMsg(text);
         showToast(text, 2600);
         return Promise.resolve(false);
@@ -7620,18 +7787,20 @@
             suggestUi.lastBlocked = "";
             clearSuggestForm();
             closeSuggestSheet();
-            showToast("추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!", 3000);
+            showToast(isFeedback
+              ? "제보를 보냈어요. 확인 후 바로 고칠게요. 고마워요!"
+              : "추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!", 3000);
             return true;
           }
           const text = result && result.reason === "rejected"
-            ? "추천을 받지 못했어요. 내용을 바꿔 다시 보내 주세요."
-            : "추천을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+            ? `${word}를 받지 못했어요. 내용을 바꿔 다시 보내 주세요.`
+            : `${word}를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.`;
           suggestFormMsg(text);
           showToast(text, 2800);
           return false;
         })
         .catch(() => {
-          const text = "추천을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+          const text = `${word}를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.`;
           suggestFormMsg(text);
           showToast(text, 2800);
           return false;
