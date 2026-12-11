@@ -195,6 +195,8 @@ npx cap sync
   "실제 시각은 공식 안내를 확인해 주세요"를 함께 적습니다(시흥·평창).
 - 버튼은 상세 시트에 한 번만 건 클릭 위임(`handleCalendarIcsClick`)이 받고,
   `Blob`(`text/calendar;charset=utf-8`) + `<a download="<항목ID>-booking-open.ics">`로 내려받습니다.
+- 서비스워커가 옛 `core.js`를 캐시에서 먼저 주는 경우(배포 직후 첫 실행)가 있어,
+  `buildBookingIcs`가 없으면 `assets/core.js?reload=<시각>`으로 캐시를 건너뛰고 한 번 더 받아 버튼을 살립니다.
 
 ## 지금 상태와 한계
 
