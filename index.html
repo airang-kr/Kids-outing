@@ -1490,9 +1490,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- 방문자끼리 별점·후기를 나누려면 이 아래 두 값을 정한다(비우면 이 기기에만 저장).
-       window.KIDS_SUPABASE_URL = "https://<프로젝트>.supabase.co";
-       window.KIDS_SUPABASE_ANON_KEY = "<anon public key>"; -->
+  <!-- 방문자끼리 별점·후기를 나눈다(Supabase). anon(publishable) 키는 공개돼도 되는 키이고,
+       읽기·등록 권한은 supabase/schema.sql 의 RLS가 정한다. 비우면 이 기기에만 저장. -->
+  <script>
+    window.KIDS_SUPABASE_URL = "https://gpxcvmvhkkdyeuxyfyxm.supabase.co";
+    window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
+  </script>
   <script src="assets/core.js"></script>
   <script src="data/tourapi.js"></script>
   <script>
