@@ -14,7 +14,7 @@ const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./assets/core.js",
+  "./assets/core.js?v=7",
   "./data/tourapi.js",
   "./icons/icon.svg",
   "./icons/icon-192.png",
