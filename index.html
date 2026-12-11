@@ -1114,6 +1114,7 @@
 
     .sheet-box.ticket-box { background: var(--purple-soft); }
     .sheet-box.ticket-box h4 { color: var(--purple); }
+    .sheet-box.ticket-box .ics-btn { width: 100%; margin-top: 10px; }
 
     .rv-wrap { display: flex; flex-direction: column; gap: 10px; }
     .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1515,7 +1516,12 @@
             "fee": "성인 15,000원 / 청소년 10,000원 / 유아 5,000원",
             "freeChild": "24개월 미만 무료 (본관·자연사관 포함)",
             "booking": "12월 매진 · 12.12(토) 1월분 예매 오픈",
-            "bookingOpen": { "label": "12/12(토) 10:00", "at": "2026-12-12T10:00:00+09:00", "note": "12/12부터 매일 10시에 3주 뒤 관람분이 열려요. 12/12 오픈분은 1월 2일 관람분부터." },
+            "bookingOpen": {
+                  "label": "12/12(토) 10:00",
+                  "at": "2026-12-12T10:00:00+09:00",
+                  "openStart": "2026-12-12T10:00:00+09:00",
+                  "note": "12/12부터 매일 10시에 3주 뒤 관람분이 열려요. 12/12 오픈분은 1월 2일 관람분부터."
+            },
             "parkingShort": "과학관 주차장 이용 (유아놀이터·본관과 동선 연결)",
             "parkingTips": [
                   "국립광주과학관 주차장 이용. 주말·개막 초기엔 오전 회차(09:30~)가 주차 여유가 있는 편이에요.",
@@ -2047,7 +2053,13 @@
             "fee": "회차권 관내 3,000원·관외 5,000원 / 1일권 10,000·15,000원 / 시즌권 50,000원. 시설별 각각 결제, 장비 대여 포함·장갑 개인 지참(없으면 입장 불가)",
             "freeChild": "36개월 미만 무료 규정 없음. 스케이트 7세 이상(또는 180mm), 얼음썰매·씽씽슬라이드 36개월 이상 → 29개월은 세 시설 모두 이용 불가(무료 눈놀이터만)",
             "booking": "네이버 예약 2026.12.14 오픈(당일 예약 불가) + 현장 선착순",
-            "bookingOpen": { "label": "12/14", "at": "2026-12-14T00:00:00+09:00", "note": "네이버 예약이 12/14에 열려요. 당일 예약은 받지 않아요." },
+            "bookingOpen": {
+                  "label": "12/14",
+                  "at": "2026-12-14T00:00:00+09:00",
+                  "openStart": "2026-12-14T10:00:00+09:00",
+                  "timeGuessed": true,
+                  "note": "네이버 예약이 12/14에 열려요. 당일 예약은 받지 않아요."
+            },
             "parkingShort": "거북섬 웨이브파크 앞 광장 일대, 주차장 요금·면수는 공식 공지에 없음(현장 확인)",
             "parkingTips": [
                   "온라인 정원은 스케이트 250명·얼음썰매 70명·씽씽슬라이드 70명. 주말은 온라인으로 먼저 잡는 편이 안전",
@@ -2310,7 +2322,11 @@
             "fee": "입장 무료. 빙어잡기 5,000원, 회전썰매 3,000원, 에어바운스 3,000원 별도",
             "freeChild": "전 연령 무료(지난해 2,000원이던 입장료가 올해 무료로 바뀜)",
             "booking": "평일 현장 선착순. 주말·공휴일은 현장 70%+청주여기 앱 30%(화 10시 토·공휴일분, 수 10시 일요일분 오픈)",
-            "bookingOpen": { "label": "매주 화·수 10:00", "note": "토요일·공휴일분은 화요일 10시, 일요일분은 수요일 10시에 청주여기 앱에서 열려요." },
+            "bookingOpen": {
+                  "label": "매주 화·수 10:00",
+                  "repeat": { "freq": "WEEKLY", "byday": ["TU", "WE"], "time": "10:00", "until": "2027-01-31T23:59:59+09:00" },
+                  "note": "토요일·공휴일분은 화요일 10시, 일요일분은 수요일 10시에 청주여기 앱에서 열려요."
+            },
             "parkingShort": "공원 내 제1~3주차장 이용(청원구 주중동 일원)",
             "parkingTips": [
                   "제1주차장(주중동 1122), 제2(1162), 제3(오동동 767) 세 곳. 눈썰매장과 가까운 곳은 현장에서 확인",
@@ -3057,7 +3073,13 @@
             "fee": "공통 입장권 없이 체험별 요금. 얼음낚시 25,000원·초등 20,000원, 얼음낚시 종합권 43,000원·35,000원, 텐트낚시 39,000원·30,000원, 실내낚시 20,000원, 놀이시설 종합권 30,000원",
             "freeChild": "미취학 아동은 보호자 동반 시 입장 무료. 단 놀이시설·실내낚시 등 유료 체험은 별도 계산",
             "booking": "텐트낚시만 온라인 예약(12.15부터), 나머지는 현장 발권",
-            "bookingOpen": { "label": "12/15", "at": "2026-12-15T00:00:00+09:00", "note": "텐트낚시 온라인 예약이 12/15부터 열려요. 나머지는 현장 발권이에요." },
+            "bookingOpen": {
+                  "label": "12/15",
+                  "at": "2026-12-15T00:00:00+09:00",
+                  "openStart": "2026-12-15T10:00:00+09:00",
+                  "timeGuessed": true,
+                  "note": "텐트낚시 온라인 예약이 12/15부터 열려요. 나머지는 현장 발권이에요."
+            },
             "parkingShort": "축제장 안내도에 주차장 6곳, 가장 가까운 축제장 주차장 약 180m",
             "parkingTips": [
                   "주차 면수·요금은 공식 안내에 없습니다. 진부면민체육공원(약 250m)·하나로마트(약 310m)가 대안입니다.",
@@ -4327,6 +4349,62 @@
       return "🎟️ " + (String(open.label || "").trim() || "예매 오픈") + " 예매 오픈";
     }
 
+    // 폰 캘린더에 "예매 오픈 10분 전" 알림을 넣는 .ics 파일을 만들어 내려받게 한다.
+    // iOS Safari·안드로이드·PC 모두 <a download>로 캘린더 앱 등록 화면이 뜨는 방식.
+    function bookingIcsText(item) {
+      return (window.KidsCore && KidsCore.buildBookingIcs) ? KidsCore.buildBookingIcs(item) : "";
+    }
+
+    function downloadBookingIcs(item) {
+      const text = bookingIcsText(item);
+      if (!text) {
+        showToast("캘린더 일정을 만들지 못했어요. 예매 오픈 날짜를 확인해 주세요.", 2600);
+        return false;
+      }
+      const name = (window.KidsCore && KidsCore.bookingIcsFileName)
+        ? KidsCore.bookingIcsFileName(item)
+        : "booking-open.ics";
+      try {
+        const blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        if (typeof a.click === "function") a.click();
+        setTimeout(() => {
+          try {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          } catch (err) { /* 이미 정리됐으면 그냥 넘어간다 */ }
+        }, 2000);
+        showToast("📅 캘린더 파일(.ics)을 받았어요. 열면 예매 오픈 10분 전 알림이 들어갑니다.", 3400);
+        return true;
+      } catch (err) {
+        showToast("이 브라우저에서는 캘린더 파일을 받을 수 없어요.", 2800);
+        return false;
+      }
+    }
+
+    // 상세 시트의 버튼은 innerHTML로 다시 그려지므로, 시트 전체에 한 번만 위임해서 받는다.
+    function handleCalendarIcsClick(ev) {
+      if (!ev || !ev.target) return false;
+      const node = ev.target;
+      let id = node.getAttribute ? node.getAttribute("data-ics-id") : null;
+      if (!id && typeof node.closest === "function") {
+        const btn = node.closest("[data-ics-id]");
+        id = btn && btn.getAttribute ? btn.getAttribute("data-ics-id") : null;
+      }
+      if (!id) return false;
+      const item = ALL_ITEMS.find((x) => x.id === id);
+      if (!item) return false;
+      if (typeof ev.preventDefault === "function") ev.preventDefault();
+      if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+      downloadBookingIcs(item);
+      return true;
+    }
+
     /* ───────── 월령 · 편의시설 4배지 · 최종 확인일 ───────── */
     // 수기 항목은 2026-12-10에 직접 확인한 메모, TourAPI 항목은 2026-12-11 수집 스냅샷 기준.
     const CHECKED_AT_MANUAL = "2026-12-10";
@@ -5302,6 +5380,7 @@
           <h4>🎟️ 예매 오픈</h4>
           <p class="detail-line"><strong>${escapeHtml(bookingBadgeText(item).replace("🎟️ ", ""))}</strong></p>
           ${open.note ? `<p class="detail-line">${escapeHtml(open.note)}</p>` : ""}
+          <button class="btn-secondary ics-btn" type="button" data-ics-id="${escapeHtml(item.id)}">📅 캘린더에 알림 넣기</button>
         </div>`;
       }
       if (detail && detail.overview) {
@@ -5998,7 +6077,10 @@
     document.getElementById("backdrop").addEventListener("click", closeDetail);
 
     const sheetDetailBox = document.getElementById("sheetDetail");
-    if (sheetDetailBox) sheetDetailBox.addEventListener("click", handleCopyUrlClick);
+    if (sheetDetailBox) {
+      sheetDetailBox.addEventListener("click", handleCopyUrlClick);
+      sheetDetailBox.addEventListener("click", handleCalendarIcsClick);
+    }
 
     render();
 

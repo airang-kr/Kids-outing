@@ -3,7 +3,7 @@
  * 브라우저에서는 <script src="assets/core.js">로 먼저 읽고,
  * 테스트(tests/verify.py)는 같은 파일을 quickjs에서 그대로 실행한다.
  * 여기 있는 것은 화면과 무관한 계산만: 장소 중복 제거, 지도 길찾기 주소,
- * 공식 안내 주소 뽑기, 한 줄 후기·별점 저장소.
+ * 공식 안내 주소 뽑기, 예매 오픈 캘린더(.ics) 파일 만들기, 한 줄 후기·별점 저장소.
  *
  * 후기·별점 저장소는 세 갈래다(index.html이 window 설정만 넘긴다).
  *   1) window.KIDS_SUPABASE_URL + KIDS_SUPABASE_ANON_KEY → Supabase REST(/rest/v1/reviews)
@@ -157,6 +157,218 @@
     if (officialUrl(item, detail)) return "";
     var url = String(item && item.url ? item.url : "").trim();
     return /^https?:\/\//i.test(url) ? url : "";
+  }
+
+  /* ───────── 예매 오픈 캘린더(.ics) ───────── */
+  // 아이폰·갤럭시 기본 캘린더에 "예매 오픈 10분 전" 알림을 넣어 주는 파일을 만든다.
+  // 따로 앱을 설치하거나 권한을 줄 필요가 없고, 파일을 한 번 열면 캘린더가 기억한다.
+  // RFC 5545: 줄은 CRLF, TEXT 값의 \\ ; , 와 줄바꿈은 이스케이프, 시각은 UTC(Z).
+  var ICS_PRODID = "-//Airang//KidsOuting//KO";
+  var ICS_UID_HOST = "kids-outing.airang.kr";
+  var ICS_KST = 9 * 60; // 한국은 서머타임이 없어 항상 +09:00
+  var ICS_MINUTES = 30 * 60 * 1000;
+  var ICS_WEEKDAY = "일월화수목금토";
+  var ICS_BYDAY = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+
+  function icsPad(value) {
+    var n = Number(value);
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  // TEXT 값 이스케이프. 역슬래시를 가장 먼저 바꿔야 두 번 바뀌지 않는다.
+  function icsEscape(value) {
+    return String(value == null ? "" : value)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+
+  // "2026-12-12T10:00:00+09:00" · "2026-12-14" → UTC 밀리초. 시간이 없으면 그날 0시(한국).
+  // RFC 5545는 한 줄을 75바이트(UTF-8)까지만 두고, 넘으면 CRLF + 공백으로 접으라고 한다.
+  // 펼 때는 "CRLF + 공백"을 지우면 되니 내용은 그대로다. 한국어는 글자당 3바이트라 자주 접힌다.
+  function icsFold(line) {
+    var text = String(line == null ? "" : line);
+    var out = "";
+    var used = 0;
+    var at = 0;
+    while (at < text.length) {
+      var code = text.codePointAt(at);
+      var ch = String.fromCodePoint(code);
+      var size = code < 0x80 ? 1 : (code < 0x800 ? 2 : (code < 0x10000 ? 3 : 4));
+      if (used + size > 73) {
+        out += "\r\n ";
+        used = 1; // 이어지는 줄 맨 앞 공백도 1바이트로 센다
+      }
+      out += ch;
+      used += size;
+      at += ch.length;
+    }
+    return out;
+  }
+
+  function icsParseDate(value) {
+    var text = String(value == null ? "" : value).trim();
+    if (!text) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?\s*(Z|[+-]\d{2}:?\d{2})?$/.exec(text);
+    if (!m) return null;
+    var hour = m[4] === undefined ? 0 : Number(m[4]);
+    var minute = m[5] === undefined ? 0 : Number(m[5]);
+    var second = m[6] === undefined ? 0 : Number(m[6]);
+    var offset = ICS_KST;
+    if (m[7]) {
+      if (m[7] === "Z") {
+        offset = 0;
+      } else {
+        var digits = m[7].replace(":", "").slice(1);
+        offset = (m[7].charAt(0) === "-" ? -1 : 1) * (Number(digits.slice(0, 2)) * 60 + Number(digits.slice(2, 4)));
+      }
+    }
+    var ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), hour, minute, second) - offset * 60000;
+    return isFinite(ms) ? ms : null;
+  }
+
+  function icsUtc(ms) {
+    var d = new Date(Number(ms));
+    return String(d.getUTCFullYear()) + icsPad(d.getUTCMonth() + 1) + icsPad(d.getUTCDate())
+      + "T" + icsPad(d.getUTCHours()) + icsPad(d.getUTCMinutes()) + icsPad(d.getUTCSeconds()) + "Z";
+  }
+
+  // UTC 밀리초 → 한국 시계 기준 연·월·일·요일·시·분
+  function icsKst(ms) {
+    var d = new Date(Number(ms) + ICS_KST * 60000);
+    return {
+      y: d.getUTCFullYear(),
+      m: d.getUTCMonth(),
+      d: d.getUTCDate(),
+      day: d.getUTCDay(),
+      h: d.getUTCHours(),
+      mi: d.getUTCMinutes()
+    };
+  }
+
+  // "10:00" → { h: 10, mi: 0 }. 비어 있으면 오전 10시.
+  function icsTimeOfDay(value) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(value == null ? "" : value).trim());
+    if (!m) return { h: 10, mi: 0 };
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (h > 23 || mi > 59) return { h: 10, mi: 0 };
+    return { h: h, mi: mi };
+  }
+
+  function icsWhenText(ms) {
+    var p = icsKst(ms);
+    return (p.m + 1) + "/" + p.d + "(" + ICS_WEEKDAY.charAt(p.day) + ") " + icsPad(p.h) + ":" + icsPad(p.mi);
+  }
+
+  function icsDayList(value) {
+    var list = [];
+    String(Array.isArray(value) ? value.join(",") : (value == null ? "" : value))
+      .toUpperCase().split(",").forEach(function (raw) {
+        var code = raw.replace(/[^A-Z]/g, "");
+        if (code.length >= 2 && Object.prototype.hasOwnProperty.call(ICS_BYDAY, code.slice(0, 2))) list.push(code.slice(0, 2));
+      });
+    return list;
+  }
+
+  // 매주 반복에서 "가장 가까운 다음 화·수 10:00(한국)"을 찾는다. now와 같은 시각이면 다음 주.
+  function icsNextWeekly(nowMs, time, byday) {
+    var days = icsDayList(byday);
+    if (!days.length) return null;
+    var wanted = days.map(function (code) { return ICS_BYDAY[code]; });
+    for (var step = 0; step <= 7; step += 1) {
+      var p = icsKst(nowMs + step * 86400000);
+      if (wanted.indexOf(p.day) < 0) continue;
+      var at = Date.UTC(p.y, p.m, p.d, time.h, time.mi, 0) - ICS_KST * 60000;
+      if (at > nowMs) return at;
+    }
+    return null;
+  }
+
+  // 항목의 bookingOpen → { start, rrule } (없으면 null)
+  function bookingOpenSchedule(item, nowMs) {
+    var open = item && item.bookingOpen;
+    if (!open) return null;
+    var now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+    var repeat = open.repeat || null;
+    var start = icsParseDate(open.openStart || open.at);
+
+    if (repeat && String(repeat.freq || "").toUpperCase() === "WEEKLY") {
+      var time = icsTimeOfDay(repeat.time);
+      var until = repeat.until ? icsParseDate(repeat.until) : null;
+      if (start === null || start <= now) start = icsNextWeekly(now, time, repeat.byday);
+      if (start === null) return null;
+      if (until !== null && start > until) return null;
+      var rule = "FREQ=WEEKLY";
+      var days = icsDayList(repeat.byday);
+      if (days.length) rule += ";BYDAY=" + days.join(",");
+      if (until !== null) rule += ";UNTIL=" + icsUtc(until);
+      return { start: start, rrule: rule };
+    }
+
+    if (start === null) return null;
+    return { start: start, rrule: "" };
+  }
+
+  function bookingIcsUid(item) {
+    var id = String((item && item.id) || "booking-open").replace(/[^A-Za-z0-9_-]+/g, "-");
+    return id + "-booking-open@" + ICS_UID_HOST;
+  }
+
+  function bookingIcsFileName(item) {
+    var id = String((item && item.id) || "booking-open").replace(/[^A-Za-z0-9_-]+/g, "-");
+    return id + "-booking-open.ics";
+  }
+
+  function bookingIcsDescription(item, schedule) {
+    var open = item.bookingOpen || {};
+    var lines = [];
+    lines.push("예매 오픈: " + (String(open.label || "").trim() || icsWhenText(schedule.start)));
+    if (open.timeGuessed) {
+      lines.push("오픈다는 날짜만 공지돼 있어 오전 10시로 맞춰 뒀어요. 실제 시각은 공식 안내를 확인해 주세요.");
+    }
+    if (String(open.note || "").trim()) lines.push(String(open.note).trim());
+    var official = officialUrl(item);
+    if (official) lines.push("공식 안내: " + official);
+    if (schedule.rrule) lines.push("매주 반복되는 일정이에요. 필요 없으면 캘린더에서 반복을 끄면 돼요.");
+    lines.push("아이랑 어디가지 · 10분 전에 알려 드려요.");
+    return lines.join("\n");
+  }
+
+  // 예매 오픈 알림용 .ics 본문. 캘린더 일정이 없는 항목이면 빈 문자열.
+  function buildBookingIcs(item, nowMs) {
+    if (!item || !item.bookingOpen) return "";
+    var schedule = bookingOpenSchedule(item, nowMs);
+    if (!schedule) return "";
+    var now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+    var title = String(item.title || "아이랑 나들이").trim();
+    var where = String(item.regionLabel || "").trim();
+
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:" + ICS_PRODID,
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + bookingIcsUid(item),
+      "DTSTAMP:" + icsUtc(now),
+      "DTSTART:" + icsUtc(schedule.start),
+      "DTEND:" + icsUtc(schedule.start + ICS_MINUTES),
+      "SUMMARY:" + icsEscape("[아이랑 어디가지] " + title + " 예매 오픈"),
+      "DESCRIPTION:" + icsEscape(bookingIcsDescription(item, schedule)),
+      where ? "LOCATION:" + icsEscape(where) : null,
+      schedule.rrule ? "RRULE:" + schedule.rrule : null,
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "TRIGGER:-PT10M",
+      "DESCRIPTION:10분 뒤 예매 오픈!",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+
+    return lines.filter(function (line) { return line !== null; }).map(icsFold).join("\r\n") + "\r\n";
   }
 
   /* ───────── 한 줄 후기 · 별점 ───────── */
@@ -500,6 +712,10 @@
     extractHomepageUrl: extractHomepageUrl,
     officialUrl: officialUrl,
     searchUrl: searchUrl,
+    buildBookingIcs: buildBookingIcs,
+    bookingOpenSchedule: bookingOpenSchedule,
+    bookingIcsFileName: bookingIcsFileName,
+    icsEscape: icsEscape,
     cleanLine: cleanLine,
     normalizeRating: normalizeRating,
     starString: starString,
