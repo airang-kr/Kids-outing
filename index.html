@@ -1230,6 +1230,87 @@
     .rv-empty { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
     .rv-note { margin: 0; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
 
+    /* ── ➕ 나들이 장소 추천(제보) ── */
+    .brand-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .live-pill.add-pill {
+      border: 1px solid transparent;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-weight: 800;
+    }
+    .live-pill.warm-pill { background: var(--warm-soft); color: var(--warm); }
+    .live-pill:active { opacity: 0.75; }
+    /* 좁은 폰에서는 상단 로고 옆 문구를 접어 두 버튼이 한 줄에 들어가게 한다 */
+    @media (max-width: 380px) {
+      .brand-sub { display: none; }
+      .live-pill.add-pill { padding: 5px 8px; }
+    }
+
+    .suggest-cta {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 14px 15px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .suggest-cta:active { background: var(--surface-2); }
+    .suggest-cta-t { font-size: 13.5px; font-weight: 800; }
+    .suggest-cta-s { font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
+
+    .sg-field { display: flex; flex-direction: column; gap: 5px; }
+    .sg-label { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+    .sg-label .req { color: var(--warm); font-weight: 800; }
+    .sg-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 10px 11px;
+      outline: none;
+    }
+    .sg-input:focus { border-color: var(--accent); }
+    .sg-input.sg-area { min-height: 80px; resize: vertical; }
+    .sg-row { display: flex; align-items: flex-start; gap: 8px; }
+    .sg-count { margin-left: auto; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .sg-error { font-size: 11.5px; line-height: 1.45; font-weight: 700; color: var(--warm); }
+    .sg-hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+    .sg-note {
+      margin: 0;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+    .sg-submit { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+    .sg-submit:disabled { opacity: 0.6; }
+    .sg-form-msg { margin: 0; min-height: 0; font-size: 11.5px; line-height: 1.45; font-weight: 700; color: var(--warm); }
+    .sg-form-msg:empty { display: none; }
+    /* 봇만 채우는 칸: 화면 밖으로 치워 사람에게는 보이지 않는다 */
+    .sg-hp {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
     .saved-sec {
       grid-column: 1 / -1;
       display: flex;
@@ -1327,9 +1408,14 @@
             <div class="brand-sub">전국 축제 · 상시 나들이 · 주차 꿀팁</div>
           </div>
         </div>
-        <button class="live-pill" id="shareAppBtn" type="button" aria-label="앱 링크 공유">
-          🔗 공유
-        </button>
+        <div class="brand-actions">
+          <button class="live-pill add-pill" id="suggestOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
+            ➕ 장소 추천
+          </button>
+          <button class="live-pill" id="shareAppBtn" type="button" aria-label="앱 링크 공유">
+            🔗 공유
+          </button>
+        </div>
       </div>
 
       <div class="search-box">
@@ -1369,6 +1455,11 @@
     </div>
 
     <div class="grid" id="cardGrid"></div>
+
+    <button class="suggest-cta" id="suggestCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
+      <span class="suggest-cta-t">찾는 곳이 없나요?</span>
+      <span class="suggest-cta-s">아이랑 가 본 곳을 알려 주세요 · 확인 후 목록에 올려요</span>
+    </button>
 
     <section class="map-panel" id="mapPanel" hidden>
       <div class="map-stage">
@@ -1507,6 +1598,55 @@
         <button class="btn-secondary" id="sheetFavBtn" type="button"></button>
         <button class="btn-secondary" id="shareBtn" type="button">🔗 이 장소 공유</button>
       </div>
+    </div>
+  </section>
+
+  <div class="backdrop" id="suggestBackdrop"></div>
+  <section class="sheet suggest-sheet" id="suggestSheet" aria-modal="true" role="dialog" aria-labelledby="suggestTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="suggestTitle">➕ 장소 추천하기</h3>
+          <p class="sg-hint">목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.</p>
+        </div>
+        <button class="sheet-close" id="suggestClose" type="button" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="sg-field">
+        <label class="sg-label" for="sgName">장소·축제 이름 <span class="req">필수</span></label>
+        <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 광주 어린이과학관" autocomplete="off" />
+      </div>
+
+      <div class="sg-field">
+        <label class="sg-label" for="sgRegion">지역 (시·도 / 시·군·구) <span class="req">필수</span></label>
+        <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 광주 서구" autocomplete="off" />
+      </div>
+
+      <div class="sg-field">
+        <label class="sg-label" for="sgReason">추천 이유 · 아이와 좋았던 점 <span class="req">필수</span></label>
+        <textarea class="sg-input sg-area" id="sgReason" maxlength="120" placeholder="예) 29개월인데 물놀이장이 얕아서 혼자 놀기 좋았어요"></textarea>
+        <div class="sg-row">
+          <span class="sg-error" id="sgReasonWarn" role="alert" hidden></span>
+          <span class="sg-count" id="sgReasonCount">0/120</span>
+        </div>
+      </div>
+
+      <div class="sg-field">
+        <label class="sg-label" for="sgUrl">공식 홈페이지 링크 (선택)</label>
+        <input class="sg-input" id="sgUrl" type="text" inputmode="url" maxlength="200" placeholder="https://" autocomplete="off" />
+        <p class="sg-hint">주소를 넣을 때는 https:// 로 시작해야 해요.</p>
+      </div>
+
+      <!-- 봇 차단용 허니팟. 사람에게는 보이지 않고 탭으로도 닿지 않는다. -->
+      <div class="sg-hp" aria-hidden="true">
+        <label for="sgSite">홈페이지</label>
+        <input id="sgSite" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="sg-note">보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)</p>
+      <button class="btn-primary sg-submit" id="sgSubmit" type="button">추천 보내기</button>
+      <p class="sg-form-msg" id="sgFormMsg" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -6207,6 +6347,25 @@
       }, { passive: true });
     })();
 
+    // ➕ 장소 추천 시트 열기·닫기·보내기
+    const suggestOpenBtn = document.getElementById("suggestOpenBtn");
+    if (suggestOpenBtn) suggestOpenBtn.addEventListener("click", openSuggestSheet);
+    const suggestCtaBtn = document.getElementById("suggestCtaBtn");
+    if (suggestCtaBtn) suggestCtaBtn.addEventListener("click", openSuggestSheet);
+    const suggestCloseBtn = document.getElementById("suggestClose");
+    if (suggestCloseBtn) suggestCloseBtn.addEventListener("click", closeSuggestSheet);
+    const suggestBackdropEl = document.getElementById("suggestBackdrop");
+    if (suggestBackdropEl) suggestBackdropEl.addEventListener("click", closeSuggestSheet);
+    const sgSubmitBtn = document.getElementById("sgSubmit");
+    if (sgSubmitBtn) sgSubmitBtn.addEventListener("click", () => { submitSuggestionForm(); });
+    const sgReasonEl = document.getElementById("sgReason");
+    if (sgReasonEl) sgReasonEl.addEventListener("input", refreshSuggestReason);
+    if (document.addEventListener) {
+      document.addEventListener("keydown", (e) => {
+        if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
+      });
+    }
+
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
     searchInput.addEventListener("input", () => {
@@ -6248,6 +6407,177 @@
         showOwnerTab();
         if (state.tab === "owner") render();
       });
+    }
+
+    /* ───────── ➕ 나들이 장소 추천(제보) ───────── */
+    // 보낸 추천은 이 화면에 다시 그리지 않는다(다른 사람이 쓴 글 → innerHTML 금지, textContent만).
+    // DB(place_suggestions)에는 insert만 되고 select 권한이 없어서 등록 응답도 받지 않는다.
+    const SUGGEST_COOLDOWN_MS = 60 * 1000;
+    const SUGGEST_COOLDOWN_KEY = "kidsout_suggest_last";
+    const suggestUi = { open: false, busy: false, lastBlocked: "" };
+
+    const suggestStore = (window.KidsCore && KidsCore.createSuggestions)
+      ? KidsCore.createSuggestions({ supabaseUrl: SUPABASE_URL, supabaseKey: SUPABASE_KEY })
+      : null;
+
+    function byId(id) { return document.getElementById(id); }
+
+    function suggestFormMsg(text) {
+      const el = byId("sgFormMsg");
+      if (el) el.textContent = text || "";
+    }
+
+    function suggestReasonWarn(text) {
+      const el = byId("sgReasonWarn");
+      if (!el) return;
+      el.textContent = text || "";
+      el.hidden = !text;
+    }
+
+    function suggestHasLink(text) {
+      if (window.KidsCore && KidsCore.suggestionHasLink) return KidsCore.suggestionHasLink(text);
+      return /https?:\/\//i.test(String(text == null ? "" : text));
+    }
+
+    // 입력하는 순간 링크가 보이면 바로 알려 준다(제출도 막힌다).
+    function refreshSuggestReason() {
+      const box = byId("sgReason");
+      const text = String(box ? box.value : "");
+      const counter = byId("sgReasonCount");
+      if (counter) counter.textContent = `${text.length}/120`;
+      suggestReasonWarn(suggestHasLink(text)
+        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
+        : "");
+    }
+
+    function openSuggestSheet() {
+      suggestUi.open = true;
+      suggestUi.lastBlocked = "";
+      suggestFormMsg("");
+      suggestReasonWarn(suggestHasLink((byId("sgReason") || {}).value)
+        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
+        : "");
+      const sheet = byId("suggestSheet");
+      const back = byId("suggestBackdrop");
+      if (back) back.classList.add("open");
+      if (sheet) {
+        sheet.classList.add("open");
+        sheet.setAttribute("aria-hidden", "false");
+      }
+      const first = byId("sgName");
+      if (first && typeof first.focus === "function") first.focus();
+    }
+
+    function closeSuggestSheet() {
+      suggestUi.open = false;
+      const sheet = byId("suggestSheet");
+      const back = byId("suggestBackdrop");
+      if (sheet) {
+        sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      if (back) back.classList.remove("open");
+    }
+
+    // 1분 안에 또 보내지 못하게 한다(같은 폰 기준). 성공했을 때만 시각을 적는다.
+    function suggestCooldownLeft() {
+      const last = Number(lsGet(SUGGEST_COOLDOWN_KEY));
+      if (!Number.isFinite(last) || last <= 0) return 0;
+      const left = SUGGEST_COOLDOWN_MS - (Date.now() - last);
+      return left > 0 ? left : 0;
+    }
+
+    function clearSuggestForm() {
+      ["sgName", "sgRegion", "sgReason", "sgUrl", "sgSite"].forEach((id) => {
+        const el = byId(id);
+        if (el) el.value = "";
+      });
+      suggestReasonWarn("");
+      const counter = byId("sgReasonCount");
+      if (counter) counter.textContent = "0/120";
+      suggestFormMsg("");
+    }
+
+    function submitSuggestionForm() {
+      if (suggestUi.busy) return Promise.resolve(false);
+
+      // 허니팟이 채워졌다면 봇이다. API 호출 없이 조용히 닫기만 한다.
+      const honey = byId("sgSite");
+      if (honey && String(honey.value || "").trim()) {
+        suggestUi.lastBlocked = "honeypot";
+        clearSuggestForm();
+        closeSuggestSheet();
+        return Promise.resolve(false);
+      }
+
+      const payload = {
+        place_name: String((byId("sgName") || {}).value || ""),
+        region: String((byId("sgRegion") || {}).value || ""),
+        reason: String((byId("sgReason") || {}).value || ""),
+        official_url: String((byId("sgUrl") || {}).value || "")
+      };
+
+      // core.js가 옛 캐시여도 폼이 멈추지 않게 여기서 한 번 더 확인한다.
+      const checked = (window.KidsCore && KidsCore.suggestionCheck)
+        ? KidsCore.suggestionCheck(payload)
+        : { ok: false, code: "stale", message: "앱을 새로 고친 뒤 다시 시도해 주세요." };
+      if (!checked.ok) {
+        suggestUi.lastBlocked = checked.code || "invalid";
+        if (checked.field === "reason" && checked.code === "link") suggestReasonWarn(checked.message);
+        suggestFormMsg(checked.message);
+        showToast(checked.message, 2600);
+        return Promise.resolve(false);
+      }
+
+      const left = suggestCooldownLeft();
+      if (left > 0) {
+        suggestUi.lastBlocked = "cooldown";
+        const text = `방금 추천을 보냈어요. ${Math.ceil(left / 1000)}초 뒤에 다시 보낼 수 있어요.`;
+        suggestFormMsg(text);
+        showToast(text, 2600);
+        return Promise.resolve(false);
+      }
+
+      if (!suggestStore) {
+        const text = "앱을 새로 고친 뒤 다시 시도해 주세요.";
+        suggestFormMsg(text);
+        showToast(text, 2600);
+        return Promise.resolve(false);
+      }
+
+      suggestUi.busy = true;
+      const btn = byId("sgSubmit");
+      if (btn) btn.disabled = true;
+      suggestFormMsg("");
+
+      return Promise.resolve(suggestStore.submit(checked.row))
+        .then((result) => {
+          if (result && result.ok) {
+            lsSet(SUGGEST_COOLDOWN_KEY, String(Date.now()));
+            suggestUi.lastBlocked = "";
+            clearSuggestForm();
+            closeSuggestSheet();
+            showToast("추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!", 3000);
+            return true;
+          }
+          const text = result && result.reason === "rejected"
+            ? "추천을 받지 못했어요. 내용을 바꿔 다시 보내 주세요."
+            : "추천을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+          suggestFormMsg(text);
+          showToast(text, 2800);
+          return false;
+        })
+        .catch(() => {
+          const text = "추천을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+          suggestFormMsg(text);
+          showToast(text, 2800);
+          return false;
+        })
+        .then((sent) => {
+          suggestUi.busy = false;
+          if (btn) btn.disabled = false;
+          return sent;
+        });
     }
 
     /* ───────── 공유 · 장소 딥링크 · 서비스워커 ───────── */

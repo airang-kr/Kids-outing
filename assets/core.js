@@ -683,6 +683,134 @@
     };
   }
 
+  /* ───────── 나들이 장소 추천(제보) ───────── */
+  // 손님이 보낸 추천은 화면에 바로 뜨지 않고 Supabase의 place_suggestions(제보함)에만 쌓인다.
+  // anon 키에는 insert만 주고 select는 주지 않았으므로, 등록 응답(행)을 받지 않는다.
+  // 그래서 등록은 반드시 Prefer: return=minimal — return=representation이면 401이 난다.
+  // 보낸 값은 화면에 다시 그리지 않는다(다른 사람이 쓴 글이라 innerHTML 금지).
+  var SUGGEST_NAME = { min: 2, max: 40 };
+  var SUGGEST_REGION = { min: 2, max: 30 };
+  var SUGGEST_REASON = { min: 5, max: 120 };
+  var SUGGEST_URL_MAX = 200;
+  var SUGGEST_LINK_RE = /https?:\/\//i;
+  var SUGGEST_HTTPS_RE = /^https:\/\//i;
+
+  // 입력값을 한 줄로 정리한다. 자르지 않는다 — 길이 검사가 정확해야 하기 때문.
+  function suggestText(value) {
+    return String(value == null ? "" : value)
+      .replace(/[\x00-\x1f\x7f]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function suggestionHasLink(value) {
+    return SUGGEST_LINK_RE.test(String(value == null ? "" : value));
+  }
+
+  // 화면과 DB(supabase/schema.sql)가 같은 기준으로 검사한다.
+  // 실패하면 어느 칸인지(field)와 이유(code)를 돌려주어 그 자리에 안내할 수 있게 한다.
+  function suggestionCheck(payload) {
+    var body = payload || {};
+    var name = suggestText(body.place_name !== undefined ? body.place_name : body.placeName);
+    var region = suggestText(body.region);
+    var reason = suggestText(body.reason);
+    var url = suggestText(body.official_url !== undefined ? body.official_url : body.officialUrl);
+
+    function bad(field, code, message) {
+      return { ok: false, field: field, code: code, message: message };
+    }
+
+    if (!name) return bad("place_name", "required", "장소·축제 이름을 적어 주세요.");
+    if (name.length < SUGGEST_NAME.min) return bad("place_name", "too_short", "이름은 2자 이상 적어 주세요.");
+    if (name.length > SUGGEST_NAME.max) return bad("place_name", "too_long", "이름은 40자까지 적을 수 있어요.");
+
+    if (!region) return bad("region", "required", "지역을 적어 주세요. 예) 광주 서구");
+    if (region.length < SUGGEST_REGION.min) return bad("region", "too_short", "지역은 2자 이상 적어 주세요.");
+    if (region.length > SUGGEST_REGION.max) return bad("region", "too_long", "지역은 30자까지 적을 수 있어요.");
+
+    if (!reason) return bad("reason", "required", "추천 이유를 적어 주세요.");
+    if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "추천 이유는 5자 이상 적어 주세요.");
+    if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "추천 이유는 120자까지 적을 수 있어요.");
+    if (suggestionHasLink(reason)) {
+      return bad("reason", "link", "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.");
+    }
+
+    if (url) {
+      if (url.length > SUGGEST_URL_MAX) return bad("official_url", "too_long", "링크는 200자까지 넣을 수 있어요.");
+      if (!SUGGEST_HTTPS_RE.test(url)) return bad("official_url", "url_scheme", "공식 홈페이지 링크는 https://로 시작해야 해요.");
+    }
+
+    return {
+      ok: true,
+      row: { place_name: name, region: region, reason: reason, official_url: url || null }
+    };
+  }
+
+  function suggestionRow(payload) {
+    var checked = suggestionCheck(payload);
+    return checked.ok ? checked.row : null;
+  }
+
+  // submit(payload) → Promise<{ ok: true } | { ok: false, reason, field?, code?, status? }>
+  //   reason: invalid(값) · cooldown은 화면 몫 · unconfigured(설정 없음) · rejected(서버가 거부) · offline(연결 실패)
+  function createSuggestions(opts) {
+    var options = opts || {};
+    var base = String(options.supabaseUrl || "").replace(/\/+$/, "");
+    var anon = String(options.supabaseKey || "");
+    var table = base + "/rest/v1/place_suggestions";
+    var send = options.fetch || (typeof fetch === "function"
+      ? function (url, init) { return fetch(url, init); }
+      : null);
+
+    function submit(payload) {
+      var checked = suggestionCheck(payload);
+      if (!checked.ok) {
+        return Promise.resolve({
+          ok: false, reason: "invalid", field: checked.field, code: checked.code, message: checked.message
+        });
+      }
+      if (!send || !base || !anon) return Promise.resolve({ ok: false, reason: "unconfigured" });
+
+      var request;
+      try {
+        request = send(table, {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            apikey: anon,
+            Authorization: "Bearer " + anon,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            // select 권한이 없는 표다. new 행을 돌려 달라고 하면 401이 난다.
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(checked.row)
+        });
+      } catch (err) {
+        return Promise.resolve({ ok: false, reason: "offline" });
+      }
+
+      return Promise.resolve(request)
+        .then(function (res) {
+          if (!res) return { ok: false, reason: "offline" };
+          if (res.ok) return { ok: true };
+          var status = Number(res.status) || 0;
+          // 값이 규칙에 안 맞거나(400) 권한이 막힌 경우(401·403)는 다시 보내도 같다.
+          if (status === 400 || status === 401 || status === 403 || status === 409 || status === 422) {
+            return { ok: false, reason: "rejected", status: status };
+          }
+          return { ok: false, reason: "offline", status: status };
+        })
+        .catch(function () { return { ok: false, reason: "offline" }; });
+    }
+
+    return {
+      mode: base && anon ? "supabase" : "off",
+      validate: suggestionCheck,
+      submit: submit
+    };
+  }
+
   // 우선순위: Supabase → Flask API_BASE → 이 기기 localStorage.
   function createReviews(opts) {
     var options = opts || {};
@@ -724,7 +852,18 @@
     averageRating: averageRating,
     formatAverage: formatAverage,
     reviewRow: reviewRow,
-    createReviews: createReviews
+    createReviews: createReviews,
+    SUGGEST_NAME_MIN: SUGGEST_NAME.min,
+    SUGGEST_NAME_MAX: SUGGEST_NAME.max,
+    SUGGEST_REGION_MIN: SUGGEST_REGION.min,
+    SUGGEST_REGION_MAX: SUGGEST_REGION.max,
+    SUGGEST_REASON_MIN: SUGGEST_REASON.min,
+    SUGGEST_REASON_MAX: SUGGEST_REASON.max,
+    SUGGEST_URL_MAX: SUGGEST_URL_MAX,
+    suggestionHasLink: suggestionHasLink,
+    suggestionCheck: suggestionCheck,
+    suggestionRow: suggestionRow,
+    createSuggestions: createSuggestions
   };
 
   global.KidsCore = api;

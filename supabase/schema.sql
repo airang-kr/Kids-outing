@@ -1,4 +1,4 @@
--- 아이랑폴짝 — 방문자 한 줄 후기·별점 테이블 (Supabase)
+-- 아이랑폴짝 — 방문자 한 줄 후기·별점 + 나들이 장소 추천(제보) 테이블 (Supabase)
 --
 -- 쓰는 법
 --   1) Supabase 프로젝트 → SQL Editor 에 이 파일 전체를 붙여 실행
@@ -90,3 +90,45 @@ grant insert (place_id, nickname, months, rating, text) on table public.reviews 
 --   from public.reviews
 --   group by place_id;
 -- grant select on public.review_stats to anon, authenticated;
+
+-- ─────────────────────────────────────────────────────────────
+-- 5. 나들이 장소 추천(제보) 테이블
+--    앱의 ➕ 장소 추천 시트가 여기로 insert만 한다. 보낸 제보는 화면에 바로 뜨지 않고,
+--    오너가 Table Editor에서 확인한 뒤 정식 목록에 올린다(그래서 select 권한을 주지 않는다).
+--    insert 권한이 네 칸뿐이라 앱이 status·created_at을 조작할 수 없다.
+-- ─────────────────────────────────────────────────────────────
+create table if not exists public.place_suggestions (
+  id uuid primary key default gen_random_uuid(),
+  place_name text not null check (char_length(btrim(place_name)) between 2 and 40),
+  region text not null check (char_length(btrim(region)) between 2 and 30),
+  reason text not null check (char_length(btrim(reason)) between 5 and 120 and reason !~* 'https?://'),
+  official_url text check (official_url is null or (char_length(official_url) <= 200 and official_url ~* '^https://')),
+  status text not null default 'pending' check (status = 'pending'),
+  created_at timestamptz not null default now()
+);
+
+comment on table public.place_suggestions is '아이랑폴짝 — 방문자가 보낸 나들이 장소 추천(제보함). 확인 후 목록 반영';
+comment on column public.place_suggestions.status is '처리 상태(pending만 허용). 앱은 보내지 않는다';
+
+create index if not exists suggestions_created_idx on public.place_suggestions (created_at desc);
+
+alter table public.place_suggestions enable row level security;
+
+drop policy if exists "suggestions: anyone can submit" on public.place_suggestions;
+create policy "suggestions: anyone can submit"
+  on public.place_suggestions for insert to anon, authenticated
+  with check (
+    char_length(btrim(place_name)) between 2 and 40
+    and char_length(btrim(region)) between 2 and 30
+    and char_length(btrim(reason)) between 5 and 120
+    and reason !~* 'https?://'
+    and (official_url is null or (char_length(official_url) <= 200 and official_url ~* '^https://'))
+    and status = 'pending'
+  );
+
+-- SELECT 정책도 만들지 않는다 → 앱(anon)은 제보를 읽을 수 없다.
+revoke all on table public.place_suggestions from anon, authenticated;
+grant insert (place_name, region, reason, official_url) on table public.place_suggestions to anon, authenticated;
+
+-- 앱은 Prefer: return=minimal 로 보낸다. select 권한이 없어 return=representation 은 401이 난다.
+-- 새 제보 보기(오너): Supabase 대시보드 Table Editor → place_suggestions

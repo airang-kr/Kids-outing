@@ -13,9 +13,9 @@
 ```
 webapp/kids-outing/
 ├── index.html            화면 + 앱 로직 (수기 데이터 72곳 포함)
-├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소
+├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록
 ├── data/tourapi.js       TourAPI 목록 68건 + 상세 68건 + 최종 확인일 (자동 생성)
-├── supabase/schema.sql   방문자 후기·별점 테이블 + RLS (Supabase에 붙여 실행)
+├── supabase/schema.sql   후기·별점 + 장소 추천(제보) 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
@@ -119,9 +119,25 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
 | `GET /rest/v1/reviews?select=place_id,rating&limit=2000` | 카드·시트의 장소별 평균 별점·후기 수 집계 |
 | `GET /rest/v1/reviews?place_id=eq.<id>&select=id,place_id,nickname,months,rating,text,created_at&order=created_at.desc&limit=50` | 장소 후기 목록(전체 수는 `Prefer: count=exact`의 `Content-Range`) |
 | `POST /rest/v1/reviews` | 후기 등록 `{place_id, nickname, months, rating, text}` (`Prefer: return=representation`) |
+| `POST /rest/v1/place_suggestions` | ➕ 장소 추천(제보) `{place_name, region, reason, official_url}` (`Prefer: return=minimal`) |
 
 평균은 지금 브라우저에서 셉니다. 후기가 2000건을 넘어가면 `schema.sql` 끝에 적어 둔
 `review_stats` 뷰처럼 DB 집계로 옮기면 됩니다.
+
+### ➕ 나들이 장소 추천(제보)
+
+목록에 없는 곳을 방문자가 알려 주는 입구입니다. 보낸 제보는 화면에 바로 뜨지 않고
+`public.place_suggestions`(제보함)에만 쌓입니다. 오너가 Supabase Table Editor에서 확인한 뒤
+직접 목록(`index.html`의 `FESTIVALS`·`REGULARS`)에 올립니다.
+
+- `place_suggestions`는 **insert 권한만** 줍니다(select 없음). 그래서 앱은 등록 응답을 받지 않도록
+  `Prefer: return=minimal`로 보냅니다. `return=representation`을 쓰면 401이 납니다.
+- 앱 쪽 검사(`core.js`의 `suggestionCheck`)와 DB의 check·RLS가 같은 기준입니다:
+  이름 2~40자 · 지역 2~30자 · 추천 이유 5~120자(링크 `http(s)://` 금지) · 공식 링크는 `https://`로
+  시작하는 200자 이하(선택).
+- 봇·스팸 차단: 숨김 허니팟(`#sgSite`, `aria-hidden`·`tabindex="-1"`·화면 밖 배치)이 채워지면
+  API 호출 없이 조용히 닫고, 보낸 뒤 1분 동안은 `localStorage` 쿨다운으로 막습니다.
+- 보낸 값은 화면에 다시 그리지 않습니다(다른 사람이 쓴 글 → `textContent`만 사용).
 
 ### 2) 기존 Flask API
 
