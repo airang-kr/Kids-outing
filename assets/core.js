@@ -1,4 +1,4 @@
-/* 아이랑 어디가지 — 공통 로직 (DOM을 모르는 순수 함수 모음)
+/* 아이랑폴짝 — 공통 로직 (DOM을 모르는 순수 함수 모음)
  *
  * 브라우저에서는 <script src="assets/core.js">로 먼저 읽고,
  * 테스트(tests/verify.py)는 같은 파일을 quickjs에서 그대로 실행한다.
@@ -331,7 +331,7 @@
     var official = officialUrl(item);
     if (official) lines.push("공식 안내: " + official);
     if (schedule.rrule) lines.push("매주 반복되는 일정이에요. 필요 없으면 캘린더에서 반복을 끄면 돼요.");
-    lines.push("아이랑 어디가지 · 10분 전에 알려 드려요.");
+    lines.push("아이랑폴짝 · 10분 전에 알려 드려요.");
     return lines.join("\n");
   }
 
@@ -355,7 +355,7 @@
       "DTSTAMP:" + icsUtc(now),
       "DTSTART:" + icsUtc(schedule.start),
       "DTEND:" + icsUtc(schedule.start + ICS_MINUTES),
-      "SUMMARY:" + icsEscape("[아이랑 어디가지] " + title + " 예매 오픈"),
+      "SUMMARY:" + icsEscape("[아이랑폴짝] " + title + " 예매 오픈"),
       "DESCRIPTION:" + icsEscape(bookingIcsDescription(item, schedule)),
       where ? "LOCATION:" + icsEscape(where) : null,
       schedule.rrule ? "RRULE:" + schedule.rrule : null,

@@ -1,4 +1,4 @@
--- 아이랑 어디가지 — 방문자 한 줄 후기·별점 테이블 (Supabase)
+-- 아이랑폴짝 — 방문자 한 줄 후기·별점 테이블 (Supabase)
 --
 -- 쓰는 법
 --   1) Supabase 프로젝트 → SQL Editor 에 이 파일 전체를 붙여 실행
@@ -26,7 +26,7 @@ create table if not exists public.reviews (
   created_at timestamptz not null default now()
 );
 
-comment on table public.reviews is '아이랑 어디가지 — 장소별 한 줄 후기·별점(1~5)';
+comment on table public.reviews is '아이랑폴짝 — 장소별 한 줄 후기·별점(1~5)';
 comment on column public.reviews.place_id is '앱의 장소 ID (fest-…, regular-…, tourapi-…)';
 comment on column public.reviews.months is '아이 개월 수(선택, 0~240)';
 comment on column public.reviews.rating is '별점 1~5';

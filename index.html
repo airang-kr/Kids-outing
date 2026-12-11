@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>아이랑 어디가지 — 전국 아이 축제·나들이</title>
+  <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
   <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 124곳. 주차 꿀팁·월령 배지·최종 확인일·지도까지 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
@@ -21,10 +21,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="아이랑 어디가지" />
+  <meta name="apple-mobile-web-app-title" content="아이랑폴짝" />
   <meta name="format-detection" content="telephone=no" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="아이랑 어디가지 — 전국 아이 축제·나들이" />
+  <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
+  <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
   <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/icon-512.png" />
   <meta property="og:image:width" content="512" />
@@ -1322,7 +1323,7 @@
             </svg>
           </div>
           <div>
-            <div class="brand-title">아이랑 어디가지</div>
+            <div class="brand-title">아이랑폴짝</div>
             <div class="brand-sub">전국 축제 · 상시 나들이 · 주차 꿀팁</div>
           </div>
         </div>
@@ -4803,7 +4804,7 @@
       const mine = String(lsGet(MY_REVIEW_PREFIX + item.id) || "").trim();
       const latest = reviewState.items.length ? String(reviewState.items[0].text || "").trim() : "";
       const body = String(draftText || "").trim() || mine || latest;
-      const lines = [`[아이랑 어디가지] ${item.title} (${item.regionLabel}) 다녀왔어요 ⭐`];
+      const lines = [`[아이랑폴짝] ${item.title} (${item.regionLabel}) 다녀왔어요 ⭐`];
       if (body) lines.push(body);
       const ok = legacyCopyText(lines.join("\n"));
       showToast(ok ? "후기 자랑 문구를 복사했어요. 붙여넣기만 하면 돼요." : "문구를 길게 눌러 복사해 주세요.", 2400);
@@ -5668,7 +5669,7 @@
       }
 
       const shareBtn = document.getElementById("shareBtn");
-      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑 어디가지", placeLink(item.id));
+      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id));
     }
 
     function openDetail(id) {
@@ -6268,7 +6269,7 @@
 
     const shareAppBtn = document.getElementById("shareAppBtn");
     if (shareAppBtn) {
-      shareAppBtn.addEventListener("click", () => shareTarget("아이랑 어디가지 — 전국 아이 나들이", location.href.split("#")[0]));
+      shareAppBtn.addEventListener("click", () => shareTarget("아이랑폴짝 — 전국 아이 나들이", location.href.split("#")[0]));
     }
 
     // 공유 링크(#p=장소ID)로 들어오면 그 장소를 바로 연다.

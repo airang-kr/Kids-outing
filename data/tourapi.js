@@ -1,4 +1,4 @@
-/* 아이랑 어디가지 — TourAPI 정적 데이터 번들
+/* 아이랑폴짝 — TourAPI 정적 데이터 번들
  * 자동 생성 파일입니다. 직접 고치지 말고 tools/export_data.py를 다시 돌려 주세요.
  * 원본: mini-apps/kids-outing/tourapi_data.py, tourapi_details.py
  * 담긴 것: 축제 목록(68건) · 상세 스냅샷(68건) · 최종 확인일(2026-12-11)

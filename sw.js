@@ -1,4 +1,4 @@
-/* 아이랑 어디가지 — 서비스워커
+/* 아이랑폴짝 — 서비스워커
  *
  * 정적 호스팅에서 앱을 홈 화면에 설치하면 이 파일이 정적 자산을 미리 받아 둔다.
  * - 화면(HTML) 요청: 네트워크 먼저 → 실패하면 저장해 둔 index.html
@@ -7,7 +7,7 @@
  *
  * 내용을 고칠 때는 CACHE_VERSION을 올린다. 예전 캐시는 activate에서 지운다.
  */
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const CACHE_NAME = `kids-outing-${CACHE_VERSION}`;
 
 const PRECACHE = [

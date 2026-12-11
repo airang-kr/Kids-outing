@@ -1,4 +1,4 @@
-# 아이랑 어디가지 — 독립 웹앱(PWA)
+# 아이랑폴짝 — 독립 웹앱(PWA)
 
 전국 아이 축제·특별전과 상시 나들이 **124곳**(수기 72곳 + TourAPI 68건 중 중복 16건 제외)을
 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
@@ -164,7 +164,7 @@ python3 tools/make_icons.py
 ```bash
 npm init -y
 npm i @capacitor/core @capacitor/cli
-npx cap init "아이랑 어디가지" kr.onepick.kidsouting --web-dir=.
+npx cap init "아이랑폴짝" kr.onepick.kidsouting --web-dir=.
 npx cap add ios
 npx cap add android
 npx cap sync
