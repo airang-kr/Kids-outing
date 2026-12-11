@@ -1,6 +1,6 @@
 # 아이랑폴짝 — 독립 웹앱(PWA)
 
-전국 아이 축제·특별전과 상시 나들이 **124곳**(수기 72곳 + TourAPI 68건 중 중복 16건 제외)을
+전국 아이 축제·특별전과 상시 나들이 **112곳**(수기 72곳 + TourAPI 56건 중 중복 16건 제외)을
 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
 
@@ -14,7 +14,7 @@
 webapp/kids-outing/
 ├── index.html            화면 + 앱 로직 (수기 데이터 72곳 포함)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록
-├── data/tourapi.js       TourAPI 목록 68건 + 상세 68건 + 최종 확인일 (자동 생성)
+├── data/tourapi.js       TourAPI 목록 56건 + 상세 56건 + 최종 확인일 (자동 생성)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
@@ -79,6 +79,14 @@ python3 tools/export_data.py          # data/tourapi.js 갱신
 python3 tools/export_data.py --json   # data/tourapi.json도 함께 필요할 때
 python3 tests/verify.py               # 건수·링크 다시 확인
 ```
+
+### 아이 동반과 무관한 행사 걸러내기
+
+TourAPI에는 마라톤·뷰티 박람회·성인 공연처럼 아이와 가기 어려운 행사도 축제로 올라옵니다.
+`mini-apps/kids-outing/tourapi_data.py`의 `IRRELEVANT_IDS`(직접 확인해 뺀 12곳과 이유),
+`IRRELEVANT_TITLE_RE`(제목 키워드), `IRRELEVANT_AGE_RE`(상세 관람 연령)가 그 기준이고,
+`is_kid_friendly()`·`filter_festivals()`가 목록을 만들 때마다 적용합니다.
+`tools/export_data.py`는 걸러 낸 건수와 이유를 실행할 때 함께 출력합니다.
 
 `data/tourapi.js`는 fetch가 아니라 `<script>`로 읽습니다. 그래서 CORS·`file://` 문제가 없고,
 서비스워커가 캐시하면 비행기 모드에서도 상세가 열립니다.
