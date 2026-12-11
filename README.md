@@ -1,7 +1,5 @@
 # 아이랑 어디가지 — 독립 웹앱(PWA)
 
-**배포 주소: https://airang-kr.github.io/Kids-outing/** (GitHub Pages · `main` 브랜치 루트)
-
 전국 아이 축제·특별전과 상시 나들이 **124곳**(수기 72곳 + TourAPI 68건 중 중복 16건 제외)을
 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
@@ -17,6 +15,7 @@ webapp/kids-outing/
 ├── index.html            화면 + 앱 로직 (수기 데이터 72곳 포함)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 후기 저장소
 ├── data/tourapi.js       TourAPI 목록 68건 + 상세 68건 + 최종 확인일 (자동 생성)
+├── supabase/schema.sql   방문자 후기·별점 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
@@ -41,12 +40,6 @@ python3 -m http.server 8000
 ```bash
 python3 tests/verify.py
 ```
-
-## 검색 등록(SEO)
-
-- `robots.txt` — 전체 허용 + `Sitemap` 위치
-- `sitemap.xml` — 홈 1개 URL(`lastmod 2026-12-11`, `changefreq daily`, `priority 1.0`)
-- `index.html`의 `<link rel="canonical">`·`og:url`·`og:image`는 실제 배포 주소(`/Kids-outing/`)와 대소문자까지 일치
 
 ## 배포
 
@@ -92,8 +85,39 @@ python3 tests/verify.py               # 건수·링크 다시 확인
 
 ## 백엔드 연결(선택)
 
-지금은 **정적 모드**입니다. 상세는 번들에서, 한 줄 후기는 이 기기 `localStorage`에 저장됩니다
-(`kidsout_reviews_v1`). 후기를 방문자끼리 나누려면 백엔드를 붙입니다.
+지금은 **정적 모드**입니다. 상세는 번들에서, 한 줄 후기·별점은 이 기기 `localStorage`에
+저장됩니다(`kidsout_reviews_v1`). 후기를 방문자끼리 나누려면 아래 두 방법 중 하나를 씁니다.
+
+우선순위는 **Supabase → Flask API → localStorage** 입니다. 설정이 비면 조용히 다음 단계로
+내려가고, 요청이 실패해도 화면은 멈추지 않습니다(이 기기에 남은 후기로 계속).
+
+### 1) Supabase (권장 · 서버 코드 없음)
+
+1. Supabase 프로젝트를 만들고 **SQL Editor**에서 `supabase/schema.sql` 전체를 실행합니다.
+   `public.reviews` 테이블과 RLS(읽기·등록만, 수정·삭제 차단)가 함께 만들어집니다.
+2. `index.html`에서 `assets/core.js` 스크립트 **앞**에 두 줄을 넣습니다.
+
+   ```html
+   <script>
+     window.KIDS_SUPABASE_URL = "https://<프로젝트>.supabase.co";
+     window.KIDS_SUPABASE_ANON_KEY = "<anon public key>";
+   </script>
+   ```
+
+3. 앱에서 별점·후기를 남기고 Table Editor → `reviews`에 행이 쌓이는지 확인합니다.
+
+앱이 쓰는 PostgREST 경로는 아래와 같습니다(anon 키는 헤더로만 보내고 URL에 넣지 않습니다).
+
+| 요청 | 용도 |
+| --- | --- |
+| `GET /rest/v1/reviews?select=place_id,rating&limit=2000` | 카드·시트의 장소별 평균 별점·후기 수 집계 |
+| `GET /rest/v1/reviews?place_id=eq.<id>&select=id,place_id,nickname,months,rating,text,created_at&order=created_at.desc&limit=50` | 장소 후기 목록(전체 수는 `Prefer: count=exact`의 `Content-Range`) |
+| `POST /rest/v1/reviews` | 후기 등록 `{place_id, nickname, months, rating, text}` (`Prefer: return=representation`) |
+
+평균은 지금 브라우저에서 셉니다. 후기가 2000건을 넘어가면 `schema.sql` 끝에 적어 둔
+`review_stats` 뷰처럼 DB 집계로 옮기면 됩니다.
+
+### 2) 기존 Flask API
 
 1. `index.html`에서 `assets/core.js` 스크립트 **앞**에 한 줄을 추가합니다.
 
@@ -106,9 +130,9 @@ python3 tests/verify.py               # 건수·링크 다시 확인
    | 경로 | 용도 |
    | --- | --- |
    | `GET /api/detail?id=tourapi-<contentId>` | 상세(없으면 번들 상세 사용) |
-   | `GET /api/reviews?counts=1` | 장소별 후기 수 |
+   | `GET /api/reviews?counts=1` | 장소별 후기 수(별점 집계 `stats`를 주면 평균도 표시) |
    | `GET /api/reviews?place_id=<id>` | 장소 후기 목록 |
-   | `POST /api/review` | 후기 등록 `{place_id, nickname, months, text}` |
+   | `POST /api/review` | 후기 등록 `{place_id, nickname, months, rating, text}` |
    | `GET /api/owner/check` | 오너 확인(`X-User-Role: owner`) |
    | `GET·POST /api/owner/feedback` | 오너 요청·Q&A |
 
@@ -154,6 +178,8 @@ npx cap sync
 - 상세 지도는 키 없이 쓰는 구글 지도 임베드(`maps.google.com/…&output=embed`)입니다.
   길찾기는 카카오맵·네이버지도 공식 링크로 넘깁니다.
 - 출발 지역을 고르면 그곳에서 출발하는 경로로 링크가 만들어집니다(카카오 `from/to`, 네이버 `/p/directions`).
-- 후기는 백엔드가 없으면 기기에만 남습니다. 공유 링크(`#p=장소ID`)로 특정 장소를 바로 열 수 있습니다.
+- 후기에는 **별점 1~5**가 함께 저장되고, 목록 카드·상세 시트에 `★ 4.8 (3)`처럼 평균과 개수가 보입니다.
+  후기가 0건인 곳은 `0.0`을 띄우지 않고 배지를 생략합니다.
+- 후기·별점은 백엔드가 없으면 기기에만 남습니다. 공유 링크(`#p=장소ID`)로 특정 장소를 바로 열 수 있습니다.
 - 공식 홈페이지가 없는 TourAPI 5곳은 '공식 안내 보기' 대신 '검색으로 찾기'로 표시합니다
   (네이버 검색 주소를 공식 안내로 오해하지 않도록).

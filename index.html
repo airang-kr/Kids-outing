@@ -1118,6 +1118,27 @@
     .rv-wrap { display: flex; flex-direction: column; gap: 10px; }
     .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .rv-title { margin: 0; font-size: 13.5px; font-weight: 800; }
+    .rv-title-box { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .rv-avg { font-size: 11.5px; font-weight: 800; color: #d99a00; }
+    .rv-stars { display: inline-flex; align-items: baseline; letter-spacing: 1px; font-size: 12px; line-height: 1; }
+    .rv-star-fill { color: #f0a500; }
+    .rv-star-empty { color: var(--text-muted); }
+    .rv-rating-row { display: flex; align-items: center; gap: 8px; }
+    .rv-rating-k { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
+    .rv-stars-edit { gap: 2px; letter-spacing: 0; }
+    .rv-star {
+      border: none;
+      background: none;
+      padding: 2px 4px;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .rv-star.on { color: #f0a500; }
+    .rv-star:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+    .rv-rating-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
     .rv-stamp {
       flex-shrink: 0;
       border: 1px solid var(--border);
@@ -1469,6 +1490,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- 방문자끼리 별점·후기를 나누려면 이 아래 두 값을 정한다(비우면 이 기기에만 저장).
+       window.KIDS_SUPABASE_URL = "https://<프로젝트>.supabase.co";
+       window.KIDS_SUPABASE_ANON_KEY = "<anon public key>"; -->
   <script src="assets/core.js"></script>
   <script src="data/tourapi.js"></script>
   <script>
@@ -3622,6 +3646,17 @@
       try { return String(window.KIDS_API_BASE || "").replace(/\/+$/, ""); } catch (err) { return ""; }
     })();
     const apiUrl = (path) => (API_BASE ? API_BASE + path : path);
+
+    // 방문자끼리 별점·후기를 나누려면 index.html의 core.js 앞에서 두 줄만 정한다.
+    //   window.KIDS_SUPABASE_URL = "https://<프로젝트>.supabase.co";
+    //   window.KIDS_SUPABASE_ANON_KEY = "<anon public key>";
+    // 비어 있으면 KIDS_API_BASE(Flask) → 이 기기 localStorage 순으로 내려간다.
+    const SUPABASE_URL = (() => {
+      try { return String(window.KIDS_SUPABASE_URL || "").replace(/\/+$/, ""); } catch (err) { return ""; }
+    })();
+    const SUPABASE_KEY = (() => {
+      try { return String(window.KIDS_SUPABASE_ANON_KEY || ""); } catch (err) { return ""; }
+    })();
     const queryParam = (() => {
       try { return new URLSearchParams(location.search); } catch (err) { return { get: () => null }; }
     })();
@@ -4240,6 +4275,7 @@
     const MY_REVIEW_PREFIX = "outing_myreview_";
     const REVIEW_NICK_KEY = "outing_review_nick";
     const REVIEW_MONTHS_KEY = "outing_review_months";
+    const REVIEW_RATING_KEY = "outing_review_rating";
     const REVIEW_TEXT_MAX = 120;
 
     function lsGet(key) {
@@ -4393,14 +4429,39 @@
 
     /* ───────── 다녀온 한 줄 후기 (공용 저장소) ───────── */
     // 다른 사람이 쓴 닉네임·후기는 오직 textContent로만 화면에 붙인다(innerHTML 금지).
-    const reviewState = { counts: {}, placeId: null, items: [], loaded: false, loading: false, busy: false };
+    // stats: { placeId: { count, ratingCount, ratingSum } } — 평균 별점은 여기서 계산한다.
+    const reviewState = { stats: {}, placeId: null, items: [], loaded: false, loading: false, busy: false };
     const reviewTried = {};
     const reviewFailed = {};
-    let reviewDraft = { placeId: null, nick: "", months: "", text: "" };
+    let reviewDraft = { placeId: null, nick: "", months: "", rating: 5, text: "" };
+
+    function defaultRating() {
+      const saved = (window.KidsCore && KidsCore.normalizeRating) ? KidsCore.normalizeRating(lsGet(REVIEW_RATING_KEY)) : null;
+      return saved === null ? ((window.KidsCore && KidsCore.RATING_DEFAULT) || 5) : saved;
+    }
 
     function reviewCount(id) {
-      const n = Number(reviewState.counts[id]);
+      const stat = reviewState.stats[id];
+      const n = Number(stat && stat.count);
       return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function reviewAverage(id) {
+      return (window.KidsCore && KidsCore.averageRating) ? KidsCore.averageRating(reviewState.stats[id]) : null;
+    }
+
+    // "★ 4.8 (3)" · 별점 없이 후기만 있으면 "💬 후기 3" · 둘 다 없으면 ""(0.0을 띄우지 않는다).
+    function ratingBadgeText(id) {
+      const total = reviewCount(id);
+      const avg = reviewAverage(id);
+      if (avg === null && !total) return "";
+      if (avg !== null) return `★ ${avg.toFixed(1)}` + (total ? ` (${total})` : "");
+      return `💬 후기 ${total}`;
+    }
+
+    function ratingBadgeHtml(id) {
+      const label = ratingBadgeText(id);
+      return label ? `<span class="badge reviews">${label}</span>` : "";
     }
 
     function reviewDraftFor(id) {
@@ -4409,6 +4470,7 @@
           placeId: id,
           nick: lsGet(REVIEW_NICK_KEY) || "",
           months: lsGet(REVIEW_MONTHS_KEY) || "",
+          rating: defaultRating(),
           text: ""
         };
       }
@@ -4419,18 +4481,29 @@
     // 정적 호스팅이면 이 기기 localStorage에 쌓아 오류 없이 보여 준다.
     const reviewStore = (window.KidsCore && KidsCore.createReviews)
       ? KidsCore.createReviews({
+          supabaseUrl: SUPABASE_URL,
+          supabaseKey: SUPABASE_KEY,
           apiBase: API_BASE,
           storage: (() => { try { return window.localStorage; } catch (err) { return null; } })()
         })
-      : { mode: "off", counts: () => Promise.resolve(null), list: () => Promise.resolve(null), add: () => Promise.resolve(null) };
+      : { mode: "off", summary: () => Promise.resolve(null), list: () => Promise.resolve(null), add: () => Promise.resolve(null) };
 
-    function loadReviewCounts() {
-      return Promise.resolve(reviewStore.counts())
-        .then((counts) => {
-          if (!counts) return false;
+    function loadReviewStats() {
+      return Promise.resolve(reviewStore.summary())
+        .then((stats) => {
+          if (!stats) return false;
           const next = {};
-          Object.keys(counts).forEach((key) => { next[key] = Number(counts[key]) || 0; });
-          reviewState.counts = next;
+          Object.keys(stats).forEach((key) => {
+            const stat = stats[key] || {};
+            const count = Number(stat.count) || 0;
+            if (count <= 0) return;
+            next[key] = {
+              count: count,
+              ratingCount: Number(stat.ratingCount) || 0,
+              ratingSum: Number(stat.ratingSum) || 0
+            };
+          });
+          reviewState.stats = next;
           return true;
         })
         .catch(() => false);
@@ -4449,9 +4522,19 @@
         .then((data) => {
           if (!data) return false;
           if (reviewState.placeId !== placeId) return false; // 다른 곳으로 넘어간 뒤 도착
-          reviewState.items = Array.isArray(data.items) ? data.items : [];
+          const items = Array.isArray(data.items) ? data.items : [];
+          reviewState.items = items;
           reviewState.loaded = true;
-          reviewState.counts[placeId] = Number(data.count) || reviewState.items.length;
+          const total = Number(data.count) || items.length;
+          const local = (window.KidsCore && KidsCore.summarizeReviews) ? KidsCore.summarizeReviews(items)[placeId] : null;
+          if (local && total <= items.length) {
+            // 받아 온 후기가 전부면 그 안에서 정확히 다시 센다.
+            reviewState.stats[placeId] = local;
+          } else {
+            const stat = reviewState.stats[placeId] || { count: 0, ratingCount: 0, ratingSum: 0 };
+            stat.count = Math.max(total, Number(stat.count) || 0);
+            reviewState.stats[placeId] = stat;
+          }
           return true;
         })
         .catch(() => false)
@@ -4460,6 +4543,7 @@
           if (!ok && reviewState.placeId === placeId) reviewFailed[placeId] = true;
           const current = ALL_ITEMS.find((x) => x.id === placeId);
           if (current && activeDetailId === placeId) renderReviewSection(current);
+          if (ok) render();
           return ok;
         });
     }
@@ -4474,6 +4558,15 @@
     function reviewItemEl(row) {
       const box = mkEl("div", "rv-item");
       const meta = mkEl("div", "rv-meta");
+      const rating = Number(row && row.rating);
+      if (Number.isFinite(rating) && rating >= 1 && rating <= 5) {
+        const score = Math.round(rating);
+        const stars = mkEl("span", "rv-stars");
+        stars.setAttribute("aria-label", `별점 ${score}점`);
+        stars.appendChild(mkEl("span", "rv-star-fill", "★".repeat(score)));
+        if (score < 5) stars.appendChild(mkEl("span", "rv-star-empty", "☆".repeat(5 - score)));
+        meta.appendChild(stars);
+      }
       meta.appendChild(mkEl("span", "rv-nick", row && row.nickname ? row.nickname : "익명"));
       const months = row ? row.months : null;
       if (months !== null && months !== undefined && String(months) !== "") {
@@ -4485,6 +4578,26 @@
       return box;
     }
 
+    // 별점 칸은 함수·{value}·숫자 어느 쪽으로 넘어와도 받는다(테스트·옛 화면 호환).
+    function readRatingValue(ui) {
+      const raw = ui && ui.rating;
+      const value = typeof raw === "function" ? raw() : (raw && raw.value !== undefined ? raw.value : raw);
+      const rating = (window.KidsCore && KidsCore.normalizeRating) ? KidsCore.normalizeRating(value) : null;
+      return rating === null ? ((window.KidsCore && KidsCore.RATING_DEFAULT) || 5) : rating;
+    }
+
+    // 새 후기 한 건을 통계에 반영한다. 서버가 전체 수를 주면 그 값을 쓴다.
+    function applyReviewStats(placeId, row, total) {
+      const prior = reviewState.stats[placeId] || { count: 0, ratingCount: 0, ratingSum: 0 };
+      const rating = Number(row && row.rating);
+      const hasRating = Number.isFinite(rating) && rating >= 1 && rating <= 5;
+      reviewState.stats[placeId] = {
+        count: Number(total) > 0 ? Number(total) : (Number(prior.count) || 0) + 1,
+        ratingCount: (Number(prior.ratingCount) || 0) + (hasRating ? 1 : 0),
+        ratingSum: (Number(prior.ratingSum) || 0) + (hasRating ? rating : 0)
+      };
+    }
+
     function submitReview(item, ui) {
       const text = String(ui.text.value || "").trim();
       if (!text) {
@@ -4492,6 +4605,7 @@
         return;
       }
       if (reviewState.busy) return;
+      const rating = readRatingValue(ui);
 
       const monthsRaw = String(ui.months.value || "").trim();
       let monthsVal = null;
@@ -4509,28 +4623,32 @@
       ui.submit.disabled = true;
       ui.submit.textContent = "남기는 중…";
 
-      return Promise.resolve(reviewStore.add({ place_id: item.id, nickname: nickname, months: monthsVal, text: text }))
+      return Promise.resolve(reviewStore.add({ place_id: item.id, nickname: nickname, months: monthsVal, rating: rating, text: text }))
         .then((data) => {
           if (!data || !data.item) {
             showToast("후기를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.", 2400);
             return false;
           }
           reviewState.items = [data.item].concat(reviewState.items);
-          reviewState.counts[item.id] = Number(data.count) || reviewState.items.length;
+          applyReviewStats(item.id, data.item, data.count);
           reviewState.loaded = true;
           lsSet(VISIT_PREFIX + item.id, "1");
           lsSet(MY_REVIEW_PREFIX + item.id, String(data.item.text || text));
           if (nickname) lsSet(REVIEW_NICK_KEY, nickname);
           if (monthsVal !== null) lsSet(REVIEW_MONTHS_KEY, String(monthsVal));
+          lsSet(REVIEW_RATING_KEY, String(rating));
           reviewDraft = {
             placeId: item.id,
             nick: nickname,
             months: monthsVal === null ? "" : String(monthsVal),
+            rating: rating,
             text: ""
           };
           showToast("후기를 남겼어요. 다녀온 스탬프도 함께 찍혔어요.", 2400);
           renderReviewSection(item);
           render();
+          // 서버 전체 집계로 한 번 더 맞춘다(실패해도 방금 센 값 그대로).
+          loadReviewStats().then((fresh) => { if (fresh) render(); });
           return true;
         })
         .catch(() => {
@@ -4554,6 +4672,15 @@
       return ok;
     }
 
+    // 상세 시트 머리의 평균 별점 배지는 통계가 늦게 와도 그 자리에서 갱신한다.
+    function applySheetRating(item) {
+      const badge = document.getElementById("sheetRatingBadge");
+      if (!badge || !item) return;
+      const label = ratingBadgeText(item.id);
+      badge.textContent = label;
+      badge.style.display = label ? "" : "none";
+    }
+
     function renderReviewSection(item) {
       const mount = document.getElementById("reviewMount");
       if (!mount || !item) return;
@@ -4562,8 +4689,12 @@
       const draft = reviewDraftFor(item.id);
       const wrap = mkEl("div", "rv-wrap");
       const head = mkEl("div", "rv-head");
+      const titleBox = mkEl("div", "rv-title-box");
       const total = reviewCount(item.id);
-      head.appendChild(mkEl("h4", "rv-title", "✅ 다녀온 한 줄 후기" + (total ? ` (${total})` : "")));
+      titleBox.appendChild(mkEl("h4", "rv-title", "✅ 다녀온 한 줄 후기" + (total ? ` (${total})` : "")));
+      const avg = reviewAverage(item.id);
+      if (avg !== null) titleBox.appendChild(mkEl("span", "rv-avg", `★ ${avg.toFixed(1)}`));
+      head.appendChild(titleBox);
 
       const stamp = mkEl("button", "rv-stamp" + (isVisited(item.id) ? " on" : ""));
       stamp.type = "button";
@@ -4600,6 +4731,39 @@
       line.appendChild(months);
       form.appendChild(line);
 
+      // 별점: 별을 누르면 그 점수로 바뀐다(기본은 마지막에 고른 점수, 없으면 5점).
+      const ratingRow = mkEl("div", "rv-rating-row");
+      ratingRow.appendChild(mkEl("span", "rv-rating-k", "별점"));
+      const starsBox = mkEl("div", "rv-stars rv-stars-edit");
+      starsBox.setAttribute("role", "radiogroup");
+      starsBox.setAttribute("aria-label", "별점");
+      let ratingVal = draft.rating || 5;
+      const ratingLabel = mkEl("span", "rv-rating-label", `${ratingVal}점`);
+      const starBtns = [];
+      for (let i = 1; i <= 5; i++) {
+        const star = mkEl("button", "rv-star" + (i <= ratingVal ? " on" : ""), i <= ratingVal ? "★" : "☆");
+        star.type = "button";
+        star.setAttribute("aria-label", `별점 ${i}점`);
+        star.setAttribute("aria-pressed", i <= ratingVal ? "true" : "false");
+        star.addEventListener("click", () => {
+          ratingVal = i;
+          draft.rating = i;
+          lsSet(REVIEW_RATING_KEY, String(i));
+          starBtns.forEach((node, idx) => {
+            const filled = idx < i;
+            node.textContent = filled ? "★" : "☆";
+            node.classList.toggle("on", filled);
+            node.setAttribute("aria-pressed", filled ? "true" : "false");
+          });
+          ratingLabel.textContent = `${i}점`;
+        });
+        starBtns.push(star);
+        starsBox.appendChild(star);
+      }
+      ratingRow.appendChild(starsBox);
+      ratingRow.appendChild(ratingLabel);
+      form.appendChild(ratingRow);
+
       const text = mkEl("textarea", "rv-input rv-text");
       text.maxLength = REVIEW_TEXT_MAX;
       text.placeholder = "한 줄 후기 (120자까지) · 예: 29개월인데 눈썰매 대신 눈놀이장에서 실컷 놀았어요";
@@ -4615,7 +4779,7 @@
       const submit = mkEl("button", "rv-submit", "후기 남기기");
       submit.type = "button";
       submit.addEventListener("click", () => {
-        submitReview(item, { nick: nick, months: months, text: text, submit: submit });
+        submitReview(item, { nick: nick, months: months, rating: () => ratingVal, text: text, submit: submit });
       });
       const copy = mkEl("button", "rv-copy", "📋 후기 자랑 문구 복사");
       copy.type = "button";
@@ -4624,8 +4788,9 @@
       actions.appendChild(copy);
       actions.appendChild(counter);
       form.appendChild(actions);
-      form.appendChild(mkEl("p", "rv-note", reviewStore.mode === "api"
-        ? "남긴 후기와 닉네임은 이 앱을 여는 모든 분께 보여요."
+      const shared = reviewStore.mode === "api" || reviewStore.mode === "supabase";
+      form.appendChild(mkEl("p", "rv-note", shared
+        ? "남긴 별점·후기와 닉네임은 이 앱을 여는 모든 분께 보여요."
         : "지금은 이 기기에만 저장돼요. 같은 폰에서 다시 열면 그대로 남아 있어요."));
       wrap.appendChild(form);
 
@@ -4643,6 +4808,7 @@
       }
       wrap.appendChild(list);
       mount.appendChild(wrap);
+      applySheetRating(item);
 
       if (!reviewTried[item.id]) {
         reviewTried[item.id] = true;
@@ -5282,11 +5448,13 @@
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
       const visitBadge = isVisited(item.id) ? `<span class="badge visited">✅ 다녀옴</span>` : "";
+      const ratingLabel = ratingBadgeText(item.id);
+      const ratingBadge = `<span class="badge reviews" id="sheetRatingBadge"${ratingLabel ? "" : ' style="display:none"'}>${ratingLabel}</span>`;
       const dist = itemDistance(item);
 
       document.getElementById("sheetHead").innerHTML = `
         <div>
-          <div class="badges">${ticketBadge}${statusBadge}${sourceBadge}${envBadge}${visitBadge}<span class="badge free">${item.freeChild}</span></div>
+          <div class="badges">${ticketBadge}${statusBadge}${sourceBadge}${envBadge}${visitBadge}${ratingBadge}<span class="badge free">${item.freeChild}</span></div>
           <h3 class="sheet-title">${item.title}</h3>
           <div class="card-loc">${item.regionLabel}</div>
           ${dist == null ? "" : `<div class="sheet-dist">📍 내 위치에서 ${fmtDistance(dist)} (직선거리)</div>`}
@@ -5504,8 +5672,7 @@
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
       const visitBadge = isVisited(item.id) ? `<span class="badge visited">✅ 다녀옴</span>` : "";
-      const total = reviewCount(item.id);
-      const reviewBadge = total ? `<span class="badge reviews">💬 후기 ${total}</span>` : "";
+      const reviewBadge = ratingBadgeHtml(item.id);
       const dist = itemDistance(item);
 
       return `
@@ -5824,8 +5991,8 @@
 
     render();
 
-    // 카드의 💬 후기 수는 따로 받아 와서 한 번 더 그린다(백엔드가 없는 화면에서는 조용히 넘어간다).
-    loadReviewCounts().then((ok) => { if (ok) render(); });
+    // 카드의 ★ 평균 별점·후기 수는 따로 받아 와서 한 번 더 그린다(저장소가 없으면 조용히 넘어간다).
+    loadReviewStats().then((ok) => { if (ok) render(); });
 
     // 오너 전용 화면은 기본으로 닫아 둔다(HTML의 hidden과 별개로 한 번 더 확실히).
     hideOwnerUi();

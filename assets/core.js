@@ -3,7 +3,12 @@
  * 브라우저에서는 <script src="assets/core.js">로 먼저 읽고,
  * 테스트(tests/verify.py)는 같은 파일을 quickjs에서 그대로 실행한다.
  * 여기 있는 것은 화면과 무관한 계산만: 장소 중복 제거, 지도 길찾기 주소,
- * 공식 안내 주소 뽑기, 한 줄 후기 저장소(백엔드가 있으면 API, 없으면 localStorage).
+ * 공식 안내 주소 뽑기, 한 줄 후기·별점 저장소.
+ *
+ * 후기·별점 저장소는 세 갈래다(index.html이 window 설정만 넘긴다).
+ *   1) window.KIDS_SUPABASE_URL + KIDS_SUPABASE_ANON_KEY → Supabase REST(/rest/v1/reviews)
+ *   2) window.KIDS_API_BASE → 기존 Flask API(/api/review, /api/reviews)
+ *   3) 둘 다 없음 → 이 기기 localStorage (kidsout_reviews_v1)
  */
 (function (global) {
   "use strict";
@@ -14,6 +19,16 @@
   var MONTHS_MAX = 240;
   var REVIEW_KEEP = 400;
   var PLACE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
+
+  var RATING_MIN = 1;
+  var RATING_MAX = 5;
+  var RATING_DEFAULT = 5;
+  var STARS = "★★★★★";
+  var STARS_EMPTY = "☆";
+
+  // 한 번에 받아 오는 양. 목록은 화면에 보여 줄 만큼만, 집계는 넉넉히.
+  var LIST_LIMIT = 50;
+  var STAT_LIMIT = 2000;
 
   /* ───────── TourAPI · 수기 목록 중복 제거 ───────── */
   // 축제명에서 회차·연도·괄호 같은 껍데기를 떼고 핵심 글자만 비교한다.
@@ -144,7 +159,7 @@
     return /^https?:\/\//i.test(url) ? url : "";
   }
 
-  /* ───────── 한 줄 후기 저장소 ───────── */
+  /* ───────── 한 줄 후기 · 별점 ───────── */
   function cleanLine(value, limit) {
     var text = String(value == null ? "" : value)
       .replace(/[\x00-\x1f\x7f]+/g, " ")
@@ -155,6 +170,94 @@
 
   function hasStorage(storage) {
     return !!(storage && typeof storage.getItem === "function" && typeof storage.setItem === "function");
+  }
+
+  // 별점은 1~5 정수만 인정한다. 없거나 범위를 벗어나면 null(집계에서 뺀다).
+  function normalizeRating(value) {
+    if (value === null || value === undefined || String(value).trim() === "") return null;
+    var n = Number(value);
+    if (!isFinite(n)) return null;
+    n = Math.round(n);
+    return n >= RATING_MIN && n <= RATING_MAX ? n : null;
+  }
+
+  function starString(value) {
+    var rating = normalizeRating(value);
+    if (rating === null) return "";
+    return STARS.slice(0, rating) + STARS_EMPTY.slice(0, RATING_MAX - rating);
+  }
+
+  // 후기 배열 → { place_id: { count, ratingCount, ratingSum } }
+  // 별점 없는 옛 후기는 count에만 들어가고 평균에서는 빠진다.
+  function summarizeReviews(rows) {
+    var out = {};
+    (Array.isArray(rows) ? rows : []).forEach(function (row) {
+      if (!row || !row.place_id) return;
+      var key = String(row.place_id);
+      var stat = out[key] || (out[key] = { count: 0, ratingCount: 0, ratingSum: 0 });
+      stat.count += 1;
+      var rating = normalizeRating(row.rating);
+      if (rating !== null) {
+        stat.ratingCount += 1;
+        stat.ratingSum += rating;
+      }
+    });
+    return out;
+  }
+
+  // API·외부에서 온 집계를 같은 모양으로 맞춘다(숫자만 온 경우도 받아 준다).
+  function normalizeStats(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object") return out;
+    Object.keys(raw).forEach(function (key) {
+      var row = raw[key];
+      if (row === null || row === undefined) return;
+      var isRow = typeof row === "object";
+      var count = Number(isRow ? row.count : row) || 0;
+      if (count <= 0) return;
+      var ratingCount = Number(isRow ? row.ratingCount : 0) || 0;
+      var ratingSum = Number(isRow ? row.ratingSum : 0) || 0;
+      out[key] = { count: count, ratingCount: ratingCount, ratingSum: ratingSum };
+    });
+    return out;
+  }
+
+  // 평균 별점(소수 그대로). 별점이 하나도 없으면 null.
+  function averageRating(stat) {
+    if (!stat) return null;
+    var count = Number(stat.ratingCount);
+    var sum = Number(stat.ratingSum);
+    if (!isFinite(count) || count <= 0 || !isFinite(sum)) return null;
+    return sum / count;
+  }
+
+  // 화면에 쓰는 "4.8" 문자열. 별점이 없으면 빈 문자열(0.0을 억지로 띄우지 않는다).
+  function formatAverage(stat) {
+    var avg = averageRating(stat);
+    return avg === null ? "" : avg.toFixed(1);
+  }
+
+  // 저장·수정 요청을 한 곳에서 검증한다. 잘못된 값이면 null.
+  function reviewRow(payload) {
+    var body = payload || {};
+    var placeId = String(body.place_id || body.placeId || "").trim();
+    if (!PLACE_ID_RE.test(placeId)) return null;
+    var text = cleanLine(body.text, REVIEW_MAX);
+    if (!text) return null;
+    var nickname = cleanLine(body.nickname, NICK_MAX) || "익명";
+    var months = null;
+    if (body.months !== null && body.months !== undefined && String(body.months) !== "") {
+      var n = Number(body.months);
+      if (!isFinite(n) || n < 0 || n > MONTHS_MAX) return null;
+      months = Math.round(n);
+    }
+    // 별점을 안 보낸 옛 화면은 기본 5점으로 채운다(schema의 not null과 맞춤).
+    var rating = RATING_DEFAULT;
+    if (body.rating !== null && body.rating !== undefined && String(body.rating).trim() !== "") {
+      rating = normalizeRating(body.rating);
+      if (rating === null) return null;
+    }
+    return { place_id: placeId, nickname: nickname, months: months, rating: rating, text: text };
   }
 
   function localReviews(storage) {
@@ -178,59 +281,43 @@
       }
     }
 
-    function countsOf(rows) {
-      var counts = {};
-      rows.forEach(function (row) {
-        counts[row.place_id] = (counts[row.place_id] || 0) + 1;
-      });
-      return counts;
-    }
-
     return {
       mode: "local",
-      counts: function () {
-        return Promise.resolve(countsOf(readAll()));
+      summary: function () {
+        return Promise.resolve(summarizeReviews(readAll()));
       },
       list: function (placeId) {
         var id = String(placeId || "");
         if (!PLACE_ID_RE.test(id)) return Promise.resolve(null);
         var mine = readAll().filter(function (row) { return row.place_id === id; });
         mine.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
-        return Promise.resolve({ count: mine.length, items: mine.slice(0, 50) });
+        return Promise.resolve({ count: mine.length, items: mine.slice(0, LIST_LIMIT) });
       },
       add: function (payload) {
-        var body = payload || {};
-        var placeId = String(body.place_id || body.placeId || "").trim();
-        if (!PLACE_ID_RE.test(placeId)) return Promise.resolve(null);
-        var text = cleanLine(body.text, REVIEW_MAX);
-        if (!text) return Promise.resolve(null);
-        var nickname = cleanLine(body.nickname, NICK_MAX) || "익명";
-        var months = null;
-        if (body.months !== null && body.months !== undefined && String(body.months) !== "") {
-          var n = Number(body.months);
-          if (!isFinite(n) || n < 0 || n > MONTHS_MAX) return Promise.resolve(null);
-          months = Math.round(n);
-        }
+        var row = reviewRow(payload);
+        if (!row) return Promise.resolve(null);
 
         var rows = readAll();
-        var maxId = rows.reduce(function (acc, row) { return Math.max(acc, Number(row.id) || 0); }, 0);
+        var maxId = rows.reduce(function (acc, item) { return Math.max(acc, Number(item.id) || 0); }, 0);
         var item = {
           id: maxId + 1,
-          place_id: placeId,
-          nickname: nickname,
-          months: months,
-          text: text,
+          place_id: row.place_id,
+          nickname: row.nickname,
+          months: row.months,
+          rating: row.rating,
+          text: row.text,
           created_at: new Date().toISOString()
         };
         rows.unshift(item);
         writeAll(rows);
-        return Promise.resolve({ item: item, count: rows.filter(function (row) { return row.place_id === placeId; }).length });
+        return Promise.resolve({ item: item, count: rows.filter(function (x) { return x.place_id === row.place_id; }).length });
       }
     };
   }
 
   function apiReviews(apiBase) {
     function request(path, init) {
+      if (typeof fetch !== "function") return Promise.resolve(null);
       var options = Object.assign({ cache: "no-store" }, init || {});
       return fetch(apiBase + path, options)
         .then(function (res) { return res && res.ok ? res.json() : null; })
@@ -239,9 +326,13 @@
 
     return {
       mode: "api",
-      counts: function () {
+      summary: function () {
+        // Flask 백엔드는 후기 수만 준다. 별점 집계(stats)를 주면 그쪽을 먼저 쓴다.
         return request("/api/reviews?counts=1").then(function (data) {
-          return data && data.ok === true && data.counts ? data.counts : null;
+          if (!data || data.ok !== true) return null;
+          if (data.stats && typeof data.stats === "object") return normalizeStats(data.stats);
+          if (data.counts && typeof data.counts === "object") return normalizeStats(data.counts);
+          return null;
         });
       },
       list: function (placeId) {
@@ -252,10 +343,12 @@
         });
       },
       add: function (payload) {
+        var row = reviewRow(payload);
+        if (!row) return Promise.resolve(null);
         return request("/api/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload || {})
+          body: JSON.stringify(row)
         }).then(function (data) {
           if (!data || data.ok !== true || !data.item) return null;
           return { item: data.item, count: Number(data.count) || 0 };
@@ -264,11 +357,130 @@
     };
   }
 
-  // apiBase가 비어 있으면(정적 호스팅) 이 기기 저장소만 쓴다.
+  /* ───────── Supabase(PostgREST) 후기·별점 ───────── */
+  // 테이블·RLS는 supabase/schema.sql 참고. anon 키는 공개돼도 되는 키이고,
+  // 실제 권한(읽기·등록만)은 RLS가 정한다.
+  function supabaseReviews(supabaseUrl, supabaseKey, fetchImpl) {
+    var base = String(supabaseUrl || "").replace(/\/+$/, "");
+    var anon = String(supabaseKey || "");
+    var table = base + "/rest/v1/reviews";
+    var send = fetchImpl || (typeof fetch === "function"
+      ? function (url, init) { return fetch(url, init); }
+      : null);
+
+    function headers(extra) {
+      var out = { apikey: anon, Authorization: "Bearer " + anon, Accept: "application/json" };
+      if (extra) Object.keys(extra).forEach(function (key) { out[key] = extra[key]; });
+      return out;
+    }
+
+    // 실패(네트워크·권한·문법)는 모두 null로 돌려 화면이 멈추지 않게 한다.
+    function call(query, init) {
+      if (!send || !base || !anon) return Promise.resolve(null);
+      var options = { cache: "no-store", headers: headers(init && init.headers) };
+      if (init) {
+        Object.keys(init).forEach(function (key) {
+          if (key !== "headers") options[key] = init[key];
+        });
+      }
+      var request;
+      try {
+        request = send(table + String(query || ""), options);
+      } catch (err) {
+        return Promise.resolve(null);
+      }
+      return Promise.resolve(request)
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          var total = null;
+          try {
+            // Prefer: count=exact 를 보내면 Content-Range: 0-24/137 로 전체 개수를 준다.
+            var range = res.headers && typeof res.headers.get === "function"
+              ? String(res.headers.get("content-range") || "")
+              : "";
+            var slash = range.lastIndexOf("/");
+            if (slash >= 0) {
+              var n = Number(range.slice(slash + 1));
+              if (isFinite(n)) total = n;
+            }
+          } catch (err) { total = null; }
+          return Promise.resolve(res.json()).then(function (data) {
+            return { data: data, total: total };
+          });
+        })
+        .catch(function () { return null; });
+    }
+
+    function rowOf(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      var nickname = cleanLine(raw.nickname, NICK_MAX);
+      return {
+        id: raw.id,
+        place_id: String(raw.place_id || ""),
+        nickname: nickname || "익명",
+        months: raw.months === undefined ? null : raw.months,
+        rating: normalizeRating(raw.rating),
+        text: String(raw.text == null ? "" : raw.text),
+        created_at: raw.created_at || ""
+      };
+    }
+
+    return {
+      mode: "supabase",
+      summary: function () {
+        // PostgREST 집계 함수(select=rating.avg())는 프로젝트 설정에 따라 달라서,
+        // 별점 칸만 받아 브라우저에서 센다. 한도(STAT_LIMIT)를 넘는 규모가 되면
+        // DB 뷰나 RPC로 옮기면 된다.
+        return call("?select=place_id,rating&limit=" + STAT_LIMIT).then(function (res) {
+          if (!res || !Array.isArray(res.data)) return null;
+          return summarizeReviews(res.data);
+        });
+      },
+      list: function (placeId) {
+        var id = String(placeId || "");
+        if (!PLACE_ID_RE.test(id)) return Promise.resolve(null);
+        return call(
+          "?place_id=eq." + encodeURIComponent(id)
+            + "&select=id,place_id,nickname,months,rating,text,created_at"
+            + "&order=created_at.desc&limit=" + LIST_LIMIT,
+          { headers: { Prefer: "count=exact" } }
+        ).then(function (res) {
+          if (!res || !Array.isArray(res.data)) return null;
+          var items = [];
+          res.data.forEach(function (raw) {
+            var row = rowOf(raw);
+            if (row && row.place_id) items.push(row);
+          });
+          return { count: res.total === null ? items.length : res.total, items: items };
+        });
+      },
+      add: function (payload) {
+        var row = reviewRow(payload);
+        if (!row) return Promise.resolve(null);
+        return call("", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify(row)
+        }).then(function (res) {
+          if (!res) return null;
+          var rows = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : []);
+          var item = rowOf(rows[0]);
+          return item ? { item: item, count: null } : null;
+        });
+      }
+    };
+  }
+
+  // 우선순위: Supabase → Flask API_BASE → 이 기기 localStorage.
   function createReviews(opts) {
     var options = opts || {};
+    var supabaseUrl = String(options.supabaseUrl || "").replace(/\/+$/, "");
+    var supabaseKey = String(options.supabaseKey || "");
+    if (supabaseUrl && supabaseKey) return supabaseReviews(supabaseUrl, supabaseKey, options.fetch);
+
     var apiBase = String(options.apiBase || "").replace(/\/+$/, "");
     if (apiBase) return apiReviews(apiBase);
+
     return localReviews(options.storage || (typeof localStorage !== "undefined" ? localStorage : null));
   }
 
@@ -276,6 +488,9 @@
     REVIEW_KEY: REVIEW_KEY,
     REVIEW_MAX: REVIEW_MAX,
     NICK_MAX: NICK_MAX,
+    RATING_MIN: RATING_MIN,
+    RATING_MAX: RATING_MAX,
+    RATING_DEFAULT: RATING_DEFAULT,
     coreOf: coreOf,
     mergeItems: mergeItems,
     hasCoord: hasCoord,
@@ -286,6 +501,13 @@
     officialUrl: officialUrl,
     searchUrl: searchUrl,
     cleanLine: cleanLine,
+    normalizeRating: normalizeRating,
+    starString: starString,
+    summarizeReviews: summarizeReviews,
+    normalizeStats: normalizeStats,
+    averageRating: averageRating,
+    formatAverage: formatAverage,
+    reviewRow: reviewRow,
     createReviews: createReviews
   };
 
