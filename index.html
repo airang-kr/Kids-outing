@@ -4277,6 +4277,13 @@
     const REVIEW_MONTHS_KEY = "outing_review_months";
     const REVIEW_RATING_KEY = "outing_review_rating";
     const REVIEW_TEXT_MAX = 120;
+    // 별점은 1~5 정수. core.js가 옛 버전으로 캐시된 화면에서도 폼이 멈추지 않게 여기서도 검사한다.
+    const RATING_DEFAULT = (window.KidsCore && KidsCore.RATING_DEFAULT) || 5;
+
+    function ratingValue(value) {
+      const n = Math.round(Number(value));
+      return Number.isFinite(n) && n >= 1 && n <= 5 ? n : null;
+    }
 
     function lsGet(key) {
       try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -4436,8 +4443,8 @@
     let reviewDraft = { placeId: null, nick: "", months: "", rating: 5, text: "" };
 
     function defaultRating() {
-      const saved = (window.KidsCore && KidsCore.normalizeRating) ? KidsCore.normalizeRating(lsGet(REVIEW_RATING_KEY)) : null;
-      return saved === null ? ((window.KidsCore && KidsCore.RATING_DEFAULT) || 5) : saved;
+      const saved = ratingValue(lsGet(REVIEW_RATING_KEY));
+      return saved === null ? RATING_DEFAULT : saved;
     }
 
     function reviewCount(id) {
@@ -4489,6 +4496,8 @@
       : { mode: "off", summary: () => Promise.resolve(null), list: () => Promise.resolve(null), add: () => Promise.resolve(null) };
 
     function loadReviewStats() {
+      // 서비스워커가 옛 core.js를 잠깐 내보내는 사이처럼 summary가 없을 때도 조용히 넘어간다.
+      if (!reviewStore || typeof reviewStore.summary !== "function") return Promise.resolve(false);
       return Promise.resolve(reviewStore.summary())
         .then((stats) => {
           if (!stats) return false;
@@ -4582,8 +4591,7 @@
     function readRatingValue(ui) {
       const raw = ui && ui.rating;
       const value = typeof raw === "function" ? raw() : (raw && raw.value !== undefined ? raw.value : raw);
-      const rating = (window.KidsCore && KidsCore.normalizeRating) ? KidsCore.normalizeRating(value) : null;
-      return rating === null ? ((window.KidsCore && KidsCore.RATING_DEFAULT) || 5) : rating;
+      return ratingValue(value) === null ? RATING_DEFAULT : ratingValue(value);
     }
 
     // 새 후기 한 건을 통계에 반영한다. 서버가 전체 수를 주면 그 값을 쓴다.
