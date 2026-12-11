@@ -85,13 +85,19 @@ python3 tests/verify.py               # 건수·링크 다시 확인
 
 ## 백엔드 연결(선택)
 
-지금은 **정적 모드**입니다. 상세는 번들에서, 한 줄 후기·별점은 이 기기 `localStorage`에
-저장됩니다(`kidsout_reviews_v1`). 후기를 방문자끼리 나누려면 아래 두 방법 중 하나를 씁니다.
+지금 배포본은 **Supabase 공용 모드**입니다(2026-12-11 연결). 상세는 번들에서 읽고, 한 줄 후기·별점은
+Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 비거나 요청이 실패하면 이 기기
+`localStorage`(`kidsout_reviews_v1`)로 물러납니다.
+
+- 프로젝트: `https://gpxcvmvhkkdyeuxyfyxm.supabase.co` (테이블·RLS는 `supabase/schema.sql`)
+- 키: Supabase 새 방식의 publishable 키(`sb_publishable_…`)를 `index.html` 인라인 스크립트에 둡니다.
+  실측 결과 이 키는 `apikey` 헤더만으로도, `apikey`+`Authorization: Bearer` 조합으로도 200을 줍니다
+  (앱은 기존대로 둘 다 보냅니다). 읽기·등록 권한은 전부 RLS가 정합니다.
 
 우선순위는 **Supabase → Flask API → localStorage** 입니다. 설정이 비면 조용히 다음 단계로
 내려가고, 요청이 실패해도 화면은 멈추지 않습니다(이 기기에 남은 후기로 계속).
 
-### 1) Supabase (권장 · 서버 코드 없음)
+### 1) Supabase (현재 적용됨 · 서버 코드 없음)
 
 1. Supabase 프로젝트를 만들고 **SQL Editor**에서 `supabase/schema.sql` 전체를 실행합니다.
    `public.reviews` 테이블과 RLS(읽기·등록만, 수정·삭제 차단)가 함께 만들어집니다.
