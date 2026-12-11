@@ -159,6 +159,7 @@
       border-radius: 999px;
       text-decoration: none;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* 검색 바 */
@@ -1240,10 +1241,10 @@
     }
     .live-pill.warm-pill { background: var(--warm-soft); color: var(--warm); }
     .live-pill:active { opacity: 0.75; }
-    /* 좁은 폰에서는 상단 로고 옆 문구를 접어 세 버튼이 한 줄에 들어가게 한다 */
+    /* 버튼이 세 개라 좁은 폰에서는 로고 옆 문구를 접고 '제보'로 줄여 한 줄에 넣는다 */
     .live-pill.fb-pill { background: var(--surface-2); color: var(--text-sub); font-weight: 700; }
     .fb-pill-short { display: none; }
-    @media (max-width: 380px) {
+    @media (max-width: 430px) {
       .brand-sub { display: none; }
       .live-pill.add-pill { padding: 5px 8px; }
       .live-pill.fb-pill { padding: 5px 8px; }
