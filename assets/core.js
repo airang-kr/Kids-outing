@@ -1022,8 +1022,161 @@
     return String(item.period || item.booking || "").trim();
   }
 
+  /* ───────── 퀵 테마 · 나이 · 마감/휴관 · 근처 추천 ───────── */
+  // 홈 퀵 타일과 같은 키. 화면(index.html)과 테스트가 같은 목록을 쓴다.
+  var THEMES = ["indoor", "zoo", "museum", "free"];
+
+  var ZOO_RE = /동물원|아쿠아|수족관|아쿠아리움|해양수산|해양박물관|수달|펭귄|상어|돌고래|물개|바다거북|동물농장|목장/;
+  var MUSEUM_RE = /박물관|과학관|미술관|전시관|기념관|전시|과학/;
+
+  // 입장이 무료인 곳만. "입장료 유료(36개월 미만 무료)" 같은 문장은 무료가 아니다.
+  function isFreeEntry(item) {
+    if (!item) return false;
+    var fee = String(item.fee == null ? "" : item.fee).replace(/\([^)]*\)/g, " ");
+    if (/유료|할인|예매/.test(fee)) return false;
+    if (/^\s*무료/.test(fee)) return true;
+    return /입장\s*무료|관람\s*무료|전\s*연령\s*무료/.test(fee);
+  }
+
+  function themeMatch(item, key) {
+    var theme = String(key == null ? "" : key).toLowerCase();
+    if (!item || THEMES.indexOf(theme) < 0) return theme === "all" || !theme;
+    if (theme === "indoor") return item.env === "indoor";
+    if (theme === "free") return isFreeEntry(item);
+    var title = String(item.title || "");
+    if (theme === "zoo") return ZOO_RE.test(title);
+    if (theme === "museum") return MUSEUM_RE.test(title);
+    return false;
+  }
+
+  // 아이 나이: baby 0~2세 / toddler 3~5세 / kid 6세+. ages에 없으면 걸러지지 않게 둔다.
+  var AGES = ["baby", "toddler", "kid"];
+
+  function ageMatch(item, age) {
+    var key = String(age == null ? "" : age).toLowerCase();
+    if (!key || key === "all" || AGES.indexOf(key) < 0) return true;
+    var ages = item && Array.isArray(item.ages) ? item.ages : null;
+    if (!ages || !ages.length) return true;
+    return ages.indexOf(key) >= 0;
+  }
+
+  function daysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
+  // 기간 문자열에서 마지막 날짜를 읽어 오늘까지 남은 일수를 센다(지난 날짜면 음수). 못 읽으면 null.
+  // "2026.12.19(토) ~ 2027.8.31 · 09:30~18:00" / "12.19~1.4" / "2026.12.24~2027.1.31" 모두 읽는다.
+  // 기간 문자열에 나오는 날짜를 모두 모아 가장 늦은 날(마지막 날)을 고른다.
+  // "2026.12.11~13", "2026.12.5~12.26", "12.18~20 · 12.24~1.3"처럼 줄임표기가 섞여도 읽는다.
+  function endDate(item, today) {
+    var text = String(item && item.period ? item.period : "");
+    if (!text) return null;
+    var now = today instanceof Date ? today : new Date();
+    var tokens = [], m;
+    var fullRe = /(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+    while ((m = fullRe.exec(text)) !== null) {
+      tokens.push({ at: m.index, to: fullRe.lastIndex, year: +m[1], month: +m[2], day: +m[3] });
+    }
+    var taken = function (at) {
+      for (var i = 0; i < tokens.length; i += 1) {
+        if (at >= tokens[i].at && at < tokens[i].to) return true;
+      }
+      return false;
+    };
+    var mdRe = /(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+    while ((m = mdRe.exec(text)) !== null) {
+      if (taken(m.index)) continue;
+      tokens.push({ at: m.index, to: mdRe.lastIndex, month: +m[1], day: +m[2] });
+    }
+    // "2026.12.11~13"처럼 일만 적힌 마지막 날
+    var bareRe = /[~\-–]\s*(\d{1,2})(?![\d.:])/g;
+    while ((m = bareRe.exec(text)) !== null) {
+      if (taken(m.index)) continue;
+      var prev = null;
+      for (var i = 0; i < tokens.length; i += 1) if (tokens[i].at < m.index) prev = tokens[i];
+      if (prev) tokens.push({ at: m.index, to: bareRe.lastIndex, month: prev.month, day: +m[1] });
+    }
+    if (!tokens.length) return null;
+    tokens.sort(function (a, b) { return a.at - b.at; });
+    var year = now.getFullYear();
+    var best = null;
+    for (var i = 0; i < tokens.length; i += 1) {
+      var t = tokens[i];
+      if (t.year) {
+        year = t.year;
+      } else if (t.month < now.getMonth() + 1 - 6) {
+        // 연도가 없는 날짜는 오늘과 가장 가까운 해로(12월의 '1.4'는 내년).
+        year += 1;
+      }
+      if (t.month < 1 || t.month > 12 || t.day < 1) continue;
+      if (t.day > daysInMonth(year, t.month)) continue;
+      var d = new Date(year, t.month - 1, t.day);
+      if (!best || d.getTime() > best.getTime()) best = d;
+    }
+    if (!best) return null;
+    return { year: best.getFullYear(), month: best.getMonth() + 1, day: best.getDate() };
+  }
+
+  function endInDays(item, today) {
+    var now = today instanceof Date ? today : new Date();
+    var end = endDate(item, now);
+    if (!end) return null;
+    var target = new Date(end.year, end.month - 1, end.day);
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target.getTime() - start.getTime()) / 86400000);
+  }
+
+  // 기간에 적힌 휴관 요일이 오늘과 같으면 true. "매주 월요일 휴관", "(월 휴관)", "월·화 휴무".
+  // 날짜 숫자에 붙은 '일'(1일)은 요일로 세지 않는다.
+  function closedToday(item, today) {
+    var text = String(item && item.period ? item.period : "");
+    if (!/휴관|휴무/.test(text)) return false;
+    var now = today instanceof Date ? today : new Date();
+    var names = ["일", "월", "화", "수", "목", "금", "토"];
+    var todayName = names[now.getDay()];
+    // 새해 첫날 휴관은 요일이 아니라 날짜로 적혀 있다(예: "1월 1일·설·추석 당일 휴관").
+    if (now.getMonth() === 0 && now.getDate() === 1 && /1\s*월\s*1\s*일/.test(text)) return true;
+    var re = /[일월화수목금토]\s*(?:요일)?(?:\s*[·,/]\s*[일월화수목금토]\s*(?:요일)?)*\s*(?:휴관|휴무)/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var span = m[0];
+      var cut = span.search(/휴관|휴무/);
+      var at = span.indexOf(todayName);
+      while (at >= 0 && at < cut) {
+        if (!/[0-9]/.test(text.charAt(m.index + at - 1))) return true;
+        at = span.indexOf(todayName, at + 1);
+      }
+    }
+    return false;
+  }
+
+  // 같은 권역에서 가까운 순으로 limit곳. 자기 자신은 뺀다.
+  function nearbyItems(items, item, limit) {
+    var list = Array.isArray(items) ? items.filter(function (x) { return x && item && x.id !== item.id; }) : [];
+    var region = item && item.region ? item.region : "";
+    if (region) list = list.filter(function (x) { return x.region === region; });
+    var max = Math.max(0, Number(limit) || 3);
+    if (hasCoord(item)) {
+      list = list.slice().sort(function (a, b) {
+        var da = hasCoord(a) ? pickDistanceKm(item.lat, item.lng, a.lat, a.lng) : Infinity;
+        var db = hasCoord(b) ? pickDistanceKm(item.lat, item.lng, b.lat, b.lng) : Infinity;
+        return da - db;
+      });
+    }
+    return list.slice(0, max);
+  }
+
   var api = {
     REVIEW_KEY: REVIEW_KEY,
+    THEMES: THEMES,
+    AGES: AGES,
+    themeMatch: themeMatch,
+    ageMatch: ageMatch,
+    isFreeEntry: isFreeEntry,
+    endDate: endDate,
+    endInDays: endInDays,
+    closedToday: closedToday,
+    nearbyItems: nearbyItems,
     REVIEW_MAX: REVIEW_MAX,
     NICK_MAX: NICK_MAX,
     RATING_MIN: RATING_MIN,
