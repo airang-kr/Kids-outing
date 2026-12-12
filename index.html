@@ -771,6 +771,7 @@
       .tabbar-inner { max-width: 520px; }
     }
     .tab-btn {
+      position: relative;
       flex: 1 1 0;
       min-width: 0;
       border: none;
@@ -791,6 +792,32 @@
     .tab-btn.active { color: var(--accent); }
     .tab-btn.active .tab-icon { transform: translateY(-1px); }
     .tab-icon { font-size: 18px; line-height: 1; transition: transform 0.12s ease; }
+    /* 탭 라벨은 다섯 칸에서도 줄바꿈하지 않는다 */
+    .tab-label { white-space: nowrap; }
+    /* 👣 내 기록 탭의 다녀온 기록 개수 */
+    .tab-badge {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      margin-left: 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+    /* 390px 폰에서 탭 5개가 잘리지 않게 글자를 살짝 줄인다 */
+    @media (max-width: 430px) {
+      .tabbar-inner { padding: 0 2px; }
+      .tab-btn { font-size: 10px; letter-spacing: -0.2px; gap: 1px; }
+      .tab-icon { font-size: 17px; }
+    }
 
     /* 상세 바텀시트 */
     .backdrop {
@@ -1885,19 +1912,6 @@
     .rv-star.on { color: #f0a500; }
     .rv-star:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
     .rv-rating-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
-    .rv-stamp {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sub);
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      font-family: inherit;
-      padding: 6px 11px;
-      cursor: pointer;
-    }
-    .rv-stamp.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
     .rv-form { display: flex; flex-direction: column; gap: 7px; }
     .rv-line { display: flex; gap: 6px; min-width: 0; }
     .rv-input {
@@ -2316,6 +2330,48 @@
     }
     .ve-hint { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--text-muted); }
 
+    /* 상세 시트 맨 위: 크게 누르는 다녀왔어요 스탬프 */
+    .vs-block { display: flex; flex-direction: column; gap: 8px; }
+    .vs-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 14px;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .vs-btn:active { transform: scale(0.985); }
+    .vs-ico { flex-shrink: 0; font-size: 26px; line-height: 1; }
+    .vs-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .vs-txt b { font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+    .vs-txt small { font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--text-sub); }
+    .vs-mark {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    /* 찍은 뒤에는 진한 초록으로 채워 한눈에 보이게 */
+    .vs-btn.on { border-style: solid; background: var(--accent); color: #fff; }
+    .vs-btn.on .vs-txt b { color: #fff; }
+    .vs-btn.on .vs-txt small { color: rgba(255, 255, 255, 0.88); }
+    .vs-btn.on .vs-mark { border-color: #fff; color: #fff; background: rgba(255, 255, 255, 0.2); }
+
     /* ── 오너 전용 Q&A · 개선요청 ── */
     .owner-panel { display: flex; flex-direction: column; gap: 14px; }
     .owner-note { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-sub); }
@@ -2586,23 +2642,28 @@
     <div class="tabbar-inner" id="tabbarInner">
       <button class="tab-btn active" data-nav="list" data-tab="festival" type="button">
         <span class="tab-icon">🎪</span>
-        <span>축제·특별전</span>
+        <span class="tab-label">축제·특별전</span>
       </button>
       <button class="tab-btn" data-nav="list" data-tab="regular" type="button">
         <span class="tab-icon">🏛️</span>
-        <span>상시 나들이</span>
+        <span class="tab-label">상시 나들이</span>
       </button>
       <button class="tab-btn" data-nav="map" type="button">
         <span class="tab-icon">🗺️</span>
-        <span>지도</span>
+        <span class="tab-label">지도</span>
       </button>
       <button class="tab-btn" data-nav="benefits" type="button">
         <span class="tab-icon">💸</span>
-        <span>반값·혜택</span>
+        <span class="tab-label">반값·혜택</span>
+      </button>
+      <button class="tab-btn" data-nav="saved" id="diaryTab" type="button" aria-label="내 기록 — 다녀온 곳·찜한 곳">
+        <span class="tab-icon">👣</span>
+        <span class="tab-label">내 기록</span>
+        <span class="tab-badge" id="diaryTabCount" hidden>0</span>
       </button>
       <button class="tab-btn" data-tab="owner" id="ownerTab" type="button" hidden>
         <span class="tab-icon">🛠️</span>
-        <span>요청·Q&A</span>
+        <span class="tab-label">요청·Q&A</span>
       </button>
     </div>
   </nav>
@@ -2782,9 +2843,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=34"></script>
-  <script src="data/tourapi.js?v=34"></script>
-  <script src="data/benefits.js?v=34"></script>
+  <script src="assets/core.js?v=35"></script>
+  <script src="data/tourapi.js?v=35"></script>
+  <script src="data/benefits.js?v=35"></script>
   <script>
     const FESTIVALS = [
       {
@@ -8921,6 +8982,124 @@
       badge.style.display = label ? "" : "none";
     }
 
+    // '👣 내 기록' 탭으로 들어갈 때 어느 볼까 — 다녀온 기록이 있으면 다녀온 곳부터.
+    function defaultSavedSub() {
+      if (state.tab === "saved") return state.savedSub === "visited" ? "visited" : "fav";
+      return visitCount() > 0 ? "visited" : "fav";
+    }
+
+    // 상세 시트·지도 목록 맨 위의 큰 '다녀왔어요' 스탬프.
+    // 예전에는 후기 줄 끝에 작게 붙어 있어 찾기 어려웠다. 찍은 뒤에는 바로 아래에서 날짜·메모를 고친다.
+    function visitStampBlock(item) {
+      const saved = visitRecord(item.id);
+      const block = mkEl("div", "vs-block" + (saved ? " on" : ""));
+      const btn = mkEl("button", "vs-btn" + (saved ? " on" : ""));
+      btn.type = "button";
+      btn.id = "visitBigStamp";
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.appendChild(mkEl("span", "vs-ico", saved ? "✅" : "👣"));
+      const txt = mkEl("span", "vs-txt");
+      txt.appendChild(mkEl("b", "", "다녀왔어요"));
+      txt.appendChild(mkEl("small", "", saved
+        ? `${visitDateLabel(saved.date)}에 다녀왔어요 · 다시 누르면 취소`
+        : "누르면 오늘 날짜로 기록장에 담겨요"));
+      btn.appendChild(txt);
+      btn.appendChild(mkEl("span", "vs-mark", saved ? "✓" : "+"));
+      btn.addEventListener("click", () => {
+        const on = toggleVisited(item.id);
+        showToast(on
+          ? "✅ 오늘 날짜로 기록장에 담았어요. 날짜·메모는 바로 아래에서 고칠 수 있어요."
+          : "다녀온 기록을 지웠어요.", 2600);
+        render();
+        paintVisitStamp(item);
+      });
+      block.appendChild(btn);
+      if (saved) block.appendChild(visitEditorBox(item, saved));
+      return block;
+    }
+
+    // 다녀온 곳은 날짜·한 줄 메모를 바로 고칠 수 있게 (기록장의 재료)
+    function visitEditorBox(item, saved) {
+      const box = mkEl("div", "ve-box");
+      const rowEl = mkEl("div", "ve-row");
+      rowEl.appendChild(mkEl("span", "ve-k", "📅 다녀온 날"));
+      const dateInput = mkEl("input", "ve-date");
+      dateInput.type = "date";
+      dateInput.value = saved.date;
+      dateInput.maxLength = 10;
+      dateInput.setAttribute("aria-label", "다녀온 날짜");
+      const tagEl = mkEl("span", "ve-tag", visitDayTag(saved.date));
+      // 고치는 동안 입력칸이 사라지지 않게: 화면을 통째로 다시 그리지 않고
+      // 이 자리(날짜 칸·오늘/어제 표시)만 맞춘 다음 목록만 새로 그린다.
+      dateInput.addEventListener("change", () => {
+        const next = visitDateOk(dateInput.value);
+        const cur = visitRecord(item.id);
+        if (!next) {
+          dateInput.value = cur ? cur.date : "";
+          return;
+        }
+        if (cur && cur.date === next) return;
+        const back = visitSet(item.id, { date: next });
+        dateInput.value = back.date;
+        tagEl.textContent = visitDayTag(back.date);
+        showToast(`다녀온 날을 ${visitDateLabel(back.date)}로 바꿨어요.`, 2400);
+        render();
+      });
+      rowEl.appendChild(dateInput);
+      rowEl.appendChild(tagEl);
+      box.appendChild(rowEl);
+
+      const noteInput = mkEl("input", "ve-note");
+      noteInput.type = "text";
+      noteInput.maxLength = 60;
+      noteInput.placeholder = "한 줄 메모 (예: 비 와서 실내만 둘러봤어요)";
+      noteInput.value = saved.note;
+      noteInput.setAttribute("aria-label", "다녀온 날 메모");
+      // 치는 동안은 저장만 하고 화면을 다시 그리지 않는다(글자가 지워지지 않게).
+      noteInput.addEventListener("input", () => { visitSet(item.id, { note: noteInput.value }); });
+      noteInput.addEventListener("change", () => {
+        const cur = visitRecord(item.id);
+        if (cur && cur.note === normVisitNote(noteInput.value)) return;
+        visitSet(item.id, { note: noteInput.value });
+        showToast("메모를 저장했어요.", 1600);
+        render();
+        paintVisitStamp(item);
+      });
+      box.appendChild(noteInput);
+
+      const diaryLink = mkEl("button", "ve-diary", "👣 나의 기록장에서 보기");
+      diaryLink.type = "button";
+      diaryLink.addEventListener("click", () => {
+        closeDetail();
+        openSaved("visited");
+      });
+      box.appendChild(diaryLink);
+      box.appendChild(mkEl("p", "ve-hint", "이 휴대폰에만 저장돼요. 백업은 찜·기록 화면에서."));
+      return box;
+    }
+
+    // mountEl을 주면 그 자리에 그리고(지도 목록 안 펼침), 없으면 상세 시트 맨 위에 그린다.
+    function renderVisitStamp(item, mountEl) {
+      const mount = mountEl || document.getElementById("visitStampMount");
+      if (!mount || !item) return;
+      mount.innerHTML = "";
+      mount.appendChild(visitStampBlock(item));
+    }
+
+    // 스탬프를 찍거나 지운 뒤 그 자리만 다시 그린다(시트 스크롤·지도가 튀지 않게).
+    function paintVisitStamp(item) {
+      if (!item) return 0;
+      const targets = [];
+      if (activeDetailId === item.id) {
+        const sheetMount = document.getElementById("visitStampMount");
+        if (sheetMount) targets.push(sheetMount);
+      }
+      const inline = document.querySelector ? document.querySelector(`#mapList .ml-visit-mount[data-visit="${item.id}"]`) : null;
+      if (inline) targets.push(inline);
+      targets.forEach((mount) => renderVisitStamp(item, mount));
+      return targets.length;
+    }
+
     // mountEl을 주면 그 자리에 그리고(지도 목록 안 펼침), 없으면 상세 시트의 후기 영역에 그린다.
     function defaultReviewMount() {
       if (!activeDetailId && inlineDetailId) {
@@ -8940,84 +9119,11 @@
       const head = mkEl("div", "rv-head");
       const titleBox = mkEl("div", "rv-title-box");
       const total = reviewCount(item.id);
-      titleBox.appendChild(mkEl("h4", "rv-title", "✅ 다녀온 한 줄 후기" + (total ? ` (${total})` : "")));
+      titleBox.appendChild(mkEl("h4", "rv-title", "💬 다녀온 한 줄 후기" + (total ? ` (${total})` : "")));
       const avg = reviewAverage(item.id);
       if (avg !== null) titleBox.appendChild(mkEl("span", "rv-avg", `★ ${avg.toFixed(1)}`));
       head.appendChild(titleBox);
-
-      const saved = visitRecord(item.id);
-      const stamp = mkEl("button", "rv-stamp" + (saved ? " on" : ""));
-      stamp.type = "button";
-      stamp.textContent = saved ? "✅ 다녀왔어요" : "다녀왔어요 스탬프";
-      stamp.addEventListener("click", () => {
-        const on = toggleVisited(item.id);
-        showToast(on
-          ? "✅ 오늘 날짜로 기록장에 담았어요. 날짜·메모는 바로 아래에서 고칠 수 있어요."
-          : "다녀온 기록을 지웠어요.", 2600);
-        render();
-        renderReviewSection(item);
-      });
-      head.appendChild(stamp);
       wrap.appendChild(head);
-
-      // 다녀온 곳은 날짜·한 줄 메모를 바로 고칠 수 있게 (기록장의 재료)
-      if (saved) {
-        const box = mkEl("div", "ve-box");
-        const rowEl = mkEl("div", "ve-row");
-        rowEl.appendChild(mkEl("span", "ve-k", "📅 다녀온 날"));
-        const dateInput = mkEl("input", "ve-date");
-        dateInput.type = "date";
-        dateInput.value = saved.date;
-        dateInput.maxLength = 10;
-        dateInput.setAttribute("aria-label", "다녀온 날짜");
-        const tagEl = mkEl("span", "ve-tag", visitDayTag(saved.date));
-        // 고치는 동안 입력칸이 사라지지 않게: 화면을 통째로 다시 그리지 않고
-        // 이 자리(날짜 칸·오늘/어제 표시)만 맞춘 다음 목록만 새로 그린다.
-        dateInput.addEventListener("change", () => {
-          const next = visitDateOk(dateInput.value);
-          const cur = visitRecord(item.id);
-          if (!next) {
-            dateInput.value = cur ? cur.date : "";
-            return;
-          }
-          if (cur && cur.date === next) return;
-          const back = visitSet(item.id, { date: next });
-          dateInput.value = back.date;
-          tagEl.textContent = visitDayTag(back.date);
-          showToast(`다녀온 날을 ${visitDateLabel(back.date)}로 바꿨어요.`, 2400);
-          render();
-        });
-        rowEl.appendChild(dateInput);
-        rowEl.appendChild(tagEl);
-        box.appendChild(rowEl);
-
-        const noteInput = mkEl("input", "ve-note");
-        noteInput.type = "text";
-        noteInput.maxLength = 60;
-        noteInput.placeholder = "한 줄 메모 (예: 비 와서 실내만 둘러봤어요)";
-        noteInput.value = saved.note;
-        noteInput.setAttribute("aria-label", "다녀온 날 메모");
-        // 치는 동안은 저장만 하고 화면을 다시 그리지 않는다(글자가 지워지지 않게).
-        noteInput.addEventListener("input", () => { visitSet(item.id, { note: noteInput.value }); });
-        noteInput.addEventListener("change", () => {
-          const cur = visitRecord(item.id);
-          if (cur && cur.note === normVisitNote(noteInput.value)) return;
-          visitSet(item.id, { note: noteInput.value });
-          showToast("메모를 저장했어요.", 1600);
-          render();
-        });
-        box.appendChild(noteInput);
-
-        const diaryLink = mkEl("button", "ve-diary", "👣 나의 기록장에서 보기");
-        diaryLink.type = "button";
-        diaryLink.addEventListener("click", () => {
-          closeDetail();
-          openSaved("visited");
-        });
-        box.appendChild(diaryLink);
-        box.appendChild(mkEl("p", "ve-hint", "이 휴대폰에만 저장돼요. 백업은 찜·기록 화면에서."));
-        wrap.appendChild(box);
-      }
 
       const form = mkEl("div", "rv-form");
       const line = mkEl("div", "rv-line");
@@ -9621,6 +9727,8 @@
         const openItem = shown.find((x) => x.id === inlineDetailId);
         const mount = openItem && box.querySelector(`.ml-review-mount[data-review="${openItem.id}"]`);
         if (openItem && mount) renderReviewSection(openItem, mount);
+        const stampMount = openItem && box.querySelector(`.ml-visit-mount[data-visit="${openItem.id}"]`);
+        if (openItem && stampMount) renderVisitStamp(openItem, stampMount);
       }
 
       const moreBtn = document.getElementById("mapListMore");
@@ -9647,6 +9755,7 @@
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
         ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
         ${kidFitHtml(item, detail)}
+        <div class="ml-visit-mount" data-visit="${escapeHtml(item.id)}"></div>
         ${detailFactsHtml(item, detail)}
         ${detailBoxesHtml(item, detail)}
         <div class="ml-detail-actions">
@@ -9891,9 +10000,13 @@
         : `<iframe class="sheet-map" id="sheetMap" src="about:blank" title="위치 지도" style="display:none"></iframe>`;
       document.getElementById("sheetDetail").innerHTML =
         (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
-        + kidFitHtml(item, detail) + mapHtml + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
+        + kidFitHtml(item, detail)
+        + `<div id="visitStampMount" class="visit-mount"></div>`
+        + mapHtml + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
         + `<div id="reviewMount"></div>`;
+      // 사진·월령 아래, 지도·요약 위 — 스크롤 없이 바로 보이는 자리에 큰 스탬프를 둔다.
+      renderVisitStamp(item);
       renderReviewSection(item);
     }
 
@@ -10794,11 +10907,24 @@
         if (data.tab === "owner") active = !!isOwnerTab;
         else if (data.nav === "map") active = state.view === "map" && !!isListTab;
         else if (data.nav === "benefits") active = state.view === "benefits" && !!isListTab;
+        else if (data.nav === "saved") active = state.tab === "saved";
         else if (data.nav === "list") active = state.view === "list" && data.tab === state.tab;
         btn.classList.toggle("active", active);
         if (active) btn.setAttribute("aria-current", "page");
         else btn.removeAttribute("aria-current");
       });
+
+      // 👣 내 기록 탭: 다녀온 곳 개수를 배지로 보여 준다.
+      const visits = visitCount();
+      const diaryCount = document.getElementById("diaryTabCount");
+      if (diaryCount) {
+        diaryCount.textContent = String(visits);
+        diaryCount.hidden = visits === 0;
+      }
+      const diaryTab = document.getElementById("diaryTab");
+      if (diaryTab) {
+        diaryTab.setAttribute("aria-label", visits ? `내 기록 — 다녀온 곳 ${visits}곳` : "내 기록 — 다녀온 곳·찜한 곳");
+      }
 
       // 찜(❤️)은 앱바 아이콘으로 — 개수를 배지로 보여 준다.
       const favTotal = countFavs();
@@ -10941,6 +11067,11 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nav = btn.dataset.nav || "";
+        // 👣 내 기록: 다녀온 기록이 있으면 그 기록부터 바로 보여 준다.
+        if (nav === "saved") {
+          openSaved(defaultSavedSub());
+          return;
+        }
         if (btn.dataset.tab === "owner") {
           if (!ownerMode) return;
           state.tab = "owner";
