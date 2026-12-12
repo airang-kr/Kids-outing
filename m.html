@@ -24,18 +24,31 @@
   });
   var src = "./" + (q.get("pick") ? "?pick=" + encodeURIComponent(q.get("pick")) : "")
           + (q.get("hash") ? "#" + q.get("hash") : "");
+  // 스냅숏이 iframe을 다 읽지 않도록 앱은 조금 늦게 띄운다(검증용 껍데기일 뿐).
   setTimeout(function () {
     var frame = document.createElement("iframe");
     frame.src = src;
     frame.title = "아이랑폴짝 390";
     document.getElementById("stage").appendChild(frame);
-    var scroll = Number(q.get("scroll") || 0);
-    if (scroll) {
-      frame.addEventListener("load", function () {
-        try { frame.contentWindow.scrollTo(0, scroll); } catch (err) {}
-      });
-    }
-  }, 400);
+    frame.addEventListener("load", function () {
+      try {
+        var doc = frame.contentDocument;
+        var query = q.get("q") || "";
+        if (query) {
+          var box = doc.getElementById("searchInput");
+          box.value = query;
+          box.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        doc.getElementById("searchInput").blur();
+      } catch (err) {}
+      var scroll = Number(q.get("scroll") || 0);
+      if (scroll) {
+        setTimeout(function () {
+          try { frame.contentWindow.scrollTo(0, scroll); } catch (err) {}
+        }, 300);
+      }
+    });
+  }, 4000);
 })();
 </script>
 </body>
