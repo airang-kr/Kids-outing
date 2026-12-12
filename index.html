@@ -451,6 +451,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
     .section-title {
@@ -458,10 +459,19 @@
       font-size: 15px;
       font-weight: 800;
     }
+    /* 지금은 어떤 순서로 보고 있는지 — 거리순 칩과 짝을 이루는 작은 안내 */
+    .sort-note {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
     .section-count {
       font-size: 12px;
       color: var(--text-sub);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     /* 카드 그리드 */
@@ -2255,6 +2265,7 @@
 
     <div class="section-head" id="sectionHead">
       <h2 class="section-title" id="sectionTitle">이번 주 전국 아이 축제·행사</h2>
+      <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
 
@@ -2560,9 +2571,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=28"></script>
-  <script src="data/tourapi.js?v=28"></script>
-  <script src="data/benefits.js?v=28"></script>
+  <script src="assets/core.js?v=29"></script>
+  <script src="data/tourapi.js?v=29"></script>
+  <script src="data/benefits.js?v=29"></script>
   <script>
     const FESTIVALS = [
       {
@@ -7395,7 +7406,15 @@
     }
 
     function applyNearSort(items) {
-      return (nearSort && userLoc) ? sortByDistance(items) : items;
+      return (nearSort && userLoc) ? sortByDistance(items) : sortByHotness(items);
+    }
+
+    // 거리순이 꺼져 있을 때(전국 전체 + 전체 일정)의 기본 정렬 — 🔥 인기·진행중 순.
+    // 등록 순서 대신 '지금 진행 중 + 실제 반응(후기·별점·예매 오픈·마감 임박) + 알려진 곳' 순.
+    // 점수 계산은 assets/core.js(KidsCore.sortByHotness) 한 곳에서만 한다(테스트도 같은 함수).
+    function sortByHotness(items) {
+      if (!(window.KidsCore && KidsCore.sortByHotness)) return items.slice();
+      return KidsCore.sortByHotness(items, { stats: reviewState.stats });
     }
 
     function hasNearby(items, lat, lng, km) {
@@ -8583,23 +8602,17 @@
     }
 
     // 첫 화면 큐레이션 2줄: ① 지금 갈 수 있는 곳 ② 무료·반값으로 가는 곳.
-    // 출발지·위치가 있으면(거리순 켜짐) 두 줄 모두 가까운 순으로 먼저 보여 준다.
+    // 출발지·위치가 있으면(거리순 켜짐) 두 줄 모두 가까운 순, 아니면 목록과 같은 🔥 인기·진행중 순.
     function curationData() {
       const near = !!(nearSort && userLoc);
+      const order = near ? sortByDistance : sortByHotness;
       const pool = ALL_ITEMS.filter((x) => !closedTodayLabel(x));
       const now = pool.filter((x) => (window.KidsCore && KidsCore.pickableNow) ? KidsCore.pickableNow(x) : true);
-      const sorted = near ? sortByDistance(now) : now.slice().sort((a, b) => {
-        const da = window.KidsCore ? KidsCore.endInDays(a) : null;
-        const db = window.KidsCore ? KidsCore.endInDays(b) : null;
-        const ea = da != null && da >= 0 ? da : 9999;
-        const eb = db != null && db >= 0 ? db : 9999;
-        if (ea !== eb) return ea - eb;
-        return a.title.localeCompare(b.title, "ko");
-      });
+      const sorted = order(now);
       const free = pool.filter((x) => (window.KidsCore && KidsCore.isFreeEntry ? KidsCore.isFreeEntry(x) : false) || benefitsForItem(x).length > 0);
       return [
         { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", sub: "진행 중 축제 + 상시 나들이", items: sorted.slice(0, 10), free: false },
-        { key: "free", title: "💸 무료·반값으로 가는 곳", sub: "입장 무료 + 지자체 혜택", items: (near ? sortByDistance(free) : free).slice(0, 10), free: true }
+        { key: "free", title: "💸 무료·반값으로 가는 곳", sub: "입장 무료 + 지자체 혜택", items: order(free).slice(0, 10), free: true }
       ];
     }
 
@@ -8940,7 +8953,6 @@
       }
 
       const sorted = applyNearSort(items).slice();
-      if (!(nearSort && userLoc)) sorted.sort((a, b) => a.title.localeCompare(b.title, "ko"));
       const LIMIT = 30;
       const shown = mapListExpanded ? sorted : sorted.slice(0, LIMIT);
       const moreCount = sorted.length - shown.length;
@@ -9745,7 +9757,9 @@
     }
 
     // 기간 첫 날짜(2026.12.19 / 12.19 / 1.9)로 개막까지 남은 날을 센다. 못 읽으면 null.
+    // 계산은 core.js 한 곳에서 한다(기본 정렬도 같은 값을 쓴다). 예전 캐시 core.js면 아래로 내려간다.
     function startInDays(item) {
+      if (window.KidsCore && KidsCore.startInDays) return KidsCore.startInDays(item);
       const text = String(item.period || "");
       let year = 0, month = 0, day = 0;
       let m = text.match(/(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/);
@@ -9949,6 +9963,8 @@
 
       const list = applyNearSort(getFiltered());
       document.getElementById("resultCount").textContent = `${list.length}곳`;
+      const sortNote = document.getElementById("sortNote");
+      if (sortNote) sortNote.textContent = (nearSort && userLoc) ? "📍 거리순" : "🔥 인기·진행중 순";
 
       document.getElementById("mapPanel").hidden = !showMap;
 
@@ -10127,7 +10143,7 @@
       saveUserLoc();
       render();
       const base = userLoc.label || "내 위치";
-      showToast(nearSort ? `${base} 기준 가까운 순으로 정렬했어요.` : "기본 순서로 돌아갔어요.", 2000);
+      showToast(nearSort ? `${base} 기준 가까운 순으로 정렬했어요.` : "🔥 인기·진행중 순으로 돌아갔어요.", 2000);
     });
 
     // 출발 지역을 직접 고르는 입구 — 위치 권한이 없어도 언제든 열린다

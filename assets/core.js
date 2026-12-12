@@ -3,7 +3,8 @@
  * 브라우저에서는 <script src="assets/core.js">로 먼저 읽고,
  * 테스트(tests/verify.py)는 같은 파일을 quickjs에서 그대로 실행한다.
  * 여기 있는 것은 화면과 무관한 계산만: 장소 중복 제거, 지도 길찾기 주소,
- * 공식 안내 주소 뽑기, 예매 오픈 캘린더(.ics) 파일 만들기, 한 줄 후기·별점 저장소.
+ * 공식 안내 주소 뽑기, 예매 오픈 캘린더(.ics) 파일 만들기, 한 줄 후기·별점 저장소,
+ * 거리순이 꺼졌을 때의 기본 정렬(🔥 인기·진행중 순).
  *
  * 후기·별점 저장소는 세 갈래다(index.html이 window 설정만 넘긴다).
  *   1) window.KIDS_SUPABASE_URL + KIDS_SUPABASE_ANON_KEY → Supabase REST(/rest/v1/reviews)
@@ -1007,19 +1008,11 @@
   }
 
   // 카드에 한 줄로 보여 줄 핵심 매력 — 실제 메모(kidTips)를 먼저 쓰고, 없으면 기간·예약 안내.
+  // TourAPI 연계 안내문 같은 껍데기 문장은 '매력'이 아니다(그럴 땐 기간이 더 쓸모 있다).
   function pickWhy(item) {
     if (!item) return "";
-    var tips = Array.isArray(item.kidTips) ? item.kidTips : [];
-    for (var i = 0; i < tips.length; i += 1) {
-      var text = String(tips[i] == null ? "" : tips[i]).trim();
-      if (text.length < 12) continue;
-      if (/^(문의|전화|위치|주소|오시는)[^:：\n]{0,8}[:：]/.test(text)) continue;
-      if (/^[\d\-\s]+$/.test(text)) continue;
-      // TourAPI 연계 안내문 같은 껍데기 문장은 '매력'이 아니다(그럴 땐 기간이 더 쓸모 있다).
-      if (/TourAPI|한국관광공사|실시간 연계|공식 안내에서 확인|네이버 지도·공식/.test(text)) continue;
-      return text;
-    }
-    return String(item.period || item.booking || "").trim();
+    var tips = usefulTips(item.kidTips);
+    return tips.length ? tips[0] : String(item.period || item.booking || "").trim();
   }
 
   /* ───────── 퀵 테마 · 나이 · 마감/휴관 · 근처 추천 ───────── */
@@ -1150,6 +1143,202 @@
     return false;
   }
 
+  /* ───────── 🔥 인기·진행중 순 (거리순이 꺼졌을 때의 기본 정렬) ───────── */
+  // 등록 순서(수기 목록에 넣은 순서) 대신, 지금 화면에서 '핫한' 곳이 위로 오게 한다.
+  // 조회수 같은 숫자를 지어내지 않고 데이터에 실제로 있는 값만 센다:
+  //   ① 운영 상태 — 진행 중(live) & 오늘 휴관 아님 > 곧 개막(soon) > 상시(regular) > 오늘 휴관·종료
+  //   ② 실제 반응 — 공용 후기 개수·평균 별점, 예매 오픈 일정, 마감 임박(D-7 이내)
+  //   ③ 알려진 곳·정보 충실도 — 대표 축제·랜드마크 목록(HOT_IDS), 사진, 공식 링크, 직접 정리한 아이 팁
+  // ①이 ②·③보다 항상 크게 작동하도록 층(tier)으로 나누고, 같은 층 안에서만 ②·③을 더한다.
+  var HOT_TIER = 1000;
+  // 전국적으로 아이와 많이 찾는 대표 축제·특별전·랜드마크. 실제 목록에 있는 id만 적는다(테스트가 확인).
+  // TRUE_CORE는 '이름만으로도 사람이 몰리는' 곳 — 같은 진행 중 축제 안에서도 가장 앞에 둔다.
+  var HOT_CORE = [
+    "fest-seoul-lantern",            // 서울빛초롱축제
+    "everland-christmas-wish-2026",  // 에버랜드 크리스마스 위시
+    "lotteworld-cookierun-winter-2026", // 롯데월드 어드벤처
+    "fest-busan-haeundae-light",     // 해운대 빛축제
+    "fest-suncheon-garden-christmas",// 순천만국가정원
+    "tourapi-3035607",               // 광화문 마켓
+    "tourapi-2785797",               // 청계천의 빛
+    "fest-gwangju-pokemon",          // 포켓몬 화석 박물관 특별전
+    "fest-hwacheon-sancheoneo-2027", // 화천 산천어축제
+    "seoul-nat-museum",              // 국립중앙박물관 어린이박물관
+    "gwacheon-science",              // 국립과천과학관 유아체험관
+    "gwacheon-grandpark-zoo",        // 서울대공원 동물원
+    "seoul-coex-aquarium",           // 코엑스 아쿠아리움
+    "seoul-childrens-grand-park-zoo" // 서울어린이대공원 동물원
+  ];
+  var HOT_MORE = [
+    // 축제·특별전
+    "tourapi-3073454",               // 서울라이트 광화문
+    "tourapi-2640874",               // 서울라이트 DDP 겨울
+    "fest-daegu-suseong-light",      // 수성빛예술제
+    "fest-daegu-eworld-lightsup",    // 이월드 라이츠업
+    "fest-busan-oncheoncheon-light-2026", // 온천천 빛축제
+    "seoulland-christmas-2026",      // 서울랜드 겨울축제
+    "fest-acc-winter",               // ACC 윈터 페스타
+    "hangang-snow-sled-2026",        // 한강공원 눈썰매장
+    "slp-childrens-hall-sled-2026",  // SLP 어린이회관 눈썰매장
+    "fest-pyeongchang-trout-2027",   // 평창송어축제
+    "fest-taebaeksan-snow-2027",     // 태백산 눈축제
+    "fest-daegwallyeong-snow-2027",  // 대관령눈꽃축제
+    "cheongyang-chilgapsan-ice-fountain", // 칠갑산 얼음분수축제
+    "fest-kintex-boardgame-family-2027", // 코리아보드게임즈 패밀리 파크
+    "tourapi-2702333",               // 카운트다운 부산
+    // 상시 명소
+    "seoul-nfm-kids",                // 국립민속박물관 어린이박물관
+    "seoul-nat-childrens-science",   // 국립어린이과학관
+    "seoul-lotteworld-aquarium",     // 롯데월드 아쿠아리움
+    "gyeonggi-aquaplanet-ilsan",     // 아쿠아플라넷 일산
+    "jeju-aquaplanet",               // 아쿠아플라넷 제주
+    "busan-sealife",                 // 씨라이프 부산
+    "seoul-sangsang",                // 서울상상나라
+    "gyeonggi-jobworld",             // 한국잡월드
+    "gwangju-science",               // 국립광주과학관 유아놀이터
+    "busan-science",                 // 국립부산과학관 새싹누리관
+    "daejeon-science",               // 국립중앙과학관 꿈아띠체험관
+    "seocheon-nie-ecorium"           // 국립생태원 에코리움
+  ];
+  var HOT_WEIGHT = {};
+  HOT_CORE.forEach(function (id) { HOT_WEIGHT[id] = 280; });
+  HOT_MORE.forEach(function (id) { HOT_WEIGHT[id] = 200; });
+  var HOT_IDS = HOT_CORE.concat(HOT_MORE);
+
+  // 기간 첫 날짜로 개막까지 남은 날. 못 읽으면 null. (endInDays의 짝)
+  function startInDays(item, today) {
+    var text = String(item && item.period ? item.period : "");
+    if (!text) return null;
+    var now = today instanceof Date ? today : new Date();
+    var year = 0, month = 0, day = 0;
+    var m = text.match(/(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/);
+    if (m) {
+      year = +m[1]; month = +m[2]; day = +m[3];
+    } else {
+      m = text.match(/^(\d{1,2})\s*[.\-]\s*(\d{1,2})/);
+      if (!m) return null;
+      month = +m[1]; day = +m[2];
+    }
+    if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year || 2000, month)) return null;
+    if (!year) {
+      // 연도를 안 적은 기간은 오늘에서 가장 가까운 쪽으로 읽는다(12월에 '1.9'는 내년).
+      year = now.getFullYear();
+      if (new Date(year, month - 1, day).getTime() < now.getTime() - 30 * 86400000) year += 1;
+    }
+    var start = new Date(year, month - 1, day);
+    if (!isFinite(start.getTime())) return null;
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((start.getTime() - base.getTime()) / 86400000);
+  }
+
+  // 예매 오픈까지 남은 날(한국 시계 기준 날짜 차이). 일정이 없으면 null.
+  function bookingOpenInDays(item, nowMs) {
+    var schedule = bookingOpenSchedule(item, nowMs);
+    if (!schedule) return null;
+    var now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+    var open = icsKst(schedule.start);
+    var today = icsKst(now);
+    return Math.round((Date.UTC(open.y, open.m, open.d) - Date.UTC(today.y, today.m, today.d)) / 86400000);
+  }
+
+  // 아이 메모(kidTips) 중 실제 '팁'으로 읽히는 줄만. 전화번호·주소·연계 안내문은 뺀다.
+  function usefulTips(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (raw) {
+      var text = String(raw == null ? "" : raw).trim();
+      if (text.length < 12) return;
+      if (/^(문의|전화|위치|주소|오시는)[^:：\n]{0,8}[:：]/.test(text)) return;
+      if (/^[\d\-\s]+$/.test(text)) return;
+      if (/TourAPI|한국관광공사|실시간 연계|공식 안내에서 확인|네이버 지도·공식/.test(text)) return;
+      out.push(text);
+    });
+    return out;
+  }
+
+  // 한 곳의 점수와 동점 처리용 값. 화면·테스트가 같은 함수를 쓴다.
+  // opts: { now: Date, stats: { 장소ID: {count, ratingCount, ratingSum} } }
+  function hotnessRow(item, opts) {
+    var options = opts || {};
+    var now = options.now instanceof Date ? options.now : (options.now != null ? new Date(options.now) : new Date());
+    var stats = options.stats && typeof options.stats === "object" ? options.stats : {};
+    var live = !!item && item.kind === "festival" && item.status === "live";
+    var soon = !!item && item.kind === "festival" && item.status === "soon";
+    var closed = !!item && closedToday(item, now);
+    var end = item ? endInDays(item, now) : null;
+    var ended = end !== null && end < 0;
+
+    // ① 층: 지금 갈 수 있는 곳이 위, 오늘 휴관·끝난 곳이 아래.
+    var tier = 1, rank = 2; // 상시 나들이(상태를 모르는 축제도 여기)
+    if (live) { tier = 3; rank = 0; }
+    else if (soon) { tier = 2; rank = 1; }
+    if (ended) { tier = 0; rank = 4; }
+    else if (closed) { tier = 0; rank = 3; }
+
+    var score = tier * HOT_TIER;
+    if (rank === 3) score -= 300;
+    else if (rank === 4) score -= 600;
+
+    if (tier > 0) {
+      // ② 마감 임박 — 이번 주에 끝나는 진행 중·개막 축제는 먼저 보여 준다.
+      if ((live || soon) && end !== null && end >= 0 && end <= 7) {
+        score += end === 0 ? 150 : (end <= 3 ? 110 : 80);
+      }
+      // 개막 임박 — 전체 일정에서 '곧 열리는' 축제도 앞쪽에.
+      if (soon) {
+        var start = startInDays(item, now);
+        if (start !== null && start >= 0) {
+          score += start === 0 ? 200 : (start <= 3 ? 160 : (start <= 7 ? 110 : (start <= 14 ? 70 : (start <= 30 ? 30 : 0))));
+        }
+      }
+      // ② 실제 반응 — 공용 후기 개수(최대 8건까지)와 평균 별점.
+      var stat = stats[item.id];
+      var count = Number(stat && stat.count) || 0;
+      if (count > 0) score += Math.min(count, 8) * 22;
+      var avg = averageRating(stat);
+      if (avg !== null && avg > 3.5) score += Math.round((avg - 3.5) * 40);
+      // 예매 오픈이 잡혀 있으면 관심이 몰리는 곳, 오픈이 7일 안이면 더 위로.
+      if (item.bookingOpen) {
+        score += 60;
+        var openIn = bookingOpenInDays(item, now);
+        if (openIn !== null && openIn >= 0 && openIn <= 7) score += 60;
+      }
+      // ③ 알려진 곳·정보가 잘 갖춰진 곳.
+      score += HOT_WEIGHT[String(item.id)] || 0;
+      if (item.image) score += 30;
+      if (item.url && !/^https?:\/\/(search\.|m\.)?(naver|daum)\./i.test(String(item.url))) score += 10;
+      score += Math.min(usefulTips(item.kidTips).length, 3) * 15;
+      if (usefulTips(item.parkingTips).length) score += 10;
+    }
+
+    return { score: score, rank: rank, end: end, start: soon ? startInDays(item, now) : null };
+  }
+
+  // 한 곳의 점수(정렬 기준). 테스트·설명용으로 따로 연다.
+  function hotnessScore(item, opts) {
+    return hotnessRow(item, opts).score;
+  }
+
+  // 점수 높은 순 → (동점) 상태 → 마감 임박 → 이름 → 원래 순서.
+  function sortByHotness(items, opts) {
+    var options = opts || {};
+    var list = Array.isArray(items) ? items : [];
+    var rows = list.map(function (item, at) {
+      return { item: item, at: at, row: hotnessRow(item, options) };
+    });
+    rows.sort(function (a, b) {
+      if (a.row.score !== b.row.score) return b.row.score - a.row.score;
+      if (a.row.rank !== b.row.rank) return a.row.rank - b.row.rank;
+      var ea = a.row.end === null ? 99999 : a.row.end;
+      var eb = b.row.end === null ? 99999 : b.row.end;
+      if (ea !== eb) return ea - eb;
+      var ta = String((a.item && a.item.title) || "");
+      var tb = String((b.item && b.item.title) || "");
+      var byName = ta.localeCompare(tb, "ko");
+      return byName !== 0 ? byName : a.at - b.at;
+    });
+    return rows.map(function (row) { return row.item; });
+  }
+
   // 같은 권역에서 가까운 순으로 limit곳. 자기 자신은 뺀다.
   function nearbyItems(items, item, limit) {
     var list = Array.isArray(items) ? items.filter(function (x) { return x && item && x.id !== item.id; }) : [];
@@ -1175,8 +1364,14 @@
     isFreeEntry: isFreeEntry,
     endDate: endDate,
     endInDays: endInDays,
+    startInDays: startInDays,
     closedToday: closedToday,
     nearbyItems: nearbyItems,
+    HOT_IDS: HOT_IDS,
+    usefulTips: usefulTips,
+    bookingOpenInDays: bookingOpenInDays,
+    hotnessScore: hotnessScore,
+    sortByHotness: sortByHotness,
     REVIEW_MAX: REVIEW_MAX,
     NICK_MAX: NICK_MAX,
     RATING_MIN: RATING_MIN,
