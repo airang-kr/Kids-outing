@@ -2104,7 +2104,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=22"></script>
+  <script src="assets/core.js?v=23"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -9116,7 +9116,9 @@
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
       document.getElementById("cardGrid").style.display = (isOwnerTab || showMap || showBenefits) ? "none" : "grid";
       document.getElementById("benefitsPanel").hidden = !showBenefits;
-      document.getElementById("suggestCtaRow").style.display = showBenefits ? "none" : "grid";
+      // 지도·혜택 화면에서는 뽑기 배너와 목록 끝 제보 CTA를 접어 화면을 비운다.
+      document.getElementById("pickOneBtn").style.display = showMap ? "none" : "flex";
+      document.getElementById("suggestCtaRow").style.display = (showBenefits || showMap) ? "none" : "grid";
 
       if (isOwnerTab) {
         document.getElementById("mapPanel").hidden = true;
