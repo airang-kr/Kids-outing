@@ -2099,7 +2099,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=19"></script>
+  <script src="assets/core.js?v=20"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -8997,14 +8997,19 @@
       if (/미취학/.test(raw)) return "미취학 무료";
       if (/초등학생?\s*이하/.test(raw)) return "초등 이하 무료";
       if (/무료/.test(raw)) return "유아 무료";
-      return raw.length > 12 ? `${raw.slice(0, 11).trim()}…` : raw;
+      // 무료와 상관없는 안내문("연령별 요금 공식 안내 확인")에는 무료 배지를 달지 않는다.
+      return "";
     }
 
-    // 카드 한 줄에 들어갈 만큼만 자른 기간(요일·시간표는 상세 시트에서).
+    // 카드 한 줄에 들어갈 만큼만 자른 기간(요일·운영시간은 상세 시트에서).
     function shortPeriod(item) {
       const raw = String(item.period || "").replace(/\s+/g, " ").trim();
       if (!raw) return "";
-      const head = raw.split("·")[0].replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      const full = raw.match(/(20\d{2}\.\d{1,2}\.\d{1,2})\s*[~\-–]\s*(20\d{2}\.\d{1,2}\.\d{1,2})/);
+      if (full) return `${full[1]} ~ ${full[2]}`;
+      const short = raw.match(/(\d{1,2}\.\d{1,2})\s*[~\-–]\s*(\d{1,2}\.\d{1,2})/);
+      if (short) return `${short[1]}~${short[2]}`;
+      const head = raw.replace(/\([^)]*\)/g, " ").split("·")[0].replace(/\s+/g, " ").trim();
       const base = head || raw;
       return base.length > 26 ? `${base.slice(0, 25).trim()}…` : base;
     }
@@ -9026,7 +9031,10 @@
       const freeBadge = freeLabel ? `<span class="badge free">${escapeHtml(freeLabel)}</span>` : "";
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${envLabel}</span>`;
       const rating = ratingBadgeHtml(item.id);
-      const ticket = hasBookingOpen(item) ? `<div class="card-ticket">🎟️ ${escapeHtml(bookingBadgeText(item))}</div>` : "";
+      const ticketText = hasBookingOpen(item) ? bookingBadgeText(item) : "";
+      const ticket = ticketText
+        ? `<div class="card-ticket">${escapeHtml(/^[🎟️\s]*\S/.test(ticketText) ? ticketText : "🎟️ " + ticketText)}</div>`
+        : "";
       const region = compactRegion(item);
       const period = shortPeriod(item);
       const distHtml = dist == null ? "" : `<span class="cm-dist">📍 ${fmtDistance(dist)}</span>`;
