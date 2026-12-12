@@ -12,7 +12,7 @@
     gtag('config', 'G-0G1LJBPDSL');
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 186곳, 반값여행·관광주민증 혜택 18건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 185곳, 반값여행·관광주민증 혜택 18건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -403,7 +403,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
-      /* 전국 186곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
+      /* 전국 185곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
       max-height: min(46vh, 430px);
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -1027,12 +1027,61 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 0;
+      overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 0;
       scroll-margin-top: 84px;
+    }
+    /* 카드 상단 사진 — 16:9로 잘라 채우고, 사진이 없거나 깨져도 회색 그라데이션+이모지로 자리를 지킨다 */
+    .ben-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--surface-2), var(--warm-soft));
+    }
+    .ben-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+    .ben-media.noimg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eef1f5, #e2e7ee);
+    }
+    .ben-media-mark {
+      display: none;
+      font-size: 28px;
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .ben-media.noimg .ben-media-mark { display: block; }
+    .ben-credit {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 20, 25, 0.45);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+    }
+    .ben-media.noimg .ben-credit { display: none; }
+    .ben-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 13px 14px 14px;
     }
     .ben-card.hl { animation: ben-hl 1.8s ease; }
     @keyframes ben-hl {
@@ -2095,7 +2144,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 186곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 185곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -2108,7 +2157,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=24"></script>
+  <script src="assets/core.js?v=25"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -8896,6 +8945,25 @@
       }).join("");
     }
 
+    function benefitPhotoHtml(b, catKey) {
+      const src = String(b.image || "");
+      const mark = catKey === "tourcard" ? "🪪" : catKey === "family" ? "👨‍👩‍👧" : "🏷️";
+      if (!/^https:\/\//i.test(src)) {
+        return `<div class="ben-media noimg" aria-hidden="true"><span class="ben-media-mark">${mark}</span></div>`;
+      }
+      const alt = escapeHtml(b.image_alt || b.title || "혜택 사진");
+      const credit = b.image_credit
+        ? `<span class="ben-credit">사진 ${escapeHtml(b.image_credit)}</span>` : "";
+      // 사진이 깨지면 브라우저의 깨진 아이콘 대신 그라데이션+이모지 자리로 바꾼다.
+      return `<div class="ben-media">
+            <img class="ben-photo" src="${escapeHtml(src)}" alt="${alt}"
+              loading="lazy" decoding="async" referrerpolicy="no-referrer"
+              onerror="this.closest('.ben-media').classList.add('noimg');this.remove();">
+            <span class="ben-media-mark" aria-hidden="true">${mark}</span>
+            ${credit}
+          </div>`;
+    }
+
     function benefitCardHtml(b) {
       const catKey = benefitCatKey(b.category);
       const catLabel = b.category === "tourcard" ? "🪪 관광주민증"
@@ -8916,6 +8984,8 @@
         : "";
       return `
         <article class="ben-card" id="benefit-${escapeHtml(b.id)}" data-benefit-card="${escapeHtml(b.id)}">
+          ${benefitPhotoHtml(b, catKey)}
+          <div class="ben-body">
           <div class="ben-badges">
             <span class="ben-badge ${catKey}">${catLabel}</span>
             ${b.badge ? `<span class="ben-badge status">${escapeHtml(b.badge)}</span>` : ""}
@@ -8926,6 +8996,7 @@
           <dl class="ben-meta">${rows}</dl>
           ${b.caution ? `<details class="ben-caution"><summary>⚠️ 주의사항</summary><p>${escapeHtml(b.caution)}</p></details>` : ""}
           ${link}
+          </div>
         </article>`;
     }
 

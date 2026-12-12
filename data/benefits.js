@@ -22,6 +22,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "지자체별 상이 (2026-12-15 ~ 2027-01-03)",
       "how_to": "한국관광공사 '대한민국 반값여행' 페이지에서 접수중인 지역 확인 → 해당 지자체 반값여행 사이트에서 사전신청 → 여행 후 정산신청",
       "caution": "차수별 선착순이라 예산이 소진되면 조기 마감돼요. 신청 승인·지급 등 행정처리는 평일에만 이뤄집니다.",
+      "image": "https://korean.visitkorea.or.kr/dgtourcard/static/images/half/og_tag.png",
+      "image_alt": "대한민국 반값여행 지역사랑 휴가지원사업",
+      "image_credit": "한국관광공사",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/tour50.do",
       "checked_at": "2026-12-12"
     },
@@ -42,6 +45,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "2026-12-01 ~ 2027-01-03",
       "how_to": "사전신청(1일 내 알림톡 승인·회원번호) → 강진 관광지 2곳 이상 방문 인증샷 + 신청자 명의 결제 영수증 → 여행 종료 다음날부터 7일 이내 정산신청 → 승인 후 10일 이내 Chak 상품권 지급",
       "caution": "12월부터 한 업소당 결제금액 20만 원까지만 인정(환급 최대 10만 원, 숙박업소는 제외). 카드·현금영수증은 상품권 소진 시에만 예외 인정. 신청자 전원 개인별 연 4회까지. 주말·공휴일 행정처리 없음.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/07/3558407_image2_1.jpg",
+      "image_alt": "강진다원 녹차밭과 산 풍경",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.gangjintour.com/",
       "checked_at": "2026-12-12"
     },
@@ -62,6 +68,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "2026-12-01 ~ 2026-12-15",
       "how_to": "홈페이지에서 사전 여행계획서 제출(신분증, 가족은 주민등록등본) → 완도 관광지 인증사진 + 관내 업소 영수증 → 여행 종료 다음날부터 10일 이내 정산신청",
       "caution": "연 1회만 참여 가능. 신청자 명의 카드 또는 Chak 거래내역만 인정(숙박은 현금영수증 가능). 지원금 사용기한 2027-04-30.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/23/3553923_image2_1.jpg",
+      "image_alt": "완도수목원 산책로",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.wandotrip.kr/index.php",
       "checked_at": "2026-12-12"
     },
@@ -82,6 +91,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "2026-12-01 ~ 2026-12-20",
       "how_to": "사전신청 → 거창 지정관광지 2곳 이상 방문 사진 + 제로페이 가맹점 2곳 이상 전자영수증 → 여행 종료 다음날부터 10일 이내 경비신청",
       "caution": "2026년 상반기(4/13~8/31) 참여자는 신청 불가. 개인카드·현금 사용분 불인정(숙박만 신용카드·현금영수증 예외). 환급은 정산신청 순서대로. 상품권 사용기한 2027-04-30.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/08/3373908_image2_1.JPG",
+      "image_alt": "거창 솔향기돌담마을 돌담길",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://geochangtour.kr/",
       "checked_at": "2026-12-12"
     },
@@ -102,6 +114,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "2026-12-08 ~ 2026-12-21",
       "how_to": "홈페이지 사전신청(여행팀 전원 신분증) → 지정관광지 2곳 이상 방문 사진 + 제로페이 결제내역 → 여행 종료 후 10일 이내, 늦어도 2026-12-23까지 정산신청",
       "caution": "12월 추가 운영이라 정산기한이 12/23으로 짧아요(보완은 12/29까지). 환급금은 5천 원 단위 지급, 신청자·구성원 모두 연 2회까지. 3박 이상 여행이면 숙박 필수.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/77/4069277_image2_1.jpg",
+      "image_alt": "밀양 영남루와 강",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.mybanhada.com/",
       "checked_at": "2026-12-12"
     },
@@ -122,6 +137,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "2026-11-01 ~ 2026-12-31",
       "how_to": "사전신청 → 화천 주요 관광지 2곳 이상 방문 사진(전원 얼굴+랜드마크) + 신청자 명의 신용(체크)카드 영수증 → 여행 종료 후 10일 이내 정산신청",
       "caution": "결제는 신청대표자 명의 개인카드 1개만 인정(제로페이·Pay·현금 불인정, 숙박만 현금영수증 예외). 환급금은 제로페이로 5천 원 단위 지급, 연 2회까지.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/68/1853568_image2_1.JPG",
+      "image_alt": "화천 파로호 호수길",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://ihctour.kr/",
       "checked_at": "2026-12-12"
     },
@@ -140,6 +158,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "대한민국 구석구석 접속 → 투어패스원 소셜 로그인 → 회원가입·약관 동의 → 본인인증·거주지 확인 → 지역 선택 발급 → 마이페이지 '나의 통합 관광주민증 QR' 제시(또는 가맹점 3km 이내 모바일 쿠폰·가맹점 QR 사용)",
       "caution": "2026-12-12 현재 메인에 '독립 서비스 이전 및 회원 정보 처리 사전 안내'가 게시 중이라 발급 경로가 바뀔 수 있어요. 혜택 내용은 가맹점 사정에 따라 조기 종료·변경될 수 있습니다.",
+      "image": "https://openservice.go.kr/img/pbService/pbsrvc_vacation_digtCard_02.jpg",
+      "image_alt": "디지털 관광주민증 안내 그림(휴대폰의 관광주민증과 할인 쿠폰)",
+      "image_credit": "행정안전부 디지털서비스개방",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -160,6 +181,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "단양 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 가맹점 3km 이내 모바일 쿠폰 발급 후 제시",
       "caution": "관광주민증 참여 지역·가맹점은 변경될 수 있으니 방문 전 공식 페이지에서 단양 혜택을 확인하세요.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/78/3544778_image2_1.jpg",
+      "image_alt": "단양 다누리아쿠아리움 수조",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -180,6 +204,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "평창 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
       "caution": "운행 시간·기상 상황은 방문 전 발왕산케이블카 공식 안내를 확인하세요.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/34/3546634_image2_1.jpg",
+      "image_alt": "평창 발왕산 관광케이블카 안에서 본 풍경",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -200,6 +227,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "제천 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
       "caution": "제천은 의림지 역사박물관 무료입장 등 다른 혜택도 함께 있어요.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/43/4135343_image2_1.jpg",
+      "image_alt": "제천 청풍호반 케이블카",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -220,6 +250,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "제천 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
       "caution": "박물관 휴관일은 방문 전 확인하세요.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/94/4254194_image2_1.jpg",
+      "image_alt": "의림지 역사박물관 전시장",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -240,6 +273,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "안동 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
       "caution": "하회마을 입장 마감 시간이 있어 방문 전 안내를 확인하세요.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource_photo/75/3415175_image2_1.jpg",
+      "image_alt": "안동 하회마을 전경",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -260,6 +296,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "영동 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
       "caution": "실내 체험시설이라 겨울 나들이에 좋아요. 영동와인터널도 2,000원 할인 대상입니다.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/31/4097131_image2_1.jpg",
+      "image_alt": "영동 레인보우힐링센터 건물",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
       "checked_at": "2026-12-12"
     },
@@ -278,6 +317,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "정부24 '행복출산' 또는 코레일 마이페이지에서 다자녀 자격 등록 → 코레일+ '혜택·정기권 → 다자녀 행복' 또는 홈페이지 할인상품 메뉴에서 예매",
       "caution": "일반 예매 화면에서 결제하면 할인이 적용되지 않아요. 전용좌석은 조기 매진될 수 있고 다른 할인과 중복되지 않습니다. 13세 미만 자녀는 어린이(50%)·유아(좌석 지정 시 75%) 할인이 따로 적용됩니다.",
+      "image": "https://www.korea.kr/newsWeb/resources/attaches/2024.01/29/24893d1dcd2dc3ad0aa73aa8a7d5f2ce.jpg",
+      "image_alt": "다자녀 가구 KTX 반값 할인 안내 카드뉴스",
+      "image_credit": "국토교통부 정책브리핑",
       "official_url": "https://www.korail.com/ticket/discountSystem/childern",
       "checked_at": "2026-12-12"
     },
@@ -296,6 +338,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "임신 중 ~ 출산 후 1년",
       "how_to": "정부24 '맘편한임신' 원스톱서비스 또는 역 창구·보건소에서 등록 → 코레일+ '혜택·정기권 → 맘편한코레일'에서 예매",
       "caution": "임산부 없이 동행인만 할인 승차권을 쓰면 환수·부가운임이 붙어요. 1회 2매, 1일 2회, 1개월 8회까지. 출산 후에는 등본상 출생일을 출산예정일로 간주해 등록합니다.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/93/3562993_image2_1.jpg",
+      "image_alt": "백두대간협곡열차",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.korail.com/ticket/discountSystem/KTX",
       "checked_at": "2026-12-12"
     },
@@ -314,6 +359,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "코레일+·홈페이지·역 창구에서 승차권 구매 시 연령 할인 적용(유아 동반 인원 입력)",
       "caution": "공공할인은 인터넷 특가 등 영업할인과 중복되지 않아요. 어른 1명당 유아 1명을 넘으면 유아 승차권을 사야 합니다.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/63/3505563_image2_1.jpg",
+      "image_alt": "산길을 달리는 정선아리랑열차",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.korail.com/ticket/discountSystem/discount",
       "checked_at": "2026-12-12"
     },
@@ -332,6 +380,9 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시 (12~3월 동절기는 입장료 자체가 면제)",
       "how_to": "숲나들e에서 예약하고 결제 또는 입실 시 가족관계증명서 제출. 우선예약은 숲나들e '우선예약' 메뉴에서 신청",
       "caution": "감면은 대상 중 1가지만 적용되고 중복되지 않아요. 예약자 본인이 실제 입실해야 하며, 우선예약 자격은 양도할 수 없습니다.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/21/2611721_image2_1.jpg",
+      "image_alt": "국립자연휴양림 숲속 숙소",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.foresttrip.go.kr/pot/cc/fa/selectFaqBbrssListView.do?bbrssMsterId=BBRSSMSTER_00000002&ctgryCd=01&hmpgId=FRIP&nowPage=1&srwrd=&twbbsId=",
       "checked_at": "2026-12-12"
     },
@@ -353,8 +404,12 @@ window.KIDS_BENEFITS = {
       "travel_period": "상시",
       "how_to": "상설전시관은 자유 관람, 어린이박물관은 홈페이지에서 회차 예약 후 모바일관람권으로 입장",
       "caution": "2026-12-07(월)은 12월 정기휴실일이라 상설전시관이 쉬어요. 유료 특별전은 별도 관람권이 필요합니다.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/10/3505410_image2_1.jpg",
+      "image_alt": "국립중앙박물관 어린이박물관 로비",
+      "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do",
       "checked_at": "2026-12-12"
     }
-  ]
+  ],
+  "image_checked_at": "2026-12-12"
 };
