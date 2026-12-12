@@ -1927,7 +1927,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=15"></script>
+  <script src="assets/core.js?v=16"></script>
   <script src="data/tourapi.js"></script>
   <script>
     const FESTIVALS = [
@@ -8353,8 +8353,7 @@
       const url = (window.KidsCore && KidsCore.pickUrl) ? KidsCore.pickUrl(base, item.id) : placeLink(item.id);
       const title = (window.KidsCore && KidsCore.pickShareTitle) ? KidsCore.pickShareTitle(item) : item.title;
       const text = (window.KidsCore && KidsCore.pickShareText) ? KidsCore.pickShareText(item) : String(item.title || "");
-      const canShare = !!(navigator && typeof navigator.share === "function");
-      trackEvent("pick_one_share", { place_id: item.id, method: canShare ? "share" : "copy" });
+      trackEvent("pick_one_share", { place_id: item.id, method: canUseShareSheet() ? "share" : "copy" });
       return shareTarget(title, url, text);
     }
 
@@ -8458,6 +8457,16 @@
       return location.href.split("#")[0] + "#p=" + encodeURIComponent(id);
     }
 
+    // 공유 시트는 손가락으로 쓰는 기기(폰·태블릿)에서만 — 데스크톱 크롬은 share가 있어도
+    // 시트가 안 뜨거나 멈춘 채로 아무 반응이 없어서, 복사+토스트가 더 확실하다.
+    function canUseShareSheet() {
+      try {
+        if (!navigator || typeof navigator.share !== "function") return false;
+        if (Number(navigator.maxTouchPoints || 0) > 0) return true;
+        return /Mobi|Android|iPhone|iPad|iPod/i.test(String(navigator.userAgent || ""));
+      } catch (err) { return false; }
+    }
+
     // 공유 시트가 없거나 막힌 환경(데스크톱·인앱 브라우저)은 문구+주소 복사로 내려온다.
     function copyShareFallback(payload, url, hasBody) {
       const ok = legacyCopyText(payload);
@@ -8470,7 +8479,7 @@
     function shareTarget(titleText, url, bodyText) {
       const body = bodyText ? String(bodyText) : "";
       const payload = body ? body + "\n" + url : url;
-      if (navigator && typeof navigator.share === "function") {
+      if (canUseShareSheet()) {
         return Promise.resolve()
           .then(() => navigator.share({ title: titleText, text: body || titleText, url: url }))
           .then(() => true)
