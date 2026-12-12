@@ -1744,7 +1744,7 @@
 
     <div class="grid" id="cardGrid"></div>
 
-    <div class="suggest-cta-row">
+    <div class="suggest-cta-row" id="suggestCtaRow">
       <button class="suggest-cta" id="suggestCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
         <span class="suggest-cta-t">찾는 곳이 없나요?</span>
         <span class="suggest-cta-s">가 본 곳을 알려 주세요 · 확인 후 반영</span>
@@ -8969,6 +8969,7 @@
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
       document.getElementById("cardGrid").style.display = (isOwnerTab || showMap || showBenefits) ? "none" : "grid";
       document.getElementById("benefitsPanel").hidden = !showBenefits;
+      document.getElementById("suggestCtaRow").style.display = showBenefits ? "none" : "grid";
 
       if (isOwnerTab) {
         document.getElementById("mapPanel").hidden = true;
