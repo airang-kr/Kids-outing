@@ -102,6 +102,11 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    /* overflow-x: hidden은 스크롤 컨테이너를 만들어 sticky 앱바를 깨뜨린다.
+       clip을 아는 브라우저에서는 그쪽으로 바꿔 앱바가 위에 붙어 있게 한다. */
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
 
     /* ── 앱바: 로고 + 지역 알약 + 아이콘, 한 줄 검색 ── */
     .appbar {
@@ -2099,7 +2104,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=21"></script>
+  <script src="assets/core.js?v=22"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
