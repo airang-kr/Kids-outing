@@ -7,8 +7,8 @@
 <title>아이랑폴짝 — 390×844 모바일 미리보기</title>
 <style>
   html, body { margin: 0; padding: 0; background: #d9dde3; }
-  #stage { width: 390px; height: 844px; overflow: hidden; background: #fff; }
-  #stage iframe { display: block; width: 390px; height: 844px; border: 0; background: #fff; }
+  #stage { overflow: hidden; background: #fff; }
+  #stage iframe { display: block; border: 0; background: #fff; }
 </style>
 </head>
 <body>
@@ -23,6 +23,7 @@
     if (q.get(key)) sessionStorage.setItem("kidapp_" + key, q.get(key));
   });
   var bust = q.get("v") || String(Date.now());
+  var frameW = Number(q.get("w") || 390), frameH = Number(q.get("h") || 844);
   var src = "./?" + (q.get("pick") ? "pick=" + encodeURIComponent(q.get("pick")) + "&" : "")
           + "v=" + encodeURIComponent(bust)
           + (q.get("hash") ? "#" + q.get("hash") : "");
@@ -30,7 +31,11 @@
   setTimeout(function () {
     var frame = document.createElement("iframe");
     frame.src = src;
-    frame.title = "아이랑폴짝 390";
+    frame.title = "아이랑폴짝 미리보기";
+    frame.style.width = frameW + "px";
+    frame.style.height = frameH + "px";
+    document.getElementById("stage").style.width = frameW + "px";
+    document.getElementById("stage").style.height = frameH + "px";
     document.getElementById("stage").appendChild(frame);
     frame.addEventListener("load", function () {
       try {
