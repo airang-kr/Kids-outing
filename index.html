@@ -1539,6 +1539,73 @@
     }
     .theme-banner .tb-x { font-size: 11px; font-weight: 700; opacity: 0.8; flex-shrink: 0; }
 
+    /* 첫 방문 위치 안내 — 한 번 터치로 가까운 순 켜기 */
+    .geo-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      width: 100%;
+      margin: 2px 0 12px;
+      padding: 9px 10px 9px 12px;
+      box-sizing: border-box;
+      border: 1px solid rgba(31, 99, 158, 0.16);
+      border-radius: 14px;
+      background: var(--blue-soft);
+    }
+    .geo-banner-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .geo-banner-acts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .geo-btn {
+      flex: 0 0 auto;
+      height: 29px;
+      padding: 0 11px;
+      border: 1px solid var(--blue);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .geo-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .geo-btn:active { transform: scale(0.97); }
+    .geo-x {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.75;
+      cursor: pointer;
+    }
+    /* 좁은 폰: 문구 한 줄 + 버튼 한 줄로 내려 가로 넘침을 막는다 */
+    @media (max-width: 430px) {
+      .geo-banner { padding-right: 40px; }
+      .geo-banner-text { flex: 1 1 100%; padding-right: 2px; }
+      .geo-banner-acts { flex: 1 1 100%; }
+      .geo-x { position: absolute; top: 5px; right: 6px; }
+    }
+
     /* 가로 큐레이션 */
     .curation { display: flex; flex-direction: column; gap: 15px; margin: 2px 0 14px; }
     .cur-head {
@@ -2146,6 +2213,15 @@
   </header>
 
   <main class="main">
+    <div class="geo-banner" id="geoBanner" hidden>
+      <p class="geo-banner-text" id="geoBannerText">📍 내 주변 가까운 곳부터 볼까요?</p>
+      <div class="geo-banner-acts">
+        <button class="geo-btn primary" id="geoAllowBtn" type="button">내 위치 켜기</button>
+        <button class="geo-btn" id="geoPickBtn" type="button" aria-label="출발지 골라서 가까운 순으로 보기">출발지 고르기</button>
+      </div>
+      <button class="geo-x" id="geoCloseBtn" type="button" aria-label="위치 안내 닫기">✕</button>
+    </div>
+
     <div class="quick-themes" id="quickThemes" role="group" aria-label="빠른 테마">
       <button class="quick-tile" type="button" data-theme="indoor" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">🏠</span>
@@ -2515,9 +2591,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=26"></script>
-  <script src="data/tourapi.js?v=26"></script>
-  <script src="data/benefits.js?v=26"></script>
+  <script src="assets/core.js?v=27"></script>
+  <script src="data/tourapi.js?v=27"></script>
+  <script src="data/benefits.js?v=27"></script>
   <script>
     const FESTIVALS = [
       {
@@ -7126,6 +7202,7 @@
     const LOC_LABEL_KEY = "kidapp_userloc_label";
     const LOC_SRC_KEY = "kidapp_userloc_src";
     const NEAR_KEY = "kidapp_near";
+    const GEO_HIDE_KEY = "kidapp_geo_banner";
 
     function sessionGet(key) {
       try { return sessionStorage.getItem(key); } catch (err) { return null; }
@@ -7272,7 +7349,10 @@
       const source = sessionGet(LOC_SRC_KEY) || (label ? "manual" : "gps");
       return { lat: lat, lng: lng, label: label || null, source: source };
     })();
-    let nearSort = sessionGet(NEAR_KEY) === "1" && !!userLoc;
+    // 저장된 출발지·위치가 있으면 첫 화면부터 가까운 순으로 보여 준다.
+    // 거리순 칩을 손으로 꺼 둔 이번 세션(NEAR_KEY="0")만 꺼진 채로 둔다.
+    let nearSort = !!userLoc && sessionGet(NEAR_KEY) !== "0";
+    let geoDismissed = sessionGet(GEO_HIDE_KEY) === "1";
     let geoBusy = false;
     let geoToken = 0;
     let toastTimer = null;
@@ -7383,15 +7463,15 @@
 
     function syncNearChip() {
       const label = userLoc && userLoc.label ? userLoc.label : "";
-      const base = label || "가까운";
+      const base = label || "내 위치";
       const chip = document.getElementById("nearChip");
       if (chip) {
         const on = nearSort && !!userLoc;
         chip.classList.toggle("on", on);
         chip.setAttribute("aria-pressed", on ? "true" : "false");
-        chip.textContent = userLoc
-          ? (nearSort ? `📍 ${base} 순 ✓` : `📍 ${base} 순`)
-          : "📍 내 위치 거리순";
+        chip.textContent = nearSort
+          ? `📍 ${base} 거리순 ✓`
+          : `📍 ${base} 거리순`;
       }
       const dchip = document.getElementById("departChip");
       if (dchip) {
@@ -7458,6 +7538,49 @@
         },
         { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
       );
+    }
+
+    // 위치 권한이 이미 허용된 사람에게는 팝업 없이 최신 좌표만 조용히 받아 거리순을 켠다.
+    // 직접 고른 출발 지역(source === "manual")은 덮어쓰지 않고, 실패해도 아무 안내도 띄우지 않는다.
+    function silentLocate() {
+      if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") return false;
+      if (userLoc && userLoc.source === "manual") return false;
+      if (geoBusy) return false;
+      const token = ++geoToken;
+      geoBusy = true;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (token !== geoToken) return;
+          geoBusy = false;
+          const lat = Number(pos && pos.coords && pos.coords.latitude);
+          const lng = Number(pos && pos.coords && pos.coords.longitude);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+          // 손으로 거리순을 꺼 둔 세션이면 좌표만 새로 잡고 정렬은 건드리지 않는다.
+          const keepOff = sessionGet(NEAR_KEY) === "0";
+          userLoc = { lat: lat, lng: lng, label: null, source: "gps" };
+          nearSort = !keepOff;
+          saveUserLoc();
+          render();
+        },
+        () => { if (token === geoToken) geoBusy = false; },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+      );
+      return true;
+    }
+
+    // 첫 화면 진입: 저장된 출발지는 이미 거리순이고, 권한이 'granted'면 묻지 않고 최신 좌표로 맞춘다.
+    // 아직 허용 전(prompt)이면 팝업을 띄우지 않고 상단 안내 바에 맡긴다.
+    function autoNearOnBoot() {
+      if (typeof navigator === "undefined" || !navigator || !navigator.permissions) return false;
+      if (typeof navigator.permissions.query !== "function") return false;
+      let asked = null;
+      try { asked = navigator.permissions.query({ name: "geolocation" }); } catch (err) { return false; }
+      if (!asked || typeof asked.then !== "function") return false;
+      asked.then((status) => {
+        if (!status || status.state !== "granted") return;
+        silentLocate();
+      }).catch(() => { /* 권한 질의를 막는 브라우저 */ });
+      return true;
     }
 
     function drawUserMarker(layer, u) {
@@ -8491,10 +8614,12 @@
     }
 
     // 첫 화면 큐레이션 2줄: ① 지금 갈 수 있는 곳 ② 무료·반값으로 가는 곳.
+    // 출발지·위치가 있으면(거리순 켜짐) 두 줄 모두 가까운 순으로 먼저 보여 준다.
     function curationData() {
+      const near = !!(nearSort && userLoc);
       const pool = ALL_ITEMS.filter((x) => !closedTodayLabel(x));
       const now = pool.filter((x) => (window.KidsCore && KidsCore.pickableNow) ? KidsCore.pickableNow(x) : true);
-      const sorted = userLoc ? sortByDistance(now) : now.slice().sort((a, b) => {
+      const sorted = near ? sortByDistance(now) : now.slice().sort((a, b) => {
         const da = window.KidsCore ? KidsCore.endInDays(a) : null;
         const db = window.KidsCore ? KidsCore.endInDays(b) : null;
         const ea = da != null && da >= 0 ? da : 9999;
@@ -8505,7 +8630,7 @@
       const free = pool.filter((x) => (window.KidsCore && KidsCore.isFreeEntry ? KidsCore.isFreeEntry(x) : false) || benefitsForItem(x).length > 0);
       return [
         { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", sub: "진행 중 축제 + 상시 나들이", items: sorted.slice(0, 10), free: false },
-        { key: "free", title: "💸 무료·반값으로 가는 곳", sub: "입장 무료 + 지자체 혜택", items: (userLoc ? sortByDistance(free) : free).slice(0, 10), free: true }
+        { key: "free", title: "💸 무료·반값으로 가는 곳", sub: "입장 무료 + 지자체 혜택", items: (near ? sortByDistance(free) : free).slice(0, 10), free: true }
       ];
     }
 
@@ -9823,6 +9948,10 @@
       }
       renderAgeChips();
 
+      // 위치·출발지가 아직 없으면 홈 맨 위에 한 번 터치로 켜는 안내 바를 띄운다.
+      const geoBar = document.getElementById("geoBanner");
+      if (geoBar) geoBar.hidden = !(showQuick && !userLoc && !geoDismissed);
+
       // 가로 큐레이션은 검색·테마·지도·혜택 화면에서 접어 목록을 비운다.
       const showCuration = showQuick && !showMap && !state.query.trim() && !themeActive && state.view === "list";
       renderCuration();
@@ -10002,6 +10131,22 @@
           open(e.target);
         }
       });
+    })();
+
+    // 첫 방문 안내 바 — ① 내 위치 켜기(거부·실패하면 출발지 시트) ② 출발지 고르기 ③ 닫기(이번 세션만)
+    (function bindGeoBanner() {
+      const allow = document.getElementById("geoAllowBtn");
+      if (allow) allow.addEventListener("click", () => { requestUserLocation({ center: false }); });
+      const pick = document.getElementById("geoPickBtn");
+      if (pick) pick.addEventListener("click", () => { openDepartSheet({ reason: "choose" }); });
+      const close = document.getElementById("geoCloseBtn");
+      if (close) {
+        close.addEventListener("click", () => {
+          geoDismissed = true;
+          sessionSet(GEO_HIDE_KEY, "1");
+          render();
+        });
+      }
     })();
 
     // 내 위치 거리순: 아직 위치가 없으면 이 탭에서 처음으로 위치를 묻는다(못 받으면 출발 지역 시트로)
@@ -10205,6 +10350,10 @@
     if (mapListBox) mapListBox.addEventListener("click", handleInlineAction);
 
     render();
+
+    // 첫 화면을 그린 다음: 저장된 출발지가 있으면 이미 거리순이고,
+    // 위치 권한이 허용돼 있으면 팝업 없이 최신 좌표로 가까운 순을 맞춘다(허용 전이면 안내 바에 맡김).
+    autoNearOnBoot();
 
     // 카드의 ★ 평균 별점·후기 수는 따로 받아 와서 한 번 더 그린다(저장소가 없으면 조용히 넘어간다).
     loadReviewStats().then((ok) => { if (ok) render(); });
