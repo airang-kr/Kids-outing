@@ -1596,6 +1596,13 @@
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .cur-media.img-fail { display: none; }
+    .cur-media.noimg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+    }
+    .cur-mark { font-size: 26px; opacity: 0.55; }
     .cur-badge {
       position: absolute;
       left: 7px;
@@ -8474,9 +8481,12 @@
       if (dist != null) metaBits.push(`<span>📍 ${fmtDistance(dist)}</span>`);
       else if (until) metaBits.push(`<span class="warm">${escapeHtml(until)}</span>`);
       else if (item.freeChild) metaBits.push(`<span>${escapeHtml(cardFreeLabel(item.freeChild) || "")}</span>`);
+      const media = photo
+        ? `<div class="cur-media">${imageTag(photo, item.title, "cur-img")}<span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`
+        : `<div class="cur-media noimg"><span class="cur-mark" aria-hidden="true">🎈</span><span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`;
       return `
         <article class="cur-card" data-cur-open="${escapeHtml(item.id)}" role="button" tabindex="0">
-          ${photo ? `<div class="cur-media">${imageTag(photo, item.title, "cur-img")}<span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>` : ""}
+          ${media}
           <div class="cur-body">
             <div class="cur-name">${escapeHtml(item.title)}</div>
             <div class="cur-meta">${metaBits.filter(Boolean).join(" · ")}</div>
