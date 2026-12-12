@@ -2139,6 +2139,183 @@
     }
     .saved-sec .cnt { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
 
+    /* ── 찜·기록 화면: 서브 탭 · 캐시 삭제 안내 · 다녀온 날짜 ── */
+    .saved-tabs {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 6px;
+      margin: 0 0 2px;
+    }
+    .saved-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .saved-tab b { font-weight: 800; color: var(--text-muted); }
+    .saved-tab.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .saved-tab.on b { color: var(--accent); }
+
+    .care-card {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--warm-soft);
+      padding: 12px 13px;
+    }
+    .care-t { font-size: 12.5px; font-weight: 800; color: var(--warm); }
+    .care-p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); }
+    .care-p b { color: var(--text); font-weight: 800; }
+    .care-acts { display: flex; gap: 6px; }
+    .care-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .care-btn:active { background: var(--surface-2); }
+    .care-result { margin: 0; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--accent); }
+    .care-result:empty { display: none; }
+    .care-file { display: none; }
+
+    .diary-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 9px; }
+    .diary-head { display: flex; flex-direction: column; gap: 3px; padding: 2px 2px 0; }
+    .diary-count { font-size: 15px; font-weight: 800; color: var(--text); }
+    .diary-count b { color: var(--accent); font-size: 18px; }
+    .diary-sub { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+    .diary-list { display: flex; flex-direction: column; gap: 7px; }
+    .diary-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 10px 11px;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .diary-row:active { background: var(--surface-2); }
+    .diary-date {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 44px;
+      padding: 5px 6px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .diary-date b { font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .diary-date em {
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      opacity: 0.85;
+    }
+    .diary-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .diary-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+    .diary-meta { font-size: 11.5px; color: var(--text-muted); }
+    .diary-note { font-size: 12px; line-height: 1.45; color: var(--text-sub); }
+    .diary-thumb { flex-shrink: 0; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+    .diary-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .empty-link {
+      margin-top: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 카드 문법에 다녀온 날짜 한 조각 */
+    .cm-visited { color: var(--accent); font-weight: 800; }
+
+    /* 상세 시트: 다녀온 날짜·메모 */
+    .ve-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      padding: 10px 11px;
+    }
+    .ve-row { display: flex; align-items: center; gap: 8px; }
+    .ve-k { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
+    .ve-date {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+    .ve-tag {
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+    }
+    .ve-note {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 9px 10px;
+    }
+    .ve-note:focus, .ve-date:focus { outline: none; border-color: var(--accent); }
+    .ve-diary {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ve-hint { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--text-muted); }
+
     /* ── 오너 전용 Q&A · 개선요청 ── */
     .owner-panel { display: flex; flex-direction: column; gap: 14px; }
     .owner-note { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-sub); }
@@ -2218,7 +2395,7 @@
       </a>
       <div class="appbar-actions">
         <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet" aria-label="출발 지역 고르기">📍 전국 ▾</button>
-        <button class="appbar-icon" id="favShortcut" type="button" aria-label="찜한 곳 보기" title="찜한 곳 보기">🤍<span class="fav-count" id="favCount" hidden>0</span></button>
+        <button class="appbar-icon" id="favShortcut" type="button" aria-label="찜·다녀온 기록 보기" title="찜·다녀온 기록 보기">🤍<span class="fav-count" id="favCount" hidden>0</span></button>
         <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·추천" title="제보·추천">💬</button>
         <button class="appbar-icon" id="shareAppBtn" type="button" aria-label="앱 링크 공유" title="앱 링크 공유">↗</button>
       </div>
@@ -2605,9 +2782,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=32"></script>
-  <script src="data/tourapi.js?v=32"></script>
-  <script src="data/benefits.js?v=32"></script>
+  <script src="assets/core.js?v=33"></script>
+  <script src="data/tourapi.js?v=33"></script>
+  <script src="data/benefits.js?v=33"></script>
   <script>
     const FESTIVALS = [
       {
@@ -7129,7 +7306,9 @@
       benefitCat: sessionStorage.getItem("kidapp_benefitcat") || "all",
       // 홈 퀵 테마(실내·동물원·박물관·무료)와 아이 나이 빠른 필터
       theme: sessionStorage.getItem("kidapp_theme") || "all",
-      age: sessionStorage.getItem("kidapp_age") || "all"
+      age: sessionStorage.getItem("kidapp_age") || "all",
+      // 찜·기록 화면의 서브 탭: "fav"(찜한 곳) / "visited"(다녀온 곳)
+      savedSub: sessionStorage.getItem("kidapp_savedsub") === "visited" ? "visited" : "fav"
     };
 
     // 퀵 테마 타일 — 대형 여행앱의 카테고리 아이콘 바와 같은 역할.
@@ -7843,8 +8022,15 @@
       return `<p class="img-credit">사진: 한국관광공사 TourAPI · 각 지자체 공식 안내</p>`;
     }
 
-    /* ───────── 다녀옴 스탬프 · 예매 오픈 찜 (localStorage) ───────── */
+    /* ───────── 다녀온 기록장 · 찜 (localStorage) ─────────
+     * 다녀온 곳은 장소마다 날짜와 한 줄 메모를 이 기기에 남긴다.
+     * 로그인이 없는 앱이라 브라우저 캐시·사이트 데이터를 지우면 함께 지워진다.
+     * 그래서 찜·기록 화면에서 JSON으로 백업하고 다시 불러올 수 있게 했다.
+     * 옛 버전은 outing_visit_<ID>="1"만 남겼으므로, 처음 읽을 때 오늘 날짜로
+     * 한 번 옮겨 적어(migrate) 예전 기록도 기록장에 그대로 보이게 한다. */
     const VISIT_PREFIX = "outing_visit_";
+    const VISIT_LOG_KEY = "kidapp_visit_log_v1"; // { "장소ID": {date:"YYYY-MM-DD", note:"", at:""} }
+    const SAVED_SUB_KEY = "kidapp_savedsub";
     const BOOKMARK_PREFIX = "outing_bookmark_";
     const MY_REVIEW_PREFIX = "outing_myreview_";
     const REVIEW_NICK_KEY = "outing_review_nick";
@@ -7869,14 +8055,6 @@
       try { localStorage.removeItem(key); } catch (err) { /* noop */ }
     }
 
-    function isVisited(id) {
-      return lsGet(VISIT_PREFIX + id) === "1";
-    }
-    function toggleVisited(id) {
-      if (isVisited(id)) lsDel(VISIT_PREFIX + id);
-      else lsSet(VISIT_PREFIX + id, "1");
-      return isVisited(id);
-    }
     function isBookmarked(id) {
       return lsGet(BOOKMARK_PREFIX + id) === "1";
     }
@@ -7887,6 +8065,350 @@
     }
     function countBookmarks() {
       return ALL_ITEMS.filter((x) => isBookmarked(x.id)).length;
+    }
+
+    /* ───────── 다녀온 기록장: 날짜 · 한 줄 메모 ─────────
+     * core.js가 옛 버전으로 캐시된 화면에서도 저장·표시가 멈추지 않게
+     * 다듬기·표기는 여기서 한 번 더 검사하고(없으면 core.js 것을 쓴다),
+     * 기록은 기기 localStorage 한 곳(VISIT_LOG_KEY)에만 쓴다. */
+    let visitCache = null;
+
+    function coreFn(name) {
+      return (window.KidsCore && typeof KidsCore[name] === "function") ? KidsCore[name] : null;
+    }
+
+    function todayIsoLocal() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
+    function visitDateOk(value) {
+      const text = String(value == null ? "" : value).trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return "";
+      const y = Number(text.slice(0, 4)), m = Number(text.slice(5, 7)), d = Number(text.slice(8, 10));
+      const date = new Date(Date.UTC(y, m - 1, d));
+      if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return "";
+      return text;
+    }
+
+    function normVisitDate(value, fallback) {
+      const fn = coreFn("normalizeVisitDate");
+      if (fn) return fn(value, fallback);
+      return visitDateOk(value) || visitDateOk(fallback) || todayIsoLocal();
+    }
+
+    function normVisitNote(value) {
+      const fn = coreFn("normalizeVisitNote");
+      if (fn) return fn(value);
+      return String(value == null ? "" : value).replace(/[\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    }
+
+    function visitDateLabel(date) {
+      const fn = coreFn("visitDateLabel");
+      return fn ? fn(date) : String(date || "");
+    }
+    function visitShortDate(date) {
+      const fn = coreFn("visitShortDate");
+      if (fn) return fn(date, todayIsoLocal());
+      return String(date || "").slice(5).replace("-", ".");
+    }
+    function visitDayTag(date) {
+      const fn = coreFn("visitDayTag");
+      return fn ? fn(date, todayIsoLocal()) : "";
+    }
+
+    function visitLogRaw() {
+      if (visitCache) return visitCache;
+      const text = lsGet(VISIT_LOG_KEY);
+      let data = null;
+      if (text) {
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+      }
+      visitCache = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
+      return visitCache;
+    }
+    function visitLogSave(log) {
+      visitCache = log || {};
+      lsSet(VISIT_LOG_KEY, JSON.stringify(visitCache));
+    }
+
+    function normVisitRecord(row) {
+      if (!row || typeof row !== "object") return null;
+      const date = visitDateOk(row.date) || (String(row.date || "").trim() ? normVisitDate(row.date, "") : "");
+      if (!date) return null;
+      return { date, note: normVisitNote(row.note), at: String(row.at == null ? "" : row.at) };
+    }
+
+    // 저장된 날짜·메모. 옛 "1" 플래그만 있으면 오늘 날짜로 옮겨 적는다.
+    function visitRecord(id) {
+      if (!id) return null;
+      const key = String(id);
+      const log = visitLogRaw();
+      const stored = normVisitRecord(log[key]);
+      if (stored) return stored;
+      if (lsGet(VISIT_PREFIX + key) === "1") {
+        const rec = { date: todayIsoLocal(), note: "", at: new Date().toISOString() };
+        log[key] = rec;
+        visitLogSave(log);
+        return rec;
+      }
+      return null;
+    }
+
+    // 옛 "1" 플래그를 한 번에 훑어 날짜 기록으로 옮긴다(장소 수만큼 저장은 한 번).
+    function migrateVisits(log) {
+      let dirty = false;
+      ALL_ITEMS.forEach((item) => {
+        if (normVisitRecord(log[item.id])) return;
+        if (lsGet(VISIT_PREFIX + item.id) === "1") {
+          log[item.id] = { date: todayIsoLocal(), note: "", at: new Date().toISOString() };
+          dirty = true;
+        }
+      });
+      if (dirty) visitLogSave(log);
+      return log;
+    }
+
+    function sortVisitRows(rows) {
+      return rows.slice().sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        const at = String(a.at || ""), bt = String(b.at || "");
+        if (at !== bt) return at < bt ? 1 : -1;
+        return String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0;
+      });
+    }
+
+    // 장소 정보와 무관하게 저장된 기록 전부(백업·복원은 이걸 그대로 쓴다).
+    function visitRawRows() {
+      const log = visitLogRaw();
+      const rows = [];
+      Object.keys(log).forEach((id) => {
+        const rec = normVisitRecord(log[id]);
+        if (rec) rows.push({ id, date: rec.date, note: rec.note, at: rec.at });
+      });
+      return sortVisitRows(rows);
+    }
+
+    // 기록장 목록: 저장된 기록 중 지금 목록에 있는 장소에 item을 붙여 최신 날짜순으로.
+    function visitAll() {
+      const log = migrateVisits(visitLogRaw());
+      const rows = [];
+      Object.keys(log).forEach((id) => {
+        const rec = normVisitRecord(log[id]);
+        if (!rec) return;
+        const item = ALL_ITEMS.find((x) => x.id === id);
+        if (!item) return;
+        rows.push({ id, date: rec.date, note: rec.note, at: rec.at, item });
+      });
+      return sortVisitRows(rows);
+    }
+
+    function visitCount() {
+      return visitAll().length;
+    }
+
+    // 날짜·메모를 남긴다. 넘기지 않은 값은 지금 값을 그대로 둔다.
+    function visitSet(id, patch) {
+      if (!id) return null;
+      const key = String(id);
+      const log = visitLogRaw();
+      const prev = normVisitRecord(log[key]) || { date: todayIsoLocal(), note: "", at: "" };
+      const next = {
+        date: normVisitDate(patch && patch.date != null && patch.date !== "" ? patch.date : prev.date, prev.date),
+        note: patch && patch.note != null ? normVisitNote(patch.note) : prev.note,
+        at: new Date().toISOString()
+      };
+      log[key] = next;
+      visitLogSave(log);
+      lsSet(VISIT_PREFIX + key, "1"); // 옛 화면·옛 기록과도 맞물리게
+      return next;
+    }
+
+    function visitRemove(id) {
+      const key = String(id);
+      const log = visitLogRaw();
+      if (Object.prototype.hasOwnProperty.call(log, key)) {
+        delete log[key];
+        visitLogSave(log);
+      }
+      lsDel(VISIT_PREFIX + key);
+    }
+
+    function isVisited(id) {
+      return !!visitRecord(id);
+    }
+    function toggleVisited(id) {
+      if (isVisited(id)) {
+        visitRemove(id);
+        return false;
+      }
+      visitSet(id, {});
+      return true;
+    }
+
+    /* ───────── 백업(JSON) · 복원 ───────── */
+    let careMessage = "";
+
+    function backupData() {
+      const favorites = ALL_ITEMS.filter((x) => isFav(x.id)).map((x) => x.id);
+      const bookmarks = ALL_ITEMS.filter((x) => isBookmarked(x.id)).map((x) => x.id);
+      const visits = visitRawRows();
+      const payload = { favorites, bookmarks, visits, exportedAt: new Date().toISOString() };
+      const build = coreFn("buildBackup");
+      if (build) return build(payload);
+      return {
+        app: "airang-polzzak",
+        version: 1,
+        exportedAt: payload.exportedAt,
+        favorites,
+        bookmarks,
+        visits: visits.map((row) => ({ id: row.id, date: row.date, note: row.note }))
+      };
+    }
+
+    function backupFileName() {
+      const fn = coreFn("backupFileName");
+      return fn ? fn(todayIsoLocal()) : `airang-polzzak-backup-${todayIsoLocal()}.json`;
+    }
+
+    function showCareResult(text) {
+      careMessage = String(text || "");
+      const el = document.getElementById("careResult");
+      if (!el) return;
+      el.textContent = careMessage;
+      el.hidden = !careMessage;
+    }
+
+    function downloadBackup() {
+      const name = backupFileName();
+      const text = JSON.stringify(backupData(), null, 2);
+      try {
+        const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        if (typeof a.click === "function") a.click();
+        setTimeout(() => {
+          try {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          } catch (err) { /* 이미 정리됐으면 그만 */ }
+        }, 2000);
+        showCareResult(`📥 ${name} 파일로 저장했어요.`);
+        showToast("기록을 파일로 내려받았어요. 휴대폰 '다운로드' 폴더에 있어요.", 3200);
+        return true;
+      } catch (err) {
+        showCareResult("이 브라우저에서는 파일을 내려받을 수 없어요.");
+        showToast("파일을 내려받지 못했어요. 화면을 새로고침한 뒤 다시 해 주세요.", 3000);
+        return false;
+      }
+    }
+
+    // 고른 백업 파일을 지금 기록과 합친다(지우지 않음). 성공·실패 모두 화면에 남긴다.
+    function restoreBackupText(text) {
+      const parse = coreFn("parseBackup");
+      const merge = coreFn("mergeBackup");
+      if (!parse || !merge) return { ok: false, error: "앱을 한 번 새로고침한 뒤 다시 눌러 주세요." };
+      let parsed = null;
+      try { parsed = parse(text); } catch (err) { parsed = { ok: false, error: "백업 파일을 읽지 못했어요." }; }
+      if (!parsed || !parsed.ok) return { ok: false, error: (parsed && parsed.error) || "백업 파일을 읽지 못했어요." };
+
+      const current = {
+        favorites: ALL_ITEMS.filter((x) => isFav(x.id)).map((x) => x.id),
+        bookmarks: ALL_ITEMS.filter((x) => isBookmarked(x.id)).map((x) => x.id),
+        visits: visitRawRows()
+      };
+      const merged = merge(current, parsed.data);
+      (merged.favorites || []).forEach((id) => lsSet("outing_fav_" + id, "1"));
+      (merged.bookmarks || []).forEach((id) => lsSet(BOOKMARK_PREFIX + id, "1"));
+      const log = {};
+      (merged.visits || []).forEach((row) => {
+        log[row.id] = { date: row.date, note: row.note || "", at: row.at || "" };
+        lsSet(VISIT_PREFIX + row.id, "1");
+      });
+      visitLogSave(log);
+
+      const addedVisits = (merged.added && merged.added.visits) || 0;
+      const addedFavs = ((merged.added && merged.added.favorites) || 0) + ((merged.added && merged.added.bookmarks) || 0);
+      const msg = addedVisits || addedFavs
+        ? `📤 백업에서 다녀온 곳 ${addedVisits}곳, 찜 ${addedFavs}곳을 더했어요.`
+        : "📤 백업의 기록이 이미 다 있어요. 그대로 두었어요.";
+      return {
+        ok: true,
+        added: merged.added || { favorites: 0, bookmarks: 0, visits: 0 },
+        noted: merged.noted || 0,
+        totals: {
+          favorites: (merged.favorites || []).length,
+          visits: (merged.visits || []).length
+        },
+        message: msg
+      };
+    }
+
+    function handleBackupFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      if (Number(file.size) > 2 * 1024 * 1024) {
+        showCareResult("파일이 너무 커요. 아이랑폴짝 백업 파일(.json)을 골라 주세요.");
+        showToast("백업 파일이 너무 커요(2MB 넘음).", 3000);
+        try { input.value = ""; } catch (err) { /* noop */ }
+        return;
+      }
+      let reader = null;
+      try { reader = new FileReader(); } catch (err) { reader = null; }
+      if (!reader) {
+        showToast("이 브라우저에서는 파일을 읽을 수 없어요.", 2800);
+        return;
+      }
+      reader.onload = () => {
+        const result = restoreBackupText(String(reader.result || ""));
+        if (result.ok) {
+          showCareResult(result.message);
+          showToast(result.message, 3400);
+          render();
+        } else {
+          showCareResult("⚠️ " + result.error);
+          showToast("백업을 불러오지 못했어요. " + result.error, 3400);
+        }
+        try { input.value = ""; } catch (err) { /* noop */ }
+      };
+      reader.onerror = () => {
+        showCareResult("⚠️ 파일을 읽지 못했어요.");
+        showToast("백업 파일을 읽지 못했어요.", 2800);
+        try { input.value = ""; } catch (err) { /* noop */ }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    // 찜·기록 화면의 안내 카드: 캐시를 지우면 사라진다는 말과 백업·복원 버튼.
+    function careCardHtml() {
+      return `<div class="care-card">
+        <div class="care-t">⚠️ 기록은 이 휴대폰에만 저장돼요</div>
+        <p class="care-p">로그인이 없는 앱이라 <b>찜과 다녀온 기록이 이 휴대폰·브라우저에만</b> 저장돼요. 브라우저 <b>캐시·웹사이트 데이터를 삭제</b>하거나 기기를 바꾸면 기록이 지워질 수 있어요.</p>
+        <div class="care-acts">
+          <button class="care-btn" type="button" data-care="backup">📥 기록 백업하기</button>
+          <button class="care-btn" type="button" data-care="restore">📤 백업 불러오기</button>
+        </div>
+        <p class="care-result" id="careResult">${escapeHtml(careMessage)}</p>
+        <input class="care-file" id="backupFile" type="file" accept=".json,application/json" hidden />
+      </div>`;
+    }
+
+    function openSaved(sub) {
+      state.tab = "saved";
+      state.view = "list";
+      state.theme = "all";
+      state.savedSub = sub === "visited" ? "visited" : "fav";
+      sessionSet("kidapp_tab", state.tab);
+      sessionSet("kidapp_view", state.view);
+      sessionSet("kidapp_theme", state.theme);
+      sessionSet(SAVED_SUB_KEY, state.savedSub);
+      render();
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     /* ───────── 예매 오픈 일정 ───────── */
@@ -8350,7 +8872,7 @@
           reviewState.items = [data.item].concat(reviewState.items);
           applyReviewStats(item.id, data.item, data.count);
           reviewState.loaded = true;
-          lsSet(VISIT_PREFIX + item.id, "1");
+          if (!isVisited(item.id)) visitSet(item.id, {}); // 후기를 쓰면 오늘 날짜로 기록장에도 남긴다
           lsSet(MY_REVIEW_PREFIX + item.id, String(data.item.text || text));
           if (nickname) lsSet(REVIEW_NICK_KEY, nickname);
           if (monthsVal !== null) lsSet(REVIEW_MONTHS_KEY, String(monthsVal));
@@ -8362,7 +8884,7 @@
             rating: rating,
             text: ""
           };
-          showToast("후기를 남겼어요. 다녀온 스탬프도 함께 찍혔어요.", 2400);
+          showToast("후기를 남겼어요. 다녀온 기록장에도 담아 두었어요.", 2400);
           renderReviewSection(item);
           render();
           // 서버 전체 집계로 한 번 더 맞춘다(실패해도 방금 센 값 그대로).
@@ -8423,17 +8945,65 @@
       if (avg !== null) titleBox.appendChild(mkEl("span", "rv-avg", `★ ${avg.toFixed(1)}`));
       head.appendChild(titleBox);
 
-      const stamp = mkEl("button", "rv-stamp" + (isVisited(item.id) ? " on" : ""));
+      const saved = visitRecord(item.id);
+      const stamp = mkEl("button", "rv-stamp" + (saved ? " on" : ""));
       stamp.type = "button";
-      stamp.textContent = isVisited(item.id) ? "✅ 다녀왔어요" : "다녀왔어요 스탬프";
+      stamp.textContent = saved ? "✅ 다녀왔어요" : "다녀왔어요 스탬프";
       stamp.addEventListener("click", () => {
         const on = toggleVisited(item.id);
-        showToast(on ? "다녀온 스탬프를 찍었어요. 목록에도 ✅ 다녀옴이 보여요." : "다녀온 스탬프를 지웠어요.", 2200);
+        showToast(on
+          ? "✅ 오늘 날짜로 기록장에 담았어요. 날짜·메모는 바로 아래에서 고칠 수 있어요."
+          : "다녀온 기록을 지웠어요.", 2600);
         render();
         renderReviewSection(item);
       });
       head.appendChild(stamp);
       wrap.appendChild(head);
+
+      // 다녀온 곳은 날짜·한 줄 메모를 바로 고칠 수 있게 (기록장의 재료)
+      if (saved) {
+        const box = mkEl("div", "ve-box");
+        const rowEl = mkEl("div", "ve-row");
+        rowEl.appendChild(mkEl("span", "ve-k", "📅 다녀온 날"));
+        const dateInput = mkEl("input", "ve-date");
+        dateInput.type = "date";
+        dateInput.value = saved.date;
+        dateInput.maxLength = 10;
+        dateInput.setAttribute("aria-label", "다녀온 날짜");
+        dateInput.addEventListener("change", () => {
+          const back = visitSet(item.id, { date: dateInput.value });
+          showToast(`다녀온 날을 ${visitDateLabel(back.date)}로 바꿨어요.`, 2400);
+          render();
+          renderReviewSection(item);
+        });
+        rowEl.appendChild(dateInput);
+        if (visitDayTag(saved.date)) rowEl.appendChild(mkEl("span", "ve-tag", visitDayTag(saved.date)));
+        box.appendChild(rowEl);
+
+        const noteInput = mkEl("input", "ve-note");
+        noteInput.type = "text";
+        noteInput.maxLength = 60;
+        noteInput.placeholder = "한 줄 메모 (예: 비 와서 실내만 둘러봤어요)";
+        noteInput.value = saved.note;
+        noteInput.setAttribute("aria-label", "다녀온 날 메모");
+        // 치는 동안은 저장만 하고 화면을 다시 그리지 않는다(글자가 지워지지 않게).
+        noteInput.addEventListener("input", () => { visitSet(item.id, { note: noteInput.value }); });
+        noteInput.addEventListener("change", () => {
+          showToast("메모를 저장했어요.", 1600);
+          render();
+        });
+        box.appendChild(noteInput);
+
+        const diaryLink = mkEl("button", "ve-diary", "👣 나의 기록장에서 보기");
+        diaryLink.type = "button";
+        diaryLink.addEventListener("click", () => {
+          closeDetail();
+          openSaved("visited");
+        });
+        box.appendChild(diaryLink);
+        box.appendChild(mkEl("p", "ve-hint", "이 휴대폰에만 저장돼요. 백업은 찜·기록 화면에서."));
+        wrap.appendChild(box);
+      }
 
       const form = mkEl("div", "rv-form");
       const line = mkEl("div", "rv-line");
@@ -10073,6 +10643,8 @@
       const freeBadge = freeLabel ? `<span class="badge free">${escapeHtml(freeLabel)}</span>` : "";
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${envLabel}</span>`;
       const rating = ratingBadgeHtml(item.id);
+      const visit = visitRecord(item.id);
+      const visitBit = visit ? `<span class="cm-visited">✅ ${escapeHtml(visitShortDate(visit.date))} 다녀옴</span>` : "";
       const ticketText = hasBookingOpen(item) ? bookingBadgeText(item) : "";
       const ticket = ticketText
         ? `<div class="card-ticket">${escapeHtml(/^[🎟️\s]*\S/.test(ticketText) ? ticketText : "🎟️ " + ticketText)}</div>`
@@ -10083,6 +10655,7 @@
       const until = endSoonLabel(item);
       const closed = closedTodayLabel(item);
       const metaBits = [
+        visitBit,
         region ? `<span>${escapeHtml(region)}</span>` : "",
         period ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "",
         until ? `<span class="sep">·</span><span class="cm-until">${escapeHtml(until)}</span>` : "",
@@ -10112,6 +10685,93 @@
           `;
     }
 
+    /* ───────── 찜·기록 화면 (찜한 곳 / 다녀온 곳) ───────── */
+    function savedTabsHtml(sub) {
+      const tab = (key, label, count) => `<button class="saved-tab${sub === key ? " on" : ""}" type="button" role="tab" aria-selected="${sub === key}" data-savetab="${key}">${label} <b>${count}</b></button>`;
+      return `<div class="saved-tabs" role="tablist" aria-label="찜과 다녀온 기록">
+        ${tab("fav", "❤️ 찜한 곳", countFavs())}
+        ${tab("visited", "👣 다녀온 곳", visitCount())}
+      </div>`;
+    }
+
+    function diaryRowHtml(row) {
+      const item = row.item;
+      const photo = itemImage(item);
+      const tag = visitDayTag(row.date);
+      const region = compactRegion(item);
+      return `<button class="diary-row" type="button" data-open="${escapeHtml(item.id)}">
+        <span class="diary-date"><b>${escapeHtml(visitShortDate(row.date))}</b>${tag ? `<em>${escapeHtml(tag)}</em>` : ""}</span>
+        <span class="diary-main">
+          <span class="diary-title">${escapeHtml(item.title)}</span>
+          <span class="diary-meta">${escapeHtml(region)}</span>
+          ${row.note ? `<span class="diary-note">“${escapeHtml(row.note)}”</span>` : ""}
+        </span>
+        ${photo ? `<span class="diary-thumb">${imageTag(photo, item.title, "diary-img")}</span>` : ""}
+      </button>`;
+    }
+
+    function diaryHtml() {
+      const rows = visitAll();
+      if (!rows.length) {
+        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>✅ 다녀왔어요</b>를 누르면 날짜와 함ꔀ 여기에 쌓여요.</div>`;
+      }
+      return `<div class="diary-head">
+          <div class="diary-count">총 <b>${rows.length}</b>곳 다녀왔어요</div>
+          <div class="diary-sub">최근 다녀온 날부터 모았어요. 누르면 그 장소가 열려요.</div>
+        </div>
+        <div class="diary-list">${rows.map(diaryRowHtml).join("")}</div>`;
+    }
+
+    function savedScreenHtml(sub, bookmarked, favs) {
+      const tabs = savedTabsHtml(sub);
+      if (sub === "visited") {
+        return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>`;
+      }
+      let body = "";
+      if (bookmarked.length) {
+        body += `<div class="saved-sec">🎟️ 예매 오픈 찜 <span class="cnt">${bookmarked.length}곳</span></div>`
+          + bookmarked.map(cardHtml).join("");
+      }
+      if (favs.length) {
+        body += `<div class="saved-sec">❤️ 찜한 나들이 <span class="cnt">${favs.length}곳</span></div>`
+          + favs.map(cardHtml).join("");
+      }
+      if (!body) {
+        body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>✅ 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
+      }
+      return tabs + body + careCardHtml();
+    }
+
+    function bindSavedScreen(grid) {
+      grid.querySelectorAll("[data-savetab]").forEach((btn) => {
+        btn.addEventListener("click", () => openSaved(btn.dataset.savetab));
+      });
+      grid.querySelectorAll("[data-open]").forEach((card) => {
+        card.addEventListener("click", () => openDetail(card.dataset.open));
+      });
+      grid.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", (e) => toggleFav(btn.dataset.fav, e));
+      });
+      grid.querySelectorAll("[data-benefit]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openBenefitView(btn.dataset.benefit);
+        });
+      });
+      grid.querySelectorAll("[data-care]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.care === "backup") {
+            downloadBackup();
+          } else {
+            const file = document.getElementById("backupFile");
+            if (file && typeof file.click === "function") file.click();
+          }
+        });
+      });
+      const file = document.getElementById("backupFile");
+      if (file) file.addEventListener("change", () => handleBackupFile(file));
+    }
+
     // 하단 탭바: 축제·상시(목록) / 지도 / 혜택 / (오너) — 지금 화면에 해당하는 자리만 켠다.
     function syncNav(isOwnerTab, isListTab) {
       document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -10136,7 +10796,7 @@
       const favBtn = document.getElementById("favShortcut");
       if (favBtn) {
         favBtn.classList.toggle("on", favTotal > 0);
-        favBtn.setAttribute("aria-label", favTotal ? `찜한 곳 ${favTotal}곳 보기` : "찜한 곳 보기");
+        favBtn.setAttribute("aria-label", favTotal ? `찜한 곳 ${favTotal}곳 · 다녀온 기록 보기` : "찜·다녀온 기록 보기");
       }
     }
 
@@ -10200,15 +10860,20 @@
       const titles = {
         festival: "12~1월 전국 아이 축제·특별전",
         regular: "전국 상시 나들이 명소",
-        saved: "내가 찜한 나들이 목록"
+        saved: "내 찜 · 다녀온 기록"
       };
       const themeRow = state.tab === "saved" ? null : themeInfo(state.theme);
       document.getElementById("sectionTitle").textContent = themeRow ? themeRow.title : titles[state.tab];
 
+      const savedVisited = state.tab === "saved" && state.savedSub === "visited";
       const list = applyNearSort(getFiltered());
-      document.getElementById("resultCount").textContent = `${list.length}곳`;
+      document.getElementById("resultCount").textContent = savedVisited ? `${visitCount()}곳` : `${list.length}곳`;
       const sortNote = document.getElementById("sortNote");
-      if (sortNote) sortNote.textContent = (nearSort && userLoc) ? "📍 거리순" : "🔥 인기·진행중 순";
+      if (sortNote) {
+        sortNote.textContent = savedVisited
+          ? "📅 최근 다녀온 순"
+          : ((nearSort && userLoc) ? "📍 거리순" : "🔥 인기·진행중 순");
+      }
 
       document.getElementById("mapPanel").hidden = !showMap;
 
@@ -10226,31 +10891,23 @@
       const bookmarked = state.tab === "saved" ? ALL_ITEMS.filter((x) => isBookmarked(x.id)) : [];
       const favs = state.tab === "saved" ? list.filter((x) => !isBookmarked(x.id)) : list;
 
-      if (list.length === 0 && bookmarked.length === 0) {
+      // 찜·기록 화면: 서브 탭(❤️ 찜한 곳 / 👣 다녀온 곳) + 캐시 삭제 안내·백업 카드
+      if (state.tab === "saved") {
+        grid.innerHTML = savedScreenHtml(state.savedSub === "visited" ? "visited" : "fav", bookmarked, favs);
+        bindSavedScreen(grid);
+        return;
+      }
+
+      if (list.length === 0) {
         grid.innerHTML = `<div class="empty">${
-          state.tab === "saved"
-            ? "아직 찜한 곳이 없어요.<br/>축제나 나들이 카드에서 🤍를 누르거나, 예매 오픈 일정이 있는 곳에서 🎟️ 예매 오픈 찜을 눌러 담아 보세요."
-            : (themeActive
-              ? "이 테마에 맞는 곳이 없어요.<br/>나이·권역을 바꾸거나 검색어를 지워 보세요."
-              : "조건에 맞는 곳이 없어요.<br/>권역이나 검색어를 조금 넓혀 보세요.")
+          themeActive
+            ? "이 테마에 맞는 곳이 없어요.<br/>나이·권역을 바꾸거나 검색어를 지워 보세요."
+            : "조건에 맞는 곳이 없어요.<br/>권역이나 검색어를 조금 넓혀 보세요."
         }</div>`;
         return;
       }
 
-      let html = "";
-      if (state.tab === "saved") {
-        if (bookmarked.length) {
-          html += `<div class="saved-sec">🎟️ 예매 오픈 찜 <span class="cnt">${bookmarked.length}곳</span></div>`
-            + bookmarked.map(cardHtml).join("");
-        }
-        if (favs.length) {
-          html += `<div class="saved-sec">❤️ 찜한 나들이 <span class="cnt">${favs.length}곳</span></div>`
-            + favs.map(cardHtml).join("");
-        }
-      } else {
-        html = list.map(cardHtml).join("");
-      }
-      grid.innerHTML = html;
+      grid.innerHTML = list.map(cardHtml).join("");
 
       grid.querySelectorAll("[data-open]").forEach((card) => {
         card.addEventListener("click", () => openDetail(card.dataset.open));
@@ -10293,20 +10950,11 @@
       });
     });
 
-    // 앱바의 ❤️ — 찜한 나들이만 모아 본다.
+    // 앱바의 ❤️ — 찜한 나들이와 다녀온 기록을 한 화면에서 본다.
     (function bindFavShortcut() {
       const btn = document.getElementById("favShortcut");
       if (!btn) return;
-      btn.addEventListener("click", () => {
-        state.tab = "saved";
-        state.view = "list";
-        state.theme = "all"; // 찜 목록은 테마와 무관하게 내가 담은 곳 전부
-        sessionStorage.setItem("kidapp_tab", "saved");
-        sessionStorage.setItem("kidapp_view", "list");
-        sessionStorage.setItem("kidapp_theme", state.theme);
-        render();
-        if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      btn.addEventListener("click", () => openSaved(state.tab === "saved" ? state.savedSub : "fav"));
     })();
 
     document.getElementById("regionChips").addEventListener("click", (e) => {

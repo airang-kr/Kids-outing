@@ -1364,8 +1364,207 @@
     return list.slice(0, max);
   }
 
+  /* ───────── 다녀온 기록 · 백업/복원 ─────────
+   * 화면(index.html)이 localStorage에 장소별 {날짜, 한 줄 메모}를 남기고,
+   * 여기서는 값 다듬기·정렬·날짜 표기·백업 JSON 만들기/읽기/합치기만 한다.
+   * 전부 순수 함수라 tests/verify.py가 그대로 돌려 볼 수 있다.
+   */
+  var VISIT_NOTE_MAX = 60;
+  var BACKUP_APP = "airang-polzzak";
+  var BACKUP_VERSION = 1;
+  var VISIT_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  // "YYYY-MM-DD"만 받고, 달력에 없는 날(2월 30일)은 없는 것으로 본다.
+  function visitDateParts(value) {
+    var text = String(value == null ? "" : value).trim();
+    if (!VISIT_DATE_RE.test(text)) return null;
+    var y = Number(text.slice(0, 4));
+    var m = Number(text.slice(5, 7));
+    var d = Number(text.slice(8, 10));
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var date = new Date(Date.UTC(y, m - 1, d));
+    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+    return { y: y, m: m, d: d, date: date };
+  }
+
+  function todayIso(now) {
+    var d = now instanceof Date && !isNaN(now.getTime()) ? now : new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function normalizeVisitDate(value, fallback) {
+    var text = String(value == null ? "" : value).trim();
+    if (visitDateParts(text)) return text;
+    var fb = String(fallback == null ? "" : fallback).trim();
+    if (visitDateParts(fb)) return fb;
+    return todayIso(null);
+  }
+
+  // 메모는 한 줄로 접어 60자까지. 줄바꿈·탭은 공백 하나로.
+  function normalizeVisitNote(value) {
+    return cleanLine(value, VISIT_NOTE_MAX);
+  }
+
+  function visitDayTag(date, today) {
+    var a = visitDateParts(date);
+    var b = visitDateParts(today || todayIso(null));
+    if (!a || !b) return "";
+    var diff = Math.round((b.date.getTime() - a.date.getTime()) / 86400000);
+    if (diff === 0) return "오늘";
+    if (diff === 1) return "어제";
+    return "";
+  }
+
+  function visitDateLabel(date) {
+    var parts = visitDateParts(date);
+    if (!parts) return "";
+    return parts.y + "년 " + parts.m + "월 " + parts.d + "일 (" + WEEKDAYS[parts.date.getUTCDay()] + ")";
+  }
+
+  // 카드·목록에 붙는 짧은 날짜: 같은 해면 "12.12", 다른 해면 "2025.12.12"
+  function visitShortDate(date, today) {
+    var parts = visitDateParts(date);
+    if (!parts) return "";
+    var base = visitDateParts(today || todayIso(null));
+    var md = pad2(parts.m) + "." + pad2(parts.d);
+    if (base && base.y === parts.y) return md;
+    return parts.y + "." + md;
+  }
+
+  function normalizeVisitRow(row) {
+    if (!row || typeof row !== "object") return null;
+    var id = String(row.id == null ? "" : row.id).trim();
+    var date = String(row.date == null ? "" : row.date).trim();
+    if (!id || !visitDateParts(date)) return null;
+    return { id: id, date: date, note: normalizeVisitNote(row.note), at: String(row.at == null ? "" : row.at) };
+  }
+
+  // 최신 날짜 먼저. 같은 날이면 나중에 저장한 것(at) 먼저.
+  function sortVisits(rows) {
+    var list = [];
+    (Array.isArray(rows) ? rows : []).forEach(function (row) {
+      var clean = normalizeVisitRow(row);
+      if (clean) list.push(clean);
+    });
+    list.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      var at = String(a.at || "");
+      var bt = String(b.at || "");
+      if (at !== bt) return at < bt ? 1 : -1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    return list;
+  }
+
+  function idList(value) {
+    var seen = {};
+    var out = [];
+    (Array.isArray(value) ? value : []).forEach(function (id) {
+      var text = String(id == null ? "" : id).trim();
+      if (!text || seen[text]) return;
+      seen[text] = true;
+      out.push(text);
+    });
+    return out;
+  }
+
+  function backupFileName(date) {
+    return "airang-polzzak-backup-" + normalizeVisitDate(date, todayIso(null)) + ".json";
+  }
+
+  function buildBackup(input) {
+    var src = input || {};
+    var visits = sortVisits(src.visits).map(function (row) {
+      return { id: row.id, date: row.date, note: row.note };
+    });
+    return {
+      app: BACKUP_APP,
+      version: BACKUP_VERSION,
+      exportedAt: String(src.exportedAt == null ? "" : src.exportedAt),
+      favorites: idList(src.favorites),
+      bookmarks: idList(src.bookmarks),
+      visits: visits
+    };
+  }
+
+  // 잘못된 파일은 ok:false와 사람이 읽을 이유를 돌려준다(화면은 그 문구만 띄운다).
+  function parseBackup(text) {
+    var raw = String(text == null ? "" : text).trim();
+    if (!raw) return { ok: false, error: "파일이 비어 있어요." };
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (err) {
+      return { ok: false, error: "백업 파일(JSON)이 아니에요." };
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { ok: false, error: "아이랑폴짝 백업 파일 모양이 아니에요." };
+    }
+    if (data.app !== undefined && String(data.app) !== BACKUP_APP) {
+      return { ok: false, error: "아이랑폴짝 백업 파일이 아니에요." };
+    }
+    var favorites = idList(data.favorites);
+    var bookmarks = idList(data.bookmarks);
+    var visits = sortVisits(data.visits);
+    if (!favorites.length && !bookmarks.length && !visits.length) {
+      return { ok: false, error: "복원할 기록이 없어요." };
+    }
+    return { ok: true, data: { favorites: favorites, bookmarks: bookmarks, visits: visits } };
+  }
+
+  // 지금 기록(current)에 백업(incoming)을 합친다. 이미 있는 것은 지우지 않는다.
+  // - 찜·예매 찜: 없는 것만 더한다.
+  // - 다녀온 기록: 같은 장소가 이미 있으면 날짜는 그대로 두고, 비어 있던 메모만 채운다.
+  function mergeBackup(current, incoming) {
+    var cur = current || {};
+    var add = incoming || {};
+    var favorites = idList(cur.favorites);
+    var bookmarks = idList(cur.bookmarks);
+    var visits = {};
+    sortVisits(cur.visits).forEach(function (row) { visits[row.id] = row; });
+    var added = { favorites: 0, bookmarks: 0, visits: 0 };
+    var noted = 0;
+    idList(add.favorites).forEach(function (id) {
+      if (favorites.indexOf(id) < 0) { favorites.push(id); added.favorites += 1; }
+    });
+    idList(add.bookmarks).forEach(function (id) {
+      if (bookmarks.indexOf(id) < 0) { bookmarks.push(id); added.bookmarks += 1; }
+    });
+    sortVisits(add.visits).forEach(function (row) {
+      var have = visits[row.id];
+      if (!have) { visits[row.id] = row; added.visits += 1; return; }
+      if (!have.note && row.note && have.date === row.date) { have.note = row.note; noted += 1; }
+    });
+    return {
+      favorites: favorites,
+      bookmarks: bookmarks,
+      visits: sortVisits(Object.keys(visits).map(function (id) { return visits[id]; })),
+      added: added,
+      noted: noted
+    };
+  }
+
   var api = {
     REVIEW_KEY: REVIEW_KEY,
+    VISIT_NOTE_MAX: VISIT_NOTE_MAX,
+    BACKUP_APP: BACKUP_APP,
+    BACKUP_VERSION: BACKUP_VERSION,
+    todayIso: todayIso,
+    normalizeVisitDate: normalizeVisitDate,
+    normalizeVisitNote: normalizeVisitNote,
+    visitDayTag: visitDayTag,
+    visitDateLabel: visitDateLabel,
+    visitShortDate: visitShortDate,
+    sortVisits: sortVisits,
+    backupFileName: backupFileName,
+    buildBackup: buildBackup,
+    parseBackup: parseBackup,
+    mergeBackup: mergeBackup,
     THEMES: THEMES,
     AGES: AGES,
     themeMatch: themeMatch,
