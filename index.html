@@ -2330,47 +2330,50 @@
     }
     .ve-hint { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--text-muted); }
 
-    /* 상세 시트 맨 위: 크게 누르는 다녀왔어요 스탬프 */
-    .vs-block { display: flex; flex-direction: column; gap: 8px; }
+    /* 후기 영역 위: 다녀왔어요 스탬프 — 부담 없이 누르는 알약 버튼 */
+    .vs-block { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
     .vs-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 64px;
-      padding: 12px 14px;
-      border: 2px dashed var(--accent);
-      border-radius: 16px;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 13px 0 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
       font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
       text-align: left;
       cursor: pointer;
     }
-    .vs-btn:active { transform: scale(0.985); }
-    .vs-ico { flex-shrink: 0; font-size: 26px; line-height: 1; }
-    .vs-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-    .vs-txt b { font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
-    .vs-txt small { font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--text-sub); }
+    .vs-btn:active { transform: scale(0.97); }
+    .vs-ico { flex-shrink: 0; font-size: 15px; line-height: 1; }
+    .vs-txt { min-width: 0; }
+    .vs-txt b { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .vs-mark {
       flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 18px;
+      height: 18px;
       border-radius: 999px;
-      border: 2px solid var(--accent);
-      color: var(--accent);
+      border: 1.5px solid currentColor;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 10px;
       font-weight: 800;
       line-height: 1;
     }
-    /* 찍은 뒤에는 진한 초록으로 채워 한눈에 보이게 */
-    .vs-btn.on { border-style: solid; background: var(--accent); color: #fff; }
+    .vs-meta { margin: 0; align-self: stretch; font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--text-muted); }
+    /* 찍은 뒤에는 초록으로 채우고, 날짜·메모 칸은 폭을 꽉 채운다 */
+    .vs-btn.on { border-color: var(--accent); background: var(--accent); color: #fff; }
     .vs-btn.on .vs-txt b { color: #fff; }
-    .vs-btn.on .vs-txt small { color: rgba(255, 255, 255, 0.88); }
     .vs-btn.on .vs-mark { border-color: #fff; color: #fff; background: rgba(255, 255, 255, 0.2); }
+    .vs-block .ve-box { align-self: stretch; }
+    .sheet-reviews .vs-block, .ml-review-mount .vs-block { margin: 0 0 2px; }
 
     /* ── 오너 전용 Q&A · 개선요청 ── */
     .owner-panel { display: flex; flex-direction: column; gap: 14px; }
@@ -2843,9 +2846,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=35"></script>
-  <script src="data/tourapi.js?v=35"></script>
-  <script src="data/benefits.js?v=35"></script>
+  <script src="assets/core.js?v=36"></script>
+  <script src="data/tourapi.js?v=36"></script>
+  <script src="data/benefits.js?v=36"></script>
   <script>
     const FESTIVALS = [
       {
@@ -8988,8 +8991,8 @@
       return visitCount() > 0 ? "visited" : "fav";
     }
 
-    // 상세 시트·지도 목록 맨 위의 큰 '다녀왔어요' 스탬프.
-    // 예전에는 후기 줄 끝에 작게 붙어 있어 찾기 어려웠다. 찍은 뒤에는 바로 아래에서 날짜·메모를 고친다.
+    // 후기 영역 위의 '다녀왔어요' 스탬프.
+    // 처음엔 '👣 다녀왔어요' 알약 버튼 하나만 두고, 찍으면 바로 아래에서 날짜·메모를 고친다.
     function visitStampBlock(item) {
       const saved = visitRecord(item.id);
       const block = mkEl("div", "vs-block" + (saved ? " on" : ""));
@@ -8997,12 +9000,10 @@
       btn.type = "button";
       btn.id = "visitBigStamp";
       btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.setAttribute("aria-label", saved ? "다녀왔어요 기록 취소" : "다녀왔어요");
       btn.appendChild(mkEl("span", "vs-ico", saved ? "✅" : "👣"));
       const txt = mkEl("span", "vs-txt");
       txt.appendChild(mkEl("b", "", "다녀왔어요"));
-      txt.appendChild(mkEl("small", "", saved
-        ? `${visitDateLabel(saved.date)}에 다녀왔어요 · 다시 누르면 취소`
-        : "누르면 오늘 날짜로 기록장에 담겨요"));
       btn.appendChild(txt);
       btn.appendChild(mkEl("span", "vs-mark", saved ? "✓" : "+"));
       btn.addEventListener("click", () => {
@@ -9014,7 +9015,10 @@
         paintVisitStamp(item);
       });
       block.appendChild(btn);
-      if (saved) block.appendChild(visitEditorBox(item, saved));
+      if (saved) {
+        block.appendChild(mkEl("p", "vs-meta", `${visitDateLabel(saved.date)}에 다녀왔어요 · 다시 누르면 취소`));
+        block.appendChild(visitEditorBox(item, saved));
+      }
       return block;
     }
 
@@ -9078,7 +9082,7 @@
       return box;
     }
 
-    // mountEl을 주면 그 자리에 그리고(지도 목록 안 펼침), 없으면 상세 시트 맨 위에 그린다.
+    // mountEl을 주면 그 자리에 그리고(지도 목록 안 펼침), 없으면 상세 시트의 후기 영역에 그린다.
     function renderVisitStamp(item, mountEl) {
       const mount = mountEl || document.getElementById("visitStampMount");
       if (!mount || !item) return;
@@ -9124,6 +9128,19 @@
       if (avg !== null) titleBox.appendChild(mkEl("span", "rv-avg", `★ ${avg.toFixed(1)}`));
       head.appendChild(titleBox);
       wrap.appendChild(head);
+
+      // '다녀왔어요' 스탬프는 후기 영역 안, 후기 제목 바로 아래에 둔다.
+      // 사진·핵심 정보보다 아래라 첫 화면을 가리지 않고, 후기를 쓰는 흐름에서 같이 눈에 들어온다.
+      const stampMount = mkEl("div", "visit-mount");
+      if (mountEl) {
+        // 지도 목록 안에서 펼치는 상세: 그 자리만 다시 그린다(paintVisitStamp가 찾는 표식).
+        stampMount.classList.add("ml-visit-mount");
+        stampMount.setAttribute("data-visit", item.id);
+      } else {
+        stampMount.id = "visitStampMount";
+      }
+      wrap.appendChild(stampMount);
+      renderVisitStamp(item, stampMount);
 
       const form = mkEl("div", "rv-form");
       const line = mkEl("div", "rv-line");
@@ -9722,13 +9739,11 @@
         });
       });
 
-      // 펼친 상세의 후기 영역은 DOM을 직접 그리는 부분이라 매번 다시 붙여 준다.
+      // 펼친 상세의 후기 영역은 DOM을 직접 그리는 부분이라 매번 다시 붙여 준다(스탬프도 그 안에 함께).
       if (inlineDetailId) {
         const openItem = shown.find((x) => x.id === inlineDetailId);
         const mount = openItem && box.querySelector(`.ml-review-mount[data-review="${openItem.id}"]`);
         if (openItem && mount) renderReviewSection(openItem, mount);
-        const stampMount = openItem && box.querySelector(`.ml-visit-mount[data-visit="${openItem.id}"]`);
-        if (openItem && stampMount) renderVisitStamp(openItem, stampMount);
       }
 
       const moreBtn = document.getElementById("mapListMore");
@@ -9755,7 +9770,6 @@
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
         ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
         ${kidFitHtml(item, detail)}
-        <div class="ml-visit-mount" data-visit="${escapeHtml(item.id)}"></div>
         ${detailFactsHtml(item, detail)}
         ${detailBoxesHtml(item, detail)}
         <div class="ml-detail-actions">
@@ -10001,12 +10015,10 @@
       document.getElementById("sheetDetail").innerHTML =
         (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
         + kidFitHtml(item, detail)
-        + `<div id="visitStampMount" class="visit-mount"></div>`
         + mapHtml + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
-        + `<div id="reviewMount"></div>`;
-      // 사진·월령 아래, 지도·요약 위 — 스크롤 없이 바로 보이는 자리에 큰 스탬프를 둔다.
-      renderVisitStamp(item);
+        + `<div id="reviewMount" class="sheet-reviews"></div>`;
+      // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
       renderReviewSection(item);
     }
 
@@ -10840,7 +10852,7 @@
     function diaryHtml() {
       const rows = visitAll();
       if (!rows.length) {
-        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>✅ 다녀왔어요</b>를 누르면 날짜와 함ꔀ 여기에 쌓여요.</div>`;
+        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>👣 다녀왔어요</b>를 누르면 날짜와 함ꔀ 여기에 쌓여요.</div>`;
       }
       return `<div class="diary-head">
           <div class="diary-count">총 <b>${rows.length}</b>곳 다녀왔어요</div>
@@ -10864,7 +10876,7 @@
           + favs.map(cardHtml).join("");
       }
       if (!body) {
-        body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>✅ 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
+        body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
       }
       return tabs + body + careCardHtml();
     }
