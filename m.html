@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>아이랑폴짝 — 390×844 검증용 미리보기</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #c9ced6; }
+  #stage { width: 390px; height: 844px; overflow: hidden; background: #fff; }
+  #stage iframe { display: block; width: 390px; height: 844px; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var loc = q.get("loc") || "";
+  ["kidapp_userloc", "kidapp_userloc_label", "kidapp_userloc_src", "kidapp_near", "kidapp_geo_banner", "kidapp_tab", "kidapp_view", "kidapp_theme"].forEach(function (k) { sessionStorage.removeItem(k); });
+  if (loc === "manual") {
+    sessionStorage.setItem("kidapp_userloc", "35.15190,126.84300");
+    sessionStorage.setItem("kidapp_userloc_label", "광주 서구");
+    sessionStorage.setItem("kidapp_userloc_src", "manual");
+  }
+  var f = document.createElement("iframe");
+  f.src = "./";
+  f.title = "아이랑폴짝 390";
+  document.getElementById("stage").appendChild(f);
+})();
+</script>
+</body>
+</html>
