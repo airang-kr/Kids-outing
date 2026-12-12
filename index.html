@@ -1927,7 +1927,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=14"></script>
+  <script src="assets/core.js?v=15"></script>
   <script src="data/tourapi.js"></script>
   <script>
     const FESTIVALS = [
@@ -8458,19 +8458,29 @@
       return location.href.split("#")[0] + "#p=" + encodeURIComponent(id);
     }
 
+    // 공유 시트가 없거나 막힌 환경(데스크톱·인앱 브라우저)은 문구+주소 복사로 내려온다.
+    function copyShareFallback(payload, url, hasBody) {
+      const ok = legacyCopyText(payload);
+      showToast(ok ? (hasBody ? "추천 문구와 링크를 복사했어요. 붙여넣기만 하면 돼요." : "링크를 복사했어요. 붙여넣기만 하면 돼요.")
+        : "복사가 안 되면 주소를 길게 눌러 복사해 주세요: " + url, 2600);
+      return ok;
+    }
+
     // navigator.share가 있는 폰이면 공유 시트를, 없으면 문구+주소 복사로 넘어간다.
     function shareTarget(titleText, url, bodyText) {
       const body = bodyText ? String(bodyText) : "";
+      const payload = body ? body + "\n" + url : url;
       if (navigator && typeof navigator.share === "function") {
         return Promise.resolve()
           .then(() => navigator.share({ title: titleText, text: body || titleText, url: url }))
           .then(() => true)
-          .catch(() => false);
+          .catch((err) => {
+            // 사용자가 공유 시트를 그냥 닫았을 때는 복사까지 하지 않는다.
+            if (err && err.name === "AbortError") return false;
+            return copyShareFallback(payload, url, !!body);
+          });
       }
-      const ok = legacyCopyText(body ? body + "\n" + url : url);
-      showToast(ok ? (body ? "추천 문구와 링크를 복사했어요. 붙여넣기만 하면 돼요." : "링크를 복사했어요. 붙여넣기만 하면 돼요.")
-        : "복사가 안 되면 주소를 길게 눌러 복사해 주세요: " + url, 2600);
-      return Promise.resolve(ok);
+      return Promise.resolve(copyShareFallback(payload, url, !!body));
     }
 
     const shareAppBtn = document.getElementById("shareAppBtn");
