@@ -2443,6 +2443,16 @@
     }
     .fb-wait { font-size: 12px; color: var(--text-muted); }
     .tabbar-inner.owner-mode { grid-template-columns: repeat(4, 1fr); }
+    /* 전국 지역·테마별 가이드로 가는 작은 링크 모음(검색 유입용) */
+    .guide-hub { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .guide-hub-all { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
+    .guide-hub-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+    .guide-hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .guide-hub-links a {
+      font-size: 12.5px; font-weight: 700; color: var(--text-sub); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px;
+    }
+    .guide-hub-links a:hover, .guide-hub-links a:focus-visible { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -2638,6 +2648,40 @@
         <span class="section-count" id="ownerCount"></span>
       </div>
       <div class="owner-list" id="ownerList"></div>
+    </section>
+    <section class="guide-hub" id="guideHub" aria-labelledby="guideHubTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="guideHubTitle">전국 지역·테마별 가이드</h2>
+        <a class="guide-hub-all" href="guide/index.html">전체 보기</a>
+      </div>
+      <p class="guide-hub-sub">지역별·테마별로 정리한 나들이 목록이에요. 검색으로 들어와도 지도·요금·주차까지 같은 내용을 볼 수 있어요.</p>
+      <div class="guide-hub-links">
+      <a href="guide/seoul/index.html">서울</a>
+      <a href="guide/gyeonggi/index.html">경기</a>
+      <a href="guide/incheon/index.html">인천</a>
+      <a href="guide/busan/index.html">부산</a>
+      <a href="guide/daegu/index.html">대구</a>
+      <a href="guide/gwangju/index.html">광주</a>
+      <a href="guide/daejeon/index.html">대전</a>
+      <a href="guide/ulsan/index.html">울산</a>
+      <a href="guide/sejong/index.html">세종</a>
+      <a href="guide/gangwon/index.html">강원</a>
+      <a href="guide/chungbuk/index.html">충북</a>
+      <a href="guide/chungnam/index.html">충남</a>
+      <a href="guide/jeonbuk/index.html">전북</a>
+      <a href="guide/jeonnam/index.html">전남</a>
+      <a href="guide/gyeongbuk/index.html">경북</a>
+      <a href="guide/gyeongnam/index.html">경남</a>
+      <a href="guide/jeju/index.html">제주</a>
+      <a href="guide/indoor/index.html">비 오는 날 실내</a>
+      <a href="guide/free/index.html">무료 나들이</a>
+      <a href="guide/zoo/index.html">동물원·수족관</a>
+      <a href="guide/science/index.html">과학관·박물관</a>
+      <a href="guide/baby/index.html">0~2세</a>
+      <a href="guide/weekend/index.html">이번 주말</a>
+      <a href="guide/benefits/index.html">반값·지원금</a>
+      <a href="guide/all/index.html">전국 전체</a>
+      </div>
     </section>
   </main>
 
@@ -2846,9 +2890,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=37"></script>
-  <script src="data/tourapi.js?v=37"></script>
-  <script src="data/benefits.js?v=37"></script>
+  <script src="assets/core.js?v=38"></script>
+  <script src="data/tourapi.js?v=38"></script>
+  <script src="data/benefits.js?v=38"></script>
   <script>
     const FESTIVALS = [
       {
