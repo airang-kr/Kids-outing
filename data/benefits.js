@@ -1,0 +1,360 @@
+/* 아이랑폴짝 — 반값·혜택 데이터 (2026-12-12 확인)
+ *
+ * 지자체 반값여행·디지털 관광주민증·가족 할인을 화면에서 바로 보여 주려고 정적으로 묶어 둔다.
+ * 원본: reports/2026-12-12/travel-benefits.json · 공식 안내는 각 지자체·기관 페이지로 연결한다.
+ * 카테고리: local_support(반값여행 안내) · halfprice(지자체 반값여행) · tourcard(관광주민증) · family_discount(가족 할인)
+ */
+window.KIDS_BENEFITS = {
+  "checked_at": "2026-12-12",
+  "benefits": [
+    {
+      "id": "benefit-halfprice-overview",
+      "category": "local_support",
+      "title": "대한민국 반값여행 (지역사랑 휴가지원사업)",
+      "region": "전국",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "25곳 중 5곳 접수중",
+      "summary": "지자체별로 여행경비의 50%(청년 70%·가족 최대 50만 원)를 지역화폐로 돌려주는 사업. 2026-12-12 기준 참여 25개 지자체 중 5곳(화천·완도·강진·거창·밀양)이 신청접수중이에요.",
+      "target": "지자체별 상이 (대부분 관외 거주자, 인접 시·군 거주자는 제외)",
+      "amount_limit": "1인 최대 10만 원 / 2인 이상 최대 20만 원 / 가족(최대 5인) 최대 50만 원 / 청년 최대 70%·14만 원 (지자체별 상이)",
+      "apply_period": "지자체별 차수별 모집 (2026-12-12 기준 5곳 접수중)",
+      "travel_period": "지자체별 상이 (2026-12-15 ~ 2027-01-03)",
+      "how_to": "한국관광공사 '대한민국 반값여행' 페이지에서 접수중인 지역 확인 → 해당 지자체 반값여행 사이트에서 사전신청 → 여행 후 정산신청",
+      "caution": "차수별 선착순이라 예산이 소진되면 조기 마감돼요. 신청 승인·지급 등 행정처리는 평일에만 이뤄집니다.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/tour50.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-gangjin-halfprice",
+      "category": "halfprice",
+      "title": "전남 강진 반값여행 (4차)",
+      "region": "전남 강진군",
+      "region_keywords": [
+        "강진"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 1/3까지",
+      "summary": "강진 여행비 50%를 모바일 강진사랑상품권(Chak)으로 환급. 12월부터 숙박을 이용하면 3만 원, 12/23부터는 강진-광주 고속도로 톨게이트 영수증을 내면 1만 원을 더 줘요.",
+      "target": "강진군 외 지역 거주 내국인 (인접지역인 완도·해남·영암·장흥 거주자는 제외)",
+      "amount_limit": "개인(3만 원 이상 소비) 최대 10만 원 / 팀 2인 이상(5만 원 이상 소비) 최대 20만 원 (+숙박 3만 원, 12/23~ 톨게이트 1만 원 추가)",
+      "apply_period": "2026-11-30 ~ 2027-01-03 (여행 최소 1일 전까지 사전신청·선착순, 예산 소진 시 마감)",
+      "travel_period": "2026-12-01 ~ 2027-01-03",
+      "how_to": "사전신청(1일 내 알림톡 승인·회원번호) → 강진 관광지 2곳 이상 방문 인증샷 + 신청자 명의 결제 영수증 → 여행 종료 다음날부터 7일 이내 정산신청 → 승인 후 10일 이내 Chak 상품권 지급",
+      "caution": "12월부터 한 업소당 결제금액 20만 원까지만 인정(환급 최대 10만 원, 숙박업소는 제외). 카드·현금영수증은 상품권 소진 시에만 예외 인정. 신청자 전원 개인별 연 4회까지. 주말·공휴일 행정처리 없음.",
+      "official_url": "https://www.gangjintour.com/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-wando-halfprice",
+      "category": "halfprice",
+      "title": "전남 완도 반값여행 (7차)",
+      "region": "전남 완도군",
+      "region_keywords": [
+        "완도"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 12/15까지",
+      "summary": "완도 여행비 50%(청년 70%)를 모바일 완도사랑상품권으로 환급. 가족은 1인당 10만 원, 최대 5인까지 50만 원.",
+      "target": "타 지역 거주 내국인 (완도·해남·강진 거주자와 국내 거주 외국인은 제외)",
+      "amount_limit": "개인 최대 10만 원 / 청년(19~34세) 최대 14만 원 / 팀 2인 이상 최대 20만 원 / 가족 최대 5인 1인당 10만 원(최대 50만 원), 최소 소비 10만 원",
+      "apply_period": "2026-11-30 10:00 ~ 2026-12-15 (여행 1일 전까지·예산 소진 시 마감)",
+      "travel_period": "2026-12-01 ~ 2026-12-15",
+      "how_to": "홈페이지에서 사전 여행계획서 제출(신분증, 가족은 주민등록등본) → 완도 관광지 인증사진 + 관내 업소 영수증 → 여행 종료 다음날부터 10일 이내 정산신청",
+      "caution": "연 1회만 참여 가능. 신청자 명의 카드 또는 Chak 거래내역만 인정(숙박은 현금영수증 가능). 지원금 사용기한 2027-04-30.",
+      "official_url": "https://www.wandotrip.kr/index.php",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-geochang-halfprice",
+      "category": "halfprice",
+      "title": "경남 거창 반값여행 (3차)",
+      "region": "경남 거창군",
+      "region_keywords": [
+        "거창"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 12/20까지",
+      "summary": "거창 여행비 50%(청년 70%)를 모바일 거창반값여행 상품권으로 환급. 가족은 4인 40만 원, 5인 50만 원까지.",
+      "target": "거창군 및 인접지역(김천·함양·산청·합천·무주) 제외 타지역 관광객 (외국인 제외)",
+      "amount_limit": "개인 20만 원 소비 시 10만 원 / 팀 40만 원 소비 시 20만 원 / 가족 100만 원 소비 시 50만 원(1인당 10만 원) / 청년 70% 최대 14만 원, 최소 소비 10만 원",
+      "apply_period": "2026-11-27 10:00 ~ 2026-12-16 (여행 3일 전까지)",
+      "travel_period": "2026-12-01 ~ 2026-12-20",
+      "how_to": "사전신청 → 거창 지정관광지 2곳 이상 방문 사진 + 제로페이 가맹점 2곳 이상 전자영수증 → 여행 종료 다음날부터 10일 이내 경비신청",
+      "caution": "2026년 상반기(4/13~8/31) 참여자는 신청 불가. 개인카드·현금 사용분 불인정(숙박만 신용카드·현금영수증 예외). 환급은 정산신청 순서대로. 상품권 사용기한 2027-04-30.",
+      "official_url": "https://geochangtour.kr/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-miryang-halfprice",
+      "category": "halfprice",
+      "title": "경남 밀양 반값여행 (12월 추가 모집)",
+      "region": "경남 밀양시",
+      "region_keywords": [
+        "밀양"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 12/21까지",
+      "summary": "밀양 여행비 50%를 모바일 밀양사랑상품권(제로페이)으로 환급. 가족은 최대 5인 50만 원, 청년은 70%.",
+      "target": "밀양시 외 거주 18세 이상 (김해·창원·양산·창녕·청도·울주 거주자는 제외)",
+      "amount_limit": "개인 최대 10만 원 / 팀 2인 이상 20만 원 / 가족(동일 주소지 직계존비속·배우자, 최대 5인) 최대 50만 원 / 청년(19~34세) 70% 최대 14만 원, 최소 소비 10만 원",
+      "apply_period": "2026-12-07 10:00 ~ 2026-12-18 (여행 1일 전까지, 1,000팀 선착순)",
+      "travel_period": "2026-12-08 ~ 2026-12-21",
+      "how_to": "홈페이지 사전신청(여행팀 전원 신분증) → 지정관광지 2곳 이상 방문 사진 + 제로페이 결제내역 → 여행 종료 후 10일 이내, 늦어도 2026-12-23까지 정산신청",
+      "caution": "12월 추가 운영이라 정산기한이 12/23으로 짧아요(보완은 12/29까지). 환급금은 5천 원 단위 지급, 신청자·구성원 모두 연 2회까지. 3박 이상 여행이면 숙박 필수.",
+      "official_url": "https://www.mybanhada.com/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-hwacheon-halfprice",
+      "category": "halfprice",
+      "title": "강원 화천 반값여행 (2차)",
+      "region": "강원 화천군",
+      "region_keywords": [
+        "화천"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 12/31까지",
+      "summary": "화천 여행비 50%(청년 70%)를 지역화폐로 환급. 다른 지역보다 문턱이 낮아 7만 원만 써도 신청할 수 있어요.",
+      "target": "화천·가평·철원·포천·춘천·양구 외 거주자 (신청대표자 만 18세 이상, 동반인은 미성년자 가능)",
+      "amount_limit": "개인 20만 원 소비 시 10만 원 / 2인·가족 2인 40만 원 소비 시 20만 원 / 가족 3~5인 1인당 10만 원(최대 50만 원) / 청년 70% 최대 14만 원, 최소 소비 7만 원",
+      "apply_period": "2026-10-29 10:00 ~ 2026-12-31 (여행 2일 전까지, 선착순·예산 소진 시 마감)",
+      "travel_period": "2026-11-01 ~ 2026-12-31",
+      "how_to": "사전신청 → 화천 주요 관광지 2곳 이상 방문 사진(전원 얼굴+랜드마크) + 신청자 명의 신용(체크)카드 영수증 → 여행 종료 후 10일 이내 정산신청",
+      "caution": "결제는 신청대표자 명의 개인카드 1개만 인정(제로페이·Pay·현금 불인정, 숙박만 현금영수증 예외). 환급금은 제로페이로 5천 원 단위 지급, 연 2회까지.",
+      "official_url": "https://ihctour.kr/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-digital-tourcard",
+      "category": "tourcard",
+      "title": "디지털 관광주민증",
+      "region": "전국 52개 지역",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "무료 발급 · 52개 지역",
+      "summary": "한국관광공사 디지털 관광주민증을 무료로 발급받으면 참여 52개 지역의 식음료·관람·체험·쇼핑·숙박 할인을 받을 수 있어요. 아이 동반 가족에게는 아쿠아리움·케이블카·박물관 할인이 특히 쏠쏠해요.",
+      "target": "대한민국 구석구석 회원이면 누구나 무료 (본인인증·거주지 확인 후 원하는 지역 발급)",
+      "amount_limit": "지역·가맹점별 상이 (예: 다누리 아쿠아리움 50%, 발왕산 케이블카 30%, 청풍호반 케이블카 2,000원, 의림지 역사박물관 무료, 하회마을 20%)",
+      "apply_period": "상시 발급 (임시 관광주민증은 운영사무국 02-6271-2016 전화 신청, 발급일부터 3일 유효)",
+      "travel_period": "상시",
+      "how_to": "대한민국 구석구석 접속 → 투어패스원 소셜 로그인 → 회원가입·약관 동의 → 본인인증·거주지 확인 → 지역 선택 발급 → 마이페이지 '나의 통합 관광주민증 QR' 제시(또는 가맹점 3km 이내 모바일 쿠폰·가맹점 QR 사용)",
+      "caution": "2026-12-12 현재 메인에 '독립 서비스 이전 및 회원 정보 처리 사전 안내'가 게시 중이라 발급 경로가 바뀔 수 있어요. 혜택 내용은 가맹점 사정에 따라 조기 종료·변경될 수 있습니다.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-danuri-aquarium",
+      "category": "tourcard",
+      "title": "단양 다누리 아쿠아리움 입장료 50%",
+      "region": "충북 단양군",
+      "region_keywords": [
+        "단양"
+      ],
+      "status": "open",
+      "badge": "관광주민증 50%",
+      "summary": "디지털 관광주민증으로 충북 단양 다누리 아쿠아리움 입장료를 50% 할인받아요.",
+      "target": "디지털 관광주민증 발급자 (단양 지역 관광주민증)",
+      "amount_limit": "입장료 50% 할인",
+      "apply_period": "상시 (관광주민증 발급 후 현장 QR·쿠폰 제시)",
+      "travel_period": "상시",
+      "how_to": "단양 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 가맹점 3km 이내 모바일 쿠폰 발급 후 제시",
+      "caution": "관광주민증 참여 지역·가맹점은 변경될 수 있으니 방문 전 공식 페이지에서 단양 혜택을 확인하세요.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-balwangsan-cablecar",
+      "category": "tourcard",
+      "title": "평창 발왕산 관광케이블카 30%",
+      "region": "강원 평창군",
+      "region_keywords": [
+        "평창"
+      ],
+      "status": "open",
+      "badge": "관광주민증 30%",
+      "summary": "디지털 관광주민증으로 평창 발왕산 관광케이블카 탑승권을 30% 할인받아요.",
+      "target": "디지털 관광주민증 발급자 (평창 지역 관광주민증)",
+      "amount_limit": "탑승권 30% 할인",
+      "apply_period": "상시 (관광주민증 발급 후 현장 제시)",
+      "travel_period": "상시",
+      "how_to": "평창 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
+      "caution": "운행 시간·기상 상황은 방문 전 발왕산케이블카 공식 안내를 확인하세요.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-cheongpungho-cablecar",
+      "category": "tourcard",
+      "title": "제천 청풍호반 케이블카 2,000원 할인",
+      "region": "충북 제천시",
+      "region_keywords": [
+        "제천"
+      ],
+      "status": "open",
+      "badge": "관광주민증 2,000원",
+      "summary": "디지털 관광주민증으로 제천 청풍호반 케이블카 탑승료를 2,000원 할인받아요.",
+      "target": "디지털 관광주민증 발급자 (제천 지역 관광주민증)",
+      "amount_limit": "탑승료 2,000원 할인",
+      "apply_period": "상시 (관광주민증 발급 후 현장 제시)",
+      "travel_period": "상시",
+      "how_to": "제천 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
+      "caution": "제천은 의림지 역사박물관 무료입장 등 다른 혜택도 함께 있어요.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-uirimji-museum",
+      "category": "tourcard",
+      "title": "제천 의림지 역사박물관 무료입장",
+      "region": "충북 제천시",
+      "region_keywords": [
+        "제천"
+      ],
+      "status": "open",
+      "badge": "관광주민증 무료",
+      "summary": "디지털 관광주민증으로 제천 의림지 역사박물관 대인 관람료(2,000원)를 면제받아요.",
+      "target": "디지털 관광주민증 발급자 (제천 지역 관광주민증)",
+      "amount_limit": "대인 관람료 2,000원 → 무료",
+      "apply_period": "상시 (관광주민증 발급 후 현장 제시)",
+      "travel_period": "상시",
+      "how_to": "제천 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
+      "caution": "박물관 휴관일은 방문 전 확인하세요.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-hahoe-village",
+      "category": "tourcard",
+      "title": "안동 하회마을 관람료 20%",
+      "region": "경북 안동시",
+      "region_keywords": [
+        "안동"
+      ],
+      "status": "open",
+      "badge": "관광주민증 20%",
+      "summary": "디지털 관광주민증으로 안동 하회마을 관람료를 20% 할인받아요.",
+      "target": "디지털 관광주민증 발급자 (안동 지역 관광주민증)",
+      "amount_limit": "관람료 20% 할인",
+      "apply_period": "상시 (관광주민증 발급 후 현장 제시)",
+      "travel_period": "상시",
+      "how_to": "안동 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
+      "caution": "하회마을 입장 마감 시간이 있어 방문 전 안내를 확인하세요.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-tourcard-rainbow-healing",
+      "category": "tourcard",
+      "title": "영동 레인보우힐링센터 3,000원 할인",
+      "region": "충북 영동군",
+      "region_keywords": [
+        "영동"
+      ],
+      "status": "open",
+      "badge": "관광주민증 3,000원",
+      "summary": "디지털 관광주민증으로 영동 레인보우힐링센터 입장요금 7,000원을 3,000원 할인받아요.",
+      "target": "디지털 관광주민증 발급자 (영동 지역 관광주민증)",
+      "amount_limit": "입장요금 3,000원 할인",
+      "apply_period": "상시 (관광주민증 발급 후 현장 제시)",
+      "travel_period": "상시",
+      "how_to": "영동 관광주민증 발급 → 매표소에서 통합 QR 제시 또는 모바일 쿠폰 발급 후 제시",
+      "caution": "실내 체험시설이라 겨울 나들이에 좋아요. 영동와인터널도 2,000원 할인 대상입니다.",
+      "official_url": "https://korean.visitkorea.or.kr/dgtourcard/biz/main/main.do",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-korail-multichild",
+      "category": "family_discount",
+      "title": "KTX 다자녀 행복 할인",
+      "region": "전국 (코레일)",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "KTX 30~50%",
+      "summary": "만 25세 미만 자녀가 2명 이상인 가정이 등록 가족 3명 이상 함께 KTX 일반실을 타면 어른 운임을 30%(3자녀 이상 50%) 깎아줘요.",
+      "target": "코레일 회원 중 만 25세 미만 자녀 2명 이상을 둔 부모 (등록 가족 3명 이상 동반)",
+      "amount_limit": "어른 운임 30%(자녀 2명) / 50%(자녀 3명 이상), 1일 2회·1개월 8회",
+      "apply_period": "상시 (출발 2개월 전 ~ 24시간 전 예매, 명절 특별수송기간 제외)",
+      "travel_period": "상시",
+      "how_to": "정부24 '행복출산' 또는 코레일 마이페이지에서 다자녀 자격 등록 → 코레일+ '혜택·정기권 → 다자녀 행복' 또는 홈페이지 할인상품 메뉴에서 예매",
+      "caution": "일반 예매 화면에서 결제하면 할인이 적용되지 않아요. 전용좌석은 조기 매진될 수 있고 다른 할인과 중복되지 않습니다. 13세 미만 자녀는 어린이(50%)·유아(좌석 지정 시 75%) 할인이 따로 적용됩니다.",
+      "official_url": "https://www.korail.com/ticket/discountSystem/childern",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-korail-pregnant",
+      "category": "family_discount",
+      "title": "맘편한 KTX (임산부 할인)",
+      "region": "전국 (코레일)",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "KTX 40%·특실 무료",
+      "summary": "임산부와 동행 1명까지 KTX 특실·우등실을 일반실 가격으로, 일반실과 일반열차는 운임 40% 할인받아요. 출산예정일부터 1년까지 쓸 수 있어요.",
+      "target": "철도회원인 임산부 + 동행 1명 (출산예정일 +1년까지)",
+      "amount_limit": "KTX 특실·우등실 요금 면제(일반실 가격) / 일반실·일반열차 운임 40% 할인",
+      "apply_period": "상시 (출발 2개월 전 ~ 24시간 전 예매, 명절 특별수송기간 제외)",
+      "travel_period": "임신 중 ~ 출산 후 1년",
+      "how_to": "정부24 '맘편한임신' 원스톱서비스 또는 역 창구·보건소에서 등록 → 코레일+ '혜택·정기권 → 맘편한코레일'에서 예매",
+      "caution": "임산부 없이 동행인만 할인 승차권을 쓰면 환수·부가운임이 붙어요. 1회 2매, 1일 2회, 1개월 8회까지. 출산 후에는 등본상 출생일을 출산예정일로 간주해 등록합니다.",
+      "official_url": "https://www.korail.com/ticket/discountSystem/KTX",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-korail-infant-child",
+      "category": "family_discount",
+      "title": "기차 유아·어린이 동반 할인",
+      "region": "전국 (코레일)",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "만 6세 미만 무료",
+      "summary": "만 6세 미만 유아는 어른 1명당 1명까지 좌석 없이 무료로 탈 수 있고, 좌석을 지정하면 75% 할인. 만 6세~13세 미만 어린이는 50% 할인이에요.",
+      "target": "유아·어린이를 동반한 승객",
+      "amount_limit": "유아 무료(좌석 지정 시 운임 75% 할인) / 어린이 운임 50% 할인",
+      "apply_period": "상시 (승차권 구매 시 자동 적용)",
+      "travel_period": "상시",
+      "how_to": "코레일+·홈페이지·역 창구에서 승차권 구매 시 연령 할인 적용(유아 동반 인원 입력)",
+      "caution": "공공할인은 인터넷 특가 등 영업할인과 중복되지 않아요. 어른 1명당 유아 1명을 넘으면 유아 승차권을 사야 합니다.",
+      "official_url": "https://www.korail.com/ticket/discountSystem/discount",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-forest-rec-forest-multichild",
+      "category": "family_discount",
+      "title": "국립자연휴양림 다자녀 혜택",
+      "region": "전국 (국립자연휴양림 48곳)",
+      "region_keywords": [],
+      "status": "open",
+      "badge": "입장·주차 무료",
+      "summary": "19세 미만 자녀 2명 이상 가정은 국립자연휴양림 입장료와 주차료가 면제되고, 객실은 주중 30%·주말 10% 감면돼요. 매월 4~8일 다자녀 우선예약 추첨도 있어요.",
+      "target": "가족관계등록부상 19세 미만 자녀 2명 이상 가구 (1가정 1실)",
+      "amount_limit": "입장료·주차료 면제 / 객실 주중 30%·주말 10% / 야영시설 주중 20%·주말 10%",
+      "apply_period": "상시 (다자녀 우선예약은 매월 4일 09:00~8일 18:00에 익월분 신청, 13일 발표)",
+      "travel_period": "상시 (12~3월 동절기는 입장료 자체가 면제)",
+      "how_to": "숲나들e에서 예약하고 결제 또는 입실 시 가족관계증명서 제출. 우선예약은 숲나들e '우선예약' 메뉴에서 신청",
+      "caution": "감면은 대상 중 1가지만 적용되고 중복되지 않아요. 예약자 본인이 실제 입실해야 하며, 우선예약 자격은 양도할 수 없습니다.",
+      "official_url": "https://www.foresttrip.go.kr/pot/cc/fa/selectFaqBbrssListView.do?bbrssMsterId=BBRSSMSTER_00000002&ctgryCd=01&hmpgId=FRIP&nowPage=1&srwrd=&twbbsId=",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "benefit-national-museum-free",
+      "category": "family_discount",
+      "title": "국립중앙박물관 상설전·어린이박물관 무료",
+      "region": "서울 용산",
+      "region_keywords": [
+        "서울",
+        "용산"
+      ],
+      "status": "open",
+      "badge": "상설전 무료",
+      "summary": "국립중앙박물관 상설전시관과 어린이박물관은 무료예요. 어린이박물관은 회차별 온라인 예약제로, 현장발권은 되지 않아요.",
+      "target": "누구나",
+      "amount_limit": "관람료 무료 (유료 기획전시 제외)",
+      "apply_period": "상시 (어린이박물관은 홈페이지 온라인 사전예약)",
+      "travel_period": "상시",
+      "how_to": "상설전시관은 자유 관람, 어린이박물관은 홈페이지에서 회차 예약 후 모바일관람권으로 입장",
+      "caution": "2026-12-07(월)은 12월 정기휴실일이라 상설전시관이 쉬어요. 유료 특별전은 별도 관람권이 필요합니다.",
+      "official_url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do",
+      "checked_at": "2026-12-12"
+    }
+  ]
+};
