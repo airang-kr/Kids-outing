@@ -42,13 +42,13 @@
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <style>
     :root {
-      --bg: #f6f7f5;
+      --bg: #f5f6f8;
       --surface: #ffffff;
       --surface-2: #f0f2ef;
       --text: #171a18;
       --text-sub: #626965;
       --text-muted: #8a918d;
-      --border: #e5e8e4;
+      --border: #eceef0;
       --accent: #1b6b4a;
       --accent-soft: #e7f4ed;
       --warm: #d95d24;
@@ -62,7 +62,7 @@
       --map-land-on: #dcecdf;
       --map-line: #cfd8cf;
       --shadow: 0 2px 12px rgba(23, 26, 24, 0.05);
-      --tab-h: 64px;
+      --tab-h: 62px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -103,71 +103,123 @@
       overflow-x: hidden;
     }
 
-    /* 상단 네비게이션 바 */
-    .topbar {
+    /* ── 앱바: 로고 + 지역 알약 + 아이콘, 한 줄 검색 ── */
+    .appbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(246, 247, 245, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(245, 246, 248, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     @media (prefers-color-scheme: dark) {
-      .topbar { background: rgba(17, 19, 18, 0.88); }
+      .appbar { background: rgba(17, 19, 18, 0.92); }
     }
-    .topbar-inner {
-      max-width: 960px;
+    .appbar-inner {
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
-    }
-    .brand-row {
+      padding: 8px 16px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
     }
-    .brand {
-      display: flex;
+    .appbar-brand {
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
     }
     .brand-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--accent);
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: var(--accent-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      font-size: 15px;
+      line-height: 1;
       flex-shrink: 0;
     }
     .brand-title {
       font-family: Jua, Pretendard, sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1;
+      color: var(--text);
+      white-space: nowrap;
     }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 1px;
-    }
-    .live-pill {
+    .appbar-actions {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    /* 현재 위치·지역 선택 알약 */
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      max-width: 126px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 5px 10px;
-      border-radius: 999px;
-      text-decoration: none;
-      flex-shrink: 0;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .region-pill.on {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .appbar-icon {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-family: inherit;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .appbar-icon:active { background: var(--surface-2); }
+    .fav-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--warm);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+    }
+    .appbar-search {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 16px 8px;
     }
 
     /* 검색 바 */
@@ -184,9 +236,9 @@
     }
     .search-input {
       width: 100%;
-      height: 38px;
+      height: 40px;
       padding: 0 34px 0 36px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -214,17 +266,17 @@
 
     /* 메인 컨테이너 */
     .main {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 12px 16px calc(var(--tab-h) + 26px + env(safe-area-inset-bottom));
+      padding: 10px 16px calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));
     }
 
     /* 필터 스트립 */
     .filter-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 10px;
       min-width: 0;
     }
     .chip-row {
@@ -238,15 +290,17 @@
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
+      height: 31px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
       font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 0 12px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: all 0.14s ease;
     }
     .chip.active {
@@ -264,6 +318,7 @@
       border-color: var(--blue);
       color: var(--blue);
     }
+    .chip.near-chip { border-style: dashed; }
 
     .me-tag {
       fill: var(--blue);
@@ -408,34 +463,39 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 11px;
+      gap: 12px;
     }
     @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 1000px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 1px 2px rgba(23, 26, 24, 0.04);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 9px;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
       min-width: 0;
     }
-    .card:active { transform: scale(0.99); }
+    .card:active { transform: scale(0.995); }
+    @media (hover: hover) {
+      .card:hover { box-shadow: 0 8px 22px rgba(23, 26, 24, 0.09); }
+    }
 
     /* 카드·상세 사진 — 사진이 없거나 실패하면 자리만 사라지고 글이 그대로 보인다(엑박 금지). */
     .card-media {
-      margin: -15px -15px 0;
-      height: 152px;
+      position: relative;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--surface-2);
-      border-radius: 15px 15px 0 0;
     }
     .card-media img {
       display: block;
@@ -444,6 +504,27 @@
       object-fit: cover;
     }
     .card-media.img-fail { display: none; }
+    /* 사진 위 상태 배지 1개만 — 사진을 가리지 않게 작고 진하게 */
+    .media-badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+      background: rgba(23, 26, 24, 0.62);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .media-badge.live { background: rgba(24, 100, 68, 0.92); }
+    .media-badge.soon { background: rgba(84, 58, 158, 0.9); }
+    .media-badge.regular { background: rgba(30, 84, 130, 0.9); }
 
     .sheet-media {
       position: relative;
@@ -486,17 +567,24 @@
     }
     .mp-thumb.img-fail { display: none; }
 
-    .card-top {
+    .card-main {
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      padding: 11px 13px 13px;
+    }
+    .card-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 5px;
+      gap: 4px;
+      margin: 1px 0 0;
     }
     .badge {
       font-size: 11px;
@@ -521,15 +609,36 @@
 
     .card-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .card-loc {
       font-size: 12px;
       color: var(--text-sub);
       margin-top: 2px;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 6px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--text-sub);
+    }
+    .card-meta .sep { color: var(--text-muted); }
+    .card-ticket {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--warm);
+      line-height: 1.3;
     }
     .sheet-dist {
       font-size: 12px;
@@ -562,56 +671,50 @@
 
     .fav-btn {
       flex-shrink: 0;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 15px;
+      line-height: 1;
     }
     .fav-btn.on {
       background: var(--warm-soft);
       border-color: var(--warm);
     }
 
-    .card-date {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .parking-pill {
+    /* 사진이 없는 카드: 본문 위에 상태 배지 한 줄 */
+    .card-badge-row { padding: 12px 13px 0; }
+    .media-badge.inline {
+      position: static;
       background: var(--surface-2);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      line-height: 1.4;
       color: var(--text-sub);
-      display: flex;
-      gap: 6px;
-      align-items: flex-start;
     }
-    .parking-pill strong {
-      color: var(--text);
-      flex-shrink: 0;
-    }
-
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
+    .media-badge.inline.live { background: var(--accent-soft); color: var(--accent); }
+    .media-badge.inline.soon { background: var(--purple-soft); color: var(--purple); }
+    .media-badge.inline.regular { background: var(--blue-soft); color: var(--blue); }
+    /* 사진이 없는 카드: 제목 위에 상태 한 줄 */
+    .card-status {
+      font-size: 11.5px;
+      font-weight: 800;
       color: var(--text-muted);
-      padding-top: 2px;
-      margin-top: auto;
+      letter-spacing: -0.01em;
     }
-    .more-link {
-      color: var(--accent);
-      font-weight: 700;
+    .card-status.live { color: var(--accent); }
+    .card-status.soon { color: var(--purple); }
+    .card-status.regular { color: var(--blue); }
+    .cm-period {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
+    .cm-dist { color: var(--blue); font-weight: 700; }
 
     .empty {
       background: var(--surface);
@@ -641,13 +744,16 @@
       .tabbar { background: rgba(27, 31, 29, 0.92); }
     }
     .tabbar-inner {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
       height: var(--tab-h);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      align-items: stretch;
+      padding: 0 4px;
     }
     .tab-btn {
+      flex: 1 1 0;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -655,14 +761,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 11px;
+      gap: 2px;
+      padding: 0;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      transition: color 0.12s ease;
     }
     .tab-btn.active { color: var(--accent); }
-    .tab-icon { font-size: 19px; line-height: 1; }
+    .tab-btn.active .tab-icon { transform: translateY(-1px); }
+    .tab-icon { font-size: 18px; line-height: 1; transition: transform 0.12s ease; }
 
     /* 상세 바텀시트 */
     .backdrop {
@@ -862,39 +971,6 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-    }
-
-    /* ── 목록 / 지도 / 반값·혜택 전환 ── */
-    .view-toggle {
-      display: flex;
-      width: 100%;
-      max-width: 440px;
-      gap: 3px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      margin-bottom: 12px;
-    }
-    .vt-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      border: 0;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 6px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-    .vt-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(23, 26, 24, 0.12);
     }
 
     /* ── 💸 반값·혜택 ── */
@@ -1669,33 +1745,20 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div class="brand">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L15.5 8.5L22 9.5L17 14.5L18.2 21L12 17.8L5.8 21L7 14.5L2 9.5L8.5 8.5L12 2Z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">아이랑폴짝</div>
-            <div class="brand-sub">전국 축제 · 상시 나들이 · 주차 꿀팁</div>
-          </div>
-        </div>
-        <div class="brand-actions">
-          <button class="live-pill add-pill" id="suggestOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
-            ➕ 장소 추천
-          </button>
-          <button class="live-pill fb-pill" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="불편·오류 제보" title="불편·오류 제보">
-            <span aria-hidden="true">💬</span><span class="fb-pill-full">불편 제보</span><span class="fb-pill-short">제보</span>
-          </button>
-          <button class="live-pill" id="shareAppBtn" type="button" aria-label="앱 링크 공유">
-            🔗 공유
-          </button>
-        </div>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
+        <span class="brand-logo" aria-hidden="true">🎈</span>
+        <span class="brand-title">아이랑폴짝</span>
+      </a>
+      <div class="appbar-actions">
+        <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet">📍 전국</button>
+        <button class="appbar-icon" id="favShortcut" type="button" aria-label="찜한 곳 보기" title="찜한 곳 보기">🤍<span class="fav-count" id="favCount" hidden>0</span></button>
+        <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·추천" title="제보·추천">💬</button>
+        <button class="appbar-icon" id="shareAppBtn" type="button" aria-label="앱 링크 공유" title="앱 링크 공유">↗</button>
       </div>
-
+    </div>
+    <div class="appbar-search">
       <div class="search-box">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -1723,18 +1786,9 @@
         <button class="chip" data-val="chungcheong">대전·충청·강원</button>
         <button class="chip" data-val="honam">광주·전라·제주</button>
         <button class="chip" data-val="yeongnam">부산·대구·경상</button>
+        <button class="chip near-chip" id="nearChip" type="button" aria-pressed="false">📍 내 위치 거리순</button>
       </div>
       <div class="chip-row" id="subChips"></div>
-      <div class="chip-row" id="sortRow">
-        <button class="chip near-chip" id="nearChip" type="button" aria-pressed="false">📍 내 위치 거리순</button>
-        <button class="chip depart-chip" id="departChip" type="button">📍 출발 지역 바꾸기</button>
-      </div>
-    </div>
-
-    <div class="view-toggle" id="viewToggle">
-      <button class="vt-btn active" data-view="list" type="button">📋 목록</button>
-      <button class="vt-btn" data-view="map" type="button">🗺️ 지도</button>
-      <button class="vt-btn" data-view="benefits" type="button">💸 반값·혜택</button>
     </div>
 
     <div class="section-head" id="sectionHead">
@@ -1845,18 +1899,22 @@
   </main>
 
   <nav class="tabbar" aria-label="하단 메뉴">
-    <div class="tabbar-inner">
-      <button class="tab-btn active" data-tab="festival" type="button">
+    <div class="tabbar-inner" id="tabbarInner">
+      <button class="tab-btn active" data-nav="list" data-tab="festival" type="button">
         <span class="tab-icon">🎪</span>
         <span>축제·특별전</span>
       </button>
-      <button class="tab-btn" data-tab="regular" type="button">
+      <button class="tab-btn" data-nav="list" data-tab="regular" type="button">
         <span class="tab-icon">🏛️</span>
         <span>상시 나들이</span>
       </button>
-      <button class="tab-btn" data-tab="saved" type="button">
-        <span class="tab-icon">❤️</span>
-        <span id="savedTabLabel">찜 (0)</span>
+      <button class="tab-btn" data-nav="map" type="button">
+        <span class="tab-icon">🗺️</span>
+        <span>지도</span>
+      </button>
+      <button class="tab-btn" data-nav="benefits" type="button">
+        <span class="tab-icon">💸</span>
+        <span>반값·혜택</span>
       </button>
       <button class="tab-btn" data-tab="owner" id="ownerTab" type="button" hidden>
         <span class="tab-icon">🛠️</span>
@@ -2041,7 +2099,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=18"></script>
+  <script src="assets/core.js?v=19"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -8893,53 +8951,139 @@
 
     /* ───────── 화면 렌더 ───────── */
 
+    // 카드 상태 배지 1개 — 진행 중 / 상시 / D-N(개막까지 남은 날) 중 하나만.
+    function cardStatus(item) {
+      if (item.kind === "regular") return { cls: "regular", label: "상시" };
+      if (item.status === "live") return { cls: "live", label: "진행 중" };
+      const days = startInDays(item);
+      if (days !== null && days >= 0 && days <= 60) return { cls: "soon", label: days === 0 ? "오늘 개막" : `D-${days}` };
+      return { cls: "soon", label: "개막 예정" };
+    }
+
+    // 기간 첫 날짜(2026.12.19 / 12.19 / 1.9)로 개막까지 남은 날을 센다. 못 읽으면 null.
+    function startInDays(item) {
+      const text = String(item.period || "");
+      let year = 0, month = 0, day = 0;
+      let m = text.match(/(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/);
+      if (m) {
+        year = +m[1]; month = +m[2]; day = +m[3];
+      } else {
+        m = text.match(/^(\d{1,2})\s*[.\-]\s*(\d{1,2})/);
+        if (!m) return null;
+        month = +m[1]; day = +m[2];
+      }
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const now = new Date();
+      if (!year) {
+        // 연도를 안 적은 기간은 오늘에서 가장 가까운 쪽으로 읽는다(12월에 '1.9'는 내년).
+        year = now.getFullYear();
+        if (new Date(year, month - 1, day).getTime() < now.getTime() - 30 * 86400000) year += 1;
+      }
+      const start = new Date(year, month - 1, day);
+      if (isNaN(start.getTime())) return null;
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((start.getTime() - today.getTime()) / 86400000);
+    }
+
+    // 카드에는 "36개월 미만 무료"처럼 짧게 — 정확한 조건은 상세 시트에서 그대로 보여 준다.
+    function cardFreeLabel(text) {
+      const raw = String(text || "").trim();
+      if (!raw) return "";
+      if (/전\s*연령|입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
+      const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
+      if (month) return `${month[1]}개월 미만 무료`;
+      const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
+      if (age) return `${age[1]}세 ${age[2]} 무료`;
+      if (/미취학/.test(raw)) return "미취학 무료";
+      if (/초등학생?\s*이하/.test(raw)) return "초등 이하 무료";
+      if (/무료/.test(raw)) return "유아 무료";
+      return raw.length > 12 ? `${raw.slice(0, 11).trim()}…` : raw;
+    }
+
+    // 카드 한 줄에 들어갈 만큼만 자른 기간(요일·시간표는 상세 시트에서).
+    function shortPeriod(item) {
+      const raw = String(item.period || "").replace(/\s+/g, " ").trim();
+      if (!raw) return "";
+      const head = raw.split("·")[0].replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      const base = head || raw;
+      return base.length > 26 ? `${base.slice(0, 25).trim()}…` : base;
+    }
+
+    function compactRegion(item) {
+      return String(item.regionLabel || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+    }
+
+    // 카드 한 장: 사진(16:10) 위 상태 배지 1개 → 제목 → 지역·기간·별점 → 핵심 배지 3개까지.
+    // 주차 팁·후기·요금 같은 자세한 내용은 카드를 눌러 상세 시트에서 본다.
     function cardHtml(item) {
       const favOn = isFav(item.id);
-      const statusBadge = item.statusLabel
-        ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${item.statusLabel}</span>`
-        : "";
-      const sourceBadge = item.source === "tourapi" ? `<span class="badge tourapi">TourAPI</span>` : "";
-      const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
-      const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
-      const visitBadge = isVisited(item.id) ? `<span class="badge visited">✅ 다녀옴</span>` : "";
-      const reviewBadge = ratingBadgeHtml(item.id);
-      const dist = itemDistance(item);
       const photo = itemImage(item);
+      const dist = itemDistance(item);
+      const status = cardStatus(item);
+      const freeLabel = cardFreeLabel(item.freeChild);
+      const envLabel = item.env === "indoor" ? "실내" : "야외";
+      const benefit = benefitBadgeHtml(item);
+      const freeBadge = freeLabel ? `<span class="badge free">${escapeHtml(freeLabel)}</span>` : "";
+      const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${envLabel}</span>`;
+      const rating = ratingBadgeHtml(item.id);
+      const ticket = hasBookingOpen(item) ? `<div class="card-ticket">🎟️ ${escapeHtml(bookingBadgeText(item))}</div>` : "";
+      const region = compactRegion(item);
+      const period = shortPeriod(item);
+      const distHtml = dist == null ? "" : `<span class="cm-dist">📍 ${fmtDistance(dist)}</span>`;
+      const metaBits = [
+        region ? `<span>${escapeHtml(region)}</span>` : "",
+        period ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "",
+        distHtml,
+        rating
+      ].filter(Boolean).join("");
+      const chips = [benefit, freeBadge, envBadge].filter(Boolean).slice(0, 3).join("");
 
       return `
             <article class="card" data-open="${item.id}">
-              ${photo ? `<div class="card-media">${imageTag(photo, item.title, "card-img")}</div>` : ""}
-              <div class="card-top">
-                <div>
-                  <div class="badges">
-                    ${ticketBadge}
-                    ${benefitBadgeHtml(item)}
-                    ${statusBadge}
-                    ${visitBadge}
-                    ${reviewBadge}
-                    ${dist == null ? "" : `<span class="badge dist">📍 ${fmtDistance(dist)}</span>`}
-                    ${sourceBadge}
-                    ${envBadge}
-                    <span class="badge free">${item.freeChild}</span>
-                  </div>
-                  <h3 class="card-title">${item.title}</h3>
-                  <div class="card-loc">${item.regionLabel}</div>
+              ${photo
+                ? `<div class="card-media">${imageTag(photo, item.title, "card-img")}<span class="media-badge ${status.cls}">${escapeHtml(status.label)}</span></div>`
+                : `<div class="card-badge-row"><span class="media-badge inline ${status.cls}">${escapeHtml(status.label)}</span></div>`}
+              <div class="card-main">
+                <div class="card-text">
+                  ${ticket}
+                  <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                  <div class="card-meta">${metaBits}</div>
+                  ${chips ? `<div class="badges">${chips}</div>` : ""}
                 </div>
                 <button class="fav-btn ${favOn ? "on" : ""}" type="button" data-fav="${item.id}" aria-label="찜하기">
                   ${favOn ? "❤️" : "🤍"}
                 </button>
               </div>
-              <div class="card-date">${item.period}</div>
-              <div class="parking-pill">
-                <strong>🅿️ 주차</strong>
-                <span>${item.parkingShort}</span>
-              </div>
-              <div class="card-foot">
-                <span>${item.booking}</span>
-                <span class="more-link">주차·꿀팁 자세히 ›</span>
-              </div>
             </article>
           `;
+    }
+
+    // 하단 탭바: 축제·상시(목록) / 지도 / 혜택 / (오너) — 지금 화면에 해당하는 자리만 켠다.
+    function syncNav(isOwnerTab, isListTab) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const data = btn.dataset || {};
+        let active = false;
+        if (data.tab === "owner") active = !!isOwnerTab;
+        else if (data.nav === "map") active = state.view === "map" && !!isListTab;
+        else if (data.nav === "benefits") active = state.view === "benefits" && !!isListTab;
+        else if (data.nav === "list") active = state.view === "list" && data.tab === state.tab;
+        btn.classList.toggle("active", active);
+        if (active) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+
+      // 찜(❤️)은 앱바 아이콘으로 — 개수를 배지로 보여 준다.
+      const favTotal = countFavs();
+      const favCountEl = document.getElementById("favCount");
+      if (favCountEl) {
+        favCountEl.textContent = String(favTotal);
+        favCountEl.hidden = favTotal === 0;
+      }
+      const favBtn = document.getElementById("favShortcut");
+      if (favBtn) {
+        favBtn.classList.toggle("on", favTotal > 0);
+        favBtn.setAttribute("aria-label", favTotal ? `찜한 곳 ${favTotal}곳 보기` : "찜한 곳 보기");
+      }
     }
 
     function render() {
@@ -8948,13 +9092,6 @@
         sessionStorage.setItem("kidapp_tab", state.tab);
       }
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === state.tab);
-      });
-      const bmTotal = countBookmarks();
-      document.getElementById("savedTabLabel").textContent =
-        `찜 (${countFavs()})` + (bmTotal ? ` · 🎟️ ${bmTotal}` : "");
-
       const isOwnerTab = state.tab === "owner";
       const isListTab = state.tab === "festival" || state.tab === "regular";
       // 혜택 데이터를 못 읽은 화면(예전 캐시)에서는 혜택 보기로 들어가지 않는다.
@@ -8962,10 +9099,7 @@
       const showMap = state.view === "map" && isListTab;
       const showBenefits = state.view === "benefits" && isListTab;
       document.getElementById("filterGroup").style.display = (state.tab === "saved" || isOwnerTab || showBenefits) ? "none" : "flex";
-      document.getElementById("viewToggle").style.display = isListTab ? "flex" : "none";
-      document.querySelectorAll("#viewToggle .vt-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.view === state.view);
-      });
+      syncNav(isOwnerTab, isListTab);
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
       document.getElementById("cardGrid").style.display = (isOwnerTab || showMap || showBenefits) ? "none" : "grid";
       document.getElementById("benefitsPanel").hidden = !showBenefits;
@@ -9052,20 +9186,45 @@
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (btn.dataset.tab === "owner" && !ownerMode) return;
-        state.tab = btn.dataset.tab;
-        state.sub = "all";
+        const nav = btn.dataset.nav || "";
+        if (btn.dataset.tab === "owner") {
+          if (!ownerMode) return;
+          state.tab = "owner";
+          state.sub = "all";
+        } else if (nav === "map" || nav === "benefits") {
+          if (state.tab !== "festival" && state.tab !== "regular") state.tab = "festival";
+          state.view = nav === "map" ? "map" : "benefits";
+        } else {
+          state.tab = btn.dataset.tab;
+          state.view = "list";
+          state.sub = "all";
+        }
         sessionStorage.setItem("kidapp_tab", state.tab);
-        sessionStorage.setItem("kidapp_sub", "all");
+        sessionStorage.setItem("kidapp_sub", state.sub);
+        sessionStorage.setItem("kidapp_view", state.view);
         resetMapView();
         render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
+    // 앱바의 ❤️ — 찜한 나들이만 모아 본다.
+    (function bindFavShortcut() {
+      const btn = document.getElementById("favShortcut");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        state.tab = "saved";
+        state.view = "list";
+        sessionStorage.setItem("kidapp_tab", "saved");
+        sessionStorage.setItem("kidapp_view", "list");
+        render();
+        if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+
     document.getElementById("regionChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
-      if (!btn) return;
+      if (!btn || !btn.dataset.val) return;
       state.region = btn.dataset.val;
       sessionStorage.setItem("kidapp_region", state.region);
       resetMapView();
@@ -9121,14 +9280,6 @@
     document.getElementById("mapLocBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       requestUserLocation({ center: true });
-    });
-
-    document.getElementById("viewToggle").addEventListener("click", (e) => {
-      const btn = e.target.closest(".vt-btn");
-      if (!btn) return;
-      state.view = btn.dataset.view;
-      sessionStorage.setItem("kidapp_view", state.view);
-      render();
     });
 
     document.getElementById("benefitChips").addEventListener("click", (e) => {
