@@ -1958,30 +1958,8 @@
     .suggest-cta-t { font-size: 13px; font-weight: 800; }
     .suggest-cta-s { font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
 
-    /* ── 🎲 이번 주말 딱 한 곳 — 뽑기 배너 · 결과 카드 · 공유 받은 한 장 ── */
-    .pick-banner {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      width: 100%;
-      margin: 0 0 12px;
-      padding: 13px 14px;
-      border: 0;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #1b6b4a 0%, #2f8f68 100%);
-      color: #fff;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(27, 107, 74, 0.22);
-    }
-    .pick-banner:active { transform: scale(0.995); }
-    .pick-banner-emoji { font-size: 23px; line-height: 1; flex-shrink: 0; }
-    .pick-banner-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-    .pick-banner-text b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-    .pick-banner-text small { font-size: 11.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
-    .pick-banner-go { font-size: 12.5px; font-weight: 800; flex-shrink: 0; white-space: nowrap; }
-
+    /* ── 🎲 이번 주말 딱 한 곳 — 뽑기 시트 · 결과 카드 · 공유 받은 한 장 ──
+     * 첫 화면의 진입은 퀵 테마 타일(`🎲 딱 한 곳`) 하나만 둔다(같은 입구를 두 번 두지 않는다). */
     .pick-sub { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-sub); }
     /* 시트 본문이 길어도 칩·카드·버튼이 눌리지 않게(스크롤은 시트가 맡는다) */
     .pick-chips { margin-top: -2px; flex-shrink: 0; }
@@ -2258,15 +2236,6 @@
     <button class="theme-banner" id="themeBanner" type="button" hidden>
       <span id="themeBannerText">테마로 보는 중</span>
       <span class="tb-x">해제 ✕</span>
-    </button>
-
-    <button class="pick-banner" id="pickOneBtn" type="button" aria-haspopup="dialog" aria-controls="pickSheet">
-      <span class="pick-banner-emoji" aria-hidden="true">🎲</span>
-      <span class="pick-banner-text">
-        <b>이번 주말 딱 한 곳</b>
-        <small>지금 갈 수 있는 곳 중 한 곳만</small>
-      </span>
-      <span class="pick-banner-go" aria-hidden="true">뽑기 ›</span>
     </button>
 
     <div class="filter-group" id="filterGroup">
@@ -2591,9 +2560,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=27"></script>
-  <script src="data/tourapi.js?v=27"></script>
-  <script src="data/benefits.js?v=27"></script>
+  <script src="assets/core.js?v=28"></script>
+  <script src="data/tourapi.js?v=28"></script>
+  <script src="data/benefits.js?v=28"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9930,8 +9899,7 @@
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
       document.getElementById("cardGrid").style.display = (isOwnerTab || showMap || showBenefits) ? "none" : "grid";
       document.getElementById("benefitsPanel").hidden = !showBenefits;
-      // 지도·혜택 화면에서는 뽑기 배너와 목록 끝 제보 CTA를 접어 화면을 비운다.
-      document.getElementById("pickOneBtn").style.display = showMap ? "none" : "flex";
+      // 지도·혜택 화면에서는 목록 끝 제보 CTA를 접어 화면을 비운다.
       document.getElementById("suggestCtaRow").style.display = (showBenefits || showMap) ? "none" : "grid";
 
       // 퀵 테마 타일은 목록 첫 화면에서만(지도·혜택·찜·오너 화면은 그 화면에 집중).
@@ -10955,9 +10923,6 @@
     if (shareAppBtn) {
       shareAppBtn.addEventListener("click", () => shareTarget("아이랑폴짝 — 전국 아이 나들이", location.href.split("#")[0]));
     }
-
-    const pickOneBtn = document.getElementById("pickOneBtn");
-    if (pickOneBtn) pickOneBtn.addEventListener("click", () => { openPickSheet(); });
 
     // ?pick=장소ID 로 들어오면 로그인 없이 그 한 곳 카드를 먼저 띄운다(없는 ID면 조용히 일반 화면).
     const pickViewerEl = document.getElementById("pickViewer");
