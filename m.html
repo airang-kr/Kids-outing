@@ -22,7 +22,9 @@
   ["view", "tab", "sub", "region", "benefitcat"].forEach(function (key) {
     if (q.get(key)) sessionStorage.setItem("kidapp_" + key, q.get(key));
   });
-  var src = "./" + (q.get("pick") ? "?pick=" + encodeURIComponent(q.get("pick")) : "")
+  var bust = q.get("v") || String(Date.now());
+  var src = "./?" + (q.get("pick") ? "pick=" + encodeURIComponent(q.get("pick")) + "&" : "")
+          + "v=" + encodeURIComponent(bust)
           + (q.get("hash") ? "#" + q.get("hash") : "");
   // 스냅숏이 iframe을 다 읽지 않도록 앱은 조금 늦게 띄운다(검증용 껍데기일 뿐).
   setTimeout(function () {
@@ -40,6 +42,9 @@
           box.dispatchEvent(new Event("input", { bubbles: true }));
         }
         doc.getElementById("searchInput").blur();
+        var style = doc.createElement("style");
+        style.textContent = "html{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}";
+        doc.head.appendChild(style);
       } catch (err) {}
       var scroll = Number(q.get("scroll") || 0);
       if (scroll) {

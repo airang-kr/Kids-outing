@@ -1752,7 +1752,7 @@
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
-        <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet">📍 전국</button>
+        <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet" aria-label="출발 지역 고르기">📍 전국 ▾</button>
         <button class="appbar-icon" id="favShortcut" type="button" aria-label="찜한 곳 보기" title="찜한 곳 보기">🤍<span class="fav-count" id="favCount" hidden>0</span></button>
         <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·추천" title="제보·추천">💬</button>
         <button class="appbar-icon" id="shareAppBtn" type="button" aria-label="앱 링크 공유" title="앱 링크 공유">↗</button>
@@ -1774,7 +1774,7 @@
       <span class="pick-banner-emoji" aria-hidden="true">🎲</span>
       <span class="pick-banner-text">
         <b>이번 주말 딱 한 곳</b>
-        <small>고민 끝 — 지금 갈 수 있는 곳 중 한 곳만 뽑아 드려요</small>
+        <small>지금 갈 수 있는 곳 중 한 곳만</small>
       </span>
       <span class="pick-banner-go" aria-hidden="true">뽑기 ›</span>
     </button>
@@ -2099,7 +2099,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=20"></script>
+  <script src="assets/core.js?v=21"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -6954,7 +6954,7 @@
       const dchip = document.getElementById("departChip");
       if (dchip) {
         dchip.classList.toggle("on", !!label);
-        dchip.textContent = label ? `📍 ${label} 바꾸기` : "📍 출발 지역 바꾸기";
+        dchip.textContent = label ? `📍 ${label} ▾` : "📍 전국 ▾";
       }
     }
 
