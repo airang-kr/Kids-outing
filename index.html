@@ -801,6 +801,13 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
+      /* 시트 뒤로 손가락이 넘어가도 뒤 화면이 스크롤·당겨지지 않게 */
+      overscroll-behavior: contain;
+      touch-action: none;
+    }
+    /* 시트가 열려 있는 동안 body는 JS가 position:fixed로 붙잡는다(아이폰 사파리 대응) */
+    body.sheet-locked {
+      overscroll-behavior: none;
     }
     .backdrop.open {
       opacity: 1;
@@ -822,18 +829,45 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
+      overscroll-behavior: contain;
     }
     .sheet.open { transform: translateY(0); }
+    /* 손가락으로 끌고 있는 동안은 애니메이션 없이 손가락을 그대로 따라온다 */
+    .sheet.dragging {
+      transition: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
     .sheet-handle {
+      /* 보이는 막대는 38×4지만, 잡기 좋게 위아래로 넓은 투명 터치 영역을 둔다 */
+      width: 100%;
+      height: 26px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sheet-handle::before {
+      content: "";
       width: 38px;
       height: 4px;
       border-radius: 999px;
       background: var(--border);
-      margin: 10px auto 4px;
-      flex-shrink: 0;
+      transition: background 0.15s ease;
     }
+    .sheet.dragging .sheet-handle::before { background: var(--text-sub); }
     .sheet-body {
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
@@ -2398,8 +2432,8 @@
 
   <div class="backdrop" id="departBackdrop"></div>
   <section class="sheet depart-sheet" id="departSheet" aria-modal="true" role="dialog" aria-label="출발 지역 고르기">
-    <div class="sheet-handle"></div>
-    <div class="sheet-body">
+    <div class="sheet-handle" id="departHandle"></div>
+    <div class="sheet-body" id="departBody">
       <div class="sheet-head">
         <div>
           <h3 class="sheet-title">출발 지역 고르기</h3>
@@ -2422,8 +2456,8 @@
 
   <div class="backdrop" id="backdrop"></div>
   <section class="sheet" id="detailSheet" aria-modal="true" role="dialog">
-    <div class="sheet-handle"></div>
-    <div class="sheet-body">
+    <div class="sheet-handle" id="detailHandle"></div>
+    <div class="sheet-body" id="detailBody">
       <div id="sheetContent" style="display:flex;flex-direction:column;gap:14px;">
         <div class="sheet-head" id="sheetHead"></div>
         <div id="sheetDetail" style="display:flex;flex-direction:column;gap:14px;"></div>
@@ -2446,8 +2480,8 @@
 
   <div class="backdrop" id="suggestBackdrop"></div>
   <section class="sheet suggest-sheet" id="suggestSheet" aria-modal="true" role="dialog" aria-labelledby="suggestTitle" aria-hidden="true">
-    <div class="sheet-handle"></div>
-    <div class="sheet-body">
+    <div class="sheet-handle" id="suggestHandle"></div>
+    <div class="sheet-body" id="suggestBody">
       <div class="sheet-head">
         <div>
           <h3 class="sheet-title" id="suggestTitle">➕ 장소 추천하기</h3>
@@ -2524,8 +2558,8 @@
   <!-- 🎲 이번 주말 딱 한 곳 뽑기 시트 -->
   <div class="backdrop" id="pickBackdrop"></div>
   <section class="sheet pick-sheet" id="pickSheet" aria-modal="true" role="dialog" aria-labelledby="pickTitle" aria-hidden="true">
-    <div class="sheet-handle"></div>
-    <div class="sheet-body">
+    <div class="sheet-handle" id="pickHandle"></div>
+    <div class="sheet-body" id="pickBody">
       <div class="sheet-head">
         <div>
           <h3 class="sheet-title" id="pickTitle">🎲 이번 주말 딱 한 곳</h3>
@@ -2571,9 +2605,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=30"></script>
-  <script src="data/tourapi.js?v=30"></script>
-  <script src="data/benefits.js?v=30"></script>
+  <script src="assets/core.js?v=31"></script>
+  <script src="data/tourapi.js?v=31"></script>
+  <script src="data/benefits.js?v=31"></script>
   <script>
     const FESTIVALS = [
       {
@@ -7697,16 +7731,20 @@
       renderDepartSheet();
       const sheet = document.getElementById("departSheet");
       const back = document.getElementById("departBackdrop");
+      const wasOpen = sheet && sheet.classList.contains("open");
       if (back) back.classList.add("open");
       if (sheet) sheet.classList.add("open");
+      if (!wasOpen) lockBodyScroll();
     }
 
     function closeDepartSheet() {
       departUi.open = false;
       const sheet = document.getElementById("departSheet");
       const back = document.getElementById("departBackdrop");
+      const wasOpen = sheet && sheet.classList.contains("open");
       if (sheet) sheet.classList.remove("open");
       if (back) back.classList.remove("open");
+      if (wasOpen) unlockBodyScroll();
     }
 
     // 고른 지역을 출발지로 삼아 거리순·지도 기준을 그 자리에서 바꾼다
@@ -9192,7 +9230,7 @@
       const id = btn.dataset && btn.dataset.near ? btn.dataset.near : (btn.getAttribute ? btn.getAttribute("data-near") : "");
       if (!id) return false;
       openDetail(id);
-      const body = document.querySelector ? document.querySelector("#detailSheet .sheet-body") : null;
+      const body = document.getElementById("detailBody") || (document.querySelector ? document.querySelector("#detailSheet .sheet-body") : null);
       if (body && typeof body.scrollTop === "number") body.scrollTop = 0;
       return true;
     }
@@ -9380,6 +9418,171 @@
       if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id));
     }
 
+    /* ───────── 바텀시트: 배경 스크롤 잠금 + 아래로 밀어 닫기 ───────── */
+
+    // 아이폰 사파리는 body에 overflow:hidden만 걸면 뒤 화면이 그대로 밀린다(고무줄처럼 튀는 당김이나
+    // 아래로 당겼을 때 새로고침). 그래서 시트가 열린 동안 body를 position:fixed로 붙잡아 두고,
+    // 닫을 때 저장해 둔 스크롤 위치로 튐 없이 돌아간다. 여러 시트가 겹쳐도 depth로 센다.
+    const bodyScrollLock = { depth: 0, y: 0 };
+
+    function lockBodyScroll() {
+      const body = document.body;
+      if (!body || !body.style) return false;
+      if (bodyScrollLock.depth === 0) {
+        bodyScrollLock.y = Number(window.scrollY || window.pageYOffset || 0) || 0;
+        body.style.position = "fixed";
+        body.style.top = `-${bodyScrollLock.y}px`;
+        body.style.left = "0";
+        body.style.right = "0";
+        body.style.width = "100%";
+        if (body.classList && body.classList.add) body.classList.add("sheet-locked");
+      }
+      bodyScrollLock.depth += 1;
+      return true;
+    }
+
+    function unlockBodyScroll() {
+      const body = document.body;
+      if (!body || !body.style || bodyScrollLock.depth === 0) return false;
+      bodyScrollLock.depth -= 1;
+      if (bodyScrollLock.depth > 0) return false;
+      const y = bodyScrollLock.y;
+      bodyScrollLock.y = 0;
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      if (body.classList && body.classList.remove) body.classList.remove("sheet-locked");
+      if (typeof window.scrollTo === "function") window.scrollTo(0, y);
+      return true;
+    }
+
+    const SHEET_DRAG_CLOSE_PX = 80;      // 이만큼(px) 내리면 닫기
+    const SHEET_DRAG_CLOSE_SPEED = 0.55; // px/ms — 짧게라도 빠르게 튕기면 닫기
+
+    function sheetTouchPoint(ev) {
+      if (!ev) return null;
+      const list = (ev.touches && ev.touches.length) ? ev.touches
+        : ((ev.changedTouches && ev.changedTouches.length) ? ev.changedTouches : null);
+      const t = list ? list[0] : (ev.targetTouches && ev.targetTouches[0]);
+      if (!t) return null;
+      return { x: Number(t.clientX) || 0, y: Number(t.clientY) || 0 };
+    }
+
+    // 버튼·링크·입력칸에서 시작한 손짓은 시트 끌기로 가로채지 않는다(탭이 그대로 먹히게).
+    function sheetDragBlockedTarget(ev) {
+      const node = ev && ev.target;
+      if (!node || typeof node.closest !== "function") return false;
+      try {
+        return !!node.closest("button, a, input, textarea, select, label, [data-no-drag]");
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // 시트 하나에 '손잡이를 잡아 내리기'와 '내용이 맨 위일 때 내리기'를 건다.
+    // 손잡이(touch-action: none)는 언제나, 내용은 스크롤이 맨 위(scrollTop <= 0)일 때만 시트가 따라 내려온다.
+    function bindSheetDrag(sheetId, bodyId, handleId, backdropId, onClose) {
+      const sheet = document.getElementById(sheetId);
+      if (!sheet || sheet.__dragBound) return false;
+      sheet.__dragBound = true;
+      const bodyEl = document.getElementById(bodyId);
+      const handleEl = document.getElementById(handleId);
+      const backEl = backdropId ? document.getElementById(backdropId) : null;
+      const drag = { tracking: false, dragging: false, fromHandle: false, startX: 0, startY: 0, pulled: 0, startedAt: 0 };
+
+      function resetSheetStyle() {
+        sheet.style.transform = "";
+        if (backEl && backEl.style) backEl.style.opacity = "";
+      }
+
+      function begin(ev, fromHandle) {
+        if (!sheet.classList.contains("open")) return;
+        if (!fromHandle && sheetDragBlockedTarget(ev)) return;
+        const point = sheetTouchPoint(ev);
+        if (!point) return;
+        const atTop = fromHandle || !bodyEl || !(Number(bodyEl.scrollTop) > 0);
+        if (!atTop) return; // 내용을 한창 내려 보는 중이면 스크롤이 먼저지, 시트를 끌지 않는다
+        drag.tracking = true;
+        drag.dragging = false;
+        drag.fromHandle = !!fromHandle;
+        drag.startX = point.x;
+        drag.startY = point.y;
+        drag.pulled = 0;
+        drag.startedAt = Date.now();
+      }
+
+      function move(ev) {
+        if (!drag.tracking) return;
+        const point = sheetTouchPoint(ev);
+        if (!point) return;
+        const dx = point.x - drag.startX;
+        const dy = point.y - drag.startY;
+        if (!drag.dragging) {
+          if (Math.abs(dx) > Math.abs(dy) + 6) { drag.tracking = false; return; }
+          if (dy <= 4) {
+            if (dy < -6) drag.tracking = false; // 위로 올리는 손짓 = 내용 스크롤
+            return;
+          }
+          if (!drag.fromHandle && bodyEl && Number(bodyEl.scrollTop) > 0) { drag.tracking = false; return; }
+          drag.dragging = true;
+          sheet.classList.add("dragging");
+        }
+        // 아래로 당기는 동안은 브라우저 기본 스크롤·고무줄·새로고침이 끼어들지 못하게 막는다.
+        if (typeof ev.preventDefault === "function") ev.preventDefault();
+        const pulled = Math.max(0, dy);
+        drag.pulled = pulled;
+        sheet.style.transform = `translateY(${pulled}px)`;
+        if (backEl && backEl.style) backEl.style.opacity = String(Math.max(0, 1 - pulled / 320));
+      }
+
+      function snapBack() {
+        drag.tracking = false;
+        drag.dragging = false;
+        drag.pulled = 0;
+        sheet.classList.remove("dragging");
+        resetSheetStyle(); // .open의 translateY(0)으로 transition이 부드럽게 되돌린다
+      }
+
+      function end() {
+        if (!drag.tracking) return;
+        const pulled = drag.pulled;
+        const wasDragging = drag.dragging;
+        const elapsed = Math.max(1, Date.now() - drag.startedAt);
+        drag.tracking = false;
+        drag.dragging = false;
+        drag.pulled = 0;
+        sheet.classList.remove("dragging");
+        sheet.style.transform = ""; // .open(translateY(0)) 또는 닫힘(105%)으로 transition이 이어 받는다
+        const flicked = pulled >= 24 && pulled / elapsed >= SHEET_DRAG_CLOSE_SPEED;
+        if (wasDragging && (pulled >= SHEET_DRAG_CLOSE_PX || flicked)) {
+          if (typeof onClose === "function") onClose();
+          else { sheet.classList.remove("open"); unlockBodyScroll(); }
+        }
+        // 닫힐 때는 .open이 빠진 뒤에 지워야 배경이 어두워졌다 밝아지는 깜빡임이 없다.
+        if (backEl && backEl.style) backEl.style.opacity = "";
+      }
+
+      const listen = (el, fromHandle) => {
+        if (!el || !el.addEventListener) return;
+        el.addEventListener("touchstart", (ev) => begin(ev, fromHandle), { passive: true });
+        el.addEventListener("touchmove", move, { passive: false });
+        el.addEventListener("touchend", end, { passive: true });
+        el.addEventListener("touchcancel", snapBack, { passive: true });
+      };
+      listen(handleEl, true);
+      listen(bodyEl, false);
+      return true;
+    }
+
+    function initSheetSwipe() {
+      bindSheetDrag("detailSheet", "detailBody", "detailHandle", "backdrop", closeDetail);
+      bindSheetDrag("departSheet", "departBody", "departHandle", "departBackdrop", closeDepartSheet);
+      bindSheetDrag("suggestSheet", "suggestBody", "suggestHandle", "suggestBackdrop", closeSuggestSheet);
+      bindSheetDrag("pickSheet", "pickBody", "pickHandle", "pickBackdrop", closePickSheet);
+    }
+
     function openDetail(id) {
       const item = ALL_ITEMS.find((x) => x.id === id);
       if (!item) return;
@@ -9458,21 +9661,27 @@
 
       document.getElementById("sheetCloseBtn").addEventListener("click", closeDetail);
 
+      const detailSheetEl = document.getElementById("detailSheet");
+      const detailWasOpen = detailSheetEl.classList.contains("open");
       document.getElementById("backdrop").classList.add("open");
-      document.getElementById("detailSheet").classList.add("open");
+      detailSheetEl.classList.add("open");
+      if (!detailWasOpen) lockBodyScroll();
 
       if (needsDetail) loadDetail(item);
     }
 
     function closeDetail() {
       activeDetailId = null;
+      const sheet = document.getElementById("detailSheet");
+      const wasOpen = sheet.classList.contains("open");
       document.getElementById("backdrop").classList.remove("open");
-      document.getElementById("detailSheet").classList.remove("open");
+      sheet.classList.remove("open");
       const mapFrame = document.getElementById("sheetMap");
       if (mapFrame) {
         mapFrame.style.display = "none";
         mapFrame.setAttribute("src", "about:blank");
       }
+      if (wasOpen) unlockBodyScroll();
     }
 
     /* ───────── 오너 전용 Q&A · 개선요청 ───────── */
@@ -10481,11 +10690,13 @@
       refreshSuggestReason();
       const sheet = byId("suggestSheet");
       const back = byId("suggestBackdrop");
+      const wasOpen = sheet && sheet.classList.contains("open");
       if (back) back.classList.add("open");
       if (sheet) {
         sheet.classList.add("open");
         sheet.setAttribute("aria-hidden", "false");
       }
+      if (!wasOpen) lockBodyScroll();
       const first = byId(SUGGEST_MODES[suggestUi.mode].first);
       if (first && typeof first.focus === "function") first.focus();
     }
@@ -10494,11 +10705,13 @@
       suggestUi.open = false;
       const sheet = byId("suggestSheet");
       const back = byId("suggestBackdrop");
+      const wasOpen = sheet && sheet.classList.contains("open");
       if (sheet) {
         sheet.classList.remove("open");
         sheet.setAttribute("aria-hidden", "true");
       }
       if (back) back.classList.remove("open");
+      if (wasOpen) unlockBodyScroll();
     }
 
     // 1분 안에 또 보내지 못하게 한다(같은 폰 기준). 성공했을 때만 시각을 적는다.
@@ -10752,6 +10965,7 @@
       const sheet = document.getElementById("pickSheet");
       sheet.classList.add("open");
       sheet.setAttribute("aria-hidden", "false");
+      lockBodyScroll();
       trackEvent("pick_one_draw", {
         mode: pickUi.mode,
         place_id: item ? item.id : "",
@@ -10769,6 +10983,7 @@
       const sheet = document.getElementById("pickSheet");
       sheet.classList.remove("open");
       sheet.setAttribute("aria-hidden", "true");
+      unlockBodyScroll();
     }
 
     // 조건 칩 — 바꾸면 그 자리에서 그 조건으로 다시 뽑는다(예전 결과를 그대로 두지 않는다).
@@ -10958,6 +11173,9 @@
     }
     window.addEventListener("hashchange", openFromHash);
     openFromHash();
+
+    // 바텀시트 네 개에 '손잡이·맨 위에서 아래로 밀어 닫기'를 건다(이미 열린 시트는 건너뜀).
+    initSheetSwipe();
 
     // 홈 화면에 설치했을 때 오프라인에서도 열리도록 서비스워커를 붙인다(https에서만 동작).
     if ("serviceWorker" in navigator) {
