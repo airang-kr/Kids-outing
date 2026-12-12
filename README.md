@@ -20,7 +20,11 @@ webapp/kids-outing/
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
+├── p/<id>/               장소별 정적 페이지 185개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── guide/                지역·테마 검색 가이드 41개 + 허브 (같은 생성기가 만든 정적 페이지)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 41 + 장소 185 = 228 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
+├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기
 ├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록
 └── tests/verify.py       검증 스크립트(브라우저 없이 실행)
