@@ -756,6 +756,10 @@
       align-items: stretch;
       padding: 0 4px;
     }
+    @media (min-width: 720px) {
+      /* 데스크톱에서는 하단 탭도 앱처럼 가운데 좁게 모아 둔다 */
+      .tabbar-inner { max-width: 520px; }
+    }
     .tab-btn {
       flex: 1 1 0;
       min-width: 0;
@@ -2104,7 +2108,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=23"></script>
+  <script src="assets/core.js?v=24"></script>
   <script src="data/tourapi.js"></script>
   <script src="data/benefits.js"></script>
   <script>
@@ -8941,6 +8945,11 @@
     // 장소 카드·상세 시트의 💸·🪪 배지 → 혜택 탭에서 그 혜택으로 바로 이동
     function openBenefitView(id) {
       const b = BENEFITS.find((x) => x.id === id);
+      // 찜·오너 화면에서 혜택 배지를 눌러도 혜택 화면이 빈 채로 뜨지 않게 목록 탭으로 돌아간다.
+      if (state.tab !== "festival" && state.tab !== "regular") {
+        state.tab = "festival";
+        sessionStorage.setItem("kidapp_tab", state.tab);
+      }
       state.view = "benefits";
       state.benefitCat = b ? benefitCatKey(b.category) : "all";
       sessionStorage.setItem("kidapp_view", state.view);
