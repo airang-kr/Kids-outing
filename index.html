@@ -2782,9 +2782,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=33"></script>
-  <script src="data/tourapi.js?v=33"></script>
-  <script src="data/benefits.js?v=33"></script>
+  <script src="assets/core.js?v=34"></script>
+  <script src="data/tourapi.js?v=34"></script>
+  <script src="data/benefits.js?v=34"></script>
   <script>
     const FESTIVALS = [
       {
@@ -8970,14 +8970,25 @@
         dateInput.value = saved.date;
         dateInput.maxLength = 10;
         dateInput.setAttribute("aria-label", "다녀온 날짜");
+        const tagEl = mkEl("span", "ve-tag", visitDayTag(saved.date));
+        // 고치는 동안 입력칸이 사라지지 않게: 화면을 통째로 다시 그리지 않고
+        // 이 자리(날짜 칸·오늘/어제 표시)만 맞춘 다음 목록만 새로 그린다.
         dateInput.addEventListener("change", () => {
-          const back = visitSet(item.id, { date: dateInput.value });
+          const next = visitDateOk(dateInput.value);
+          const cur = visitRecord(item.id);
+          if (!next) {
+            dateInput.value = cur ? cur.date : "";
+            return;
+          }
+          if (cur && cur.date === next) return;
+          const back = visitSet(item.id, { date: next });
+          dateInput.value = back.date;
+          tagEl.textContent = visitDayTag(back.date);
           showToast(`다녀온 날을 ${visitDateLabel(back.date)}로 바꿨어요.`, 2400);
           render();
-          renderReviewSection(item);
         });
         rowEl.appendChild(dateInput);
-        if (visitDayTag(saved.date)) rowEl.appendChild(mkEl("span", "ve-tag", visitDayTag(saved.date)));
+        rowEl.appendChild(tagEl);
         box.appendChild(rowEl);
 
         const noteInput = mkEl("input", "ve-note");
@@ -8989,6 +9000,9 @@
         // 치는 동안은 저장만 하고 화면을 다시 그리지 않는다(글자가 지워지지 않게).
         noteInput.addEventListener("input", () => { visitSet(item.id, { note: noteInput.value }); });
         noteInput.addEventListener("change", () => {
+          const cur = visitRecord(item.id);
+          if (cur && cur.note === normVisitNote(noteInput.value)) return;
+          visitSet(item.id, { note: noteInput.value });
           showToast("메모를 저장했어요.", 1600);
           render();
         });
