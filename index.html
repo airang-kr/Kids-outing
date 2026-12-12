@@ -2605,9 +2605,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=31"></script>
-  <script src="data/tourapi.js?v=31"></script>
-  <script src="data/benefits.js?v=31"></script>
+  <script src="assets/core.js?v=32"></script>
+  <script src="data/tourapi.js?v=32"></script>
+  <script src="data/benefits.js?v=32"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9466,8 +9466,12 @@
       const list = (ev.touches && ev.touches.length) ? ev.touches
         : ((ev.changedTouches && ev.changedTouches.length) ? ev.changedTouches : null);
       const t = list ? list[0] : (ev.targetTouches && ev.targetTouches[0]);
-      if (!t) return null;
-      return { x: Number(t.clientX) || 0, y: Number(t.clientY) || 0 };
+      if (t) return { x: Number(t.clientX) || 0, y: Number(t.clientY) || 0 };
+      // 마우스(데스크톱) 포인터 이벤트는 좌표가 이벤트 자체에 있다.
+      if (typeof ev.clientX === "number" && typeof ev.clientY === "number") {
+        return { x: ev.clientX, y: ev.clientY };
+      }
+      return null;
     }
 
     // 버튼·링크·입력칸에서 시작한 손짓은 시트 끌기로 가로채지 않는다(탭이 그대로 먹히게).
@@ -9573,6 +9577,37 @@
       };
       listen(handleEl, true);
       listen(bodyEl, false);
+
+      // 데스크톱 마우스도 같은 방식으로 끌어 닫을 수 있게 한다. 터치는 위 touch 리스너만 쓴다.
+      const mouse = { tracking: false };
+      const mouseMove = (ev) => { if (mouse.tracking) move(ev); };
+      const mouseUp = () => {
+        if (!mouse.tracking) return;
+        mouse.tracking = false;
+        if (document.removeEventListener) {
+          document.removeEventListener("pointermove", mouseMove);
+          document.removeEventListener("pointerup", mouseUp);
+          document.removeEventListener("pointercancel", mouseUp);
+        }
+        end();
+      };
+      const mouseDown = (el, fromHandle) => {
+        if (!el || !el.addEventListener) return;
+        el.addEventListener("pointerdown", (ev) => {
+          if (!ev || (ev.pointerType && ev.pointerType === "touch")) return;
+          if (typeof ev.button === "number" && ev.button !== 0) return;
+          begin(ev, fromHandle);
+          if (!drag.tracking) return;
+          mouse.tracking = true;
+          if (document.addEventListener) {
+            document.addEventListener("pointermove", mouseMove);
+            document.addEventListener("pointerup", mouseUp);
+            document.addEventListener("pointercancel", mouseUp);
+          }
+        });
+      };
+      mouseDown(handleEl, true);
+      mouseDown(bodyEl, false);
       return true;
     }
 
