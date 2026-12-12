@@ -1011,6 +1011,8 @@
       if (text.length < 12) continue;
       if (/^(문의|전화|위치|주소|오시는)[^:：\n]{0,8}[:：]/.test(text)) continue;
       if (/^[\d\-\s]+$/.test(text)) continue;
+      // TourAPI 연계 안내문 같은 껍데기 문장은 '매력'이 아니다(그럴 땐 기간이 더 쓸모 있다).
+      if (/TourAPI|한국관광공사|실시간 연계|공식 안내에서 확인|네이버 지도·공식/.test(text)) continue;
       return text;
     }
     return String(item.period || item.booking || "").trim();

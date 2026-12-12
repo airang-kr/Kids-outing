@@ -5919,13 +5919,15 @@
       return normalizeImageUrl(item.image || item.thumb || tourApiImage(item, detail));
     }
 
-    function imageTag(url, alt, cls, failSelf) {
+    function imageTag(url, alt, cls, failSelf, eager) {
       const src = normalizeImageUrl(url);
       if (!src) return "";
       const onerror = failSelf
         ? "this.remove()"
         : "this.parentNode.classList.add('img-fail');this.remove()";
-      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
+      // eager는 화면의 주인공 한 장(뽑기 결과)에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
+      const loading = eager ? "eager" : "lazy";
+      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt || "")}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
     }
 
     // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·지자체 이미지).
@@ -8258,7 +8260,7 @@
         : "";
 
       return `<article class="pick-card" data-pick-id="${escapeHtml(item.id)}">
-          ${photo ? `<div class="pick-media">${imageTag(photo, item.title, "pick-img")}</div>` : ""}
+          ${photo ? `<div class="pick-media">${imageTag(photo, item.title, "pick-img", false, true)}</div>` : ""}
           <div class="pick-body">
             <div class="badges">
               ${ticketBadge}${statusBadge}${reviewBadge}
