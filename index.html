@@ -8441,12 +8441,8 @@
       sessionStorage.setItem("kidapp_sub", state.sub);
       sessionStorage.setItem("kidapp_view", state.view);
       resetMapView();
+      // 화면을 그대로 둔다: 타일이 켜지고 바로 아래에 '…만 보는 중' 안내가 나타나 목록과 함께 보인다.
       render();
-      if (state.theme !== "all" && typeof window.scrollTo === "function") {
-        const head = document.getElementById("sectionHead");
-        if (head && typeof head.scrollIntoView === "function") head.scrollIntoView({ behavior: "smooth", block: "start" });
-        else window.scrollTo({ top: 0, behavior: "smooth" });
-      }
     }
 
     function clearTheme() {
