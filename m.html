@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>아이랑폴짝 — 390×844 검증용 미리보기</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #c9ced6; }
+  #stage { width: 390px; height: 844px; overflow: hidden; background: #fff; }
+  #stage iframe { display: block; width: 390px; height: 844px; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  ["kidapp_userloc", "kidapp_userloc_label", "kidapp_userloc_src", "kidapp_near", "kidapp_tab", "kidapp_view", "kidapp_theme", "kidapp_region", "kidapp_sub", "kidapp_age"].forEach(function (k) { sessionStorage.removeItem(k); });
+  var f = document.createElement("iframe");
+  f.src = "./";
+  f.title = "아이랑폴짝 390";
+  f.addEventListener("load", function () {
+    if (q.get("scroll") !== "list") return;
+    try {
+      var w = f.contentWindow;
+      var head = w.document.getElementById("sectionHead");
+      if (head) w.scrollTo(0, head.getBoundingClientRect().top + w.scrollY - 6);
+    } catch (err) { /* 미리보기 전용 */ }
+  });
+  document.getElementById("stage").appendChild(f);
+})();
+</script>
+</body>
+</html>
