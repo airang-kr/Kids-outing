@@ -1151,6 +1151,11 @@
   //   ③ 알려진 곳·정보 충실도 — 대표 축제·랜드마크 목록(HOT_IDS), 사진, 공식 링크, 직접 정리한 아이 팁
   // ①이 ②·③보다 항상 크게 작동하도록 층(tier)으로 나누고, 같은 층 안에서만 ②·③을 더한다.
   var HOT_TIER = 1000;
+  // 아직 개막 전이라도 14일 안에 열리고 예매가 열렸거나 이름이 알려진 '핫한 개막 임박' 행사는
+  // 지금 갈 수 있는 층(tier 3)에서 이만큼만 낮춘 자리에 올린다 → 인지도 없는 진행 중 행사보다는 위,
+  // 눈앞의 대표 진행 중 축제보다는 살짝 아래.
+  var HOT_SOON_GAP = 300;
+  var HOT_SOON_WINDOW = 14;
   // 전국적으로 아이와 많이 찾는 대표 축제·특별전·랜드마크. 실제 목록에 있는 id만 적는다(테스트가 확인).
   // TRUE_CORE는 '이름만으로도 사람이 몰리는' 곳 — 같은 진행 중 축제 안에서도 가장 앞에 둔다.
   var HOT_CORE = [
@@ -1278,17 +1283,21 @@
     if (rank === 3) score -= 300;
     else if (rank === 4) score -= 600;
 
+    var start = soon ? startInDays(item, now) : null;
+
     if (tier > 0) {
       // ② 마감 임박 — 이번 주에 끝나는 진행 중·개막 축제는 먼저 보여 준다.
       if ((live || soon) && end !== null && end >= 0 && end <= 7) {
         score += end === 0 ? 150 : (end <= 3 ? 110 : 80);
       }
       // 개막 임박 — 전체 일정에서 '곧 열리는' 축제도 앞쪽에.
-      if (soon) {
-        var start = startInDays(item, now);
-        if (start !== null && start >= 0) {
-          score += start === 0 ? 200 : (start <= 3 ? 160 : (start <= 7 ? 110 : (start <= 14 ? 70 : (start <= 30 ? 30 : 0))));
-        }
+      if (soon && start !== null && start >= 0) {
+        score += start === 0 ? 200 : (start <= 3 ? 160 : (start <= 7 ? 110 : (start <= 14 ? 70 : (start <= 30 ? 30 : 0))));
+      }
+      // 개막·예매 임박 핫 — 아직 개막 전이어도 화제성 있는 곳(예매 오픈이 잡혔거나 대표 목록 HOT_IDS)이
+      // 14일 안에 열리면, 단순 진행 중 비인지 행사보다 위쪽에 함께 보이게 층을 끌어올린다.
+      if (soon && start !== null && start >= 0 && start <= HOT_SOON_WINDOW && (item.bookingOpen || HOT_WEIGHT[String(item.id)])) {
+        score += HOT_TIER - HOT_SOON_GAP;
       }
       // ② 실제 반응 — 공용 후기 개수(최대 8건까지)와 평균 별점.
       var stat = stats[item.id];
@@ -1310,7 +1319,7 @@
       if (usefulTips(item.parkingTips).length) score += 10;
     }
 
-    return { score: score, rank: rank, end: end, start: soon ? startInDays(item, now) : null };
+    return { score: score, rank: rank, end: end, start: start };
   }
 
   // 한 곳의 점수(정렬 기준). 테스트·설명용으로 따로 연다.
