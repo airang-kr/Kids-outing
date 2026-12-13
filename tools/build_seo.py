@@ -357,7 +357,10 @@ def render_page(item: dict, detail: dict) -> str:
   .cta {{ display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }}
   .official {{ display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }}
-  footer {{ max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #8a918d; text-align: center; }}
+  footer {{ max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }}
+  footer nav {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }}
+  footer a {{ color: #4b524e; font-weight: 700; text-underline-offset: 2px; }}
+  footer a:hover, footer a:focus-visible {{ color: #1b6b4a; }}
 </style>
 </head>
 <body>
@@ -376,7 +379,10 @@ def render_page(item: dict, detail: dict) -> str:
     <a class="official" href="{html.escape(official)}" target="_blank" rel="noopener">공식 안내 보기</a>
   </p>
 </main>
-<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>
+  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a></nav>
+  <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
+</footer>
 <script>location.replace('../../?pick=' + encodeURIComponent('{html.escape(pid)}'));</script>
 </body>
 </html>
@@ -573,7 +579,7 @@ GUIDE_CSS = """
   }
   .cta.ghost { background: #fff; color: #1b6b4a; border: 1px solid #cfe2d7; }
   h2 { margin: 26px 0 10px; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
-  h2 .count { font-size: 12.5px; font-weight: 700; color: #8a918d; margin-left: 4px; }
+  h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
@@ -592,11 +598,14 @@ GUIDE_CSS = """
   .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
   .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
   .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
-  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #8a918d; overflow-wrap: anywhere; }
-  .note { margin: 22px 0 0; font-size: 12px; color: #8a918d; }
+  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b726e; overflow-wrap: anywhere; }
+  .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
   .note a { color: #1b6b4a; }
   .cta-bottom { margin: 16px 0 0; }
-  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #8a918d; text-align: center; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }
+  footer a { color: #4b524e; font-weight: 700; text-underline-offset: 2px; }
+  footer a:hover, footer a:focus-visible { color: #1b6b4a; }
   @media (min-width: 640px) {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1334,7 +1343,10 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     <a class="cta" href="../../">가까운 곳부터 지도로 보기</a>
   </div>
 </div>
-<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>
+  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a></nav>
+  <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
+</footer>
 </body>
 </html>
 """
@@ -1455,7 +1467,10 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <ul class="nav-grid">{grid(combos)}</ul>
   <p class="note">목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
 </div>
-<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>
+  <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a></nav>
+  <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</p>
+</footer>
 </body>
 </html>
 """
@@ -1519,6 +1534,18 @@ def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
         f"    <lastmod>{today}</lastmod>",
         "    <changefreq>weekly</changefreq>",
         "    <priority>0.9</priority>",
+        "  </url>",
+        "  <url>",
+        f"    <loc>{SITE}privacy/</loc>",
+        f"    <lastmod>{today}</lastmod>",
+        "    <changefreq>yearly</changefreq>",
+        "    <priority>0.3</priority>",
+        "  </url>",
+        "  <url>",
+        f"    <loc>{SITE}terms/</loc>",
+        f"    <lastmod>{today}</lastmod>",
+        "    <changefreq>yearly</changefreq>",
+        "    <priority>0.3</priority>",
         "  </url>",
     ]
     for guide in guides:
@@ -1604,7 +1631,7 @@ def main() -> int:
 
     print(
         f"장소 페이지 {written}개 · 가이드 {len(guides)}개(허브 1 포함 {len(guides) + 1}) · "
-        f"sitemap URL {written + len(guides) + 2}개 → {out_root} / {guide_root}"
+        f"sitemap URL {written + len(guides) + 4}개 → {out_root} / {guide_root}"
     )
     for guide in guides:
         print(f"  guide/{guide['slug']:<16} {guide['stats']['n']:>3}곳  {guide['h1']}")

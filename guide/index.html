@@ -425,7 +425,7 @@
   }
   .cta.ghost { background: #fff; color: #1b6b4a; border: 1px solid #cfe2d7; }
   h2 { margin: 26px 0 10px; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
-  h2 .count { font-size: 12.5px; font-weight: 700; color: #8a918d; margin-left: 4px; }
+  h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
@@ -444,11 +444,14 @@
   .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
   .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
   .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
-  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #8a918d; overflow-wrap: anywhere; }
-  .note { margin: 22px 0 0; font-size: 12px; color: #8a918d; }
+  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b726e; overflow-wrap: anywhere; }
+  .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
   .note a { color: #1b6b4a; }
   .cta-bottom { margin: 16px 0 0; }
-  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #8a918d; text-align: center; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }
+  footer a { color: #4b524e; font-weight: 700; text-underline-offset: 2px; }
+  footer a:hover, footer a:focus-visible { color: #1b6b4a; }
   @media (min-width: 640px) {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -476,6 +479,9 @@
   <ul class="nav-grid"><li><a href="seoul-indoor/"><b>서울 실내 나들이</b><span>18곳</span></a></li><li><a href="seoul-free/"><b>서울 무료 나들이</b><span>14곳</span></a></li><li><a href="gyeonggi-indoor/"><b>경기 실내 나들이</b><span>9곳</span></a></li><li><a href="gyeonggi-zoo/"><b>경기 동물원·수족관</b><span>5곳</span></a></li><li><a href="incheon-indoor/"><b>인천 실내 나들이</b><span>5곳</span></a></li><li><a href="busan-indoor/"><b>부산 실내 나들이</b><span>6곳</span></a></li><li><a href="gwangju-free/"><b>광주 무료 나들이</b><span>6곳</span></a></li><li><a href="gangwon-indoor/"><b>강원 실내 나들이</b><span>4곳</span></a></li><li><a href="jeonnam-indoor/"><b>전남 실내 나들이</b><span>6곳</span></a></li><li><a href="jeju-indoor/"><b>제주 실내 나들이</b><span>8곳</span></a></li><li><a href="capital-sled/"><b>수도권 눈썰매장</b><span>8곳</span></a></li><li><a href="capital-winter/"><b>수도권 겨울 나들이</b><span>49곳</span></a></li><li><a href="gangwon-winter/"><b>강원 겨울 여행</b><span>15곳</span></a></li><li><a href="honam-winter/"><b>전라·광주 겨울 나들이</b><span>23곳</span></a></li><li><a href="yeongnam-winter/"><b>경상·부산 겨울 나들이</b><span>28곳</span></a></li><li><a href="chungcheong-winter/"><b>충청·대전 겨울 나들이</b><span>20곳</span></a></li><li><a href="jeju-winter/"><b>제주 겨울 나들이</b><span>9곳</span></a></li></ul>
   <p class="note">목록은 2026-12-13 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
 </div>
-<footer>아이랑폴짝 — 전국 아이 축제·특별전과 상시 나들이 196곳, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>
+  <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a></nav>
+  <p>아이랑폴짝 — 전국 아이 축제·특별전과 상시 나들이 196곳, 주차 꿀팁과 반값·혜택까지</p>
+</footer>
 </body>
 </html>

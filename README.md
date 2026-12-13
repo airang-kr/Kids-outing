@@ -22,7 +22,9 @@ webapp/kids-outing/
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
 ├── p/<id>/               장소별 정적 페이지 196개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (같은 생성기가 만든 정적 페이지)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 194 = 257 URL (자동 생성)
+├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
+├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 196 + 법적 안내 2 = 261 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기

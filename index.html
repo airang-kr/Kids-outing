@@ -47,7 +47,8 @@
       --surface-2: #f0f2ef;
       --text: #171a18;
       --text-sub: #626965;
-      --text-muted: #8a918d;
+      /* 작은 글씨(11~12px)에도 4.5:1 이상 — 흰 배경 4.93, 회색 배경 4.56 */
+      --text-muted: #6b726e;
       --border: #eceef0;
       --accent: #1b6b4a;
       --accent-soft: #e7f4ed;
@@ -72,7 +73,8 @@
         --surface-2: #242926;
         --text: #f3f5f3;
         --text-sub: #a5aca8;
-        --text-muted: #767d79;
+        /* 어두운 배경에서도 4.5:1 이상 */
+        --text-muted: #9aa19d;
         --border: #2c322f;
         --accent: #49b685;
         --accent-soft: #183427;
@@ -1892,9 +1894,9 @@
     .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .rv-title { margin: 0; font-size: 13.5px; font-weight: 800; }
     .rv-title-box { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .rv-avg { font-size: 11.5px; font-weight: 800; color: #d99a00; }
+    .rv-avg { font-size: 11.5px; font-weight: 800; color: #8a5a00; }
     .rv-stars { display: inline-flex; align-items: baseline; letter-spacing: 1px; font-size: 12px; line-height: 1; }
-    .rv-star-fill { color: #f0a500; }
+    .rv-star-fill { color: #b07400; }
     .rv-star-empty { color: var(--text-muted); }
     .rv-rating-row { display: flex; align-items: center; gap: 8px; }
     .rv-rating-k { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
@@ -1909,7 +1911,11 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .rv-star.on { color: #f0a500; }
+    .rv-star.on { color: #b07400; }
+    @media (prefers-color-scheme: dark) {
+      .rv-avg { color: #f0c04a; }
+      .rv-star-fill, .rv-star.on { color: #ffc94d; }
+    }
     .rv-star:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
     .rv-rating-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
     .rv-form { display: flex; flex-direction: column; gap: 7px; }
@@ -2453,6 +2459,31 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px;
     }
     .guide-hub-links a:hover, .guide-hub-links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    /* ── 맨 아래 법적 안내 푸터 ── */
+    .app-footer { margin-top: 26px; padding: 18px 2px 6px; border-top: 1px solid var(--border); text-align: center; }
+    .app-footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 4px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .app-footer-links a {
+      color: var(--text-sub); text-decoration: none; padding: 6px 4px; border-radius: 6px;
+    }
+    .app-footer-links a:hover, .app-footer-links a:focus-visible { color: var(--accent); text-decoration: underline; }
+    .app-footer-sep { color: var(--text-muted); font-size: 11px; }
+    .app-footer-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted); }
+    /* 후기·제보 입력칸 위 동의 안내 — 링크는 44px 터치 영역을 해치지 않게 줄 간격으로 둔다 */
+    .consent-note, .sg-consent {
+      margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted);
+    }
+    .consent-note a, .sg-consent a { color: var(--text-sub); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .consent-note a:hover, .consent-note a:focus-visible,
+    .sg-consent a:hover, .sg-consent a:focus-visible { color: var(--accent); }
+    /* 키보드로만 이동하는 사람에게 포커스 위치를 또렷하게 (마우스·터치에는 안 보임) */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+    select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2.5px solid var(--accent) !important;
+      outline-offset: 2px;
+    }
     /* 🚫 이 기기가 방문 통계에서 빠져 있을 때만 보이는 조그만 줄 */
     .notrack-note {
       display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
@@ -2726,6 +2757,19 @@
         <button type="button" id="notrackOff">해제</button>
       </p>
     </section>
+
+    <footer class="app-footer" aria-label="법적 안내">
+      <nav class="app-footer-links" aria-label="약관 및 출처 안내">
+        <a href="privacy/index.html">개인정보처리방침</a>
+        <span class="app-footer-sep" aria-hidden="true">·</span>
+        <a href="terms/index.html">이용약관</a>
+        <span class="app-footer-sep" aria-hidden="true">·</span>
+        <a href="terms/index.html#sources">출처·면책</a>
+        <span class="app-footer-sep" aria-hidden="true">·</span>
+        <a href="guide/index.html">가이드</a>
+      </nav>
+      <p class="app-footer-note">아이랑폴짝은 로그인 없이 무료로 쓰는 개인 운영 서비스예요. 운영시간·요금은 참고용이니 방문 전 공식 안내를 확인해 주세요.</p>
+    </footer>
   </main>
 
   <nav class="tabbar" aria-label="하단 메뉴">
@@ -2878,6 +2922,7 @@
       </div>
 
       <p class="sg-note" id="sgNote">보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)</p>
+      <p class="sg-consent">보내면 <a href="terms/index.html" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의한 것으로 봐요. 연락처·주소 같은 개인정보는 적지 말아 주세요.</p>
       <button class="btn-primary sg-submit" id="sgSubmit" type="button">추천 보내기</button>
       <p class="sg-form-msg" id="sgFormMsg" role="status" aria-live="polite"></p>
     </div>
@@ -2933,7 +2978,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=46"></script>
+  <script src="assets/core.js?v=47"></script>
   <script src="data/tourapi.js?v=43"></script>
   <script src="data/benefits.js?v=43"></script>
   <script>
@@ -3493,7 +3538,7 @@
       },
       {
             "id": "siheung-geobukseom-skate-2026",
-            "image": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026111715334629888_1.jpg",
+            "image": "",
             "lat": 37.320814,
             "lng": 126.678806,
             "kind": "festival",
@@ -3873,7 +3918,7 @@
       },
       {
             "id": "gangneung-christmas-winter-2026",
-            "image": "https://img4.yna.co.kr/photo/yna/YH/2024/11/24/PYH2024112407680006200_P4.jpg",
+            "image": "",
             "lat": 37.755896,
             "lng": 128.897454,
             "kind": "festival",
@@ -4037,7 +4082,7 @@
       },
       {
             "id": "fest-yeosu-laterrace-winter-village",
-            "image": "https://gonylab-image.com/laterrace/winter/1.jpg",
+            "image": "",
             "lat": 34.7087484,
             "lng": 127.7566594,
             "kind": "festival",
@@ -4161,7 +4206,7 @@
       },
       {
             "id": "fest-jeju-christmas-village",
-            "image": "https://cdn.imweb.me/upload/S20250314112b119b4a2d5/71a2586559060.png",
+            "image": "",
             "lat": 33.481015,
             "lng": 126.542840,
             "kind": "festival",
@@ -8704,18 +8749,21 @@
     function imageTag(url, alt, cls, failSelf, eager) {
       const src = normalizeImageUrl(url);
       if (!src) return "";
+      // 화면 읽어 주는 프로그램이 "무엇을 찍은 사진인지" 알 수 있게 장소명에 '사진'을 붙인다.
+      const rawAlt = String(alt == null ? "" : alt).trim();
+      const altText = !rawAlt ? "" : (/사진$/.test(rawAlt) ? rawAlt : rawAlt + " 사진");
       const onerror = failSelf
         ? "this.remove()"
         : "this.parentNode.classList.add('img-fail');this.remove()";
       // eager는 화면의 주인공 한 장(뽑기 결과)에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
       const loading = eager ? "eager" : "lazy";
-      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt || "")}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
+      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
     }
 
-    // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·지자체 이미지).
+    // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·기관 홍보 이미지).
     function imageCreditHtml(url) {
       if (!normalizeImageUrl(url)) return "";
-      return `<p class="img-credit">사진: 한국관광공사 TourAPI · 각 지자체 공식 안내</p>`;
+      return `<p class="img-credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>`;
     }
 
     /* ───────── 다녀온 기록장 · 찜 (localStorage) ─────────
@@ -9781,6 +9829,7 @@
       nick.type = "text";
       nick.maxLength = 16;
       nick.placeholder = "닉네임(선택)";
+      nick.setAttribute("aria-label", "닉네임(선택)");
       nick.value = draft.nick;
       nick.addEventListener("input", () => {
         draft.nick = nick.value;
@@ -9793,6 +9842,7 @@
       months.max = "240";
       months.placeholder = "아이 개월";
       months.value = draft.months;
+      months.setAttribute("aria-label", "아이 개월 수(선택)");
       months.addEventListener("input", () => { draft.months = months.value; });
       line.appendChild(nick);
       line.appendChild(months);
@@ -9834,6 +9884,7 @@
       const text = mkEl("textarea", "rv-input rv-text");
       text.maxLength = REVIEW_TEXT_MAX;
       text.placeholder = "한 줄 후기 (120자까지) · 예: 29개월인데 눈썰매 대신 눈놀이장에서 실컷 놀았어요";
+      text.setAttribute("aria-label", "한 줄 후기(120자까지)");
       text.value = draft.text;
       const counter = mkEl("span", "rv-count", `${String(text.value || "").length}/${REVIEW_TEXT_MAX}`);
       text.addEventListener("input", () => {
@@ -9854,6 +9905,22 @@
       actions.appendChild(submit);
       actions.appendChild(copy);
       actions.appendChild(counter);
+      // 제출 버튼 바로 위: 남기는 글이 어디에 어떻게 쓰이는지 한 줄로 알리고 약관·방침으로 보낸다.
+      const consent = mkEl("p", "consent-note");
+      consent.appendChild(document.createTextNode("등록하면 "));
+      const consentTerms = mkEl("a", "", "이용약관");
+      consentTerms.href = "terms/index.html";
+      consentTerms.target = "_blank";
+      consentTerms.rel = "noopener";
+      consent.appendChild(consentTerms);
+      consent.appendChild(document.createTextNode("과 "));
+      const consentPrivacy = mkEl("a", "", "개인정보처리방침");
+      consentPrivacy.href = "privacy/index.html";
+      consentPrivacy.target = "_blank";
+      consentPrivacy.rel = "noopener";
+      consent.appendChild(consentPrivacy);
+      consent.appendChild(document.createTextNode("에 동의한 것으로 봐요. 닉네임·아이 개월 수는 선택이고, 연락처·주소는 적지 마세요."));
+      form.appendChild(consent);
       form.appendChild(actions);
       const shared = reviewStore.mode === "api" || reviewStore.mode === "supabase";
       form.appendChild(mkEl("p", "rv-note", shared
@@ -11442,7 +11509,7 @@
       const chips = [benefit, freeBadge, envBadge].filter(Boolean).slice(0, 3).join("");
 
       return `
-            <article class="card" data-open="${item.id}">
+            <article class="card" data-open="${item.id}" tabindex="0">
               ${photo
                 ? `<div class="card-media">${imageTag(photo, item.title, "card-img")}<span class="media-badge ${status.cls}">${escapeHtml(status.label)}</span></div>`
                 : `<div class="card-badge-row"><span class="media-badge inline ${status.cls}">${escapeHtml(status.label)}</span></div>`}
@@ -11712,8 +11779,7 @@
 
       grid.querySelectorAll("[data-open]").forEach((card) => {
         card.addEventListener("click", () => openDetail(card.dataset.open));
-      });
-      grid.querySelectorAll("[data-fav]").forEach((btn) => {
+      });      grid.querySelectorAll("[data-fav]").forEach((btn) => {
         btn.addEventListener("click", (e) => toggleFav(btn.dataset.fav, e));
       });
       // 카드 안의 💸·🪪 배지는 카드 열기 대신 혜택으로 보낸다.
@@ -12008,6 +12074,21 @@
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
         if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
+      });
+    }
+
+    // 목록 카드는 마우스로 누르면 상세가 열린다. 키보드만 쓰는 사람도 Enter·Space로 열 수 있게 한다.
+    // (카드 안의 찜 버튼·링크는 자기 일을 하도록 건드리지 않는다.)
+    if (document.addEventListener) {
+      document.addEventListener("keydown", (e) => {
+        if (!e || (e.key !== "Enter" && e.key !== " ")) return;
+        const node = e.target;
+        if (!node || typeof node.closest !== "function") return;
+        if (node.closest("button, a, input, textarea, select")) return;
+        const card = node.closest("[data-open]");
+        if (!card) return;
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        openDetail(card.dataset.open);
       });
     }
 

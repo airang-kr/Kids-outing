@@ -62,7 +62,10 @@
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
-  footer { max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #8a918d; text-align: center; }
+  footer { max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }
+  footer a { color: #4b524e; font-weight: 700; text-underline-offset: 2px; }
+  footer a:hover, footer a:focus-visible { color: #1b6b4a; }
 </style>
 </head>
 <body>
@@ -91,7 +94,10 @@
     <a class="official" href="https://nowon.kr/www/culture/culture7/info1_20.jsp" target="_blank" rel="noopener">공식 안내 보기</a>
   </p>
 </main>
-<footer>아이랑폴짝 — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>
+  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a></nav>
+  <p>아이랑폴짝 — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
+</footer>
 <script>location.replace('../../?pick=' + encodeURIComponent('nowon-hwarangdae-sled-2026'));</script>
 </body>
 </html>

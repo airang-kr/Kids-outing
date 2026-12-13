@@ -7,16 +7,18 @@
  *
  * 내용을 고칠 때는 CACHE_VERSION을 올린다. 예전 캐시는 activate에서 지운다.
  */
-const CACHE_VERSION = "v46";
+const CACHE_VERSION = "v47";
 const CACHE_NAME = `kids-outing-${CACHE_VERSION}`;
 
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./assets/core.js?v=46",
+  "./assets/core.js?v=47",
   "./data/tourapi.js?v=43",
   "./data/benefits.js?v=43",
+  "./privacy/index.html",
+  "./terms/index.html",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -55,6 +57,23 @@ function isStaticAsset(url) {
   );
 }
 
+// 앱 첫 화면(scope의 루트)인지 — 화면 이동마다 index.html 저장본을 덮어쓰지 않게 가른다.
+function isAppShell(url) {
+  try {
+    const scope = new URL(self.registration.scope).pathname;
+    return url.pathname === scope || url.pathname === scope + "index.html";
+  } catch (err) {
+    return url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  }
+}
+
+// 오프라인에서 /privacy/·/terms/로 바로 들어와도 앱 화면 대신 그 안내를 보여 준다.
+function pageFallback(url) {
+  if (/\/privacy\/(index\.html)?$/.test(url.pathname)) return "./privacy/index.html";
+  if (/\/terms\/(index\.html)?$/.test(url.pathname)) return "./terms/index.html";
+  return "./index.html";
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -67,11 +86,14 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => null);
+          // 앱 첫 화면만 저장본을 새로 바꾼다(안내·가이드 페이지로 덮어쓰지 않게).
+          if (isAppShell(url) && response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => null);
+          }
           return response;
         })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html")))
+        .catch(() => caches.match(request).then((hit) => hit || caches.match(pageFallback(url))))
     );
     return;
   }
