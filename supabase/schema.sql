@@ -1,4 +1,4 @@
--- 아이랑폴짝 — 방문자 한 줄 후기·별점 + 나들이 장소 추천(제보) 테이블 (Supabase)
+-- 아이랑폴짝 — 방문자 한 줄 후기·별점 + 나들이 장소 추천(제보) + 익명 방문 집계 테이블 (Supabase)
 --
 -- 쓰는 법
 --   1) Supabase 프로젝트 → SQL Editor 에 이 파일 전체를 붙여 실행
@@ -132,3 +132,68 @@ grant insert (place_name, region, reason, official_url) on table public.place_su
 
 -- 앱은 Prefer: return=minimal 로 보낸다. select 권한이 없어 return=representation 은 401이 난다.
 -- 새 제보 보기(오너): Supabase 대시보드 Table Editor → place_suggestions
+
+-- ─────────────────────────────────────────────────────────────
+-- 6. 익명 방문·장소 열람 집계 (page_views)
+--    앱이 화면을 열 때 'visit', 장소 상세를 열 때 'place_view' 한 줄을 남긴다.
+--    누가 왔는지는 모르고(이름·번호·IP 없음), 이 기기의 짧은 무작위 visitor_id 하나로만 구분한다.
+--    유입은 utm_source(공유 링크 표시)와 referrer_host(넘어온 사이트 이름)만 본다.
+--    앱은 insert만 하고 응답을 받지 않는다(Prefer: return=minimal). 고치기·지우기는 막는다.
+-- ─────────────────────────────────────────────────────────────
+create table if not exists public.page_views (
+  id uuid primary key default gen_random_uuid(),
+  event_type text not null default 'visit' check (event_type in ('visit', 'place_view')),
+  place_id text check (place_id is null or place_id ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'),
+  utm_source text check (utm_source is null or char_length(utm_source) <= 40),
+  referrer_host text check (referrer_host is null or char_length(referrer_host) <= 80),
+  visitor_id text check (visitor_id is null or char_length(visitor_id) <= 40),
+  created_at timestamptz not null default now()
+);
+
+comment on table public.page_views is '아이랑폴짝 — 익명 방문(visit)·장소 열람(place_view) 집계';
+comment on column public.page_views.event_type is 'visit(앱을 엶) / place_view(장소 상세를 엶)';
+comment on column public.page_views.place_id is 'place_view일 때 연 장소 ID (visit이면 null)';
+comment on column public.page_views.utm_source is '공유 링크의 utm_source(최대 40자)';
+comment on column public.page_views.referrer_host is '넘어온 사이트 host(내 도메인·빈 값은 null, 최대 80자)';
+comment on column public.page_views.visitor_id is '이 기기에만 두는 짧은 무작위 ID(최대 40자, 개인 식별 정보 아님)';
+
+-- 최신순 전체 · 이벤트별 최신순(인기 장소·유입 표 만들 때)
+create index if not exists page_views_created_idx on public.page_views (created_at desc);
+create index if not exists page_views_type_created_idx on public.page_views (event_type, created_at desc);
+
+alter table public.page_views enable row level security;
+
+drop policy if exists "page_views: everyone can read" on public.page_views;
+create policy "page_views: everyone can read"
+  on public.page_views
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "page_views: anyone can add" on public.page_views;
+create policy "page_views: anyone can add"
+  on public.page_views
+  for insert
+  to anon, authenticated
+  with check (
+    event_type in ('visit', 'place_view')
+    and (place_id is null or place_id ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
+    and (utm_source is null or char_length(utm_source) <= 40)
+    and (referrer_host is null or char_length(referrer_host) <= 80)
+    and (visitor_id is null or char_length(visitor_id) <= 40)
+  );
+
+-- UPDATE·DELETE 정책은 만들지 않는다 → anon은 남의 방문 기록을 고치거나 지울 수 없다.
+revoke all on table public.page_views from anon, authenticated;
+grant select on table public.page_views to anon, authenticated;
+grant insert (event_type, place_id, utm_source, referrer_host, visitor_id) on table public.page_views to anon, authenticated;
+
+-- 앱은 id·created_at을 보내지 않는다(기본값으로만 채워져 시각·식별자를 조작할 수 없다).
+-- 확인용(오너): Supabase SQL Editor
+--   select event_type, count(*) from public.page_views where created_at > now() - interval '7 days' group by 1;
+--   select place_id, count(*) as views from public.page_views
+--     where event_type = 'place_view' and created_at > now() - interval '7 days'
+--     group by 1 order by views desc limit 20;
+--   select referrer_host, utm_source, count(*) as visits from public.page_views
+--     where event_type = 'visit' and created_at > now() - interval '7 days'
+--     group by 1, 2 order by visits desc limit 20;

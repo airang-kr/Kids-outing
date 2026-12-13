@@ -1551,6 +1551,229 @@
     };
   }
 
+  /* ───────── 📊 익명 방문·장소 열람 집계 (page_views) ───────── */
+  // 무엇을: 앱을 연 횟수(visit)와 어떤 장소를 열어 봤는지(place_view).
+  // 누가: 이 기기에만 두는 짧은 무작위 ID 하나. 이름·번호·IP는 보내지 않는다.
+  // 어디서: 공유 링크의 utm_source와 넘어온 사이트 이름(referrer host)만.
+  // 표가 아직 없거나(404) 네트워크가 끊겨도 조용히 끝난다 — 화면은 이 집계를 기다리지도, 읽지도 않는다.
+  var VISITOR_KEY = "kidapp_vid_v1";
+  var VISIT_SESSION_KEY = "kidapp_pv_visit_v1";
+  var PLACES_SESSION_KEY = "kidapp_pv_places_v1";
+  var VISITOR_MAX = 40; // supabase/schema.sql 의 visitor_id check 와 같은 값
+  var UTM_MAX = 40;
+  var REFERRER_MAX = 80;
+  var VISITOR_LEN = 20;
+  var PLACES_KEEP = 60; // 한 탭에서 기억할 장소 수(중복 기록만 막는다. 서버로는 안 보낸다)
+  // 0/o, 1/l처럼 헷갈리는 글자는 뺀다(사람이 읽을 일은 없지만 로그에서 덜 틀린다).
+  var VISITOR_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
+  var OWN_HOSTS = ["airang-kr.github.io"];
+
+  // 한 칸 정리: 제어문자·줄바꿈은 공백으로, 앞뒤 공백 제거, 길이 제한.
+  function trackText(value, max) {
+    var text = String(value == null ? "" : value)
+      .replace(/[\x00-\x1f\x7f]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text.length > max) text = text.slice(0, max);
+    return text;
+  }
+
+  function trackDecode(text) {
+    var raw = String(text == null ? "" : text);
+    try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (err) { return raw; }
+  }
+
+  // 공유 링크에 붙여 둔 utm_source만 읽는다(?utm_source=... · 40자). 없으면 "".
+  function trackUtm(search) {
+    var raw = String(search == null ? "" : search).replace(/^[?#]+/, "");
+    if (!raw) return "";
+    var parts = raw.split("&");
+    for (var i = 0; i < parts.length; i += 1) {
+      var pair = parts[i];
+      if (!pair) continue;
+      var eq = pair.indexOf("=");
+      var key = eq < 0 ? pair : pair.slice(0, eq);
+      if (trackDecode(key) !== "utm_source") continue;
+      return trackText(trackDecode(eq < 0 ? "" : pair.slice(eq + 1)), UTM_MAX);
+    }
+    return "";
+  }
+
+  // 다른 사이트에서 넘어왔을 때 그 사이트 이름(host)만 남긴다.
+  // 경로·검색어·내 도메인은 버린다(같은 앱 안 이동은 '유입'이 아니다).
+  function trackReferrerHost(referrer, selfHost) {
+    var raw = String(referrer == null ? "" : referrer).trim();
+    if (!raw) return "";
+    var match = /^[A-Za-z][A-Za-z0-9+.\-]*:\/\/([^\/?#]*)/.exec(raw);
+    if (!match) return "";
+    var host = String(match[1])
+      .replace(/^[^@]*@/, "") // 아이디:비번@ 은 버린다
+      .replace(/:\d+$/, "") // 포트는 버린다
+      .replace(/\.+$/, "")
+      .toLowerCase();
+    if (!host) return "";
+    var self = String(selfHost == null ? "" : selfHost).toLowerCase();
+    if (self && host === self) return "";
+    if (OWN_HOSTS.indexOf(host) > -1) return "";
+    return trackText(host, REFERRER_MAX);
+  }
+
+  function trackRandomId(rand) {
+    var next = typeof rand === "function" ? rand : Math.random;
+    var id = "";
+    for (var i = 0; i < VISITOR_LEN; i += 1) {
+      var value = Number(next());
+      if (!isFinite(value) || value < 0) value = 0;
+      id += VISITOR_ALPHABET.charAt(Math.floor((value % 1) * VISITOR_ALPHABET.length));
+    }
+    return id;
+  }
+
+  // 이 기기에 저장된 방문자 ID를 다시 쓴다(없거나 모양이 깨졌으면 새로 만들어 저장).
+  // 저장이 막힌 사생활 모드에서는 이 화면에서만 쓰는 ID를 돌려준다.
+  var visitorMemory = "";
+  function trackVisitorId(store, rand) {
+    var seen = "";
+    try { seen = store ? String(store.getItem(VISITOR_KEY) || "") : ""; } catch (err) { seen = ""; }
+    if (/^[A-Za-z0-9]{16,40}$/.test(seen)) return seen;
+    var made = trackRandomId(rand);
+    if (!made) return visitorMemory;
+    try {
+      if (store) {
+        store.setItem(VISITOR_KEY, made);
+        return made;
+      }
+    } catch (err) { /* 저장 못 하면 아래 메모리 ID로 */ }
+    if (!visitorMemory) visitorMemory = made;
+    return visitorMemory;
+  }
+
+  function trackRead(store, key) {
+    try { return store ? String(store.getItem(key) || "") : ""; } catch (err) { return ""; }
+  }
+
+  function trackWrite(store, key, value) {
+    try { if (store) store.setItem(key, value); } catch (err) { /* 조용히 넘어간다 */ }
+  }
+
+  // createTracker({ supabaseUrl, supabaseKey }) → { mode, visit(), placeView(id) }
+  // visit()     : 이 탭에서 처음 한 번만 'visit'을 보낸다(sessionStorage로 새로고침 중복 방지).
+  // placeView() : 장소를 열 때 'place_view'. 같은 탭에서 같은 장소는 한 번만.
+  // 둘 다 Promise<{ ok, reason? }> 로 끝나고 **절대 reject 하지 않는다**. 화면에서 .catch()도 필요 없다.
+  function createTracker(opts) {
+    var options = opts || {};
+    var base = String(options.supabaseUrl || "").replace(/\/+$/, "");
+    var anon = String(options.supabaseKey || "");
+    var table = base + "/rest/v1/page_views";
+    var send = options.fetch || (typeof fetch === "function"
+      ? function (url, init) { return fetch(url, init); }
+      : null);
+    var local = options.storage !== undefined
+      ? options.storage
+      : (typeof localStorage !== "undefined" ? localStorage : null);
+    var session = options.session !== undefined
+      ? options.session
+      : (typeof sessionStorage !== "undefined" ? sessionStorage : null);
+    var search = options.search !== undefined
+      ? options.search
+      : (typeof location !== "undefined" && location ? location.search : "");
+    var referrer = options.referrer !== undefined
+      ? options.referrer
+      : (typeof document !== "undefined" && document ? document.referrer : "");
+    var selfHost = options.selfHost !== undefined
+      ? options.selfHost
+      : (typeof location !== "undefined" && location ? location.hostname : "");
+    var on = !!(base && anon && send);
+    var visitSent = false;
+    var places = null;
+
+    function utm() { return trackUtm(search); }
+    function refHost() { return trackReferrerHost(referrer, selfHost); }
+
+    function rememberedPlaces() {
+      if (places) return places;
+      places = {};
+      trackRead(session, PLACES_SESSION_KEY).split(",").forEach(function (id) {
+        if (id) places[id] = true;
+      });
+      return places;
+    }
+
+    function post(row) {
+      try {
+        var request = send(table, {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            apikey: anon,
+            Authorization: "Bearer " + anon,
+            "Content-Type": "application/json",
+            // 행을 돌려받지 않는다(응답 본문·select 권한 불필요).
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(row)
+        });
+        return Promise.resolve(request)
+          .then(function (res) {
+            if (!res) return { ok: false, reason: "offline" };
+            if (res.ok) return { ok: true };
+            // 표가 아직 없으면 404, 권한이 막혔으면 401·403 — 어느 쪽이든 다시 보내지 않는다.
+            return { ok: false, reason: "rejected", status: Number(res.status) || 0 };
+          })
+          .catch(function () { return { ok: false, reason: "offline" }; });
+      } catch (err) {
+        return Promise.resolve({ ok: false, reason: "offline" });
+      }
+    }
+
+    function eventRow(eventType, placeId) {
+      var visitor = trackVisitorId(local);
+      return {
+        event_type: eventType,
+        place_id: placeId || null,
+        utm_source: utm() || null,
+        referrer_host: refHost() || null,
+        visitor_id: visitor ? trackText(visitor, VISITOR_MAX) : null
+      };
+    }
+
+    function visit() {
+      if (!on) return Promise.resolve({ ok: false, reason: "off" });
+      if (visitSent || trackRead(session, VISIT_SESSION_KEY) === "1") {
+        return Promise.resolve({ ok: false, reason: "duplicate" });
+      }
+      visitSent = true;
+      trackWrite(session, VISIT_SESSION_KEY, "1");
+      return post(eventRow("visit", ""));
+    }
+
+    function placeView(placeId) {
+      var id = String(placeId == null ? "" : placeId).trim();
+      if (!on) return Promise.resolve({ ok: false, reason: "off" });
+      if (!PLACE_ID_RE.test(id)) return Promise.resolve({ ok: false, reason: "invalid" });
+      var seen = rememberedPlaces();
+      if (seen[id]) return Promise.resolve({ ok: false, reason: "duplicate" });
+      seen[id] = true;
+      var ids = Object.keys(seen);
+      // 오래 머문 탭에서 목록이 끝없이 길어지지 않게 최근 것만 남긴다.
+      if (ids.length > PLACES_KEEP) {
+        ids = ids.slice(-PLACES_KEEP);
+        places = {};
+        ids.forEach(function (keep) { places[keep] = true; });
+      }
+      trackWrite(session, PLACES_SESSION_KEY, ids.join(","));
+      return post(eventRow("place_view", id));
+    }
+
+    return {
+      mode: on ? "supabase" : "off",
+      table: table,
+      visit: visit,
+      placeView: placeView,
+      row: eventRow
+    };
+  }
+
   var api = {
     REVIEW_KEY: REVIEW_KEY,
     VISIT_NOTE_MAX: VISIT_NOTE_MAX,
@@ -1626,6 +1849,19 @@
     suggestionCheck: suggestionCheck,
     suggestionRow: suggestionRow,
     createSuggestions: createSuggestions,
+    VISITOR_KEY: VISITOR_KEY,
+    VISIT_SESSION_KEY: VISIT_SESSION_KEY,
+    PLACES_SESSION_KEY: PLACES_SESSION_KEY,
+    VISITOR_MAX: VISITOR_MAX,
+    VISITOR_ALPHABET: VISITOR_ALPHABET,
+    UTM_MAX: UTM_MAX,
+    REFERRER_MAX: REFERRER_MAX,
+    trackText: trackText,
+    trackUtm: trackUtm,
+    trackReferrerHost: trackReferrerHost,
+    trackRandomId: trackRandomId,
+    trackVisitorId: trackVisitorId,
+    createTracker: createTracker,
     PICK_MODES: PICK_MODES,
     pickMode: pickMode,
     pickableNow: pickableNow,

@@ -13,10 +13,10 @@
 ```
 webapp/kids-outing/
 ├── index.html            화면 + 앱 로직 (수기 데이터 152곳 = 축제 67 + 상시 85)
-├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록
+├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록 · 방문 집계
 ├── data/tourapi.js       TourAPI 목록 54건 + 상세 54건 + 최종 확인일 (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-12)
-├── supabase/schema.sql   후기·별점 + 장소 추천(제보) 테이블 + RLS (Supabase에 붙여 실행)
+├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
@@ -133,6 +133,7 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
 | `GET /rest/v1/reviews?place_id=eq.<id>&select=id,place_id,nickname,months,rating,text,created_at&order=created_at.desc&limit=50` | 장소 후기 목록(전체 수는 `Prefer: count=exact`의 `Content-Range`) |
 | `POST /rest/v1/reviews` | 후기 등록 `{place_id, nickname, months, rating, text}` (`Prefer: return=representation`) |
 | `POST /rest/v1/place_suggestions` | ➕ 장소 추천(제보) `{place_name, region, reason, official_url}` (`Prefer: return=minimal`) |
+| `POST /rest/v1/page_views` | 익명 방문 `{event_type, place_id, utm_source, referrer_host, visitor_id}` (`Prefer: return=minimal`) |
 
 평균은 지금 브라우저에서 셉니다. 후기가 2000건을 넘어가면 `schema.sql` 끝에 적어 둔
 `review_stats` 뷰처럼 DB 집계로 옮기면 됩니다.
@@ -152,8 +153,34 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
   API 호출 없이 조용히 닫고, 보낸 뒤 1분 동안은 `localStorage` 쿨다운으로 막습니다.
 - 보낸 값은 화면에 다시 그리지 않습니다(다른 사람이 쓴 글 → `textContent`만 사용).
 
-### 2) 기존 Flask API
+### 📊 익명 방문 집계 (page_views)
 
+화면을 열면 `visit`, 장소 상세를 열면 `place_view` 한 줄을 `public.page_views`에 남깁니다.
+**누가 왔는지는 모릅니다** — 이름·번호·IP 없이, 이 기기 `localStorage`에 둔 짧은 무작위 ID
+(`kidapp_vid_v1`, 20자) 하나로만 구분합니다. 유입은 공유 링크의 `utm_source`와
+넘어온 사이트 이름(`referrer_host`, 내 도메인·빈 값은 버림)만 봅니다.
+
+- `POST /rest/v1/page_views` `{event_type, place_id, utm_source, referrer_host, visitor_id}`,
+  `Prefer: return=minimal` — 응답을 받지 않습니다(화면은 이걸 기다리지도, 읽지도 않음).
+- `visit`은 탭(세션)당 1번, `place_view`는 같은 탭에서 장소마다 1번(`sessionStorage` 표시).
+- **표가 없거나(404) 네트워크가 끊겨도 조용히 끝납니다** — `createTracker()`의 Promise는
+  `{ok:false}`로만 끝나며 reject 하지 않아서 화면 동작에 영향이 없습니다.
+- 표를 만들려면 `supabase/schema.sql`의 6번(맨 아래)을 SQL Editor에서 한 번 실행합니다.
+  앱은 insert 5칸만 보낼 수 있고(시각·id는 DB 기본값), 수정·삭제 권한은 없습니다.
+- 보는 법(오너, SQL Editor):
+
+  ```sql
+  select event_type, count(*) from public.page_views
+   where created_at > now() - interval '7 days' group by 1;
+  select place_id, count(*) as views from public.page_views
+   where event_type = 'place_view' and created_at > now() - interval '7 days'
+   group by 1 order by views desc limit 20;
+  select referrer_host, utm_source, count(*) as visits from public.page_views
+   where event_type = 'visit' and created_at > now() - interval '7 days'
+   group by 1, 2 order by visits desc limit 20;
+  ```
+
+### 2) 기존 Flask API
 1. `index.html`에서 `assets/core.js` 스크립트 **앞**에 한 줄을 추가합니다.
 
    ```html
