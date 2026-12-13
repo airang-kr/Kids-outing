@@ -107,7 +107,8 @@ create table if not exists public.place_suggestions (
   created_at timestamptz not null default now()
 );
 
-comment on table public.place_suggestions is '아이랑폴짝 — 방문자가 보낸 나들이 장소 추천(제보함). 확인 후 목록 반영';
+comment on table public.place_suggestions is '아이랑폴짝 — 방문자가 보낸 나들이 장소 추천·불편 제보·후기 신고(제보함). 확인 후 목록 반영';
+comment on column public.place_suggestions.place_name is '접두사로 종류를 구분: [불편제보] / [권리침해신고] (정보통신망법 제44조의2 신고·게시중단 요청)';
 comment on column public.place_suggestions.status is '처리 상태(pending만 허용). 앱은 보내지 않는다';
 
 create index if not exists suggestions_created_idx on public.place_suggestions (created_at desc);

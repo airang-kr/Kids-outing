@@ -450,6 +450,31 @@
     return avg === null ? "" : avg.toFixed(1);
   }
 
+  // 후기에 전화번호·이메일·주민등록번호가 들어갔는지 본다.
+  // 공개되는 글이라 개인정보가 그대로 노출되지 않도록 입력 화면과 저장 직전에 같이 검사한다.
+  var REVIEW_PII_PATTERNS = [
+    { label: "전화번호", re: /(?:^|[^0-9])(?:01[016789]|0[2-9]\d?)[-.\s]?\d{3,4}[-.\s]?\d{4}(?:[^0-9]|$)/ },
+    { label: "전화번호", re: /(?:^|[^0-9])1[5-9]\d{2}[-.\s]?\d{4}(?:[^0-9]|$)/ },
+    { label: "이메일", re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { label: "주민등록번호", re: /(?:^|[^0-9])\d{6}[-.\s]?\d{7}(?:[^0-9]|$)/ }
+  ];
+
+  function reviewTextIssue(text) {
+    var body = String(text == null ? "" : text);
+    if (!body) return null;
+    for (var i = 0; i < REVIEW_PII_PATTERNS.length; i += 1) {
+      if (REVIEW_PII_PATTERNS[i].re.test(body)) {
+        return {
+          code: "pii",
+          label: REVIEW_PII_PATTERNS[i].label,
+          message: REVIEW_PII_PATTERNS[i].label
+            + " 같은 개인정보는 후기에 적을 수 없어요. 안내가 필요하면 💬 불편·오류 제보로 보내 주세요."
+        };
+      }
+    }
+    return null;
+  }
+
   // 저장·수정 요청을 한 곳에서 검증한다. 잘못된 값이면 null.
   function reviewRow(payload) {
     var body = payload || {};
@@ -464,6 +489,9 @@
       if (!isFinite(n) || n < 0 || n > MONTHS_MAX) return null;
       months = Math.round(n);
     }
+    // 전화번호·이메일·주민등록번호가 섞인 후기는 화면에 공개하지 않는다.
+    // (입력 화면에서 먼저 막지만, 옛 캐시·직접 호출로도 들어오지 않게 여기서 한 번 더 본다.)
+    if (reviewTextIssue(text)) return null;
     // 별점을 안 보낸 옛 화면은 기본 5점으로 채운다(schema의 not null과 맞춤).
     var rating = RATING_DEFAULT;
     if (body.rating !== null && body.rating !== undefined && String(body.rating).trim() !== "") {
@@ -699,24 +727,30 @@
   // 오너가 목록에서 바로 알아보도록 place_name 앞에 표시를 붙이고, 표의 칸 길이(40자)에 맞춘다.
   // 화면 입력칸은 35자까지 받고, 붙인 결과가 40자를 넘으면 뒤를 잘라 낸다.
   var SUGGEST_FEEDBACK_PREFIX = "[불편제보] ";
+  // 후기 신고·게시중단 요청도 같은 표에 접두사로 구분해 쌓는다(정보통신망법 제44조의2 창구).
+  var SUGGEST_REPORT_PREFIX = "[권리침해신고] ";
   var SUGGEST_FEEDBACK_NAME = { min: 2, max: 35 };
   var SUGGEST_PLACE_NAME_MAX = 40; // supabase/schema.sql 의 place_name check 와 같은 값
 
   function suggestionKind(payload) {
     var body = payload || {};
-    return String(body.kind || "").toLowerCase() === "feedback" ? "feedback" : "place";
+    var kind = String(body.kind || "").toLowerCase();
+    if (kind === "feedback") return "feedback";
+    if (kind === "report") return "report";
+    return "place";
   }
 
-  // 화면·장소 이름 → DB에 넣을 place_name. 접두사를 붙이고 40자에 맞춘다.
-  function feedbackPlaceName(name) {
+  // 화면·장소 이름 → DB에 넣을 place_name. 종류별 접두사를 붙이고 40자에 맞춘다.
+  function feedbackPlaceName(name, kind) {
     var text = suggestText(name);
-    var room = SUGGEST_PLACE_NAME_MAX - SUGGEST_FEEDBACK_PREFIX.length;
+    var prefix = kind === "report" ? SUGGEST_REPORT_PREFIX : SUGGEST_FEEDBACK_PREFIX;
+    var room = SUGGEST_PLACE_NAME_MAX - prefix.length;
     if (text.length > room) {
       text = text.slice(0, room);
       // 이모지 등 두 칸짜리 글자가 잘려 반쪽만 남지 않게 한다.
       if (/[\uD800-\uDBFF]$/.test(text)) text = text.slice(0, -1);
     }
-    return text ? SUGGEST_FEEDBACK_PREFIX + text : text;
+    return text ? prefix + text : text;
   }
 
   // 입력값을 한 줄로 정리한다. 자르지 않는다 — 길이 검사가 정확해야 하기 때문.
@@ -737,7 +771,8 @@
   function suggestionCheck(payload) {
     var body = payload || {};
     var kind = suggestionKind(body);
-    var feedback = kind === "feedback";
+    var report = kind === "report";
+    var feedback = kind === "feedback" || report;
     var name = suggestText(body.place_name !== undefined ? body.place_name : body.placeName);
     var region = suggestText(body.region);
     var reason = suggestText(body.reason);
@@ -749,40 +784,48 @@
     }
 
     if (!name) {
-      return bad("place_name", "required", feedback
-        ? "어느 화면이나 장소가 불편했는지 적어 주세요."
-        : "장소·축제 이름을 적어 주세요.");
+      return bad("place_name", "required", report
+        ? "어느 장소의 어떤 후기인지 적어 주세요. (장소·축제 이름)"
+        : (feedback
+          ? "어느 화면이나 장소가 불편했는지 적어 주세요."
+          : "장소·축제 이름을 적어 주세요."));
     }
     if (name.length < nameLimit.min) return bad("place_name", "too_short", "2자 이상 적어 주세요.");
     if (name.length > nameLimit.max) return bad("place_name", "too_long", nameLimit.max + "자까지 적을 수 있어요.");
 
     if (!region) {
-      return bad("region", "required", feedback
-        ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 광주 서구"
-        : "지역을 적어 주세요. 예) 광주 서구");
+      return bad("region", "required", report
+        ? "신고하시는 분의 소속과 연락처를 적어 주세요. 처리 결과를 알려 드리는 데만 씁니다. 예) ○○동물원 / 010-0000-0000"
+        : (feedback
+          ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 광주 서구"
+          : "지역을 적어 주세요. 예) 광주 서구"));
     }
     if (region.length < SUGGEST_REGION.min) return bad("region", "too_short", "지역은 2자 이상 적어 주세요.");
     if (region.length > SUGGEST_REGION.max) return bad("region", "too_long", "지역은 30자까지 적을 수 있어요.");
 
     if (!reason) {
-      return bad("reason", "required", feedback
-        ? "불편하거나 고쳤으면 하는 점을 적어 주세요."
-        : "추천 이유를 적어 주세요.");
+      return bad("reason", "required", report
+        ? "어떤 권리가 침해되었는지와 원하시는 조치(숨김·삭제)를 적어 주세요."
+        : (feedback
+          ? "불편하거나 고쳤으면 하는 점을 적어 주세요."
+          : "추천 이유를 적어 주세요."));
     }
     if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "5자 이상 적어 주세요.");
     if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "120자까지 적을 수 있어요.");
     if (suggestionHasLink(reason)) {
-      return bad("reason", "link", feedback
-        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
-        : "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.");
+      return bad("reason", "link", report
+        ? "신고 내용에는 링크(주소)를 넣을 수 없어요. 주소는 소속·연락처 칸에 적어 주세요."
+        : (feedback
+          ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
+          : "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."));
     }
 
     if (feedback) {
-      // 불편 제보는 공식 홈페이지 칸을 쓰지 않는다(같은 표의 칸이라 null로 보낸다).
+      // 제보·신고는 공식 홈페이지 칸을 쓰지 않는다(같은 표의 칸이라 null로 보낸다).
       return {
         ok: true,
         kind: kind,
-        row: { place_name: feedbackPlaceName(name), region: region, reason: reason, official_url: null }
+        row: { place_name: feedbackPlaceName(name, kind), region: region, reason: reason, official_url: null }
       };
     }
 
@@ -1881,6 +1924,8 @@
     SUGGEST_REASON_MAX: SUGGEST_REASON.max,
     SUGGEST_URL_MAX: SUGGEST_URL_MAX,
     SUGGEST_FEEDBACK_PREFIX: SUGGEST_FEEDBACK_PREFIX,
+    SUGGEST_REPORT_PREFIX: SUGGEST_REPORT_PREFIX,
+    reviewTextIssue: reviewTextIssue,
     SUGGEST_FEEDBACK_NAME_MIN: SUGGEST_FEEDBACK_NAME.min,
     SUGGEST_FEEDBACK_NAME_MAX: SUGGEST_FEEDBACK_NAME.max,
     SUGGEST_PLACE_NAME_MAX: SUGGEST_PLACE_NAME_MAX,

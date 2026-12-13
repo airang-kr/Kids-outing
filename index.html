@@ -2485,6 +2485,18 @@
       text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
     }
     .rv-del:hover, .rv-del:focus-visible { color: var(--accent); }
+    /* 후기 한 건 아래 '신고' — 권리침해·명예훼손 신고 창구(정보통신망법 제44조의2) */
+    .rv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 2px; }
+    .rv-report {
+      margin: 0; padding: 6px 2px; border: 0; background: none;
+      color: var(--text-muted); font-family: inherit; font-size: 11px; font-weight: 700;
+      text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+    }
+    .rv-report:hover, .rv-report:focus-visible { color: var(--accent); }
+    .rv-report-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted); }
+    .rv-report-note a { color: var(--text-sub); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    /* 상세 아래 외부 사이트 안내 — 예매·결제는 그 사이트 책임이라는 한 줄 */
+    .ext-note { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted); }
     /* 키보드로만 이동하는 사람에게 포커스 위치를 또렷하게 (마우스·터치에는 안 보임) */
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
     select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
@@ -2773,6 +2785,8 @@
         <span class="app-footer-sep" aria-hidden="true">·</span>
         <a href="terms/index.html#sources">출처·면책</a>
         <span class="app-footer-sep" aria-hidden="true">·</span>
+        <a href="terms/index.html#report">신고·게시중단</a>
+        <span class="app-footer-sep" aria-hidden="true">·</span>
         <a href="guide/index.html">가이드</a>
       </nav>
       <p class="app-footer-note">아이랑폴짝은 로그인 없이 무료로 쓰는 개인 운영 서비스예요. 운영시간·요금은 참고용이니 방문 전 공식 안내를 확인해 주세요.</p>
@@ -2853,6 +2867,7 @@
         <button class="btn-secondary" id="sheetBookmarkBtn" type="button" style="display:none">🎟️ 예매 오픈 찜</button>
         <button class="btn-secondary" id="sheetFavBtn" type="button"></button>
         <button class="btn-secondary" id="shareBtn" type="button">🔗 이 장소 공유</button>
+        <p class="ext-note">예매·공식 안내·지도는 각 사이트로 이동해요. 그곳의 예약·결제·개인정보 처리는 해당 사이트 정책을 따르고, 아이랑폴짝은 그 내용에 책임지지 않아요.</p>
       </div>
     </div>
   </section>
@@ -2871,7 +2886,8 @@
 
       <div class="seg sg-tabs" id="sgTabs" role="tablist" aria-label="제보 종류">
         <button class="seg-btn active" id="sgTabPlace" type="button" role="tab" data-sgmode="place" aria-selected="true">➕ 장소 추천</button>
-        <button class="seg-btn" id="sgTabFeedback" type="button" role="tab" data-sgmode="feedback" aria-selected="false">💬 불편·오류 제보</button>
+        <button class="seg-btn" id="sgTabFeedback" type="button" role="tab" data-sgmode="feedback" aria-selected="false">💬 불편·제보</button>
+        <button class="seg-btn" id="sgTabReport" type="button" role="tab" data-sgmode="report" aria-selected="false">⚖️ 신고</button>
       </div>
 
       <div class="sg-mode" id="sgPlaceFields" data-sgmode="place">
@@ -2903,17 +2919,17 @@
 
       <div class="sg-mode" id="sgFeedbackFields" data-sgmode="feedback" hidden>
         <div class="sg-field">
-          <label class="sg-label" for="fbWhere">어느 화면/장소가 불편했나요? <span class="req">필수</span></label>
+          <label class="sg-label" id="fbWhereLabel" for="fbWhere">어느 화면/장소가 불편했나요? <span class="req">필수</span></label>
           <input class="sg-input" id="fbWhere" type="text" maxlength="35" placeholder="예) 지도 화면, 포켓몬 화석 박물관 상세" autocomplete="off" />
         </div>
 
         <div class="sg-field">
-          <label class="sg-label" for="fbDevice">사용 기기 또는 지역 <span class="req">필수</span></label>
+          <label class="sg-label" id="fbDeviceLabel" for="fbDevice">사용 기기 또는 지역 <span class="req">필수</span></label>
           <input class="sg-input" id="fbDevice" type="text" maxlength="30" placeholder="예) 아이폰 / 광주 서구" autocomplete="off" />
         </div>
 
         <div class="sg-field">
-          <label class="sg-label" for="fbDetail">불편·수정 내용 <span class="req">필수</span></label>
+          <label class="sg-label" id="fbDetailLabel" for="fbDetail">불편·수정 내용 <span class="req">필수</span></label>
           <textarea class="sg-input sg-area" id="fbDetail" maxlength="120" placeholder="예) 길찾기를 눌러도 아무 반응이 없어요"></textarea>
           <div class="sg-row">
             <span class="sg-error" id="fbDetailWarn" role="alert" hidden></span>
@@ -2985,7 +3001,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=47"></script>
+  <script src="assets/core.js?v=48"></script>
   <script src="data/tourapi.js?v=43"></script>
   <script src="data/benefits.js?v=43"></script>
   <script>
@@ -3094,7 +3110,6 @@
       },
       {
             "id": "fest-legoland-xmas",
-            "image": "https://www.legoland.kr/media/po3c0144/img_2606.jpg?format=jpg",
             "lat": 37.8847787,
             "lng": 127.6970027,
             "kind": "festival",
@@ -4436,7 +4451,6 @@
       },
       {
             "id": "fest-ulsan-seongnam-snow",
-            "image": "https://ulsansnow.com/img/poster1.jpg",
             "lat": 35.5563004,
             "lng": 129.3216683,
             "kind": "festival",
@@ -4695,7 +4709,6 @@
       },
       {
             "id": "fest-taebaeksan-snow-2027",
-            "image": "https://www.taebaeksnow.com/assets/images/door-2027.jpg",
             "lat": 37.11626520000001,
             "lng": 128.9493199,
             "kind": "festival",
@@ -9548,7 +9561,7 @@
       return node;
     }
 
-    function reviewItemEl(row) {
+    function reviewItemEl(row, item) {
       const box = mkEl("div", "rv-item");
       const meta = mkEl("div", "rv-meta");
       const rating = Number(row && row.rating);
@@ -9568,6 +9581,14 @@
       meta.appendChild(mkEl("span", "rv-when", fmtWhen(row ? row.created_at : "")));
       box.appendChild(meta);
       box.appendChild(mkEl("div", "rv-text-view", row ? row.text : ""));
+      // 다른 사람이 쓴 후기라도 권리를 침해당했다면 그 자리에서 신고할 수 있게 한다.
+      const foot = mkEl("div", "rv-foot");
+      const report = mkEl("button", "rv-report", "⚖️ 이 후기 신고");
+      report.type = "button";
+      report.setAttribute("aria-label", "이 후기를 신고하거나 게시중단을 요청합니다");
+      report.addEventListener("click", () => { openReportSheet(item, row); });
+      foot.appendChild(report);
+      box.appendChild(foot);
       return box;
     }
 
@@ -9594,6 +9615,12 @@
       const text = String(ui.text.value || "").trim();
       if (!text) {
         showToast("한 줄 후기를 먼저 적어 주세요.", 2000);
+        return;
+      }
+      // 공개되는 글이라 전화번호·이메일·주민등록번호는 보내기 전에 막는다.
+      const pii = (window.KidsCore && KidsCore.reviewTextIssue) ? KidsCore.reviewTextIssue(text) : null;
+      if (pii) {
+        showToast(pii.message, 3200);
         return;
       }
       if (reviewState.busy) return;
@@ -9651,6 +9678,22 @@
           reviewState.busy = false;
           return ok;
         });
+    }
+
+    // 후기 신고·게시중단 요청: 같은 제보 시트를 신고 모드로 열고, 어느 장소·어떤 후기인지 미리 채운다.
+    function openReportSheet(item, row) {
+      closeDetail();
+      openSuggestSheet("report");
+      const where = document.getElementById("fbWhere");
+      if (where) where.value = String((item && item.title) || "").slice(0, 35);
+      const detail = document.getElementById("fbDetail");
+      if (detail) {
+        const nick = row && row.nickname ? row.nickname : "익명";
+        const when = row && row.created_at ? fmtWhen(row.created_at) : "";
+        detail.value = String(`신고: ${nick} 후기${when ? ` (${when})` : ""} — `).slice(0, 120);
+        if (typeof detail.focus === "function") detail.focus();
+      }
+      if (typeof refreshSuggestReason === "function") refreshSuggestReason();
     }
 
     function copyBragText(item, draftText) {
@@ -9949,6 +9992,20 @@
         if (typeof refreshSuggestReason === "function") refreshSuggestReason();
       });
       form.appendChild(deleteAsk);
+      // 권리자(업체·기관·저작권자)가 그 자리에서 게시중단을 요청할 수 있는 창구.
+      const reportAsk = mkEl("button", "rv-del", "⚖️ 후기 신고·게시중단 요청 (권리자)");
+      reportAsk.type = "button";
+      reportAsk.addEventListener("click", () => { openReportSheet(item, null); });
+      form.appendChild(reportAsk);
+      const reportNote = mkEl("p", "rv-report-note");
+      reportNote.appendChild(document.createTextNode("비방·허위·개인정보 노출·저작권 침해 후기는 "));
+      const reportLink = mkEl("a", "", "신고·게시중단 처리 절차");
+      reportLink.href = "terms/index.html#report";
+      reportLink.target = "_blank";
+      reportLink.rel = "noopener";
+      reportNote.appendChild(reportLink);
+      reportNote.appendChild(document.createTextNode("에 따라 확인 후 숨김(임시조치)하거나 삭제해요."));
+      form.appendChild(reportNote);
       wrap.appendChild(form);
 
       const list = mkEl("div", "rv-list");
@@ -9956,7 +10013,7 @@
         if (!reviewState.items.length) {
           list.appendChild(mkEl("p", "rv-empty", "아직 후기가 없어요. 이 곳의 첫 후기를 남겨 보세요."));
         } else {
-          reviewState.items.forEach((row) => list.appendChild(reviewItemEl(row)));
+          reviewState.items.forEach((row) => list.appendChild(reviewItemEl(row, item)));
         }
       } else if (reviewFailed[item.id]) {
         list.appendChild(mkEl("p", "rv-empty", "지금은 후기를 불러올 수 없어요. 앱에서 다시 열면 보여요."));
@@ -12215,6 +12272,14 @@
         note: "보내 주신 불편사항·수정 제보는 확인 후 바로 개선에 반영할게요.",
         submit: "제보 보내기",
         first: "fbWhere"
+      },
+      // 정보통신망법 제44조의2 — 권리자의 게시중단 요청과 누구나의 신고를 받는 창구
+      report: {
+        title: "⚖️ 후기 신고·게시중단 요청",
+        hint: "비방·허위·개인정보 노출·저작권 침해가 있는 후기를 알려 주세요. 확인 후 숨김(임시조치)하거나 삭제해요.",
+        note: "접수 후 24시간 안에 확인해 임시조치하고, 처리 결과와 이의제기 방법을 알려 드려요. 허위 신고는 받지 않습니다.",
+        submit: "신고 보내기",
+        first: "fbWhere"
       }
     };
 
@@ -12225,7 +12290,10 @@
     function byId(id) { return document.getElementById(id); }
 
     function suggestModeOf(value) {
-      return String(value == null ? "" : value).toLowerCase() === "feedback" ? "feedback" : "place";
+      const mode = String(value == null ? "" : value).toLowerCase();
+      if (mode === "feedback") return "feedback";
+      if (mode === "report") return "report";
+      return "place";
     }
 
     function fieldValue(id) {
@@ -12279,10 +12347,37 @@
       const placeBox = byId("sgPlaceFields");
       const feedBox = byId("sgFeedbackFields");
       if (placeBox) placeBox.hidden = mode !== "place";
-      if (feedBox) feedBox.hidden = mode !== "feedback";
+      if (feedBox) feedBox.hidden = mode === "place";
+      // 신고 모드에서는 같은 입력칸을 신고에 맞는 말로 바꿔 쓴다(칸을 새로 만들지 않는다).
+      const report = mode === "report";
+      const whereLabel = byId("fbWhereLabel");
+      const deviceLabel = byId("fbDeviceLabel");
+      const detailLabel = byId("fbDetailLabel");
+      const whereInput = byId("fbWhere");
+      const deviceInput = byId("fbDevice");
+      const detailInput = byId("fbDetail");
+      if (whereLabel) whereLabel.innerHTML = report
+        ? '어느 장소의 어떤 후기인가요? <span class="req">필수</span>'
+        : '어느 화면/장소가 불편했나요? <span class="req">필수</span>';
+      if (deviceLabel) deviceLabel.innerHTML = report
+        ? '신고자 소속·연락처 (결과 통지용) <span class="req">필수</span>'
+        : '사용 기기 또는 지역 <span class="req">필수</span>';
+      if (detailLabel) detailLabel.innerHTML = report
+        ? '권리침해 내용과 원하는 조치 <span class="req">필수</span>'
+        : '불편·수정 내용 <span class="req">필수</span>';
+      if (whereInput) whereInput.placeholder = report
+        ? "예) 포켓몬 화석 박물관 후기"
+        : "예) 지도 화면, 포켓몬 화석 박물관 상세";
+      if (deviceInput) deviceInput.placeholder = report
+        ? "예) ○○동물원 / 010-0000-0000"
+        : "예) 아이폰 / 광주 서구";
+      if (detailInput) detailInput.placeholder = report
+        ? "예) 허위 사실로 영업 피해를 보고 있어 숨김을 요청합니다"
+        : "예) 길찾기를 눌러도 아무 반응이 없어요";
 
       const placeTab = byId("sgTabPlace");
       const feedTab = byId("sgTabFeedback");
+      const reportTab = byId("sgTabReport");
       if (placeTab) {
         placeTab.classList.toggle("active", mode === "place");
         placeTab.setAttribute("aria-selected", mode === "place" ? "true" : "false");
@@ -12290,6 +12385,10 @@
       if (feedTab) {
         feedTab.classList.toggle("active", mode === "feedback");
         feedTab.setAttribute("aria-selected", mode === "feedback" ? "true" : "false");
+      }
+      if (reportTab) {
+        reportTab.classList.toggle("active", report);
+        reportTab.setAttribute("aria-selected", report ? "true" : "false");
       }
 
       const title = byId("suggestTitle");
@@ -12367,9 +12466,9 @@
 
     // 모드별로 보낼 칸을 고른다. 불편 제보는 kind로 알려 core.js가 [불편제보] 를 붙인다.
     function suggestPayload() {
-      if (suggestUi.mode === "feedback") {
+      if (suggestUi.mode === "feedback" || suggestUi.mode === "report") {
         return {
-          kind: "feedback",
+          kind: suggestUi.mode,
           place_name: fieldValue("fbWhere"),
           region: fieldValue("fbDevice"),
           reason: fieldValue("fbDetail"),
@@ -12397,7 +12496,8 @@
       }
 
       const isFeedback = suggestUi.mode === "feedback";
-      const word = isFeedback ? "제보" : "추천";
+      const isReport = suggestUi.mode === "report";
+      const word = isReport ? "신고" : (isFeedback ? "제보" : "추천");
       const payload = suggestPayload();
 
       // core.js가 옛 캐시여도 폼이 멈추지 않게 여기서 한 번 더 확인한다.
@@ -12443,9 +12543,11 @@
             suggestUi.lastBlocked = "";
             clearSuggestForm();
             closeSuggestSheet();
-            showToast(isFeedback
-              ? "제보를 보냈어요. 확인 후 바로 고칠게요. 고마워요!"
-              : "추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!", 3000);
+            showToast(isReport
+              ? "신고를 접수했어요. 확인 후 24시간 안에 숨김(임시조치)하고 결과를 알려 드릴게요."
+              : (isFeedback
+                ? "제보를 보냈어요. 확인 후 바로 고칠게요. 고마워요!"
+                : "추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!"), 3200);
             return true;
           }
           const text = result && result.reason === "rejected"

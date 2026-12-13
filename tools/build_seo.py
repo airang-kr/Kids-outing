@@ -380,7 +380,7 @@ def render_page(item: dict, detail: dict) -> str:
   </p>
 </main>
 <footer>
-  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a></nav>
+  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 <script>location.replace('../../?pick=' + encodeURIComponent('{html.escape(pid)}'));</script>
@@ -1344,7 +1344,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   </div>
 </div>
 <footer>
-  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a></nav>
+  <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 </body>
@@ -1468,7 +1468,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <p class="note">목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
 </div>
 <footer>
-  <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a></nav>
+  <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a> · <a href="../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 </body>
