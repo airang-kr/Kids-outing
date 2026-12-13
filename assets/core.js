@@ -1561,6 +1561,7 @@
   var VISITOR_KEY = "kidapp_vid_v1";
   var VISIT_SESSION_KEY = "kidapp_pv_visit_v1";
   var PLACES_SESSION_KEY = "kidapp_pv_places_v1";
+  var NOTRACK_KEY = "kidapp_notrack_v1"; // "1"이면 이 기기는 집계에서 뺀다(내 폰)
   var VISITOR_MAX = 40; // supabase/schema.sql 의 visitor_id check 와 같은 값
   var UTM_MAX = 40;
   var REFERRER_MAX = 80;
@@ -1585,19 +1586,33 @@
     try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (err) { return raw; }
   }
 
-  // 공유 링크에 붙여 둔 utm_source만 읽는다(?utm_source=... · 40자). 없으면 "".
-  function trackUtm(search) {
+  // 주소의 쿼리에서 이름 하나를 그대로 읽는다(없으면 "").
+  function trackQuery(search, name) {
     var raw = String(search == null ? "" : search).replace(/^[?#]+/, "");
     if (!raw) return "";
+    var want = String(name == null ? "" : name);
     var parts = raw.split("&");
     for (var i = 0; i < parts.length; i += 1) {
       var pair = parts[i];
       if (!pair) continue;
       var eq = pair.indexOf("=");
       var key = eq < 0 ? pair : pair.slice(0, eq);
-      if (trackDecode(key) !== "utm_source") continue;
-      return trackText(trackDecode(eq < 0 ? "" : pair.slice(eq + 1)), UTM_MAX);
+      if (trackDecode(key) !== want) continue;
+      return trackDecode(eq < 0 ? "" : pair.slice(eq + 1));
     }
+    return "";
+  }
+
+  // 공유 링크에 붙여 둔 utm_source만 읽는다(?utm_source=... · 40자). 없으면 "".
+  function trackUtm(search) {
+    return trackText(trackQuery(search, "utm_source"), UTM_MAX);
+  }
+
+  // ?notrack=1|true → 이 기기를 집계에서 뺀다("1"), ?notrack=0|false → 다시 켠다("0"), 그 밖은 "".
+  function trackNotrackValue(text) {
+    var value = String(text == null ? "" : text).trim().toLowerCase();
+    if (value === "1" || value === "true") return "1";
+    if (value === "0" || value === "false") return "0";
     return "";
   }
 
@@ -1658,9 +1673,15 @@
     try { if (store) store.setItem(key, value); } catch (err) { /* 조용히 넘어간다 */ }
   }
 
-  // createTracker({ supabaseUrl, supabaseKey }) → { mode, visit(), placeView(id) }
+  function trackRemove(store, key) {
+    try { if (store) store.removeItem(key); } catch (err) { /* 조용히 넘어간다 */ }
+  }
+
+  // createTracker({ supabaseUrl, supabaseKey }) → { mode, visit(), placeView(id), isExcluded(), setExcluded(bool) }
   // visit()     : 이 탭에서 처음 한 번만 'visit'을 보낸다(sessionStorage로 새로고침 중복 방지).
   // placeView() : 장소를 열 때 'place_view'. 같은 탭에서 같은 장소는 한 번만.
+  // 내 폰은 ?notrack=1 로 한 번 열어 두면 localStorage의 NOTRACK_KEY("1")로 계속 빠지고,
+  // 그동안 visit·placeView는 아무것도 보내지 않고 { ok: false, skipped: "notrack" }로 바로 끝난다.
   // 둘 다 Promise<{ ok, reason? }> 로 끝나고 **절대 reject 하지 않는다**. 화면에서 .catch()도 필요 없다.
   function createTracker(opts) {
     var options = opts || {};
@@ -1688,6 +1709,19 @@
     var on = !!(base && anon && send);
     var visitSent = false;
     var places = null;
+    var notrackParam = trackNotrackValue(trackQuery(search, "notrack"));
+
+    // 주소에 붙은 ?notrack=1/0 을 이 기기에 남긴다. 만든 그 자리에서 바로 적용된다(같은 페이지 로드 포함).
+    if (notrackParam === "1") trackWrite(local, NOTRACK_KEY, "1");
+    else if (notrackParam === "0") trackRemove(local, NOTRACK_KEY);
+
+    function isExcluded() { return trackRead(local, NOTRACK_KEY) === "1"; }
+
+    function setExcluded(flag) {
+      if (flag) trackWrite(local, NOTRACK_KEY, "1");
+      else trackRemove(local, NOTRACK_KEY);
+      return isExcluded();
+    }
 
     function utm() { return trackUtm(search); }
     function refHost() { return trackReferrerHost(referrer, selfHost); }
@@ -1740,6 +1774,7 @@
     }
 
     function visit() {
+      if (isExcluded()) return Promise.resolve({ ok: false, skipped: "notrack" });
       if (!on) return Promise.resolve({ ok: false, reason: "off" });
       if (visitSent || trackRead(session, VISIT_SESSION_KEY) === "1") {
         return Promise.resolve({ ok: false, reason: "duplicate" });
@@ -1751,6 +1786,7 @@
 
     function placeView(placeId) {
       var id = String(placeId == null ? "" : placeId).trim();
+      if (isExcluded()) return Promise.resolve({ ok: false, skipped: "notrack" });
       if (!on) return Promise.resolve({ ok: false, reason: "off" });
       if (!PLACE_ID_RE.test(id)) return Promise.resolve({ ok: false, reason: "invalid" });
       var seen = rememberedPlaces();
@@ -1772,7 +1808,10 @@
       table: table,
       visit: visit,
       placeView: placeView,
-      row: eventRow
+      row: eventRow,
+      notrack: notrackParam,
+      isExcluded: isExcluded,
+      setExcluded: setExcluded
     };
   }
 
@@ -1863,7 +1902,10 @@
     trackReferrerHost: trackReferrerHost,
     trackRandomId: trackRandomId,
     trackVisitorId: trackVisitorId,
+    trackQuery: trackQuery,
+    trackNotrackValue: trackNotrackValue,
     createTracker: createTracker,
+    NOTRACK_KEY: NOTRACK_KEY,
     PICK_MODES: PICK_MODES,
     pickMode: pickMode,
     pickableNow: pickableNow,

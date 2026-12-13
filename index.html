@@ -2453,6 +2453,17 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px;
     }
     .guide-hub-links a:hover, .guide-hub-links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    /* 🚫 이 기기가 방문 통계에서 빠져 있을 때만 보이는 조그만 줄 */
+    .notrack-note {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin: 18px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted);
+    }
+    .notrack-note[hidden] { display: none; }
+    .notrack-note button {
+      font: inherit; color: var(--text-sub); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; cursor: pointer;
+    }
+    .notrack-note button:hover, .notrack-note button:focus-visible { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -2682,6 +2693,10 @@
       <a href="guide/benefits/index.html">반값·지원금</a>
       <a href="guide/all/index.html">전국 전체</a>
       </div>
+      <p class="notrack-note" id="notrackNote" hidden>
+        <span>🚫 내 기기 통계 제외 중</span>
+        <button type="button" id="notrackOff">해제</button>
+      </p>
     </section>
   </main>
 
@@ -2890,7 +2905,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=44"></script>
+  <script src="assets/core.js?v=45"></script>
   <script src="data/tourapi.js?v=43"></script>
   <script src="data/benefits.js?v=43"></script>
   <script>
@@ -11648,6 +11663,13 @@
       if (!btn || !btn.dataset.val) return;
       state.region = btn.dataset.val;
       sessionStorage.setItem("kidapp_region", state.region);
+      // '전국 전체'로 넓히면 거리순은 뜻이 없어지니 저절로 끄고 🔥 인기·진행중 순으로 돌아간다.
+      // (다시 📍 내 위치 거리순을 누르면 거리순으로 돌아온다.)
+      if (state.region === "all" && nearSort) {
+        nearSort = false;
+        saveUserLoc(); // 이번 세션에서는 손으로 끈 것으로 기억(kidapp_near = "0")
+        showToast("전국 전체로 넓혀 🔥 인기·진행중 순으로 보여요.", 2200);
+      }
       resetMapView();
       render();
     });
@@ -11919,6 +11941,40 @@
     // 첫 화면을 그린 다음: 저장된 출발지가 있으면 이미 거리순이고,
     // 위치 권한이 허용돼 있으면 팝업 없이 최신 좌표로 가까운 순을 맞춘다(허용 전이면 안내 바에 맡김).
     autoNearOnBoot();
+
+    // 🚫 내 폰 방문 통계 제외: ?notrack=1 로 한 번 열면 이 기기는 집계에서 빠진다(createTracker가 저장까지 마쳤다).
+    //    여기서는 적용된 걸 알려 주고, 주소창의 notrack은 지워 남에게 복사해도 따라가지 않게 한다.
+    const NOTRACK_PARAM = String(queryParam.get("notrack") || "").toLowerCase();
+    const notrackOn = () => !!(visitTracker.isExcluded && visitTracker.isExcluded());
+    function paintNotrackNote() {
+      const note = document.getElementById("notrackNote");
+      if (note) note.hidden = !notrackOn();
+    }
+    function dropNotrackQuery() {
+      try {
+        if (typeof history === "undefined" || !history || !history.replaceState) return;
+        const url = new URL(location.href);
+        if (!url.searchParams.has("notrack")) return;
+        url.searchParams.delete("notrack");
+        history.replaceState(null, "", url.pathname + (url.search || "") + (url.hash || ""));
+      } catch (err) { /* 주소는 그대로 두어도 제외 상태는 남는다 */ }
+    }
+    paintNotrackNote();
+    if (NOTRACK_PARAM === "1" || NOTRACK_PARAM === "true") {
+      showToast("이 기기는 방문 통계에서 제외했어요", 3000);
+      dropNotrackQuery();
+    } else if (NOTRACK_PARAM === "0" || NOTRACK_PARAM === "false") {
+      showToast("이 기기 방문 통계를 다시 켰어요", 3000);
+      dropNotrackQuery();
+    }
+    const notrackOffBtn = document.getElementById("notrackOff");
+    if (notrackOffBtn) {
+      notrackOffBtn.addEventListener("click", () => {
+        if (visitTracker.setExcluded) visitTracker.setExcluded(false);
+        paintNotrackNote();
+        showToast("이 기기 방문 통계를 다시 켰어요", 2600);
+      });
+    }
 
     // 카드의 ★ 평균 별점·후기 수는 따로 받아 와서 한 번 더 그린다(저장소가 없으면 조용히 넘어간다).
     loadReviewStats().then((ok) => { if (ok) render(); });

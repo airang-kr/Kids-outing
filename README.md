@@ -180,6 +180,20 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
    group by 1, 2 order by visits desc limit 20;
   ```
 
+### 🚫 내 폰은 집계에서 빼기 (?notrack)
+
+오너가 자기 폰으로 앱을 열어 보는 것까지 `visit`·`place_view`로 세면 통계가 부풀어 오릅니다.
+그 기기만 빼두는 스위치를 주소에 붙여 둡니다.
+
+- **켜기**: `https://airang-kr.github.io/Kids-outing/?notrack=1` (또는 `?notrack=true`)
+  → `localStorage`의 `kidapp_notrack_v1`에 `"1"`을 남기고 **그 로드부터** `visit`·`place_view`를
+  한 건도 보내지 않습니다(`{ok:false, skipped:"notrack"}`). 주소에서 빠져도 새로고침·다음 방문은 계속 제외입니다.
+- **끄기**: `?notrack=0`(또는 `?notrack=false`) → 저장 키를 지우고 그 로드부터 다시 셉니다.
+- 켜져 있을 때는 첫 화면 맨 아래(가이드 허브 밑)에 `🚫 내 기기 통계 제외 중 · 해제` 조그만 줄이 보이고,
+  누르면 바로 해제됩니다. 적용·해제할 때는 토스트로 한 줄 알려 줍니다.
+- 주소창의 `notrack`은 적용 뒤 `history.replaceState`로 지워서, 그 주소를 남에게 복사해도 따라가지 않습니다.
+- `createTracker()`가 `isExcluded()` / `setExcluded(bool)`을 돌려주므로 화면에서도 상태를 읽고 바꿀 수 있습니다.
+
 ### 2) 기존 Flask API
 1. `index.html`에서 `assets/core.js` 스크립트 **앞**에 한 줄을 추가합니다.
 
@@ -342,6 +356,9 @@ GA4 이벤트: `pick_one_draw`(뽑기, `mode`·`place_id`·`has_origin`·`first`
 - **저장된 출발지가 있으면 첫 화면부터 거리순**: 이번 세션에 출발지(내 위치 또는 고른 동네)가 남아 있으면 목록과
   가로 큐레이션 두 줄이 처음부터 가까운 순으로 시작하고, 칩은 `📍 {라벨} 거리순 ✓`(`aria-pressed="true"`)입니다.
   칩을 직접 누르면 꺼지고, 그 상태(`kidapp_near=0`)는 새로 고쳐도 이번 세션 동안 유지됩니다.
+- **`전국 전체` 칩을 누르면 거리순을 끄고 🔥 인기·진행중 순**: 거리순이 켜져 있어도 지역 `전국 전체`를 누르면
+  전국을 한눈에 보려는 뜻이니 거리순을 저절로 끄고(`kidapp_near=0`) 핫한 축제·장소부터 보여 줍니다.
+  다시 `📍 내 위치 거리순`을 누르면 거리순으로 돌아옵니다. 다른 권역(서울·경기 등)을 고를 때는 그대로 거리순입니다.
 - **이미 허용된 위치는 조용히 갱신**: `navigator.permissions.query({name:"geolocation"})`가 `granted`면 팝업 없이
   `getCurrentPosition`으로 최신 좌표만 받아 거리순을 켭니다. 직접 고른 출발 지역(`source: "manual"`)은 GPS로 덮지 않고,
   아직 허용 전(`prompt`)이면 묻지 않고 아래 안내 바에 맡깁니다. 실패해도 토스트·시트를 띄우지 않습니다.
@@ -395,6 +412,20 @@ GA4 이벤트: `pick_one_draw`(뽑기, `mode`·`place_id`·`has_origin`·`first`
   `📤 백업 불러오기` → 고른 파일을 읽어 **지우지 않고 합칩니다**(찜은 없는 것만 추가, 같은 장소는 기존 날짜 유지·빈 메모만 채움).
   JSON이 아니거나 다른 앱 파일, 기록이 없는 파일, 깨진 날짜·ID 항목은 이유를 띄우고 건너뜁니다.
 - 순수 로직(날짜 다듬기·정렬·백업 만들기/읽기/합치기)은 `assets/core.js`에 있어 `tests/verify.py`가 그대로 돌려 봅니다.
+
+## 🚫 내 폰 통계 제외 모드 · 전국 전체 클릭 시 거리순 해제 (v45, 2026-12-13)
+
+방문 집계(`page_views`)에 오너 본인 폰이 잡히지 않게 `?notrack=1`(끄기: `?notrack=0`)을 추가했습니다.
+상세는 위 `📊 익명 방문 집계 (page_views)` 항목의 **🚫 내 폰은 집계에서 빼기**를 보세요.
+
+- `assets/core.js`: `NOTRACK_KEY`(`kidapp_notrack_v1`) · `trackQuery()` · `trackNotrackValue()` ·
+  `createTracker()`가 `isExcluded()`/`setExcluded()`를 돌려주고, 제외 중에는 `visit()`/`placeView()`가
+  `{ok:false, skipped:"notrack"}`로 바로 끝납니다.
+- `index.html`: 진입 시 토스트(`이 기기는 방문 통계에서 제외했어요` / `이 기기 방문 통계를 다시 켰어요`)와
+  가이드 허브 아래 조그만 `🚫 내 기기 통계 제외 중 · 해제` 줄(켜져 있을 때만)을 넣었습니다.
+- `tests/verify.py`: `test_page_views()`에 notrack 21개 검사를 추가(전체 통과).
+- **UX 수정**: `📍 내 위치 거리순`이 켜진 상태에서 지역 `전국 전체`를 누르면 거리순을 끄고
+  `🔥 인기·진행중 순`으로 돌아갑니다(`test_region_all_resets_near_sort()` 14개 검사).
 
 ## 🛷 2026-27 겨울 눈썰매장 6곳 · 검색 가이드 20쪽 확장 (v43, 2026-12-13)
 
