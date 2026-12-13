@@ -11525,9 +11525,10 @@
         grid.dataset.notrackBound = "1";
         grid.addEventListener("click", (e) => {
           const el = e && e.target;
-          if (!el || !el.dataset) return;
-          if (el.dataset.notrackTap !== undefined) notrackTap();
-          else if (el.dataset.notrackToggle !== undefined) toggleNotrack();
+          if (!el || typeof el.closest !== "function") return;
+          // 스위치 안쪽 글자·손잡이를 눌러도 버튼 전체로 받는다.
+          if (el.closest("[data-notrack-tap]")) notrackTap();
+          else if (el.closest("[data-notrack-toggle]")) toggleNotrack();
         });
       }
       grid.querySelectorAll("[data-savetab]").forEach((btn) => {
