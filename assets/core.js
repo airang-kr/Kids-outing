@@ -1164,8 +1164,8 @@
     "lotteworld-cookierun-winter-2026", // 롯데월드 어드벤처
     "fest-busan-haeundae-light",     // 해운대 빛축제
     "fest-suncheon-garden-christmas",// 순천만국가정원
-    "tourapi-3035607",               // 광화문 마켓
-    "tourapi-2785797",               // 청계천의 빛
+    "fest-gwanghwamun-market-2026",   // 광화문 마켓
+    "fest-cheonggyecheon-light-2026", // 청계천의 빛
     "fest-gwangju-pokemon",          // 포켓몬 화석 박물관 특별전
     "fest-hwacheon-sancheoneo-2027", // 화천 산천어축제
     "seoul-nat-museum",              // 국립중앙박물관 어린이박물관
@@ -1178,6 +1178,8 @@
     // 축제·특별전
     "tourapi-3073454",               // 서울라이트 광화문
     "tourapi-2640874",               // 서울라이트 DDP 겨울
+    "fest-bonghwa-buncheon-santa-2026", // 한겨울 분천 산타마을 축제
+    "fest-jinan-winter-fairy-2026",  // 진안 겨울동화축제
     "fest-daegu-suseong-light",      // 수성빛예술제
     "fest-daegu-eworld-lightsup",    // 이월드 라이츠업
     "fest-busan-oncheoncheon-light-2026", // 온천천 빛축제

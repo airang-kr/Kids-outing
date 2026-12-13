@@ -1,6 +1,6 @@
 # 아이랑폴짝 — 독립 웹앱(PWA)
 
-전국 아이 축제·특별전과 상시 나들이 **185곳**(수기 147곳 + TourAPI 55건 중 중복 16건·개막 6개월 밖 1건 제외)과
+전국 아이 축제·특별전과 상시 나들이 **188곳**(수기 152곳 + TourAPI 54건 중 중복 18건 제외)과
 지자체 반값여행·관광주민증·가족 할인 혜택 **18건**을 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
 
@@ -12,17 +12,17 @@
 
 ```
 webapp/kids-outing/
-├── index.html            화면 + 앱 로직 (수기 데이터 147곳 = 축제 62 + 상시 85)
+├── index.html            화면 + 앱 로직 (수기 데이터 152곳 = 축제 67 + 상시 85)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록
-├── data/tourapi.js       TourAPI 목록 55건 + 상세 55건 + 최종 확인일 (자동 생성)
+├── data/tourapi.js       TourAPI 목록 54건 + 상세 54건 + 최종 확인일 (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-12)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
-├── p/<id>/               장소별 정적 페이지 185개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── p/<id>/               장소별 정적 페이지 188개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 41개 + 허브 (같은 생성기가 만든 정적 페이지)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 41 + 장소 185 = 228 URL (자동 생성)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 41 + 장소 188 = 231 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기
@@ -372,10 +372,10 @@ GA4 이벤트: `pick_one_draw`(뽑기, `mode`·`place_id`·`has_origin`·`first`
 ## 지금 상태와 한계
 
 - 데이터는 **2026-12-11 스냅샷**입니다. 자동 갱신은 없고, 갱신은 `tools/export_data.py` 재실행입니다.
-- **장소 사진**: 목록 카드·상세 시트·지도 목록 상세에 사진이 붙습니다(183/187곳).
-  수기 147곳 중 143곳은 TourAPI `searchKeyword2`·`locationBasedList2`·`detailImage2`와 각 지자체
+- **장소 사진**: 목록 카드·상세 시트·지도 목록 상세에 사진이 붙습니다(수기 152곳 중 148곳 + TourAPI 상세 사진).
+  수기 152곳 중 148곳은 TourAPI `searchKeyword2`·`locationBasedList2`·`detailImage2`와 각 지자체
   공식 페이지에서 **실제 200 OK로 열리는 https 주소**만 골라 `index.html`의 `image` 필드에 넣었고,
-  TourAPI 56건은 `data/tourapi.js` 상세의 `image`를 그대로 씁니다.
+  TourAPI 36건은 `data/tourapi.js` 상세의 `image`를 그대로 씁니다.
   사진이 없는 4곳(파주 초리골 눈썰매장·소노벨 천안 스노우어드벤처·거제 리을눈꽃페스타·수원 두드림)은
   맞는 사진을 확인하지 못해 사진 칸을 비웠습니다(카드는 글만으로 그려집니다).
   `http://` 주소는 화면에서 `https://`로 바꾸고, 로드 실패 시 `onerror`가 사진 칸만 접어 엑박이 남지 않습니다.
