@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""장소별 정적 페이지(p/<장소ID>/)와 sitemap.xml을 만든다.
+"""장소별 정적 페이지(p/<장소ID>/)·지역·테마 가이드(guide/<slug>/)·sitemap.xml을 만든다.
 
 왜 필요한가
 - 앱은 한 장짜리 HTML이라 카톡·SNS로 링크를 보내면 미리보기가 늘 같은 앱 소개로 떴다.
   장소마다 정적 페이지를 두면 그 장소 사진·제목이 미리보기(OG)로 뜬다.
 - 검색(구글·네이버)에는 <head> 메타·JSON-LD·본문이 그대로 읽히고,
   사람이 열면 그 페이지가 곧바로 메인 앱의 ?pick= 한 장 뷰로 넘어간다.
+- 부모들이 실제로 검색창에 치는 말("서울 아이랑 가볼만한곳", "비 오는 날 아이랑 실내")에
+  맞춘 지역·테마 가이드 60여 장을 두면, 장소 목록만으로는 잡기 어려운 검색어를 받는다.
+  가이드 본문에는 조건에 맞는 장소 목록이 정적 HTML로 그대로 들어 있어 JS 없이도 색인된다.
 
-데이터는 앱과 똑같은 것을 쓴다(FESTIVALS + REGULARS + 중복 제거한 TourAPI = 186곳).
-그래서 앱에 장소를 추가하고 이 스크립트를 다시 돌리면 페이지·사이트맵이 함께 늘어난다.
+데이터는 앱과 똑같은 것을 쓴다(FESTIVALS + REGULARS + 중복 제거·6개월 밖 제외한 TourAPI = 194곳).
+그래서 앱에 장소를 추가하고 이 스크립트를 다시 돌리면 페이지·가이드·사이트맵이 함께 늘어난다.
 
 실행:
-    python3 tools/build_seo.py            # p/ 페이지 + sitemap.xml 생성
-    python3 tools/build_seo.py --mirror ../repos/kids-outing   # 배포 저장소에도 사이트맵 사본
+    python3 tools/build_seo.py                       # p/ · guide/ · sitemap.xml 생성
+    python3 tools/build_seo.py --mirror ../repos/kids-outing
 """
 from __future__ import annotations
 
@@ -40,7 +43,7 @@ BRAND = "아이랑폴짝"
 
 # ────────────────────────── 앱 데이터 읽기 ──────────────────────────
 
-def load_items() -> tuple[list[dict], dict]:
+def load_items() -> tuple[list[dict], dict, list[dict], str]:
     """index.html의 앱 스크립트를 DOM 스텁에서 한 번 돌려 ALL_ITEMS를 받아 온다."""
     with open(os.path.join(APP, "index.html"), encoding="utf-8") as handle:
         page = handle.read()
@@ -56,11 +59,13 @@ def load_items() -> tuple[list[dict], dict]:
         script
         + "\n;globalThis.__seo = JSON.stringify({"
         + "items: ALL_ITEMS,"
-        + "details: (window.KIDS_TOURAPI && window.KIDS_TOURAPI.details) || {}"
+        + "details: (window.KIDS_TOURAPI && window.KIDS_TOURAPI.details) || {},"
+        + "benefits: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.benefits) || [],"
+        + "benefitsCheckedAt: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.checked_at) || ''"
         + "});"
     )
     bundle = json.loads(ctx.eval("__seo"))
-    return bundle["items"], bundle["details"]
+    return bundle["items"], bundle["details"], bundle["benefits"], bundle["benefitsCheckedAt"]
 
 
 # ────────────────────────── 글 다듬기 ──────────────────────────
@@ -119,10 +124,13 @@ def kid_tip(item: dict) -> str:
             continue
         if re.search(r"^(문의|전화|위치|주소|오시는)", tip):
             continue
-        if re.search(r"TourAPI|한국관광공사|실시간 연계", tip):
+        if re.search(r"TourAPI|한국관광공사|실시간 연계|공식 안내 확인|연령별 요금", tip):
             continue
         return tip
-    return plain(item.get("freeChild")) or plain(item.get("booking"))
+    fallback = plain(item.get("freeChild")) or plain(item.get("booking"))
+    if re.search(r"공식 안내 확인|TourAPI|연령별 요금", fallback):
+        return ""
+    return fallback
 
 
 DATE_FULL = re.compile(r"(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})")
@@ -143,6 +151,75 @@ def period_dates(period: str) -> tuple[str, str]:
     return start, end
 
 
+FREE_PREFIXES = (
+    "무료",
+    "입장 무료",
+    "전시 관람 무료",
+    "전시·해설·체험교육 무료",
+    "공원·동물원 모두 무료",
+    "상설 무료",
+    "상설전시 전 연령 무료",
+)
+
+
+def is_free(item: dict) -> bool:
+    """입장 자체가 무료인 곳.
+
+    '36개월 미만 무료'처럼 유아만 면제되는 곳은 무료로 세지 않는다.
+    요금 칸이 무료로 시작하는 경우만 인정해서, 유아 할인과 헷갈리지 않게 한다.
+    """
+    fee = plain(item.get("fee"))
+    return any(fee.startswith(prefix) for prefix in FREE_PREFIXES)
+
+
+def is_indoor(item: dict) -> bool:
+    return plain(item.get("env")) == "indoor"
+
+
+SNOW_WORDS = re.compile(r"눈썰매|썰매|스노우|슬라이딩")
+WINTER_WORDS = re.compile(r"겨울|눈|빛|크리스마스|산타|스케이트|썰매|스노우|눈꽃|얼음|빙어")
+EXP_WORDS = re.compile(r"동물원|수족관|아쿠아|생태|과학관|박물관|체험관|전시관|미술관")
+
+
+def item_text(item: dict) -> str:
+    """제목·기간·상태를 한 줄로 붙인 검색용 문자열."""
+    return " ".join([plain(item.get("title")), plain(item.get("period")),
+                     plain(item.get("statusLabel")), plain(item.get("freeChild"))])
+
+
+def is_snow_sled(item: dict) -> bool:
+    return SNOW_WORDS.search(plain(item.get("title"))) is not None
+
+
+def is_winterish(item: dict) -> bool:
+    """겨울에 갈 만한 곳: 실내이거나 제목·기간에 겨울 낱말이 있는 곳."""
+    return is_indoor(item) or WINTER_WORDS.search(item_text(item)) is not None
+
+
+def has_facility(item: dict, word: str) -> bool:
+    """앱의 시설 판정과 같은 규칙: 설명에 낱말이 있고 부정형이 아니면 '있음'."""
+    parts = [plain(item.get("parkingShort")), plain(item.get("freeChild")),
+             plain(item.get("booking")), plain(item.get("fee"))]
+    for key in ("kidTips", "parkingTips"):
+        parts += [plain(t) for t in (item.get(key) or [])]
+    text = "\n".join(parts)
+    at = text.find(word)
+    while at >= 0:
+        tail = text[at:at + len(word) + 14]
+        if not re.search(r"없|불가|미운영|미비|아니", tail):
+            return True
+        at = text.find(word, at + len(word))
+    return False
+
+
+def in_month(item: dict, month: str) -> bool:
+    """기간이 그 달을 걸치면 True (month = '2026-12')."""
+    start, end = period_dates(item.get("period"))
+    if not start:
+        return False
+    return start[:7] <= month <= end[:7]
+
+
 def page_title(item: dict) -> str:
     return f"{plain(item.get('title'))} — 아이랑 갈 만한 곳 | {BRAND}"
 
@@ -159,7 +236,7 @@ def page_description(item: dict) -> str:
     return clamp(text, 150)
 
 
-# ────────────────────────── 페이지 한 장 ──────────────────────────
+# ────────────────────────── 장소 페이지 한 장 ──────────────────────────
 
 def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
     start, end = period_dates(item.get("period"))
@@ -190,8 +267,7 @@ def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
             data["endDate"] = end
         data["eventAttendanceMode"] = "https://schema.org/OfflineEventAttendanceMode"
         fee = plain(item.get("fee"))
-        if "전 연령 무료" in plain(item.get("freeChild")) or "입장 무료" in plain(item.get("freeChild")) \
-                or ("무료" in fee and "원" not in fee):
+        if is_free(item) or ("무료" in fee and "원" not in fee):
             data["offers"] = {
                 "@type": "Offer",
                 "price": "0",
@@ -201,11 +277,7 @@ def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
             }
     else:
         data["address"] = place["address"]
-        data["isAccessibleForFree"] = (
-            "전 연령 무료" in plain(item.get("freeChild"))
-            or "입장 무료" in plain(item.get("freeChild"))
-            or ("무료" in plain(item.get("fee")) and "원" not in plain(item.get("fee")))
-        )
+        data["isAccessibleForFree"] = is_free(item)
     return data
 
 
@@ -304,16 +376,1128 @@ def render_page(item: dict, detail: dict) -> str:
     <a class="official" href="{html.escape(official)}" target="_blank" rel="noopener">공식 안내 보기</a>
   </p>
 </main>
-<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 186곳, 주차 꿀팁과 반값·혜택까지</footer>
+<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</footer>
 <script>location.replace('../../?pick=' + encodeURIComponent('{html.escape(pid)}'));</script>
 </body>
 </html>
 """
 
 
+# ══════════════════════════ 가이드(지역·테마) ══════════════════════════
+
+ZOO_WORDS = re.compile(r"동물원|수족관|아쿠아|아쿠아리움|생태|수목원|식물원|목장|해양|양떼")
+SCI_WORDS = re.compile(r"과학관|박물관|체험관|전시관|천문대|로봇|발명|미술관")
+
+REGIONS = [
+    ("seoul", "서울", ["경기", "인천"]),
+    ("gyeonggi", "경기", ["서울", "인천"]),
+    ("incheon", "인천", ["서울", "경기"]),
+    ("busan", "부산", ["경남", "울산"]),
+    ("daegu", "대구", ["경북", "경남"]),
+    ("gwangju", "광주", ["전남", "전북"]),
+    ("daejeon", "대전", ["충남", "세종"]),
+    ("ulsan", "울산", ["부산", "경남"]),
+    ("sejong", "세종", ["충남", "대전"]),
+    ("gangwon", "강원", ["경기", "충북"]),
+    ("chungbuk", "충북", ["충남", "강원"]),
+    ("chungnam", "충남", ["대전", "세종", "충북"]),
+    ("jeonbuk", "전북", ["전남", "광주"]),
+    ("jeonnam", "전남", ["광주", "전북"]),
+    ("gyeongbuk", "경북", ["대구", "강원"]),
+    ("gyeongnam", "경남", ["부산", "울산"]),
+    ("jeju", "제주", []),
+]
+
+REGION_NOTE = {
+    "seoul": "서울은 볼거리가 많은 대신 주말 주차가 어려워요. 지하철로 갈 수 있는 곳을 먼저 보고, 차로 가려면 오전 일찍 움직이는 쪽이 편해요.",
+    "gyeonggi": "경기는 차로 1시간 안쪽에 큰 공원·동물원·과학관이 몰려 있어요. 주차비까지 합쳐서 보면 고르기가 쉬워요.",
+    "incheon": "인천은 실내 볼거리가 많은 편이라 비 오는 주말에 특히 쓸 만해요. 바다 쪽 나들이는 바람이 센 날을 피하세요.",
+    "busan": "부산은 무료로 갈 수 있는 곳이 많아요. 바다 쪽은 겨울 바람이 세니 실내와 함께 반나절씩 나눠 도는 코스가 좋아요.",
+    "daegu": "대구는 목록이 짧은 대신 실내 위주로 골라 두면 여름·겨울 모두 쓸 수 있어요. 근처 경북·경남까지 묶어 보세요.",
+    "gwangju": "광주는 무료 나들이 비중이 높아요. 과학관·박물관이 붙어 있어 하루에 두 곳을 이어 가기 좋아요.",
+    "daejeon": "대전은 과학관 쪽이 강해요. 국립중앙과학관 일대는 하루로도 모자라니 오전부터 움직이세요.",
+    "ulsan": "울산은 공원과 동물원 쪽이 가족 나들이에 맞아요. 부산·경남과 묶어 1박으로 도는 것도 방법이에요.",
+    "sejong": "세종은 목록이 아직 적어요. 아이랑 갈 곳을 찾는다면 가까운 대전·충남까지 함께 보는 게 현실적이에요.",
+    "gangwon": "강원은 겨울 눈썰매·스키 쪽 검색이 많은 지역이에요. 실내는 적으니 날씨를 먼저 확인하고 고르세요.",
+    "chungbuk": "충북은 무료 나들이 비중이 높아요. 청주·단양 쪽은 실내와 야외를 반나절씩 나눠 돌기 좋아요.",
+    "chungnam": "충남은 공원·동물원·과학관이 고르게 있어요. 대전·세종과 경계가 붙어 있어 함께 묶기 좋습니다.",
+    "jeonbuk": "전북은 동물원·수족관 쪽이 있어요. 전주 시내와 익산·군산을 나눠 보면 동선이 짧아집니다.",
+    "jeonnam": "전남은 실내 비중이 높은 편이라 비 오는 날에도 선택지가 있어요. 여수·순천은 하루 코스로 묶기 좋아요.",
+    "gyeongbuk": "경북은 박물관·체험관 쪽이 많아요. 대구와 붙어 있어 1박 가족여행으로 묶는 경우가 많습니다.",
+    "gyeongnam": "경남은 목록이 짧아요. 부산·울산까지 넓혀 보는 게 좋고, 창원·진주 쪽은 주차가 편한 곳이 많아요.",
+    "jeju": "제주는 실내 볼거리가 많아 비 오는 날에도 하루를 채울 수 있어요. 렌터카 동선으로 묶어 보세요.",
+}
+
+
+def guide_stats(items: list[dict]) -> dict:
+    live = [i for i in items if i.get("status") == "live"]
+    soon = [i for i in items if i.get("status") == "soon"]
+    regular = [i for i in items if i.get("status") not in ("live", "soon")]
+    return {
+        "n": len(items),
+        "live": len(live),
+        "soon": len(soon),
+        "regular": len(regular),
+        "indoor": sum(1 for i in items if is_indoor(i)),
+        "outdoor": sum(1 for i in items if not is_indoor(i)),
+        "free": sum(1 for i in items if is_free(i)),
+    }
+
+
+def sort_items(items: list[dict], mode: str) -> list[dict]:
+    """가이드 종류에 따라 순서를 잡는다. 같은 순서 규칙을 앱 목록과 맞춘다."""
+    def start_key(it):
+        return period_dates(it.get("period"))[0] or "9999-99-99"
+
+    def end_key(it):
+        return period_dates(it.get("period"))[1] or "9999-99-99"
+
+    live = sorted([i for i in items if i.get("status") == "live"], key=end_key)
+    soon = sorted([i for i in items if i.get("status") == "soon"], key=start_key)
+    regular = [i for i in items if i.get("status") not in ("live", "soon")]
+    if mode == "live":
+        return live
+    if mode == "soon":
+        return soon
+    return live + soon + regular
+
+
+def guide_cards(items: list[dict], details: dict, heading_count: bool = True) -> str:
+    """장소 카드 목록(순수 HTML). 검색봇이 그대로 읽는 본문이다."""
+    rows = []
+    for item in items:
+        pid = plain(item.get("id"))
+        detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
+        title = plain(item.get("title"))
+        image = item_image(item, detail)
+        fee = plain(item.get("fee"))
+        if re.search(r"공식 안내 확인|TourAPI", fee):
+            fee = ""
+        fee = clamp(fee, 30)
+        region = plain(item.get("regionLabel"))
+        tip = clamp(kid_tip(item), 78)
+        badges = []
+        if item.get("status") == "live":
+            badges.append("진행 중")
+        elif item.get("status") == "soon":
+            badges.append("개막 예정")
+        if is_free(item):
+            badges.append("무료")
+        if is_indoor(item):
+            badges.append("실내")
+        badge_html = "".join(f'<span class="badge">{html.escape(b)}</span>' for b in badges[:2])
+        meta_bits = [region] if region else []
+        if item.get("kind") == "festival" and plain(item.get("period")):
+            meta_bits.append(clamp(plain(item.get("period")), 30))
+        if fee:
+            meta_bits.append(fee)
+        rows.append(
+            '      <li class="card">\n'
+            f'        <a class="thumb" href="../../p/{html.escape(pid)}/"><img src="{html.escape(image)}" '
+            f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78" /></a>\n'
+            '        <div class="body">\n'
+            f'          <a class="name" href="../../p/{html.escape(pid)}/">{html.escape(title)}</a>\n'
+            f'          <p class="meta">{html.escape(" · ".join(b for b in meta_bits if b))}</p>\n'
+            + (f'          <p class="tip">{html.escape(tip)}</p>\n' if tip else "")
+            + (f'          <p class="badges">{badge_html}</p>\n' if badge_html else "")
+            + "        </div>\n      </li>\n"
+        )
+    return "".join(rows)
+
+
+def guide_sections(items: list[dict], details: dict, mode: str) -> tuple[str, int]:
+    """(섹션 HTML, 카드 수). 섹션 제목은 검색어와 실제 내용을 함께 말한다."""
+    groups: list[tuple[str, list[dict]]] = []
+    if mode in ("region", "all", "mixed"):
+        live = sorted([i for i in items if i.get("status") == "live"],
+                      key=lambda it: period_dates(it.get("period"))[1] or "9999-99-99")
+        soon = sorted([i for i in items if i.get("status") == "soon"],
+                      key=lambda it: period_dates(it.get("period"))[0] or "9999-99-99")
+        regular = [i for i in items if i.get("status") not in ("live", "soon")]
+        if live:
+            groups.append(("지금 열려 있는 축제·특별전", live))
+        if soon:
+            groups.append(("곧 문 여는 축제·특별전", soon))
+        if regular:
+            groups.append(("계절 상관없이 갈 수 있는 나들이", regular))
+    elif mode == "live":
+        groups.append(("이번 주말 문을 여는 곳", sorted(
+            items, key=lambda it: period_dates(it.get("period"))[1] or "9999-99-99")))
+    elif mode == "soon":
+        groups.append(("개막이 빠른 순서", sorted(
+            items, key=lambda it: period_dates(it.get("period"))[0] or "9999-99-99")))
+    elif mode == "none":
+        return "", 0
+    else:
+        groups.append(("조건에 맞는 곳", sort_items(items, mode)))
+
+    chunks = []
+    count = 0
+    for heading, group in groups:
+        if not group:
+            continue
+        count += len(group)
+        chunks.append(
+            f'  <h2>{html.escape(heading)} <span class="count">{len(group)}곳</span></h2>\n'
+            '  <ul class="cards">\n'
+            + guide_cards(group, details)
+            + "  </ul>\n"
+        )
+    return "".join(chunks), count
+
+
+GUIDE_CSS = """
+  * { box-sizing: border-box; }
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; padding: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f5f6f8; color: #171a18; line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 44px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-size: 15px; font-weight: 800; color: #1b6b4a; text-decoration: none; }
+  .crumb { margin: 4px 0 0; font-size: 12px; color: #626965; }
+  .crumb a { color: #1b6b4a; text-decoration: none; font-weight: 700; }
+  h1 { margin: 12px 0 8px; font-size: 23px; line-height: 1.32; letter-spacing: -0.02em; overflow-wrap: anywhere; word-break: keep-all; }
+  .lead { margin: 0 0 12px; font-size: 14px; color: #3d443f; }
+  .lead strong { color: #171a18; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .stats li { font-size: 12px; font-weight: 700; color: #1b6b4a; background: #e7f4ed; border-radius: 8px; padding: 4px 9px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .cta {
+    display: inline-block; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
+    font-size: 13.5px; font-weight: 800; text-decoration: none;
+  }
+  .cta.ghost { background: #fff; color: #1b6b4a; border: 1px solid #cfe2d7; }
+  h2 { margin: 26px 0 10px; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  h2 .count { font-size: 12.5px; font-weight: 700; color: #8a918d; margin-left: 4px; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .card {
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
+    background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+  }
+  .card .thumb { display: block; }
+  .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
+  .card .body { min-width: 0; }
+  .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
+  .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
+  .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .card .badge { font-size: 10.5px; font-weight: 800; color: #1b6b4a; background: #e7f4ed; border-radius: 6px; padding: 2px 6px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .chip-row a { font-size: 12.5px; color: #3d443f; text-decoration: none; border: 1px solid #d9ded9; border-radius: 999px; padding: 5px 10px; background: #fff; }
+  .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
+  .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
+  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #8a918d; overflow-wrap: anywhere; }
+  .note { margin: 22px 0 0; font-size: 12px; color: #8a918d; }
+  .note a { color: #1b6b4a; }
+  .cta-bottom { margin: 16px 0 0; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #8a918d; text-align: center; }
+  @media (min-width: 640px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    h1 { font-size: 27px; }
+  }
+"""
+
+
+def guide_meta(guide: dict) -> tuple[str, str]:
+    """가이드 dict에서 (title, description)을 만든다. 페이지마다 문장이 달라야 한다."""
+    st = guide["stats"]
+    label = guide["label"]
+    kind = guide["type"]
+
+    if guide.get("benefit_count"):
+        title = f"반값여행·지자체 지원금·가족할인 {guide['benefit_count']}건 총정리"
+        desc = (
+            f"2026 겨울 반값여행·관광주민증·가족 할인 {guide['benefit_count']}건. "
+            f"신청 기간과 환급 조건, 혜택 지역의 아이랑 나들이 {st['n']}곳을 함께 정리했어요."
+        )
+    elif kind == "region":
+        if st["n"] <= 3:
+            near = guide.get("extra_note") or "인근"
+            title = f"{label} 아이랑 가볼만한곳 — {st['n']}곳 + {near} 나들이"
+            desc = (
+                f"{label} 아이랑 갈 만한 곳 {st['n']}곳과 {near} 나들이를 한 페이지에. "
+                "요금·주차·한 줄 팁과 함께 정리했어요."
+            )
+            return f"{title} | {BRAND}", clamp(desc, 150)
+        title = f"{label} 아이랑 가볼만한곳 {st['n']}곳 — 실내·야외 나들이 총정리"
+        desc = (
+            f"{label}에서 아이랑 갈 만한 곳 {st['n']}곳. 진행 중인 축제·특별전 {st['live']}곳, "
+            f"개막 예정 {st['soon']}곳, 상시 나들이 {st['regular']}곳, 실내 {st['indoor']}곳·무료 {st['free']}곳을 "
+            "사진·요금·주차·한 줄 팁과 함께 정리했어요."
+        )
+    elif kind == "combo":
+        title = f"{guide['region_name']} {guide['theme_label']} {st['n']}곳 — 아이랑 주말 나들이"
+        bits = []
+        if st["indoor"]:
+            bits.append(f"실내 {st['indoor']}곳")
+        if st["free"]:
+            bits.append(f"무료 {st['free']}곳")
+        desc = (
+            f"{guide['region_name']}에서 {guide['theme_phrase']} {st['n']}곳만 골랐어요. "
+            + (", ".join(bits) + ". " if bits else "")
+            + "요금과 주차, 아이 나이 조건, 한 줄 팁까지 한 페이지에 정리했어요."
+        )
+    else:
+        title = guide["title_head"].format(n=st["n"])
+        desc = guide["desc_tpl"].format(
+            n=st["n"], live=st["live"], soon=st["soon"], regular=st["regular"],
+            indoor=st["indoor"], outdoor=st["outdoor"], free=st["free"],
+        )
+    desc = clamp(desc, 150)
+    return f"{title} | {BRAND}", desc
+
+
+def build_region_guide(slug: str, name: str, neighbors: list[str], items: list[dict],
+                       details: dict) -> dict:
+    mine = [i for i in items if plain(i.get("regionLabel")).startswith(name)]
+    extra = []
+    if len(mine) < 6:
+        for near in neighbors:
+            extra += [i for i in items if plain(i.get("regionLabel")).startswith(near)]
+            if len(mine) + len(extra) >= 6:
+                break
+    st = guide_stats(mine)
+    return {
+        "slug": slug,
+        "type": "region",
+        "group": "지역",
+        "label": name,
+        "nav_sub": f"{st['n']}곳 · 실내 {st['indoor']}" if st["indoor"] else f"{st['n']}곳",
+        "region_name": name,
+        "h1": f"{name} 아이랑 가볼만한곳 — 실내·야외 나들이 총정리",
+        "title_head": f"{name} 아이랑 가볼만한곳 {{n}}곳 — 실내·야외 나들이 총정리",
+        "items": mine,
+        "extra": extra,
+        "extra_note": "가까운 " + "·".join(neighbors) if extra else "",
+        "stats": st,
+        "note": REGION_NOTE.get(slug, ""),
+        "mode": "region",
+    }
+
+
+THEMES = [
+    {
+        "slug": "indoor", "label": "실내 나들이", "nav_sub": "비 오는 날·추운 날",
+        "h1": "비 오는 날 아이랑 실내 나들이 — 전국 실내 가볼만한곳",
+        "title_head": "비 오는 날 아이랑 실내 나들이 {n}곳 — 추운 날 갈 만한 곳",
+        "desc_tpl": "비 오거나 추운 날 아이랑 갈 실내 나들이 {n}곳. 축제·특별전 {live}곳과 상시 나들이 {regular}곳, 무료 {free}곳을 사진·요금·주차 팁과 함께.",
+        "lead": "비 오거나 바람 부는 날, 아이 데리고 갈 실내 장소만 모았어요. 현재 문을 연 축제·특별전 {live}곳과 상시로 열어 두는 나들이 {regular}곳, 그중 입장이 무료인 곳 {free}곳이에요.",
+        "note": "'실내'는 앱에서 실내로 분류한 곳만 셌어요. 야외 시설이 섞인 곳은 비 오는 날 동선이 길어질 수 있으니 방문 전에 확인하세요.",
+        "match": lambda it: is_indoor(it),
+    },
+    {
+        "slug": "outdoor", "label": "야외 나들이", "nav_sub": "날 좋은 날 공원·숲",
+        "h1": "날 좋은 날 아이랑 야외 나들이 — 전국 공원·숲·생태",
+        "title_head": "아이랑 야외 나들이 {n}곳 — 날 좋은 날 갈 만한 공원·숲",
+        "desc_tpl": "날 좋은 날 아이랑 갈 야외 나들이 {n}곳. 무료 {free}곳, 진행 중인 야외 축제 {live}곳을 주차·요금·한 줄 팁과 함께 정리했어요.",
+        "lead": "날이 맑은 주말에 아이를 데리고 나가기 좋은 야외 장소를 모았어요. 공원·숲·생태 공간이 대부분이고, 입장이 무료인 곳도 {free}곳 있어요.",
+        "note": "겨울에는 해가 짧아요. 오후 3시 이후엔 기온이 빠르게 떨어지니 오전~점심 사이로 도는 걸 권해요.",
+        "match": lambda it: not is_indoor(it),
+    },
+    {
+        "slug": "free", "label": "무료 나들이", "nav_sub": "입장료 0원",
+        "h1": "아이랑 무료 나들이 — 입장료 0원 박물관·공원·축제",
+        "title_head": "아이랑 무료 나들이 {n}곳 — 입장료 0원 박물관·공원",
+        "desc_tpl": "입장료가 없는 아이랑 나들이 {n}곳. 무료 박물관·공원·축제를 지역·요금·주차 정보와 함께 모았어요. 유아 무료 조건까지 확인했어요.",
+        "lead": "입장료가 아예 없거나 전 연령 무료인 곳만 골랐어요. 무료 축제·특별전 {live}곳과 상시 무료 나들이 {regular}곳이고, 지방은 주차까지 무료인 경우가 많아요.",
+        "note": "무료 기준은 입장료가 '무료'이거나 '전 연령 무료'인 곳이에요. 유아만 무료인 곳은 여기에 넣지 않았어요.",
+        "match": lambda it: is_free(it),
+    },
+    {
+        "slug": "zoo", "label": "동물원·수족관", "nav_sub": "동물·아쿠아리움·생태",
+        "h1": "아이랑 동물원·수족관 — 전국 아쿠아리움·생태관",
+        "title_head": "아이랑 동물원·수족관 {n}곳 — 아쿠아리움·생태관 총정리",
+        "desc_tpl": "아이랑 갈 동물원·수족관·생태관 {n}곳. 서울대공원부터 롯데월드 아쿠아리움, 지방 동물원까지 요금·주차·아이 팁과 함께 모았어요.",
+        "lead": "동물원·수족관·생태관 이름이 붙은 곳 {n}곳이에요. 규모가 큰 곳은 하루, 작은 곳은 반나절로 잡으면 좋아요. 무료인 곳도 {free}곳 있어요.",
+        "note": "겨울엔 야외 사육장 관람 시간이 짧아질 수 있어요. 실내관 중심 수족관은 날씨 영향이 적어요.",
+        "match": lambda it: ZOO_WORDS.search(plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "science", "label": "과학관·박물관", "nav_sub": "체험관·전시관",
+        "h1": "아이랑 과학관·박물관·체험관 — 전국 실내 체험 나들이",
+        "title_head": "아이랑 과학관·박물관 {n}곳 — 체험관·전시관 총정리",
+        "desc_tpl": "아이랑 갈 과학관·박물관·체험관 {n}곳. 국립과학관부터 어린이박물관까지 무료 {free}곳, 요금·예약·주차 정보와 함께.",
+        "lead": "과학관·박물관·어린이체험관 {n}곳이에요. 대부분 실내라 날씨와 상관없이 갈 수 있고, 무료로 운영하는 국립 시설도 {free}곳 있어요.",
+        "note": "인기 체험관은 주말 예약이 빨리 차요. 무료라도 사전 예약이 필요한 곳이 많으니 공식 안내를 먼저 보세요.",
+        "match": lambda it: SCI_WORDS.search(plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "baby", "label": "0~2세 아기", "nav_sub": "돌 전후 첫 나들이",
+        "h1": "0~2세 아기랑 갈 만한 곳 — 돌 전후 첫 나들이",
+        "title_head": "0~2세 아기랑 갈 만한 곳 {n}곳 — 돌 전후 첫 나들이",
+        "desc_tpl": "0~2세 아기와 갈 만한 곳 {n}곳. 유아 무료 조건과 주차, 수유·기저귀 동선을 확인한 실내 위주 목록이에요.",
+        "lead": "만 0~2세와 함께 가기 좋은 곳 {n}곳이에요. 실내 {indoor}곳이 많아 날씨 걱정이 적고, 유아 입장이 무료인 곳도 많아요.",
+        "note": "수유실·기저귀 교환대 유무는 장소마다 달라요. 장소 상세의 아이 팁과 공식 안내를 같이 보세요.",
+        "match": lambda it: "baby" in (it.get("ages") or []),
+    },
+    {
+        "slug": "toddler", "label": "3~5세 유아", "nav_sub": "걸어다니기 시작한 아이",
+        "h1": "3~5세 유아랑 갈 만한 곳 — 전국 나들이 총정리",
+        "title_head": "3~5세 유아랑 갈 만한 곳 {n}곳 — 전국 나들이 총정리",
+        "desc_tpl": "3~5세 유아와 갈 만한 곳 {n}곳. 체험·동물·실내 놀이까지 무료 {free}곳 포함, 요금·주차·한 줄 팁과 함께 정리했어요.",
+        "lead": "걸어다니기 시작한 3~5세와 맞는 곳 {n}곳이에요. 체험 거리가 있는 실내 시설과 동물·공원 쪽이 많아요.",
+        "note": "3~5세는 이동 거리가 관건이에요. 한 곳에서 2~3시간, 길면 두 곳까지가 무리 없어요.",
+        "match": lambda it: "toddler" in (it.get("ages") or []),
+    },
+    {
+        "slug": "kid", "label": "6세 이상", "nav_sub": "초등 저학년",
+        "h1": "6세 이상 어린이랑 갈 만한 곳 — 체험·과학·축제",
+        "title_head": "6세 이상 어린이랑 갈 만한 곳 {n}곳 — 체험·과학·축제",
+        "desc_tpl": "6세 이상 어린이와 갈 만한 곳 {n}곳. 과학관·체험관·겨울 축제를 요금·주차·아이 팁과 함께 모았어요. 초등 저학년 주말 나들이로 골랐어요.",
+        "lead": "초등 저학년과 갈 만한 곳 {n}곳이에요. 과학관·체험관처럼 아이가 직접 만져 보는 곳과 겨울 축제가 많아요.",
+        "note": "6세 이상은 체험 시간이 길어요. 하루 한 곳에 집중하고, 이동은 30분 안쪽으로 잡는 게 편해요.",
+        "match": lambda it: "kid" in (it.get("ages") or []),
+    },
+    {
+        "slug": "weekend", "label": "이번 주말", "nav_sub": "지금 열려 있는 축제·전시",
+        "h1": "이번 주말 아이랑 갈 축제·전시 — 지금 열려 있는 곳",
+        "title_head": "이번 주말 아이랑 갈 축제·전시 {n}곳 — 지금 열려 있는 곳",
+        "desc_tpl": "이번 주말 문을 여는 아이랑 축제·특별전 {n}곳. 마감이 가까운 순서로 요금·주차·예약 정보까지 한 페이지에 모았어요.",
+        "lead": "오늘 기준으로 실제 문을 열고 있는 축제·특별전 {n}곳이에요. 마감이 가까운 순서로 놓았으니 이번 주말에 갈 곳부터 보세요.",
+        "note": "운영 시간과 휴관일은 축제마다 달라요. 겨울엔 야간 운영이 짧아지는 곳이 있으니 출발 전에 확인하세요.",
+        "mode": "live",
+        "match": lambda it: it.get("status") == "live",
+    },
+    {
+        "slug": "upcoming", "label": "개막 예정", "nav_sub": "예매 열린 축제",
+        "h1": "곧 개막하는 아이랑 축제 — 예매 일정까지",
+        "title_head": "곧 개막하는 아이랑 축제 {n}곳 — 예매 일정까지",
+        "desc_tpl": "아직 시작 전이지만 예매가 열린 아이랑 축제·특별전 {n}곳. 개막일과 예매 오픈 일정, 요금·주차를 함께 정리했어요. 겨울 방학 나들이 계획용이에요.",
+        "lead": "지금은 시작 전이지만 개막일이 잡혀 있는 축제·특별전 {n}곳이에요. 인기 전시는 예매가 먼저 열리니 개막이 빠른 순서로 확인하세요.",
+        "note": "예매 오픈은 장소마다 요일·시간이 달라요. 장소 상세의 '예약' 항목에 적어 두었어요.",
+        "mode": "soon",
+        "match": lambda it: it.get("status") == "soon",
+    },
+    {
+        "slug": "benefits", "label": "반값·지원금", "nav_sub": "지자체 혜택·가족할인",
+        "h1": "반값여행·지자체 지원금·가족할인 총정리",
+        "title_head": "반값여행·지자체 지원금·가족할인 {n}건 총정리",
+        "desc_tpl": "2026 겨울 반값여행·관광주민증·가족 할인 {n}건. 신청 기간과 환급 조건, 혜택 지역의 아이랑 나들이까지 한 페이지에 정리했어요.",
+        "lead": "지자체 반값여행·관광주민증·가족 할인 {n}건이에요. 신청이 열려 있는 곳과 마감된 곳을 구분해 두었고, 혜택을 받을 수 있는 지역의 아이랑 나들이도 함께 골랐어요.",
+        "note": "혜택 조건·예산은 수시로 바뀌어요. 신청 전에 각 지자체 공식 안내에서 잔여 예산과 모집 차수를 확인하세요.",
+        "mode": "none",
+        "match": lambda it: is_free(it),
+    },
+    {
+        "slug": "christmas", "label": "크리스마스", "nav_sub": "마켓·트리·산타",
+        "h1": "크리스마스에 아이랑 갈 곳 — 마켓·트리·산타",
+        "title_head": "크리스마스에 아이랑 갈 곳 {n}곳 — 마켓·트리·산타",
+        "desc_tpl": "크리스마스 시즌에 아이랑 갈 곳 {n}곳. 트리·마켓·산타 행사를 사진·요금·주차 팁과 함께 모았어요. 12월 말에 끝나는 곳은 마감 순서로 놓았어요.",
+        "lead": "이름에 크리스마스·산타·트리가 들어간 행사와 그 주변 나들이 {n}곳이에요. 12월 말에 끝나는 곳이 많아 마감 순서로 놓았어요.",
+        "note": "크리스마스 당일은 사람이 가장 많이 몰려요. 가능하면 전날이나 다음 날 오전을 노리세요.",
+        "mode": "region",
+        "match": lambda it: re.search(r"크리스마스|산타|트리", plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "winter", "label": "겨울 나들이", "nav_sub": "눈썰매·스키·빙어",
+        "h1": "겨울에 아이랑 갈 곳 — 눈썰매·스키·빙어축제",
+        "title_head": "겨울에 아이랑 갈 곳 {n}곳 — 눈썰매·스키·빙어축제",
+        "desc_tpl": "겨울에 아이랑 갈 곳 {n}곳. 눈썰매장·스키장·빙어축제를 요금·주차·아이 나이 조건과 함께 정리했어요. 36개월 미만 탑승 조건도 확인했어요.",
+        "lead": "겨울에만 열리는 눈썰매·스키·빙어 축제와 겨울 실내 나들이 {n}곳이에요. 요금과 아이 나이 조건이 곳마다 달라요.",
+        "note": "눈썰매장은 36개월 미만이 못 타는 곳이 많아요. 장소 상세의 '유아' 항목을 먼저 확인하세요.",
+        "mode": "region",
+        "match": lambda it: re.search(r"겨울|눈썰매|스키|빙어|얼음|눈축제", plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "sled", "label": "눈썰매장", "nav_sub": "2026-27 겨울 눈썰매",
+        "h1": "2026 겨울 전국 눈썰매장 추천 — 아이랑 갈 눈썰매장 모음",
+        "title_head": "2026 겨울 눈썰매장 {n}곳 — 전국 아이랑 눈썰매장 모음",
+        "desc_tpl": "2026~27 겨울 전국 눈썰매장 {n}곳. 개장일과 요금, 아이 나이·키 기준, 주차·수유 정보까지 공식 공지로 확인해 정리했어요.",
+        "lead": "2026~27 시즌 눈썰매장 {n}곳이에요. 진행 중 {live}곳, 개장 예정 {soon}곳이고, 36개월 미만이 탈 수 없는 곳이 많아 아이 나이 기준을 함께 적었어요.",
+        "note": "눈썰매장은 기온과 적설에 따라 개장일이 밀려요. 출발 전날 운영처 공지와 당일 운영 여부를 확인하세요.",
+        "mode": "region",
+        "match": lambda it: is_snow_sled(it),
+    },
+    {
+        "slug": "snow-festival", "label": "눈축제·빙어", "nav_sub": "산천어·송어·얼음",
+        "h1": "겨울 눈축제·빙어축제 — 아이랑 갈 얼음나라 축제",
+        "title_head": "겨울 눈축제·빙어축제 {n}곳 — 아이랑 갈 얼음나라",
+        "desc_tpl": "겨울 눈축제·빙어축제·얼음트레킹 {n}곳. 화천 산천어·평창 송어·홍천 꽁꽁축제를 요금·기간·아이 체험 조건과 함께 정리했어요.",
+        "lead": "눈과 얼음으로 노는 겨울 축제 {n}곳이에요. 진행 중 {live}곳, 개막을 앞둔 {soon}곳이 있고, 얼음낚시·눈썰매 체험 요금이 곳마다 달라요.",
+        "note": "얼음낚시는 5세 이상만 되는 곳이 많아요. 아이 나이 제한을 먼저 보고 방한 장비와 여벌 옷을 챙기세요.",
+        "mode": "region",
+        "match": lambda it: re.search(r"빙어|산천어|송어|얼음|눈꽃|눈축제|꽁꽁|스노우", item_text(it)) is not None,
+    },
+    {
+        "slug": "santa", "label": "산타마을", "nav_sub": "산타·트리 행사",
+        "h1": "산타마을·산타축제 — 크리스마스에 아이랑 갈 곳",
+        "title_head": "산타마을·산타축제 {n}곳 — 크리스마스 아이랑",
+        "desc_tpl": "산타마을·산타축제 {n}곳. 12월에만 열리는 산타 행사와 트리·마켓을 기간·요금·주차 팁과 함께 모았어요. 크리스마스 나들이용이에요.",
+        "lead": "이름에 산타가 들어간 겨울 행사 {n}곳이에요. 대부분 12월 말에 끝나니 마감이 가까운 순서로 확인하세요.",
+        "note": "산타 행사는 크리스마스 당일과 그 전 주말에 사람이 가장 많아요. 사진은 오전에 찍는 편이 낫습니다.",
+        "mode": "region",
+        "match": lambda it: "산타" in item_text(it),
+    },
+    {
+        "slug": "december", "label": "12월 축제", "nav_sub": "이번 달 열리는 곳",
+        "h1": "12월에 아이랑 갈 축제·특별전 — 이번 달 열리는 곳",
+        "title_head": "12월 아이랑 갈 축제 {n}곳 — 이번 달 열리는 곳",
+        "desc_tpl": "2026년 12월에 문을 여는 아이랑 축제·특별전 {n}곳. 진행 중 {live}곳과 이번 달 개막 {soon}곳을 요금·주차·예약 정보와 함께 정리했어요.",
+        "lead": "12월 한 달 안에 아이랑 갈 수 있는 축제·특별전 {n}곳이에요. 연말 연휴에 끝나는 곳이 많아 마감 순서로 놓았어요.",
+        "note": "12월 말은 연휴·방학이 겹쳐 주차와 예약이 빨리 차요. 무료라도 사전 예약이 필요한 곳이 있으니 공식 안내를 보세요.",
+        "mode": "region",
+        "match": lambda it: in_month(it, "2026-12"),
+    },
+    {
+        "slug": "january", "label": "1월·겨울방학", "nav_sub": "겨울방학 나들이",
+        "h1": "1월 겨울방학 아이랑 갈 곳 — 신정 연휴부터 설까지",
+        "title_head": "1월 겨울방학 아이랑 갈 곳 {n}곳 — 신정·설 연휴",
+        "desc_tpl": "2027년 1월에 열리는 아이랑 축제·특별전 {n}곳. 겨울방학·신정 연휴에 갈 곳을 기간·요금·주차·예약까지 한 페이지에 정리했어요.",
+        "lead": "1월에도 문을 여는 축제·특별전 {n}곳이에요. 방학이라 평일에도 사람이 많으니 오전 시간대를 노리세요.",
+        "note": "1월은 한파로 야외 행사가 단축되거나 취소될 수 있어요. 실내 위주로 후보를 하나 더 잡아 두면 좋아요.",
+        "mode": "region",
+        "match": lambda it: in_month(it, "2027-01"),
+    },
+    {
+        "slug": "indoor-free", "label": "무료 실내", "nav_sub": "비 오는 날 0원",
+        "h1": "비 오는 날 아이랑 무료 실내 나들이 — 입장료 0원",
+        "title_head": "비 오는 날 무료 실내 나들이 {n}곳 — 입장료 0원",
+        "desc_tpl": "비 오거나 추운 날 아이랑 갈 무료 실내 {n}곳. 국립·공립 박물관·과학관·도서관을 요금·주차·한 줄 팁과 함께 모았어요.",
+        "lead": "입장이 무료이면서 실내인 곳 {n}곳이에요. 비·눈·미세먼지 걱정 없이 반나절을 보낼 수 있고, 주차까지 무료인 곳도 많아요.",
+        "note": "무료라도 주말 예약이 필요한 곳이 있어요. 국립 시설은 월요일 휴관이 많으니 요일을 확인하세요.",
+        "mode": "region",
+        "match": lambda it: is_indoor(it) and is_free(it),
+    },
+    {
+        "slug": "baby-indoor", "label": "영아 실내", "nav_sub": "0~2세 유모차",
+        "h1": "0~2세 아기랑 실내 나들이 — 유모차로 다니기 좋은 곳",
+        "title_head": "0~2세 아기랑 실내 나들이 {n}곳 — 유모차·수유 동선",
+        "desc_tpl": "0~2세 아기와 갈 실내 나들이 {n}곳. 유모차로 다니기 편한 박물관·수족관·과학관을 요금·수유·주차 정보와 함께 정리했어요.",
+        "lead": "만 0~2세와 가기 좋은 실내 {n}곳이에요. 돌 전후 아기는 이동이 관건이라 한 곳에서 1~2시간 머무는 코스로 골랐어요.",
+        "note": "수유실·기저귀 교환대 유무는 장소마다 달라요. 장소 상세의 아이 팁과 공식 안내를 함께 보세요.",
+        "mode": "region",
+        "match": lambda it: is_indoor(it) and "baby" in (it.get("ages") or []),
+    },
+    {
+        "slug": "toddler-experience", "label": "3~5세 체험", "nav_sub": "동물원·과학관",
+        "h1": "3~5세 유아랑 동물원·체험관 — 걸음마 끝난 아이 나들이",
+        "title_head": "3~5세 유아랑 동물원·체험관 {n}곳 — 체험 나들이",
+        "desc_tpl": "3~5세 유아와 갈 동물원·수족관·과학관·체험관 {n}곳. 직접 보고 만지는 체험 위주로 요금·주차·아이 팁까지 정리했어요.",
+        "lead": "걸어다니기 시작한 3~5세가 직접 보고 만질 수 있는 동물·과학·체험 시설 {n}곳이에요. 무료인 곳도 {free}곳 있어요.",
+        "note": "3~5세는 한 곳에서 2~3시간이 적당해요. 체험 프로그램은 회차가 정해진 곳이 많으니 시간을 먼저 확인하세요.",
+        "mode": "region",
+        "match": lambda it: "toddler" in (it.get("ages") or []) and EXP_WORDS.search(plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "parking-free", "label": "주차 무료", "nav_sub": "차로 가기 편한 곳",
+        "h1": "주차 무료 아이랑 나들이 — 차로 가기 편한 곳",
+        "title_head": "주차 무료 아이랑 나들이 {n}곳 — 차로 가기 편한 곳",
+        "desc_tpl": "주차가 무료인 아이랑 나들이 {n}곳. 공원·박물관·동물원 주차장 요금과 만차 시간, 아이와 걷는 거리까지 정리했어요.",
+        "lead": "주차장이 무료인 곳 {n}곳이에요. 아이 동반은 짐이 많아 주차비와 주차장에서의 거리가 만족도를 가르는 경우가 많아요.",
+        "note": "무료 주차장은 주말 오전에 빨리 차요. 만차 시 대체 주차장을 장소 상세의 주차 팁에서 확인하세요.",
+        "mode": "region",
+        "match": lambda it: "무료" in plain(it.get("parkingShort")),
+    },
+    {
+        "slug": "nursing", "label": "수유실", "nav_sub": "수유·기저귀 확인",
+        "h1": "수유실 있는 아이랑 나들이 — 아기랑 가기 편한 곳",
+        "title_head": "수유실 있는 나들이 {n}곳 — 수유·기저귀 확인된 곳",
+        "desc_tpl": "수유실이 있다고 안내된 아이랑 나들이 {n}곳. 수유실·기저귀 교환대 언급과 요금·주차 정보를 함께 정리했어요.",
+        "lead": "공식 안내나 아이 팁에 수유실이 적힌 곳 {n}곳이에요. 아기랑 반나절 나설 때 중간에 쉬어 갈 곳이 있는지가 중요해요.",
+        "note": "'확인'은 안내문에 수유실이 적혀 있다는 뜻이에요. 운영 시간·위치는 방문 전에 시설에 확인하세요.",
+        "mode": "region",
+        "match": lambda it: has_facility(it, "수유실"),
+    },
+    {
+        "slug": "night-light", "label": "겨울 야간·빛", "nav_sub": "빛축제·야간개장",
+        "h1": "겨울 야간·빛축제 — 아이랑 저녁에 갈 곳",
+        "title_head": "겨울 야간·빛축제 {n}곳 — 아이랑 저녁 나들이",
+        "desc_tpl": "겨울 빛축제와 야간 개장 {n}곳. 점등 시간과 아이와 걷기 좋은 구간, 주차·요금까지 정리했어요. 18~19시 짧은 코스로 다녀오기 좋아요.",
+        "lead": "겨울 저녁에 불이 들어오는 축제·야간 개장 {n}곳이에요. 야외가 많아 아이와는 18~19시에 밝은 구간만 도는 편이 좋아요.",
+        "note": "야간에는 기온이 빠르게 떨어져요. 핫팩과 담요를 챙기고, 밝은 조명이 있는 길로 다니세요.",
+        "mode": "region",
+        "match": lambda it: re.search(r"야간|야경|빛|라이트|루미", item_text(it)) is not None,
+    },
+    {
+        "slug": "amusement", "label": "놀이공원", "nav_sub": "테마파크·랜드",
+        "h1": "아이랑 놀이공원·테마파크 — 전국 키즈 놀이공원",
+        "title_head": "아이랑 놀이공원·테마파크 {n}곳 — 키즈 놀이공원",
+        "desc_tpl": "아이랑 갈 놀이공원·테마파크 {n}곳. 36개월 미만 무료·탑승 제한, 자유이용권 요금, 주차까지 한 페이지에 정리했어요.",
+        "lead": "이름에 놀이공원·랜드·파크가 들어간 곳 {n}곳이에요. 키 제한과 무료 입장 기준이 곳마다 달라 아이 나이에 맞춰 고르세요.",
+        "note": "놀이기구는 키 제한이 있어요. 36개월 미만은 입장 무료여도 탈 수 있는 기구가 적으니 놀이터·퍼레이드 위주로 계획하세요.",
+        "mode": "region",
+        "match": lambda it: re.search(r"놀이공원|랜드|파크|월드|유원지", plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "free-museum", "label": "무료 박물관", "nav_sub": "국립·공립 0원",
+        "h1": "무료 박물관·과학관 — 아이랑 0원으로 보는 전시",
+        "title_head": "무료 박물관·과학관 {n}곳 — 아이랑 0원 전시",
+        "desc_tpl": "입장이 무료인 박물관·과학관·기념관 {n}곳. 국립·공립 시설의 관람 시간과 휴관일, 주차·예약까지 정리했어요.",
+        "lead": "입장료 없이 아이와 볼 수 있는 박물관·과학관 {n}곳이에요. 상설전시가 무료인 국립 시설이 많고 주차도 무료인 곳이 있어요.",
+        "note": "무료관과 유료 특별전이 함께 있는 곳이 있어요. 가려는 전시가 무료인지 공식 안내에서 확인하세요.",
+        "mode": "region",
+        "match": lambda it: is_free(it) and re.search(r"박물관|과학관|전시관|미술관|기념관", plain(it.get("title"))) is not None,
+    },
+    {
+        "slug": "all", "label": "전국 전체", "nav_sub": "축제·나들이 전체",
+        "h1": "전국 아이랑 가볼만한곳 — 축제·특별전·상시 나들이",
+        "title_head": "전국 아이랑 가볼만한곳 {n}곳 — 축제·나들이 한 번에",
+        "desc_tpl": "전국 아이랑 가볼만한곳 {n}곳. 진행 중인 축제 {live}곳, 개막 예정 {soon}곳, 상시 나들이 {regular}곳을 요금·주차·한 줄 팁과 함께.",
+        "lead": "지금 앱에 들어 있는 전국 장소 {n}곳을 한 페이지에 담았어요. 진행 중인 축제·특별전 {live}곳, 곧 개막하는 {soon}곳, 계절 상관없는 상시 나들이 {regular}곳이에요.",
+        "note": "6개월 밖으로 지난 축제는 뺐어요. 목록은 앱과 같은 데이터라 앱에서 보는 순서·요금과 같아요.",
+        "mode": "all",
+        "match": lambda it: True,
+    },
+]
+
+COMBOS = [
+    ("seoul-indoor", "서울", "seoul", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("seoul-free", "서울", "seoul", "무료 나들이", "입장이 무료인", lambda it: is_free(it)),
+    ("gyeonggi-indoor", "경기", "gyeonggi", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("gyeonggi-zoo", "경기", "gyeonggi", "동물원·수족관", "동물원·수족관·생태관", lambda it: ZOO_WORDS.search(plain(it.get("title"))) is not None),
+    ("incheon-indoor", "인천", "incheon", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("busan-indoor", "부산", "busan", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("gwangju-free", "광주", "gwangju", "무료 나들이", "입장이 무료인", lambda it: is_free(it)),
+    ("gangwon-indoor", "강원", "gangwon", "실내 나들이", "비·눈 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("jeonnam-indoor", "전남", "jeonnam", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+    ("jeju-indoor", "제주", "jeju", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
+]
+
+
+def build_theme_guide(theme: dict, items: list[dict]) -> dict:
+    matched = [i for i in items if theme["match"](i)]
+    st = guide_stats(matched)
+    return {
+        "slug": theme["slug"],
+        "type": "theme",
+        "group": "테마",
+        "label": theme["label"],
+        "nav_sub": theme["nav_sub"],
+        "h1": theme["h1"],
+        "title_head": theme["title_head"],
+        "desc_tpl": theme["desc_tpl"],
+        "items": matched,
+        "extra": [],
+        "stats": st,
+        "note": theme["note"],
+        "lead": theme["lead"],
+        "mode": theme.get("mode", "mixed"),
+    }
+
+
+def build_combo_guide(slug: str, region_name: str, region_slug: str, theme_label: str,
+                      theme_phrase: str, match, items: list[dict]) -> dict:
+    mine = [i for i in items if plain(i.get("regionLabel")).startswith(region_name) and match(i)]
+    st = guide_stats(mine)
+    return {
+        "slug": slug,
+        "type": "combo",
+        "group": "권역+테마",
+        "label": f"{region_name} {theme_label}",
+        "nav_sub": f"{st['n']}곳",
+        "region_name": region_name,
+        "region_slug": region_slug,
+        "theme_label": theme_label,
+        "theme_phrase": theme_phrase,
+        "h1": f"{region_name} 아이랑 {theme_label} {st['n']}곳",
+        "items": mine,
+        "extra": [],
+        "stats": st,
+        "note": f"{region_name} 안에서 {theme_phrase} 곳만 골랐어요. 지역 전체 목록은 {region_name} 가이드에서 볼 수 있어요.",
+        "lead": f"{region_name}에서 {theme_phrase} {st['n']}곳이에요. 아이와 반나절 안쪽으로 다녀오기 좋은 곳 위주로 골랐어요."
+        if st["n"] else f"{region_name}에서 {theme_phrase} 곳은 아직 없어요. 가까운 지역 가이드를 함께 보세요.",
+        "mode": "mixed",
+    }
+
+
+# 권역(여러 시·도) + 테마. 예: 수도권 눈썰매장, 전라·광주 겨울 나들이.
+ZONES = [
+    {
+        "slug": "capital-sled", "label": "수도권 눈썰매장",
+        "names": ("서울", "경기", "인천"), "region_slug": "seoul",
+        "rooms": ("seoul", "서울"),
+        "theme_label": "눈썰매장", "theme_phrase": "겨울에 눈썰매를 탈 수 있는",
+        "h1": "수도권 눈썰매장 — 서울·경기·인천 겨울 눈썰매",
+        "note": "수도권은 차로 1시간 안쪽에 눈썰매장이 모여 있어요. 개장일과 아이 나이 기준을 보고 오전에 출발하세요.",
+        "chips": (("seoul", "서울"), ("gyeonggi", "경기"), ("incheon", "인천")),
+        "match": lambda it: is_snow_sled(it),
+    },
+    {
+        "slug": "capital-winter", "label": "수도권 겨울 나들이",
+        "names": ("서울", "경기", "인천"), "region_slug": "seoul",
+        "theme_label": "겨울 나들이", "theme_phrase": "겨울에 아이와 갈 실내·축제",
+        "h1": "수도권 겨울 아이랑 나들이 — 서울·경기·인천 눈썰매·실내",
+        "note": "수도권 겨울 나들이는 실내와 야외를 반나절씩 나눠 도는 편이 편해요. 한파 예보가 있으면 실내를 먼저 보세요.",
+        "chips": (("seoul", "서울"), ("gyeonggi", "경기"), ("incheon", "인천")),
+        "match": lambda it: is_winterish(it),
+    },
+    {
+        "slug": "gangwon-winter", "label": "강원 겨울 여행",
+        "names": ("강원",), "region_slug": "gangwon",
+        "theme_label": "겨울 여행", "theme_phrase": "강원에서 겨울에 갈 눈썰매·축제·실내",
+        "h1": "강원 겨울 아이랑 여행 — 눈썰매·스키·빙어축제",
+        "note": "강원은 1박 2일로 잡으면 눈썰매·빙어축제·온천을 함께 볼 수 있어요. 눈이 오면 대관령·진부령 구간이 느려집니다.",
+        "chips": (("gangwon", "강원"),),
+        "match": lambda it: is_winterish(it),
+    },
+    {
+        "slug": "honam-winter", "label": "전라·광주 겨울 나들이",
+        "names": ("광주", "전남", "전북"), "region_slug": "gwangju",
+        "theme_label": "겨울 나들이", "theme_phrase": "겨울에 아이와 갈 눈썰매·빛축제·실내",
+        "h1": "전라·광주 겨울 아이랑 나들이 — 눈썰매·빛축제·실내",
+        "note": "전라·광주는 눈썰매장 개장이 늦거나 미정인 곳이 있어요. 출발 전에 개장 공지를 꼭 확인하세요.",
+        "chips": (("gwangju", "광주"), ("jeonnam", "전남"), ("jeonbuk", "전북")),
+        "match": lambda it: is_winterish(it),
+    },
+    {
+        "slug": "yeongnam-winter", "label": "경상·부산 겨울 나들이",
+        "names": ("부산", "대구", "울산", "경남", "경북"), "region_slug": "busan",
+        "theme_label": "겨울 나들이", "theme_phrase": "겨울에 아이와 갈 눈썰매·빛축제·실내",
+        "h1": "경상·부산 겨울 아이랑 나들이 — 눈썰매·빛축제·실내",
+        "note": "경상권은 바다 쪽 빛축제와 산 쪽 눈썰매장이 갈려요. 한 번에 두 곳을 묶으면 이동이 길어집니다.",
+        "chips": (("busan", "부산"), ("daegu", "대구"), ("gyeongnam", "경남"), ("gyeongbuk", "경북")),
+        "match": lambda it: is_winterish(it),
+    },
+    {
+        "slug": "chungcheong-winter", "label": "충청·대전 겨울 나들이",
+        "names": ("대전", "세종", "충북", "충남"), "region_slug": "daejeon",
+        "theme_label": "겨울 나들이", "theme_phrase": "겨울에 아이와 갈 눈썰매·온천·실내",
+        "h1": "충청·대전 겨울 아이랑 나들이 — 눈썰매·온천·실내",
+        "note": "충청권은 청주·천안 쪽 눈썰매장이 많아요. 온천·실내관과 함께 하루 코스로 묶기 좋습니다.",
+        "chips": (("daejeon", "대전"), ("chungnam", "충남"), ("chungbuk", "충북"), ("sejong", "세종")),
+        "match": lambda it: is_winterish(it),
+    },
+    {
+        "slug": "jeju-winter", "label": "제주 겨울 나들이",
+        "names": ("제주",), "region_slug": "jeju",
+        "theme_label": "겨울 나들이", "theme_phrase": "제주에서 겨울에 갈 실내·겨울 명소",
+        "h1": "제주 겨울 아이랑 나들이 — 비 오는 날 갈 실내·겨울 명소",
+        "note": "제주 겨울은 바람이 세고 비가 잦아요. 렌터카 동선으로 실내와 야외를 번갈아 넣으면 하루가 채워집니다.",
+        "chips": (("jeju", "제주"),),
+        "match": lambda it: is_winterish(it),
+    },
+]
+
+
+def build_zone_guide(zone: dict, items: list[dict]) -> dict:
+    mine = [i for i in items
+            if plain(i.get("regionLabel")).split(" ")[0] in zone["names"] and zone["match"](i)]
+    st = guide_stats(mine)
+    return {
+        "slug": zone["slug"],
+        "type": "combo",
+        "group": "권역+테마",
+        "label": zone["label"],
+        "nav_sub": f"{st['n']}곳",
+        "region_name": zone["label"],
+        "region_slug": zone["region_slug"],
+        "theme_label": zone["theme_label"],
+        "theme_phrase": zone["theme_phrase"],
+        "h1": zone["h1"],
+        "items": mine,
+        "extra": [],
+        "stats": st,
+        "note": zone["note"],
+        "chip_links": list(zone["chips"]),
+        "lead": f"{zone['label']}에서 {zone['theme_phrase']} {st['n']}곳이에요. 아이와 반나절 안쪽으로 다녀오기 좋은 곳 위주로 골랐어요."
+        if st["n"] else f"{zone['label']}에서 {zone['theme_phrase']} 곳은 아직 없어요. 가까운 지역 가이드를 함께 보세요.",
+        "mode": "mixed",
+    }
+
+
+def guide_lead(guide: dict) -> str:
+    st = guide["stats"]
+    kind = guide["type"]
+    if guide.get("benefit_count"):
+        lead = (
+            f"지자체 반값여행·관광주민증·가족 할인 {guide['benefit_count']}건이에요. "
+            f"신청이 열려 있는 곳과 마감된 곳을 구분해 두었고, 혜택을 받을 수 있는 지역의 "
+            f"아이랑 나들이 {st['n']}곳도 함께 골랐어요."
+        )
+    elif kind == "region":
+        if st["n"] <= 3:
+            near = guide.get("extra_note") or "가까운 지역"
+            lead = (
+                f"{guide['region_name']}에서 아이랑 갈 만한 곳은 지금 {st['n']}곳이에요. "
+                f"목록이 짧아서 {near}까지 함께 골랐어요."
+            )
+        else:
+            parts = [
+                f"진행 중인 축제·특별전 {st['live']}곳" if st["live"] else "",
+                f"곧 개막하는 {st['soon']}곳" if st["soon"] else "",
+                f"계절 상관없이 갈 수 있는 나들이 {st['regular']}곳" if st["regular"] else "",
+            ]
+            parts = [p for p in parts if p]
+            tail = []
+            if st["indoor"]:
+                tail.append(f"실내에서 볼 수 있는 곳 {st['indoor']}곳")
+            if st["free"]:
+                tail.append(f"입장이 무료인 곳 {st['free']}곳")
+            lead = (
+                f"{guide['region_name']}에서 아이랑 갈 만한 곳 {st['n']}곳을 모았어요. "
+                + ", ".join(parts) + "이에요."
+                + (" 그중 " + ", ".join(tail) + "." if tail else "")
+            )
+    elif kind == "combo":
+        lead = guide["lead"]
+    else:
+        lead = guide["lead"].format(
+            n=st["n"], live=st["live"], soon=st["soon"], regular=st["regular"],
+            indoor=st["indoor"], outdoor=st["outdoor"], free=st["free"],
+        )
+    return lead
+
+
+def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: list[dict],
+                 today: str) -> str:
+    slug = guide["slug"]
+    url = SITE + "guide/" + slug + "/"
+    title, desc = guide_meta(guide)
+    items = guide["items"]
+    st = guide["stats"]
+    sections_html, card_count = guide_sections(items, details, guide["mode"])
+
+    # 대표 사진: 첫 장소 사진, 없으면 기본 OG.
+    hero = DEFAULT_OG
+    for it in items:
+        pid = plain(it.get("id"))
+        detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
+        image = item_image(it, detail)
+        if image != DEFAULT_OG:
+            hero = image
+            break
+
+    if guide.get("benefit_count"):
+        stat_texts = [
+            f"혜택 {guide['benefit_count']}건",
+            f"혜택 지역 나들이 {st['n']}곳",
+            f"실내 {st['indoor']}" if st["indoor"] else "",
+            f"무료 {st['free']}" if st["free"] else "",
+        ]
+    else:
+        stat_texts = [
+            f"전체 {st['n']}곳",
+            f"진행 중 {st['live']}" if st["live"] else "",
+            f"개막 예정 {st['soon']}" if st["soon"] else "",
+            f"상시 {st['regular']}" if st["regular"] else "",
+            f"실내 {st['indoor']}" if st["indoor"] else "",
+            f"무료 {st['free']}" if st["free"] else "",
+        ]
+    stats_html = "".join(f"<li>{html.escape(text)}</li>" for text in stat_texts if text)
+
+    # 혜택 가이드: 지원금 카드 + 혜택 지역 장소.
+    benefit_html = ""
+    if slug == "benefits":
+        benefit_html = render_benefits(benefits, items, details)
+        sections_html = ""
+
+    # 가까운 지역 보충(목록이 적은 지역).
+    extra_html = ""
+    if guide.get("extra"):
+        rows = guide_cards(guide["extra"][:6], details)
+        extra_html = (
+            f'  <h2>{html.escape(guide["extra_note"])}에서 함께 볼 만한 곳 <span class="count">'
+            f'{len(guide["extra"][:6])}곳</span></h2>\n'
+            '  <ul class="cards">\n' + rows + "  </ul>\n"
+        )
+
+    # 지역 가이드 상단: 테마 바로가기 / 테마 가이드 상단: 지역 바로가기.
+    chips = []
+    if guide["type"] == "region":
+        for theme_slug, text in [
+            ("indoor", "실내만 보기"), ("free", "무료만 보기"),
+            ("zoo", "동물원·수족관"), ("science", "과학관·박물관"),
+            ("baby", "0~2세"), ("weekend", "이번 주말"),
+        ]:
+            chips.append((f"../{theme_slug}/", text))
+    elif guide["type"] == "combo":
+        if guide.get("chip_links"):
+            chips += [(f"../{slug}/", text) for slug, text in guide["chip_links"]]
+        else:
+            chips.append((f"../{guide['region_slug']}/", f"{guide['region_name']} 전체"))
+        chips.append(("../indoor/", "실내만 보기"))
+        chips.append(("../free/", "무료만 보기"))
+        chips.append(("../zoo/", "동물원·수족관"))
+        chips.append(("../weekend/", "이번 주말"))
+    else:
+        for region_slug, region_name in [("seoul", "서울"), ("gyeonggi", "경기"), ("busan", "부산"), ("jeju", "제주")]:
+            chips.append((f"../{region_slug}/", region_name))
+        chips.append(("../all/", "전국 전체"))
+        chips.append(("../indoor/", "실내"))
+
+    chip_html = "".join(
+        f'<li><a href="{html.escape(href)}">{html.escape(text)}</a></li>' for href, text in chips
+    )
+
+    # 다른 가이드(내부 링크 그물망): 지역 17 + 테마/조합.
+    region_links = "".join(
+        f'<li><a href="../{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
+        f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
+        for g in all_guides if g["group"] == "지역" and g["slug"] != slug
+    )
+    theme_links = "".join(
+        f'<li><a href="../{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
+        f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
+        for g in all_guides if g["group"] != "지역" and g["slug"] != slug
+    )
+
+    item_list = {
+        "@type": "ItemList",
+        "numberOfItems": card_count or len(items),
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": index + 1,
+                "name": plain(it.get("title")),
+                "url": SITE + "p/" + plain(it.get("id")) + "/",
+            }
+            for index, it in enumerate(items)
+        ],
+    }
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": guide["h1"],
+                "description": desc,
+                "url": url,
+                "inLanguage": "ko-KR",
+                "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE},
+                "mainEntity": item_list,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE},
+                    {"@type": "ListItem", "position": 2, "name": "전국 가이드", "item": SITE + "guide/"},
+                    {"@type": "ListItem", "position": 3, "name": guide["label"], "item": url},
+                ],
+            },
+        ],
+    }
+
+    note = guide.get("note") or ""
+    checked = f"목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요."
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}" />
+<link rel="canonical" href="{url}" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#1b6b4a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{BRAND}" />
+<meta property="og:title" content="{html.escape(title)}" />
+<meta property="og:description" content="{html.escape(desc)}" />
+<meta property="og:image" content="{html.escape(hero)}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+<style>{GUIDE_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../../">{BRAND}</a>
+    <a class="brand" href="../" style="font-weight:700;font-size:12.5px">전국 가이드</a>
+  </div>
+  <p class="crumb"><a href="../../">홈</a> · <a href="../">전국 지역·테마 가이드</a> · {html.escape(guide['label'])}</p>
+  <h1>{html.escape(guide['h1'])}</h1>
+  <p class="lead">{html.escape(guide_lead(guide))}</p>
+  <ul class="stats">{stats_html}</ul>
+  <div class="cta-row">
+    <a class="cta" href="../../">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
+    <a class="cta ghost" href="../">다른 지역·테마 보기</a>
+  </div>
+  <ul class="chip-row">{chip_html}</ul>
+{sections_html}{benefit_html}{extra_html}
+  <h2>다른 지역 가이드</h2>
+  <ul class="nav-grid">{region_links}</ul>
+  <h2>테마·권역별 가이드</h2>
+  <ul class="nav-grid">{theme_links}</ul>
+  <p class="note">{html.escape(note)} {html.escape(checked)} <a href="../../">앱에서 지도로 보기</a></p>
+  <div class="cta-row cta-bottom">
+    <a class="cta" href="../../">가까운 곳부터 지도로 보기</a>
+  </div>
+</div>
+<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</footer>
+</body>
+</html>
+"""
+
+
+def render_benefits(benefits: list[dict], items: list[dict], details: dict) -> str:
+    if not benefits:
+        return ""
+    order = {"open": 0, "closing": 1, "closed": 2}
+    rows = []
+    for ben in sorted(benefits, key=lambda b: (order.get(b.get("status"), 3), plain(b.get("title")))):
+        title = plain(ben.get("title"))
+        summary = clamp(plain(ben.get("summary")), 120)
+        badge = plain(ben.get("badge"))
+        region = plain(ben.get("region"))
+        limit = clamp(plain(ben.get("amount_limit")), 70)
+        period = plain(ben.get("apply_period"))
+        link = https_url(ben.get("official_url")) or SITE
+        rows.append(
+            '      <li class="card" style="grid-template-columns:minmax(0,1fr)">\n'
+            '        <div class="body">\n'
+            f'          <a class="name" href="{html.escape(link)}" target="_blank" rel="noopener">{html.escape(title)}</a>\n'
+            f'          <p class="meta">{html.escape(region)}{" · " + html.escape(period) if period else ""}</p>\n'
+            f'          <p class="tip">{html.escape(summary)}</p>\n'
+            f'          <p class="meta">{html.escape(limit)}</p>\n'
+            + (f'          <p class="badges"><span class="badge">{html.escape(badge)}</span></p>\n' if badge else "")
+            + "        </div>\n      </li>\n"
+        )
+    keywords = benefit_keywords(benefits)
+    places = [i for i in items if any(k in plain(i.get("regionLabel")) for k in keywords)]
+    place_html = ""
+    if places:
+        place_html = (
+            f'  <h2>혜택 지역에서 아이랑 갈 만한 곳 <span class="count">{len(places)}곳</span></h2>\n'
+            '  <ul class="cards">\n' + guide_cards(places[:40], details) + "  </ul>\n"
+        )
+    return (
+        f'  <h2>신청할 수 있는 혜택 <span class="count">{len(benefits)}건</span></h2>\n'
+        '  <ul class="cards">\n' + "".join(rows) + "  </ul>\n" + place_html
+    )
+
+
+def render_hub(guides: list[dict], today: str, total_places: int) -> str:
+    regions = [g for g in guides if g["group"] == "지역"]
+    themes = [g for g in guides if g["group"] == "테마"]
+    combos = [g for g in guides if g["group"] == "권역+테마"]
+
+    def grid(group):
+        return "".join(
+            f'<li><a href="{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
+            f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
+            for g in group
+        )
+
+    title = f"전국 아이랑 가이드 — 지역·테마별 나들이 {len(guides)}개"
+    desc = (
+        f"전국 아이랑 갈 만한 곳 {total_places}곳을 지역별 17개, 테마별 {len(themes)}개, "
+        f"권역+테마 {len(combos)}개 가이드로 나눠 정리했어요. 비 오는 날 실내, 무료 나들이, 동물원·수족관까지."
+    )
+    desc = clamp(desc, 150)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title,
+        "description": desc,
+        "url": SITE + "guide/",
+        "inLanguage": "ko-KR",
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(guides),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": g["label"],
+                 "url": SITE + "guide/" + g["slug"] + "/"}
+                for i, g in enumerate(guides)
+            ],
+        },
+    }
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>{html.escape(title)} | {BRAND}</title>
+<meta name="description" content="{html.escape(desc)}" />
+<link rel="canonical" href="{SITE}guide/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#1b6b4a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{BRAND}" />
+<meta property="og:title" content="{html.escape(title)} | {BRAND}" />
+<meta property="og:description" content="{html.escape(desc)}" />
+<meta property="og:image" content="{DEFAULT_OG}" />
+<meta property="og:url" content="{SITE}guide/" />
+<meta property="og:locale" content="ko_KR" />
+<link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+<style>{GUIDE_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../">{BRAND}</a>
+    <a class="brand" href="../" style="font-weight:700;font-size:12.5px">앱 열기</a>
+  </div>
+  <p class="crumb"><a href="../">홈</a> · 전국 지역·테마 가이드</p>
+  <h1>전국 아이랑 가이드 — 지역별·테마별로 찾기</h1>
+  <p class="lead">아이랑 갈 만한 곳 {total_places}곳을 지역과 테마로 나눠 정리했어요. 비 오는 날 실내, 무료 나들이, 동물원·수족관, 0~2세처럼 조건이 분명할 때 여기서 먼저 찾으면 빨라요.</p>
+  <div class="cta-row">
+    <a class="cta" href="../">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
+  </div>
+  <h2>지역별 가이드</h2>
+  <ul class="nav-grid">{grid(regions)}</ul>
+  <h2>테마별 가이드</h2>
+  <ul class="nav-grid">{grid(themes)}</ul>
+  <h2>권역 + 테마</h2>
+  <ul class="nav-grid">{grid(combos)}</ul>
+  <p class="note">목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
+</div>
+<footer>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</footer>
+</body>
+</html>
+"""
+
+
+def benefit_keywords(benefits: list[dict]) -> list[str]:
+    # '서울'처럼 시·도 전체를 가리키는 키워드는 뺀다. 그러면 서울 장소 38곳이
+    # 통째로 딸려 와서 반값 가이드가 서울 가이드와 겹친다.
+    province = {name for _slug, name, _near in REGIONS}
+    words = []
+    for ben in benefits:
+        for word in ben.get("region_keywords") or []:
+            word = plain(word)
+            if word in province:
+                continue
+            words.append(word)
+    return [w for w in dict.fromkeys(words) if len(w) >= 2]
+
+
+def build_all_guides(items: list[dict], details: dict, benefits: list[dict]) -> list[dict]:
+    guides = []
+    for slug, name, neighbors in REGIONS:
+        guides.append(build_region_guide(slug, name, neighbors, items, details))
+    for theme in THEMES:
+        guides.append(build_theme_guide(theme, items))
+    for slug, region_name, region_slug, theme_label, theme_phrase, match in COMBOS:
+        guides.append(build_combo_guide(slug, region_name, region_slug, theme_label, theme_phrase,
+                                        match, items))
+    for zone in ZONES:
+        guides.append(build_zone_guide(zone, items))
+
+    # 반값·지원금 가이드는 '혜택 목록 + 그 지역의 나들이'로 구성한다.
+    words = benefit_keywords(benefits)
+    benefit_places = [i for i in items if any(w in plain(i.get("regionLabel")) for w in words)]
+    for g in guides:
+        if g["slug"] == "benefits":
+            g["items"] = benefit_places
+            g["stats"] = guide_stats(benefit_places)
+            g["benefit_count"] = len(benefits)
+            g["nav_sub"] = f"{len(benefits)}건"
+
+    # 빈 가이드는 만들지 않는다(검색에 도움 안 되는 빈 페이지).
+    guides = [g for g in guides if g["stats"]["n"] > 0]
+    return guides
+
+
 # ────────────────────────── 사이트맵 ──────────────────────────
 
-def render_sitemap(items: list[dict], today: str) -> str:
+def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -323,7 +1507,22 @@ def render_sitemap(items: list[dict], today: str) -> str:
         "    <changefreq>daily</changefreq>",
         "    <priority>1.0</priority>",
         "  </url>",
+        "  <url>",
+        f"    <loc>{SITE}guide/</loc>",
+        f"    <lastmod>{today}</lastmod>",
+        "    <changefreq>weekly</changefreq>",
+        "    <priority>0.9</priority>",
+        "  </url>",
     ]
+    for guide in guides:
+        lines += [
+            "  <url>",
+            f"    <loc>{SITE}guide/{guide['slug']}/</loc>",
+            f"    <lastmod>{today}</lastmod>",
+            "    <changefreq>weekly</changefreq>",
+            "    <priority>0.8</priority>",
+            "  </url>",
+        ]
     for item in items:
         pid = plain(item.get("id"))
         lines += [
@@ -342,11 +1541,11 @@ def render_sitemap(items: list[dict], today: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mirror", default="", help="사이트맵 사본을 둘 배포 저장소 경로")
+    parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
     parser.add_argument("--today", default="2026-12-12", help="sitemap lastmod (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    items, details = load_items()
+    items, details, benefits, _benefits_checked = load_items()
     if not items:
         print("장소 데이터를 읽지 못했어요.")
         return 1
@@ -369,7 +1568,20 @@ def main() -> int:
             handle.write(render_page(item, detail))
         written += 1
 
-    sitemap = render_sitemap(items, args.today)
+    guides = build_all_guides(items, details, benefits)
+    guide_root = os.path.join(APP, "guide")
+    if os.path.isdir(guide_root):
+        shutil.rmtree(guide_root)
+    os.makedirs(guide_root, exist_ok=True)
+    for guide in guides:
+        folder = os.path.join(guide_root, guide["slug"])
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
+            handle.write(render_guide(guide, details, benefits, guides, args.today))
+    with open(os.path.join(guide_root, "index.html"), "w", encoding="utf-8") as handle:
+        handle.write(render_hub(guides, args.today, len(items)))
+
+    sitemap = render_sitemap(items, guides, args.today)
     with open(os.path.join(APP, "sitemap.xml"), "w", encoding="utf-8") as handle:
         handle.write(sitemap)
 
@@ -378,8 +1590,17 @@ def main() -> int:
         if os.path.isdir(mirror):
             with open(os.path.join(mirror, "sitemap.xml"), "w", encoding="utf-8") as handle:
                 handle.write(sitemap)
+            mirror_guide = os.path.join(mirror, "guide")
+            if os.path.isdir(mirror_guide):
+                shutil.rmtree(mirror_guide)
+            shutil.copytree(guide_root, mirror_guide)
 
-    print(f"장소 페이지 {written}개 · sitemap URL {written + 1}개 → {out_root}")
+    print(
+        f"장소 페이지 {written}개 · 가이드 {len(guides)}개(허브 1 포함 {len(guides) + 1}) · "
+        f"sitemap URL {written + len(guides) + 2}개 → {out_root} / {guide_root}"
+    )
+    for guide in guides:
+        print(f"  guide/{guide['slug']:<16} {guide['stats']['n']:>3}곳  {guide['h1']}")
     return 0
 
 
