@@ -166,12 +166,12 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    /* 현재 위치·지역 선택 알약 */
+    /* 현재 위치·지역 선택 알약 — 손가락으로 누르기 좋게 36px */
     .region-pill {
       display: inline-flex;
       align-items: center;
       max-width: 126px;
-      height: 30px;
+      height: 36px;
       padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -192,13 +192,13 @@
     }
     .appbar-icon {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
-      font-size: 13px;
+      font-size: 15px;
       font-family: inherit;
       line-height: 1;
       display: inline-flex;
@@ -282,8 +282,8 @@
     .filter-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 5px;
+      margin-bottom: 9px;
       min-width: 0;
     }
     .chip-row {
@@ -297,7 +297,7 @@
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
-      height: 31px;
+      height: 30px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
@@ -552,8 +552,11 @@
     .sheet-media img {
       display: block;
       width: 100%;
-      height: 208px;
+      height: 155px;
       object-fit: cover;
+    }
+    @media (min-width: 720px) {
+      .sheet-media img { height: 190px; }
     }
     .sheet-media.img-fail { display: none; }
     .img-credit {
@@ -1094,8 +1097,9 @@
     .ben-head-sub b { color: var(--text); }
     .ben-chips { margin: 0; }
     .ben-count { font-size: 12px; color: var(--text-muted); font-weight: 700; }
-    .ben-list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    .ben-list { display: grid; gap: 10px; grid-template-columns: 1fr; }
     @media (min-width: 720px) { .ben-list { grid-template-columns: 1fr 1fr; } }
+    /* 기본은 접힌 한 줄 요약 — 누르면 설명·조건·주의사항·공식 링크가 펼쳐진다 */
     .ben-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1103,12 +1107,70 @@
       padding: 0;
       overflow: hidden;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 0;
       scroll-margin-top: 84px;
     }
-    /* 카드 상단 사진 — 16:9로 잘라 채우고, 사진이 없거나 깨져도 회색 그라데이션+이모지로 자리를 지킨다 */
+    .ben-card > summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .ben-card > summary::-webkit-details-marker { display: none; }
+    .ben-card[open] { border-color: var(--accent); }
+    .ben-sum-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ben-sum .ben-media {
+      width: 78px;
+      height: 60px;
+      aspect-ratio: auto;
+      flex: 0 0 auto;
+      border-radius: 10px;
+    }
+    .ben-sum .ben-credit { display: none; }
+    .ben-sum .ben-badge { font-size: 10px; padding: 2px 5px; }
+    .ben-sum .ben-title {
+      font-size: 13px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ben-sum-line {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--warm);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ben-sum .ben-region {
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ben-more {
+      flex: 0 0 auto;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .ben-more .mo { display: none; }
+    .ben-card[open] .ben-more .mc { display: none; }
+    .ben-card[open] .ben-more .mo { display: inline; }
+    /* 카드 사진 — 16:9 비율은 그대로 두고, 접힌 요약에서는 작은 썸네일로 */
     .ben-media {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -1154,8 +1216,10 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      padding: 13px 14px 14px;
+      padding: 10px 12px 12px;
+      border-top: 1px dashed var(--border);
     }
+    .ben-credit-note { margin: 0; font-size: 10.5px; color: var(--text-muted); }
     .ben-card.hl { animation: ben-hl 1.8s ease; }
     @keyframes ben-hl {
       0%, 30% { box-shadow: 0 0 0 2px var(--warm); }
@@ -1508,22 +1572,22 @@
     /* ───────── 대형 여행앱식 첫 화면: 퀵 테마 타일 + 가로 큐레이션 ───────── */
     .quick-themes {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin: 2px 0 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0 0 10px;
     }
     @media (min-width: 720px) {
-      .quick-themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .quick-themes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     }
     .quick-tile {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      padding: 10px 5px 9px;
+      gap: 3px;
+      padding: 7px 3px 6px;
       border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 16px;
+      border-radius: 13px;
       font-family: inherit;
       cursor: pointer;
       min-width: 0;
@@ -1531,13 +1595,13 @@
     }
     .quick-tile:active { transform: scale(0.98); }
     .quick-tile .qt-emoji {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 16px;
       line-height: 1;
       background: rgba(27, 107, 74, 0.1);
     }
@@ -1547,9 +1611,9 @@
     .quick-tile[data-theme="benefit"] .qt-emoji { background: rgba(107, 70, 193, 0.12); }
     .quick-tile[data-theme="pick"] .qt-emoji { background: rgba(23, 26, 24, 0.06); }
     .quick-tile .qt-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       color: var(--text);
       white-space: nowrap;
       max-width: 100%;
@@ -1557,7 +1621,7 @@
       text-overflow: ellipsis;
     }
     .quick-tile .qt-hint {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
@@ -1589,7 +1653,7 @@
       color: var(--text-muted);
       padding-right: 1px;
     }
-    .age-chip { height: 28px; font-size: 11.5px; padding: 0 10px; }
+    .age-chip { height: 26px; font-size: 11px; padding: 0 9px; }
 
     /* 테마 적용 중 안내 줄 */
     .theme-banner {
@@ -1612,26 +1676,26 @@
     }
     .theme-banner .tb-x { font-size: 11px; font-weight: 700; opacity: 0.8; flex-shrink: 0; }
 
-    /* 첫 방문 위치 안내 — 한 번 터치로 가까운 순 켜기 */
+    /* 첫 방문 위치 안내 — 44px 이하 한 줄 바에서 바로 켜기 */
     .geo-banner {
       position: relative;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      flex-wrap: nowrap;
+      gap: 5px;
       width: 100%;
-      margin: 2px 0 12px;
-      padding: 9px 10px 9px 12px;
+      margin: 0 0 10px;
+      padding: 5px 6px 5px 10px;
       box-sizing: border-box;
       border: 1px solid rgba(31, 99, 158, 0.16);
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--blue-soft);
     }
     .geo-banner-text {
       flex: 1 1 auto;
       min-width: 0;
       margin: 0;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--blue);
@@ -1639,17 +1703,17 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .geo-banner-acts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .geo-banner-acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
     .geo-btn {
       flex: 0 0 auto;
-      height: 29px;
-      padding: 0 11px;
+      height: 30px;
+      padding: 0 9px;
       border: 1px solid var(--blue);
       border-radius: 999px;
       background: var(--surface);
       color: var(--blue);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -1659,7 +1723,7 @@
     .geo-x {
       flex: 0 0 auto;
       width: 26px;
-      height: 26px;
+      height: 30px;
       padding: 0;
       border: 0;
       border-radius: 999px;
@@ -1671,22 +1735,15 @@
       opacity: 0.75;
       cursor: pointer;
     }
-    /* 좁은 폰: 문구 한 줄 + 버튼 한 줄로 내려 가로 넘침을 막는다 */
-    @media (max-width: 430px) {
-      .geo-banner { padding-right: 40px; }
-      .geo-banner-text { flex: 1 1 100%; padding-right: 2px; }
-      .geo-banner-acts { flex: 1 1 100%; }
-      .geo-x { position: absolute; top: 5px; right: 6px; }
-    }
 
     /* 가로 큐레이션 */
-    .curation { display: flex; flex-direction: column; gap: 15px; margin: 2px 0 14px; }
+    .curation { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
     .cur-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
     }
     .cur-title {
       margin: 0;
@@ -1731,7 +1788,7 @@
     .cur-card:active { transform: scale(0.99); }
     .cur-media {
       position: relative;
-      height: 92px;
+      height: 84px;
       background: var(--surface-2);
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1801,9 +1858,9 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 8px 8px 7px;
+      padding: 7px 8px 6px;
       border-radius: 10px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       min-width: 0;
     }
@@ -1828,15 +1885,16 @@
     }
     .sheet-map {
       width: 100%;
-      height: 200px;
+      height: 155px;
       border: 0;
       border-radius: 12px;
       display: block;
       background: var(--surface-2);
     }
-    .kf-cell.ok { background: var(--accent-soft); border-color: transparent; }
+    /* 6칸 요약 — 배경은 한 가지로 통일하고, 확인됨/미확인은 글자색과 테두리만 은은하게 */
+    .kf-cell.ok { background: var(--surface-2); border-color: var(--accent-soft); }
     .kf-cell.ok .kf-v { color: var(--accent); }
-    .kf-cell.off { background: transparent; border-style: dashed; }
+    .kf-cell.off { background: var(--surface-2); border-style: dashed; border-color: var(--border); }
     .kf-cell.off .kf-v { color: var(--text-muted); font-weight: 700; }
 
     /* 상세 하단: 이 근처 함께 가볼 만한 곳 */
@@ -1919,6 +1977,21 @@
     .rv-star:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
     .rv-rating-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
     .rv-form { display: flex; flex-direction: column; gap: 7px; }
+    /* 후기 쓰기 — 기본은 접힌 알약 버튼 하나만 */
+    .rv-write-bar { display: flex; }
+    .rv-write-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rv-write-btn:active { transform: scale(0.98); }
     .rv-line { display: flex; gap: 6px; min-width: 0; }
     .rv-input {
       border: 1px solid var(--border);
@@ -2553,7 +2626,6 @@
       </a>
       <div class="appbar-actions">
         <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet" aria-label="출발 지역 고르기">📍 전국 ▾</button>
-        <button class="appbar-icon" id="favShortcut" type="button" aria-label="찜·다녀온 기록 보기" title="찜·다녀온 기록 보기">🤍<span class="fav-count" id="favCount" hidden>0</span></button>
         <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·추천" title="제보·추천">💬</button>
         <button class="appbar-icon" id="shareAppBtn" type="button" aria-label="앱 링크 공유" title="앱 링크 공유">↗</button>
       </div>
@@ -2571,10 +2643,10 @@
 
   <main class="main">
     <div class="geo-banner" id="geoBanner" hidden>
-      <p class="geo-banner-text" id="geoBannerText">📍 내 주변 가까운 곳부터 볼까요?</p>
+      <p class="geo-banner-text" id="geoBannerText">📍 가까운 곳부터 볼까요?</p>
       <div class="geo-banner-acts">
-        <button class="geo-btn primary" id="geoAllowBtn" type="button">내 위치 켜기</button>
-        <button class="geo-btn" id="geoPickBtn" type="button" aria-label="출발지 골라서 가까운 순으로 보기">출발지 고르기</button>
+        <button class="geo-btn primary" id="geoAllowBtn" type="button">위치 켜기</button>
+        <button class="geo-btn" id="geoPickBtn" type="button" aria-label="출발지 골라서 가까운 순으로 보기">출발지</button>
       </div>
       <button class="geo-x" id="geoCloseBtn" type="button" aria-label="위치 안내 닫기">✕</button>
     </div>
@@ -2583,32 +2655,27 @@
       <button class="quick-tile" type="button" data-theme="indoor" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">🏠</span>
         <span class="qt-label">실내</span>
-        <span class="qt-hint">비·추위 OK</span>
+        <span class="qt-hint">비·추위</span>
       </button>
       <button class="quick-tile" type="button" data-theme="zoo" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">🦁</span>
-        <span class="qt-label">동물원·아쿠아</span>
-        <span class="qt-hint">동물·바다</span>
+        <span class="qt-label">동물원</span>
+        <span class="qt-hint">아쿠아 포함</span>
       </button>
       <button class="quick-tile" type="button" data-theme="museum" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">🏛️</span>
-        <span class="qt-label">박물관·과학</span>
-        <span class="qt-hint">보고 배우기</span>
-      </button>
-      <button class="quick-tile" type="button" data-theme="free" aria-pressed="false">
-        <span class="qt-emoji" aria-hidden="true">🎟️</span>
-        <span class="qt-label">무료입장</span>
-        <span class="qt-hint">입장료 0원</span>
+        <span class="qt-label">박물관</span>
+        <span class="qt-hint">과학관 포함</span>
       </button>
       <button class="quick-tile" type="button" data-theme="benefit" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">💸</span>
         <span class="qt-label">반값·혜택</span>
-        <span class="qt-hint">지자체 혜택</span>
+        <span class="qt-hint">지자체</span>
       </button>
       <button class="quick-tile" type="button" data-theme="pick" aria-haspopup="dialog" aria-controls="pickSheet">
         <span class="qt-emoji" aria-hidden="true">🎲</span>
         <span class="qt-label">딱 한 곳</span>
-        <span class="qt-hint">고르기 힘들 때</span>
+        <span class="qt-hint">랜덤</span>
       </button>
     </div>
 
@@ -2619,12 +2686,12 @@
 
     <div class="filter-group" id="filterGroup">
       <div class="chip-row" id="regionChips">
-        <button class="chip active" data-val="all">전국 전체</button>
-        <button class="chip" data-val="capital">서울·경기·인천</button>
-        <button class="chip" data-val="chungcheong">대전·충청·강원</button>
-        <button class="chip" data-val="honam">광주·전라·제주</button>
-        <button class="chip" data-val="yeongnam">부산·대구·경상</button>
-        <button class="chip near-chip" id="nearChip" type="button" aria-pressed="false">📍 내 위치 거리순</button>
+        <button class="chip active" data-val="all">전국</button>
+        <button class="chip" data-val="capital">수도권</button>
+        <button class="chip" data-val="chungcheong">충청·강원</button>
+        <button class="chip" data-val="honam">호남·제주</button>
+        <button class="chip" data-val="yeongnam">영남</button>
+        <button class="chip near-chip" id="nearChip" type="button" aria-pressed="false">📍 거리순</button>
       </div>
       <div class="chip-row" id="subChips"></div>
       <div class="age-row" id="ageChips" role="group" aria-label="아이 나이로 고르기"></div>
@@ -2987,9 +3054,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=50"></script>
-  <script src="data/tourapi.js?v=50"></script>
-  <script src="data/benefits.js?v=50"></script>
+  <script src="assets/core.js?v=51"></script>
+  <script src="data/tourapi.js?v=51"></script>
+  <script src="data/benefits.js?v=51"></script>
   <script>
     const FESTIVALS = [
       {
@@ -8071,10 +8138,10 @@
 
     // 아이 나이 빠른 필터 — 데이터의 ages(baby 0~2세 / toddler 3~5세 / kid 6세+)를 그대로 쓴다.
     const AGE_UI = [
-      { key: "all", label: "나이 전체" },
-      { key: "baby", label: "영아 0~2세" },
-      { key: "toddler", label: "유아 3~5세" },
-      { key: "kid", label: "어린이 6세+" }
+      { key: "all", label: "전체" },
+      { key: "baby", label: "0~2세" },
+      { key: "toddler", label: "3~5세" },
+      { key: "kid", label: "6세+" }
     ];
 
     function themeInfo(key) {
@@ -8372,9 +8439,9 @@
     // 거리순이 꺼져 있을 때(전국 전체 + 전체 일정)의 기본 정렬 — 🔥 인기·진행중 순.
     // 등록 순서 대신 '지금 진행 중 + 실제 반응(후기·별점·예매 오픈·마감 임박) + 알려진 곳' 순.
     // 점수 계산은 assets/core.js(KidsCore.sortByHotness) 한 곳에서만 한다(테스트도 같은 함수).
-    function sortByHotness(items) {
+    function sortByHotness(items, opts) {
       if (!(window.KidsCore && KidsCore.sortByHotness)) return items.slice();
-      return KidsCore.sortByHotness(items, { stats: reviewState.stats });
+      return KidsCore.sortByHotness(items, Object.assign({ stats: reviewState.stats }, opts || {}));
     }
 
     function hasNearby(items, lat, lng, km) {
@@ -9859,6 +9926,15 @@
       wrap.appendChild(stampMount);
       renderVisitStamp(item, stampMount);
 
+      // 후기 작성 폼은 기본으로 접어 둔다 — "✍️ 후기 쓰기"를 누를 때만 펼친다.
+      const writeBar = mkEl("div", "rv-write-bar");
+      const writeBtn = mkEl("button", "rv-write-btn", "✍️ 후기 쓰기");
+      writeBtn.type = "button";
+      writeBtn.setAttribute("aria-expanded", "false");
+      writeBtn.setAttribute("aria-controls", "rvFormBox");
+      writeBar.appendChild(writeBtn);
+      wrap.appendChild(writeBar);
+
       const form = mkEl("div", "rv-form");
       const line = mkEl("div", "rv-line");
       const nick = mkEl("input", "rv-input nick");
@@ -9992,6 +10068,14 @@
       reportNote.appendChild(reportLink);
       reportNote.appendChild(document.createTextNode("에 따라 확인 후 숨김(임시조치)하거나 삭제해요."));
       form.appendChild(reportNote);
+      form.id = "rvFormBox";
+      form.hidden = true;
+      writeBtn.addEventListener("click", () => {
+        form.hidden = false;
+        writeBar.hidden = true;
+        writeBtn.setAttribute("aria-expanded", "true");
+        if (typeof text.focus === "function") text.focus();
+      });
       wrap.appendChild(form);
 
       const list = mkEl("div", "rv-list");
@@ -10112,18 +10196,16 @@
         </article>`;
     }
 
-    // 첫 화면 큐레이션 2줄: ① 지금 갈 수 있는 곳 ② 무료·반값으로 가는 곳.
-    // 출발지·위치가 있으면(거리순 켜짐) 두 줄 모두 가까운 순, 아니면 목록과 같은 🔥 인기·진행중 순.
+    // 첫 화면 큐레이션 한 줄: 지금 갈 수 있는 곳만. 무료·반값은 필터/혜택 탭에서 본다.
+    // 출발지·위치가 있으면(거리순 켜짐) 가까운 순, 아니면 목록과 같은 🔥 인기·진행중 순.
     function curationData() {
       const near = !!(nearSort && userLoc);
       const order = near ? sortByDistance : sortByHotness;
       const pool = ALL_ITEMS.filter((x) => !closedTodayLabel(x));
       const now = pool.filter((x) => (window.KidsCore && KidsCore.pickableNow) ? KidsCore.pickableNow(x) : true);
       const sorted = order(now);
-      const free = pool.filter((x) => (window.KidsCore && KidsCore.isFreeEntry ? KidsCore.isFreeEntry(x) : false) || benefitsForItem(x).length > 0);
       return [
-        { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", sub: "진행 중 축제 + 상시 나들이", items: sorted.slice(0, 10), free: false },
-        { key: "free", title: "💸 무료·반값으로 가는 곳", sub: "입장 무료 + 지자체 혜택", items: order(free).slice(0, 10), free: true }
+        { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", sub: "진행 중 축제 + 상시 나들이", items: sorted.slice(0, 10), free: false }
       ];
     }
 
@@ -10152,8 +10234,7 @@
         box.innerHTML = `
           <button class="chip ${state.sub === "all" ? "active" : ""}" data-val="all">전체 일정</button>
           <button class="chip ${state.sub === "live" ? "active" : ""}" data-val="live">지금 진행 중</button>
-          <button class="chip ${state.sub === "soon" ? "active" : ""}" data-val="soon">개막 예정 (12~2월)</button>
-          <button class="chip ${state.sub === "indoor" ? "active" : ""}" data-val="indoor">실내만</button>
+          <button class="chip ${state.sub === "soon" ? "active" : ""}" data-val="soon">개막 예정</button>
           <button class="chip ${state.sub === "freepark" ? "active" : ""}" data-val="freepark">무료 주차</button>
           <button class="chip ${state.sub === "freeentry" ? "active" : ""}" data-val="freeentry">입장 무료</button>
         `;
@@ -11441,22 +11522,44 @@
       const link = /^https:\/\//i.test(official)
         ? `<a class="btn-secondary ben-link" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
         : "";
+      // 접힌 카드에는 한 줄 요약만 — 한도와 기간을 한 줄로 줄여 보여 준다(배지에 이미 기간이 있으면 한도만).
+      const amountShort = String(b.amount_limit || "").split("/")[0].trim();
+      const badgeHasWhen = /\d{1,2}[./]\d{1,2}|\d+월|까지/.test(String(b.badge || ""));
+      const periodShort = b.travel_period ? benefitPeriodShort(b.travel_period) : "";
+      const oneLine = [amountShort, badgeHasWhen ? "" : periodShort]
+        .filter(Boolean).join(" · ");
       return `
-        <article class="ben-card" id="benefit-${escapeHtml(b.id)}" data-benefit-card="${escapeHtml(b.id)}">
-          ${benefitPhotoHtml(b, catKey)}
+        <details class="ben-card" id="benefit-${escapeHtml(b.id)}" data-benefit-card="${escapeHtml(b.id)}">
+          <summary class="ben-sum">
+            ${benefitPhotoHtml(b, catKey)}
+            <div class="ben-sum-main">
+              <div class="ben-badges">
+                <span class="ben-badge ${catKey}">${catLabel}</span>
+                ${b.badge ? `<span class="ben-badge status">${escapeHtml(b.badge)}</span>` : ""}
+              </div>
+              <h3 class="ben-title">${escapeHtml(b.title)}</h3>
+              ${oneLine ? `<span class="ben-sum-line">${escapeHtml(oneLine)}</span>` : ""}
+              <span class="ben-region">📍 ${escapeHtml(b.region || "")}</span>
+            </div>
+            <span class="ben-more"><span class="mc">자세히 ▾</span><span class="mo">접기 ▴</span></span>
+          </summary>
           <div class="ben-body">
-          <div class="ben-badges">
-            <span class="ben-badge ${catKey}">${catLabel}</span>
-            ${b.badge ? `<span class="ben-badge status">${escapeHtml(b.badge)}</span>` : ""}
-          </div>
-          <h3 class="ben-title">${escapeHtml(b.title)}</h3>
-          <div class="ben-region">📍 ${escapeHtml(b.region || "")}</div>
           <p class="ben-summary">${escapeHtml(b.summary || "")}</p>
           <dl class="ben-meta">${rows}</dl>
           ${b.caution ? `<details class="ben-caution"><summary>⚠️ 주의사항</summary><p>${escapeHtml(b.caution)}</p></details>` : ""}
           ${link}
+          ${b.image_credit ? `<p class="ben-credit-note">사진 ${escapeHtml(b.image_credit)}</p>` : ""}
           </div>
-        </article>`;
+        </details>`;
+    }
+
+    // 신청 기간 문자열에서 "~2027-01-03"처럼 마지막 날짜만 짧게 뽑는다.
+    function benefitPeriodShort(text) {
+      const dates = String(text || "").match(/20\d{2}[-.]\d{1,2}[-.]\d{1,2}/g);
+      if (!dates || !dates.length) return "";
+      const last = dates[dates.length - 1];
+      const m = last.match(/20\d{2}[-.](\d{1,2})[-.](\d{1,2})/);
+      return m ? `~${Number(m[1])}.${Number(m[2])}` : "";
     }
 
     function renderBenefits() {
@@ -11488,6 +11591,8 @@
       render();
       const card = document.getElementById(`benefit-${id}`);
       if (!card) return;
+      // 배지로 들어오면 그 혜택 카드를 바로 펼쳐 두어 눌렸다는 것이 보이게 한다.
+      if (card.tagName === "DETAILS") card.open = true;
       if (typeof card.scrollIntoView === "function") card.scrollIntoView({ block: "center", behavior: "smooth" });
       card.classList.add("hl");
       if (b) showToast(`${b.title} 혜택으로 이동했어요.`, 2200);
@@ -12045,6 +12150,20 @@
       sessionStorage.setItem("kidapp_benefitcat", state.benefitCat);
       renderBenefits();
     });
+
+    // 혜택 아코디언 — 한 번에 한 장만 펼쳐 두어 목록이 다시 길어지지 않게 한다.
+    (function bindBenefitAccordion() {
+      const list = document.getElementById("benefitList");
+      if (!list || !list.addEventListener) return;
+      list.addEventListener("toggle", (e) => {
+        const card = e.target;
+        if (!card || card.tagName !== "DETAILS" || !card.open) return;
+        const opened = document.querySelectorAll("#benefitList .ben-card[open]");
+        for (let i = 0; i < opened.length; i += 1) {
+          if (opened[i] !== card) opened[i].open = false;
+        }
+      }, true);
+    })();
 
     document.getElementById("mapBack").addEventListener("click", () => {
       resetMapView();
