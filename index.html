@@ -2855,20 +2855,6 @@
         <div class="sheet-head" id="sheetHead"></div>
         <div id="sheetDetail" style="display:flex;flex-direction:column;gap:14px;"></div>
       </div>
-      <div class="sheet-actions" id="sheetActions">
-        <div class="route-row" id="routeRow">
-          <a class="btn-primary route-btn" id="kakaoRoute" target="_blank" rel="noopener">🧭 카카오맵 길찾기</a>
-          <a class="btn-secondary route-btn" id="naverRoute" target="_blank" rel="noopener">🗺️ 네이버지도 길찾기</a>
-        </div>
-        <p class="route-note" id="routeNote">길찾기는 카카오·네이버 지도로 열려요. 출발 지역을 골라 두면 그곳에서 출발하는 경로로 열립니다.</p>
-        <a class="btn-secondary" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
-        <a class="btn-secondary" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
-        <button class="btn-secondary" id="officialCopyBtn" type="button" style="display:none">📋 공식 안내 주소 복사</button>
-        <button class="btn-secondary" id="sheetBookmarkBtn" type="button" style="display:none">🎟️ 예매 오픈 찜</button>
-        <button class="btn-secondary" id="sheetFavBtn" type="button"></button>
-        <button class="btn-secondary" id="shareBtn" type="button">🔗 이 장소 공유</button>
-        <p class="ext-note">예매·공식 안내·지도는 각 사이트로 이동해요. 그곳의 예약·결제·개인정보 처리는 해당 사이트 정책을 따르고, 아이랑폴짝은 그 내용에 책임지지 않아요.</p>
-      </div>
     </div>
   </section>
 
@@ -3001,7 +2987,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=48"></script>
+  <script src="assets/core.js?v=49"></script>
   <script src="data/tourapi.js?v=43"></script>
   <script src="data/benefits.js?v=43"></script>
   <script>
@@ -10551,13 +10537,13 @@
         ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
         ${kidFitHtml(item, detail)}
         ${detailFactsHtml(item, detail)}
-        ${detailBoxesHtml(item, detail)}
         <div class="ml-detail-actions">
           ${routes ? `<a class="btn-primary" href="${escapeHtml(routes.kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>` : ""}
           ${routes ? `<a class="btn-secondary" href="${escapeHtml(routes.naver)}" target="_blank" rel="noopener">🗺️ 네이버지도</a>` : ""}
           ${navLink}
           <button class="btn-secondary" type="button" data-inline-close="${escapeHtml(item.id)}">접기</button>
         </div>
+        ${detailBoxesHtml(item, detail)}
         <div class="ml-review-mount" data-review="${escapeHtml(item.id)}"></div>
       </div>`;
     }
@@ -10786,10 +10772,33 @@
       return html;
     }
 
+    // 실제 이용 버튼(길찾기·공식 안내·공유·찜). 예전에는 후기 아래 시트 맨 끝에 붙어 있어서
+    // 스크롤을 한참 내려야 눌렀으므로, 지도 바로 아래에 함께 놓아 한 화면 안에서 닿게 한다.
+    function sheetActionsHtml(item) {
+      const bookOn = hasBookingOpen(item);
+      const favOn = isFav(item.id);
+      const bookSaved = isBookmarked(item.id);
+      return `<div class="sheet-actions" id="sheetActions">
+          <div class="route-row" id="routeRow">
+            <a class="btn-primary route-btn" id="kakaoRoute" target="_blank" rel="noopener">🧭 카카오맵 길찾기</a>
+            <a class="btn-secondary route-btn" id="naverRoute" target="_blank" rel="noopener">🗺️ 네이버지도 길찾기</a>
+          </div>
+          <p class="route-note" id="routeNote">길찾기는 카카오·네이버 지도로 열려요. 출발 지역을 골라 두면 그곳에서 출발하는 경로로 열립니다.</p>
+          <a class="btn-secondary" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
+          <a class="btn-secondary" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
+          <button class="btn-secondary" id="officialCopyBtn" type="button" style="display:none">📋 공식 안내 주소 복사</button>
+          <button class="btn-secondary" id="sheetBookmarkBtn" type="button" style="display:${bookOn ? "inline-flex" : "none"}">${bookSaved ? "🎟️ 예매 오픈 찜 해제" : "🎟️ 예매 오픈 찜"}</button>
+          <button class="btn-secondary" id="sheetFavBtn" type="button">${favOn ? "❤️ 찜 해제" : "🤍 찜하기"}</button>
+          <button class="btn-secondary" id="shareBtn" type="button">🔗 이 장소 공유</button>
+          <p class="ext-note">예매·공식 안내·지도는 각 사이트로 이동해요. 그곳의 예약·결제·개인정보 처리는 해당 사이트 정책을 따르고, 아이랑폴짝은 그 내용에 책임지지 않아요.</p>
+        </div>`;
+    }
+
     function renderDetailSheet(item, detail) {
       // 상세가 도착하기 전에도 번들 상세의 사진을 쓰고, 도착하면 그 사진으로 다시 그린다.
       const photo = itemImage(item, detail);
-      // 대형 앱처럼 사진 → 핵심 정보 요약 → 지도 순서. 월령·편의시설은 상세 도착 전부터 고정으로 보여 준다.
+      // 방문 동선 순서: 사진·배지 → 핵심 6칸 요약 → 지도 → 길찾기·공식 안내 버튼 → 상세 정보
+      // → 근처 추천 → 한 줄 후기. 후기(스탬프·목록·작성 폼)는 늘 맨 아래에 둔다.
       const map = sheetMapSrc(item);
       const mapHtml = map
         ? `<iframe class="sheet-map" id="sheetMap" src="${escapeHtml(map)}" title="위치 지도" loading="lazy" style="display:block"></iframe>`
@@ -10797,7 +10806,9 @@
       document.getElementById("sheetDetail").innerHTML =
         (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
         + kidFitHtml(item, detail)
-        + mapHtml + detailFactsHtml(item, detail) + detailBoxesHtml(item, detail)
+        + mapHtml + sheetActionsHtml(item)
+        + detailFactsHtml(item, detail)
+        + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
       // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
