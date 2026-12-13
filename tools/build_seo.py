@@ -1542,7 +1542,7 @@ def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
-    parser.add_argument("--today", default="2026-12-12", help="sitemap lastmod (YYYY-MM-DD)")
+    parser.add_argument("--today", default="2026-12-13", help="sitemap lastmod (YYYY-MM-DD)")
     args = parser.parse_args()
 
     items, details, benefits, _benefits_checked = load_items()
