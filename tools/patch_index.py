@@ -41,7 +41,7 @@ def main() -> int:
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n  <title>아이랑폴짝</title>\n',
         '''  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 124곳. 주차 꿀팁·월령 배지·최종 확인일·지도까지 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이, 반값·여행혜택까지. 주차 꿀팁·월령 배지·최종 확인일·지도까지 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />

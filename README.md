@@ -18,6 +18,7 @@ webapp/kids-outing/
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-12)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
+├── robots.txt            검색 로봇 허용 + 사이트맵 주소
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
 ├── p/<id>/               장소별 정적 페이지 196개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
