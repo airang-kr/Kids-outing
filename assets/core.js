@@ -1136,7 +1136,9 @@
       var cut = span.search(/휴관|휴무/);
       var at = span.indexOf(todayName);
       while (at >= 0 && at < cut) {
-        if (!/[0-9]/.test(text.charAt(m.index + at - 1))) return true;
+        var before = text.charAt(m.index + at - 1);
+        // "월요일"의 '일'처럼 요일 이름 안의 글자를 오늘로 읽지 않는다.
+        if (!/[0-9요]/.test(before)) return true;
         at = span.indexOf(todayName, at + 1);
       }
     }
