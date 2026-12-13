@@ -2478,6 +2478,13 @@
     .consent-note a, .sg-consent a { color: var(--text-sub); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .consent-note a:hover, .consent-note a:focus-visible,
     .sg-consent a:hover, .sg-consent a:focus-visible { color: var(--accent); }
+    /* 내가 쓴 후기·제보 삭제 요청 — 후기 영역 아래 작은 글자 버튼 */
+    .rv-del {
+      align-self: flex-start; margin: -2px 0 0; padding: 7px 2px; border: 0; background: none;
+      color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700;
+      text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+    }
+    .rv-del:hover, .rv-del:focus-visible { color: var(--accent); }
     /* 키보드로만 이동하는 사람에게 포커스 위치를 또렷하게 (마우스·터치에는 안 보임) */
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
     select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
@@ -9926,6 +9933,22 @@
       form.appendChild(mkEl("p", "rv-note", shared
         ? "남긴 별점·후기와 닉네임은 이 앱을 여는 모든 분께 보여요."
         : "지금은 이 기기에만 저장돼요. 같은 폰에서 다시 열면 그대로 남아 있어요."));
+      // 후기를 지우거나 정보 삭제를 요청할 길을 후기 영역 안에 둔다(로그인이 없어 직접 수정·삭제는 불가).
+      const deleteAsk = mkEl("button", "rv-del", "내가 쓴 후기·제보 삭제 요청");
+      deleteAsk.type = "button";
+      deleteAsk.addEventListener("click", () => {
+        closeDetail();
+        openSuggestSheet("feedback");
+        const where = document.getElementById("fbWhere");
+        if (where) where.value = String(item.title || "").slice(0, 35);
+        const detail = document.getElementById("fbDetail");
+        if (detail) {
+          detail.value = "삭제 요청: ";
+          if (typeof detail.focus === "function") detail.focus();
+        }
+        if (typeof refreshSuggestReason === "function") refreshSuggestReason();
+      });
+      form.appendChild(deleteAsk);
       wrap.appendChild(form);
 
       const list = mkEl("div", "rv-list");
