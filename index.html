@@ -2464,6 +2464,34 @@
       border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; cursor: pointer;
     }
     .notrack-note button:hover, .notrack-note button:focus-visible { border-color: var(--accent); color: var(--accent); }
+    /* 🚫 내 기록 탭 맨 아래 숨은 스위치 — 평소에는 일반 방문자에게 보이지 않는다(hidden). */
+    .notrack-set {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 16px 2px 6px; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 12px; line-height: 1.4; color: var(--text-muted);
+    }
+    .notrack-set[hidden] { display: none; }
+    .notrack-set-label { font-size: 12px; color: var(--text-muted); }
+    .notrack-switch {
+      display: inline-flex; align-items: center; gap: 6px; flex: none;
+      font: inherit; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 9px 3px 4px; cursor: pointer; touch-action: manipulation;
+    }
+    .notrack-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .notrack-switch-knob {
+      position: relative; flex: none; width: 22px; height: 12px; border-radius: 999px;
+      background: var(--border); transition: background .15s ease;
+    }
+    .notrack-switch-knob::after {
+      content: ""; position: absolute; top: 1px; left: 1px; width: 10px; height: 10px;
+      border-radius: 50%; background: #fff; transition: transform .15s ease;
+    }
+    .notrack-switch.on { color: var(--accent); border-color: var(--accent); }
+    .notrack-switch.on .notrack-switch-knob { background: var(--accent); }
+    .notrack-switch.on .notrack-switch-knob::after { transform: translateX(10px); }
+    /* 안내 제목을 5번 두드릴 때 두 번 탭 확대에 먹히지 않게 */
+    .care-t[data-notrack-tap] { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   </style>
 </head>
 <body>
@@ -2905,7 +2933,7 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=45"></script>
+  <script src="assets/core.js?v=46"></script>
   <script src="data/tourapi.js?v=43"></script>
   <script src="data/benefits.js?v=43"></script>
   <script>
@@ -7873,6 +7901,70 @@
       try { return new URLSearchParams(location.search); } catch (err) { return { get: () => null }; }
     })();
 
+    /* ───────── 🚫 내 기기 방문 통계 제외 (운영자만 여는 숨은 스위치) ───────── */
+    // 일반 방문자 화면에는 이 스위치가 아예 보이지 않는다. 👣 내 기록 탭의 '기록은 이 휴대폰에만'
+    // 안내 제목을 2초 안에 5번 누르면 그 기기에서만 열리고, 다시 5번 누르면 숨는다.
+    // 한 번 켜 두면(kidapp_notrack_v1 === "1") 다음 방문에도 계속 보여서 언제든 끌 수 있다.
+    const NOTRACK_TAPS = 5;
+    const NOTRACK_TAP_MS = 2000;
+    let notrackRevealed = false; // 이 화면을 연 뒤 5연타로 연 상태(새로고침하면 다시 숨는다)
+    let notrackTapAt = [];
+
+    const notrackOn = () => !!(visitTracker && visitTracker.isExcluded && visitTracker.isExcluded());
+    const notrackVisible = () => notrackOn() || notrackRevealed;
+
+    // 내 기록 탭 맨 아래 조그만 줄 — 숨겨져 있어도 자리는 잡지 않는다(hidden).
+    function notrackRowHtml() {
+      const on = notrackOn();
+      return `<div class="notrack-set" id="notrackRow" data-notrack-row${notrackVisible() ? "" : " hidden"}>
+          <span class="notrack-set-label">🚫 내 기기 방문 통계 제외</span>
+          <button class="notrack-switch${on ? " on" : ""}" id="notrackSwitch" type="button" role="switch"
+            aria-checked="${on ? "true" : "false"}" aria-label="내 기기 방문 통계 제외" data-notrack-toggle>
+            <span class="notrack-switch-knob" aria-hidden="true"></span><span class="notrack-switch-text" id="notrackSwitchText">${on ? "켜짐" : "꺼짐"}</span>
+          </button>
+        </div>`;
+    }
+
+    // 아래 표시줄(#notrackNote)과 내 기록 탭 스위치를 한 번에 맞춘다(어느 쪽을 눌러도 서로 반영).
+    function paintNotrackState() {
+      const note = document.getElementById("notrackNote");
+      if (note) note.hidden = !notrackOn();
+      const row = document.getElementById("notrackRow");
+      if (row) row.hidden = !notrackVisible();
+      const sw = document.getElementById("notrackSwitch");
+      if (sw) {
+        const on = notrackOn();
+        sw.setAttribute("aria-checked", on ? "true" : "false");
+        if (sw.classList && sw.classList.toggle) sw.classList.toggle("on", on);
+        const text = document.getElementById("notrackSwitchText");
+        if (text) text.textContent = on ? "켜짐" : "꺼짐";
+      }
+    }
+
+    // 제외 켜기/끄기 — 저장(localStorage kidapp_notrack_v1)은 추적기가 하고, 화면만 여기서 맞춘다.
+    function toggleNotrack() {
+      if (!visitTracker || !visitTracker.setExcluded) return false;
+      const on = visitTracker.setExcluded(!visitTracker.isExcluded());
+      paintNotrackState();
+      if (state.tab === "saved") render();
+      showToast(on ? "이 기기는 방문 통계에서 제외했어요" : "이 기기 방문 통계를 다시 켰어요", 2800);
+      return on;
+    }
+
+    // 안내 제목 5연타(2초 안) — 다섯 번째에 스위치를 열거나 닫는다.
+    function notrackTap() {
+      const now = Date.now();
+      notrackTapAt = notrackTapAt.filter((at) => now - at < NOTRACK_TAP_MS);
+      notrackTapAt.push(now);
+      if (notrackTapAt.length < NOTRACK_TAPS) return false;
+      notrackTapAt = [];
+      notrackRevealed = !notrackRevealed;
+      paintNotrackState();
+      if (state.tab === "saved") render();
+      showToast(notrackVisible() ? "🚫 내 기기 방문 통계 제외 설정을 열었어요" : "설정을 다시 숨겼어요", 2400);
+      return true;
+    }
+
     // 오너 전용 '요청·Q&A' 탭: 일반 방문자에게는 아예 없앤다. ?owner=1 + 백엔드 연결일 때만 보인다.
     const OWNER_MODE = queryParam.get("owner") === "1" && !!API_BASE;
 
@@ -8990,8 +9082,9 @@
 
     // 찜·기록 화면의 안내 카드: 캐시를 지우면 사라진다는 말과 백업·복원 버튼.
     function careCardHtml() {
+      // 제목(.care-t)은 숨은 스위치를 여는 자리다(2초 안에 5번). 평소엔 그냥 안내 문구로 보인다.
       return `<div class="care-card">
-        <div class="care-t">⚠️ 기록은 이 휴대폰에만 저장돼요</div>
+        <div class="care-t" data-notrack-tap>⚠️ 기록은 이 휴대폰에만 저장돼요</div>
         <p class="care-p">로그인이 없는 앱이라 <b>찜과 다녀온 기록이 이 휴대폰·브라우저에만</b> 저장돼요. 브라우저 <b>캐시·웹사이트 데이터를 삭제</b>하거나 기기를 바꾸면 기록이 지워질 수 있어요.</p>
         <div class="care-acts">
           <button class="care-btn" type="button" data-care="backup">📥 기록 백업하기</button>
@@ -11407,8 +11500,9 @@
 
     function savedScreenHtml(sub, bookmarked, favs) {
       const tabs = savedTabsHtml(sub);
+      const foot = notrackRowHtml(); // 맨 아래 숨은 스위치(평소 hidden)
       if (sub === "visited") {
-        return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>`;
+        return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>` + foot;
       }
       let body = "";
       if (bookmarked.length) {
@@ -11422,10 +11516,20 @@
       if (!body) {
         body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
       }
-      return tabs + body + careCardHtml();
+      return tabs + body + careCardHtml() + foot;
     }
 
     function bindSavedScreen(grid) {
+      // 숨은 스위치·5연타는 다시 그려도 한 번만 그리드에 위임해 둔다(카드마다 붙일 필요 없음).
+      if (grid.dataset && grid.dataset.notrackBound !== "1") {
+        grid.dataset.notrackBound = "1";
+        grid.addEventListener("click", (e) => {
+          const el = e && e.target;
+          if (!el || !el.dataset) return;
+          if (el.dataset.notrackTap !== undefined) notrackTap();
+          else if (el.dataset.notrackToggle !== undefined) toggleNotrack();
+        });
+      }
       grid.querySelectorAll("[data-savetab]").forEach((btn) => {
         btn.addEventListener("click", () => openSaved(btn.dataset.savetab));
       });
@@ -11945,11 +12049,6 @@
     // 🚫 내 폰 방문 통계 제외: ?notrack=1 로 한 번 열면 이 기기는 집계에서 빠진다(createTracker가 저장까지 마쳤다).
     //    여기서는 적용된 걸 알려 주고, 주소창의 notrack은 지워 남에게 복사해도 따라가지 않게 한다.
     const NOTRACK_PARAM = String(queryParam.get("notrack") || "").toLowerCase();
-    const notrackOn = () => !!(visitTracker.isExcluded && visitTracker.isExcluded());
-    function paintNotrackNote() {
-      const note = document.getElementById("notrackNote");
-      if (note) note.hidden = !notrackOn();
-    }
     function dropNotrackQuery() {
       try {
         if (typeof history === "undefined" || !history || !history.replaceState) return;
@@ -11959,7 +12058,7 @@
         history.replaceState(null, "", url.pathname + (url.search || "") + (url.hash || ""));
       } catch (err) { /* 주소는 그대로 두어도 제외 상태는 남는다 */ }
     }
-    paintNotrackNote();
+    paintNotrackState();
     if (NOTRACK_PARAM === "1" || NOTRACK_PARAM === "true") {
       showToast("이 기기는 방문 통계에서 제외했어요", 3000);
       dropNotrackQuery();
@@ -11969,11 +12068,7 @@
     }
     const notrackOffBtn = document.getElementById("notrackOff");
     if (notrackOffBtn) {
-      notrackOffBtn.addEventListener("click", () => {
-        if (visitTracker.setExcluded) visitTracker.setExcluded(false);
-        paintNotrackNote();
-        showToast("이 기기 방문 통계를 다시 켰어요", 2600);
-      });
+      notrackOffBtn.addEventListener("click", () => { toggleNotrack(); });
     }
 
     // 카드의 ★ 평균 별점·후기 수는 따로 받아 와서 한 번 더 그린다(저장소가 없으면 조용히 넘어간다).
