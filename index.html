@@ -2223,6 +2223,7 @@
     /* 제보 시트 안 탭(➕ 장소 추천 / 💬 불편·제보 / ⚖️ 신고 / 💬 기타 문의) */
     /* 탭이 넷이라 좁은 폰(320px)에서는 탭 줄만 옆으로 밀린다 — 화면 전체는 넘치지 않게 한다. */
     .sg-tabs {
+      flex: 0 0 auto; /* 낮은 화면(예: 320×568)에서도 탭 줄이 눌려 사라지지 않게 */
       margin-bottom: -2px;
       overflow-x: auto;
       scrollbar-width: none;
@@ -13136,6 +13137,15 @@
       if (inquiryTab) {
         inquiryTab.classList.toggle("active", mode === "inquiry");
         inquiryTab.setAttribute("aria-selected", mode === "inquiry" ? "true" : "false");
+      }
+
+      // 좀은 화면에서는 탭 줄이 옆으로 밀린다 — 고른 탭이 반만 보이거나 가려지지 않게 그 칸을 드러낸다.
+      const tabsRow = byId("sgTabs");
+      if (tabsRow && tabsRow.scrollWidth > tabsRow.clientWidth && typeof tabsRow.querySelector === "function") {
+        const activeBtn = tabsRow.querySelector(".seg-btn.active");
+        if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+          try { activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (err) { /* 보여 주기만 하면 된다 */ }
+        }
       }
 
       const title = byId("suggestTitle");
