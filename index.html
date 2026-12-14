@@ -10998,7 +10998,7 @@
       box.innerHTML = `
         ${photo ? imageTag(photo, item.title, "mp-thumb", true) : ""}
         <div class="mp-body">
-          <div class="badges" style="margin:0">${statusBadge}<span class="badge free">${item.freeChild}</span></div>
+          <div class="badges" style="margin:0">${statusBadge}${item.freeChild ? `<span class="badge free">${item.freeChild}</span>` : ""}</div>
           <div class="mp-title">${item.title}</div>
           <div class="mp-meta">${item.regionLabel} · ${item.period}${dist == null ? "" : ` · 📍 ${fmtDistance(dist)}`}</div>
         </div>
@@ -11700,7 +11700,7 @@
 
       document.getElementById("sheetHead").innerHTML = `
         <div>
-          <div class="badges">${ticketBadge}${benefitBadgeHtml(item)}${statusBadge}${sourceBadge}${envBadge}${visitBadge}${ratingBadge}<span class="badge free">${item.freeChild}</span></div>
+          <div class="badges">${ticketBadge}${benefitBadgeHtml(item)}${statusBadge}${sourceBadge}${envBadge}${visitBadge}${ratingBadge}${item.freeChild ? `<span class="badge free">${item.freeChild}</span>` : ""}</div>
           <h3 class="sheet-title">${item.title}</h3>
           <div class="card-loc">${item.regionLabel}</div>
           ${dist == null ? "" : `<div class="sheet-dist">📍 내 위치에서 ${fmtDistance(dist)} (직선거리)</div>`}
