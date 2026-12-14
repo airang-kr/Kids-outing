@@ -12035,8 +12035,8 @@
       const raw = String(text || "").trim();
       if (!raw) return "";
       if (/전\s*연령/.test(raw)) return "전 연령 무료";
-      const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
-      if (month) return `${month[1]}개월 미만 무료`;
+      const month = raw.match(/(\d{1,2})\s*개월\s*(미만|이하)/);
+      if (month) return `${month[1]}개월 ${month[2]} 무료`;
       const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
       if (age) return `${age[1]}세 ${age[2]} 무료`;
       if (/미취학/.test(raw)) return "미취학 무료";
@@ -12058,8 +12058,8 @@
       if (!raw || raw.indexOf("무료") < 0) return "";
       if (/(무료[^.]{0,12}(없|불가|미적용|아님))|((없|불가)[^.]{0,8}무료)/.test(raw)) return "";
       if (/전\s*연령/.test(raw)) return "전 연령 무료";
-      const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
-      if (month) return month[1] + "개월 미만 무료";
+      const month = raw.match(/(\d{1,2})\s*개월\s*(미만|이하)/);
+      if (month) return month[1] + "개월 " + month[2] + " 무료";
       const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
       if (age) return age[1] + "세 " + age[2] + " 무료";
       if (/미취학|미입학/.test(raw)) return "미취학 무료";
