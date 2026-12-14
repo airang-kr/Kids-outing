@@ -2932,7 +2932,7 @@
           <button type="button" class="seg-btn active" data-kind="feature">💡 기능 개선 요청</button>
           <button type="button" class="seg-btn" data-kind="qa">❓ Q&A 질문</button>
         </div>
-        <textarea id="ownerText" maxlength="2000" placeholder="예) 지도에서 우리 동네(광주 서구)만 먼저 보이게 해줘 / 이번 주말 비 오는 날 갈 만한 실내 코스만 골라줘"></textarea>
+        <textarea id="ownerText" maxlength="2000" placeholder="예) 지도에서 우리 동네(서울 마포)만 먼저 보이게 해줘 / 이번 주말 비 오는 날 갈 만한 실내 코스만 골라줘"></textarea>
         <button class="btn-primary" id="ownerSubmit" type="submit" style="width:100%">등록하기</button>
         <div class="fb-wait" id="ownerMsg" role="status"></div>
       </form>
@@ -3060,7 +3060,7 @@
         <button class="sheet-close" id="departClose" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="depart-current" id="departCurrent"></div>
-      <input class="depart-search" id="departSearch" type="search" placeholder="동네·도시 이름 검색 (예: 분당, 동탄, 수완, 여수)" autocomplete="off" />
+      <input class="depart-search" id="departSearch" type="search" placeholder="동네·도시 이름 검색 (예: 잠실, 분당, 동탄, 여수)" autocomplete="off" />
       <div class="depart-tabs" id="departTabs" role="tablist" aria-label="권역"></div>
       <div class="depart-grid" id="departGrid"></div>
       <div class="depart-foot">
@@ -3104,12 +3104,12 @@
       <div class="sg-mode" id="sgPlaceFields" data-sgmode="place">
         <div class="sg-field">
           <label class="sg-label" for="sgName">장소·축제 이름 <span class="req">필수</span></label>
-          <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 광주 어린이과학관" autocomplete="off" />
+          <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 서울어린이대공원" autocomplete="off" />
         </div>
 
         <div class="sg-field">
           <label class="sg-label" for="sgRegion">지역 (시·도 / 시·군·구) <span class="req">필수</span></label>
-          <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 광주 서구" autocomplete="off" />
+          <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 서울 광진구" autocomplete="off" />
         </div>
 
         <div class="sg-field">
@@ -3136,7 +3136,7 @@
 
         <div class="sg-field">
           <label class="sg-label" id="fbDeviceLabel" for="fbDevice">사용 기기 또는 지역 <span class="req">필수</span></label>
-          <input class="sg-input" id="fbDevice" type="text" maxlength="30" placeholder="예) 아이폰 / 광주 서구" autocomplete="off" />
+          <input class="sg-input" id="fbDevice" type="text" maxlength="30" placeholder="예) 아이폰 / 서울 강남" autocomplete="off" />
         </div>
 
         <div class="sg-field">
@@ -3146,6 +3146,30 @@
             <span class="sg-error" id="fbDetailWarn" role="alert" hidden></span>
             <span class="sg-count" id="fbDetailCount">0/120</span>
           </div>
+        </div>
+      </div>
+
+      <!-- ⚖️ 신고 — 소속·연락처 같은 건 받지 않고, 어떤 후기인지 + 침해 내용 + 답변받을 이메일만 받는다. -->
+      <div class="sg-mode" id="sgReportFields" data-sgmode="report" hidden>
+        <div class="sg-field">
+          <label class="sg-label" for="rptWhere">어느 장소의 어떤 후기인가요? <span class="req">필수</span></label>
+          <input class="sg-input" id="rptWhere" type="text" maxlength="35" placeholder="예) 에버랜드 후기" autocomplete="off" />
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="rptDetail">권리침해 내용과 원하는 조치 <span class="req">필수</span></label>
+          <textarea class="sg-input sg-area" id="rptDetail" maxlength="120" placeholder="예) 허위 사실로 영업 피해를 보고 있어 숨김을 요청합니다"></textarea>
+          <div class="sg-row">
+            <span class="sg-error" id="rptDetailWarn" role="alert" hidden></span>
+            <span class="sg-count" id="rptDetailCount">0/120</span>
+          </div>
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="rptEmail">답변받으실 이메일 <span class="req">필수</span></label>
+          <input class="sg-input" id="rptEmail" type="email" maxlength="60" inputmode="email" placeholder="예) name@example.com" autocomplete="off" />
+          <p class="sg-hint">처리 결과를 알려 드리는 데만 쓰고, 신고 대상자에게는 알리지 않아요.</p>
+          <span class="sg-error" id="rptEmailWarn" role="alert" hidden></span>
         </div>
       </div>
 
@@ -3230,9 +3254,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=55"></script>
-  <script src="data/tourapi.js?v=55"></script>
-  <script src="data/benefits.js?v=55"></script>
+  <script src="assets/core.js?v=56"></script>
+  <script src="data/tourapi.js?v=56"></script>
+  <script src="data/benefits.js?v=56"></script>
   <script>
     const FESTIVALS = [
       {
@@ -10178,9 +10202,9 @@
     function openReportSheet(item, row) {
       closeDetail();
       openSuggestSheet("report");
-      const where = document.getElementById("fbWhere");
+      const where = document.getElementById("rptWhere");
       if (where) where.value = String((item && item.title) || "").slice(0, 35);
-      const detail = document.getElementById("fbDetail");
+      const detail = document.getElementById("rptDetail");
       if (detail) {
         const nick = row && row.nickname ? row.nickname : "익명";
         const when = row && row.created_at ? fmtWhen(row.created_at) : "";
@@ -12867,6 +12891,10 @@
     if (iqContentEl) iqContentEl.addEventListener("input", refreshSuggestReason);
     const iqContactEl = document.getElementById("iqContact");
     if (iqContactEl) iqContactEl.addEventListener("input", refreshSuggestReason);
+    const rptDetailEl = document.getElementById("rptDetail");
+    if (rptDetailEl) rptDetailEl.addEventListener("input", refreshReportField);
+    const rptEmailEl = document.getElementById("rptEmail");
+    if (rptEmailEl) rptEmailEl.addEventListener("input", refreshReportField);
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
         if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
@@ -12997,7 +13025,7 @@
         title: "⚖️ 후기 신고·게시중단 요청",
         hint: "비방·허위·개인정보 노출·저작권 침해가 있는 후기를 알려 주세요. 확인 후 숨김(임시조치)하거나 삭제해요.",
         note: "접수 후 24시간 안에 확인해 임시조치하고, 처리 결과와 이의제기 방법을 알려 드려요. 허위 신고는 받지 않습니다.",
-        consent: SG_CONSENT_BASE + "신고자 소속·연락처는 처리 결과를 알려 드리는 데만 써요.",
+        consent: SG_CONSENT_BASE + "답변받으실 이메일은 처리 결과를 알려 드리는 데만 쓰고, 신고 대상자에게는 알리지 않아요.",
         submit: "신고 보내기"
       },
       // 이메일을 화면에 걸지 않고도 정보 수정·장소 등록·제휴 문의를 받는 창구.
@@ -13051,13 +13079,15 @@
     }
 
     // 입력하는 순간 링크가 보이면 바로 알려 준다(제출도 막힌다). 두 모드의 본문 칸 모두.
-    function refreshSuggestTextField(boxId, warnId, countId) {
+    function refreshSuggestTextField(boxId, warnId, countId, linkMsg) {
       const text = fieldValue(boxId);
       const counter = byId(countId);
       if (counter) counter.textContent = `${text.length}/120`;
       const el = byId(warnId);
       if (!el) return;
-      el.textContent = suggestHasLink(text) ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요." : "";
+      el.textContent = suggestHasLink(text)
+        ? (linkMsg || "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.")
+        : "";
       el.hidden = !el.textContent;
     }
 
@@ -13065,6 +13095,32 @@
       refreshSuggestTextField("sgReason", "sgReasonWarn", "sgReasonCount");
       refreshSuggestTextField("fbDetail", "fbDetailWarn", "fbDetailCount");
       refreshInquiryField();
+      refreshReportField();
+    }
+
+    // ⚖️ 신고 — 침해 내용 + 답변 이메일이 표의 120자 한 칸에 함께 들어간다. 그 길이를 그대로 보여 준다.
+    function refreshReportField() {
+      const content = fieldValue("rptDetail");
+      const email = fieldValue("rptEmail");
+      const room = (window.KidsCore && KidsCore.reportRoom) ? KidsCore.reportRoom(email) : 120;
+      const used = (window.KidsCore && KidsCore.reportReason)
+        ? KidsCore.reportReason(content, email).length
+        : content.length;
+      const counter = byId("rptDetailCount");
+      if (counter) counter.textContent = `${used}/120`;
+      let msg = "";
+      if (suggestHasLink(content)) {
+        msg = "신고 내용에는 링크(주소)를 넣을 수 없어요.";
+      } else if (email && content.length > room) {
+        msg = `답변 이메일까지 넣으면 120자까지 보낼 수 있어요. 신고 내용을 ${Math.max(room, 0)}자 안으로 줄여 주세요.`;
+      }
+      warnBox("rptDetailWarn", msg);
+      const mailWarn = byId("rptEmailWarn");
+      if (mailWarn) {
+        const bad = email && window.KidsCore && KidsCore.isSuggestEmail && !KidsCore.isSuggestEmail(email);
+        mailWarn.textContent = bad ? "이메일 주소 형식으로 적어 주세요. 예) name@example.com" : "";
+        mailWarn.hidden = !mailWarn.textContent;
+      }
     }
 
     // 💬 기타 문의 — 내용에 링크가 있거나, 연락처까지 합쳐 120자를 넘으면 그 자리에서 알려 준다.
@@ -13099,36 +13155,13 @@
       if (sheet) sheet.setAttribute("data-mode", mode);
       const placeBox = byId("sgPlaceFields");
       const feedBox = byId("sgFeedbackFields");
+      const reportBox = byId("sgReportFields");
       const inquiryBox = byId("sgInquiryFields");
       if (placeBox) placeBox.hidden = mode !== "place";
-      if (feedBox) feedBox.hidden = !(mode === "feedback" || mode === "report");
+      if (feedBox) feedBox.hidden = mode !== "feedback";
+      if (reportBox) reportBox.hidden = mode !== "report";
       if (inquiryBox) inquiryBox.hidden = mode !== "inquiry";
-      // 신고 모드에서는 같은 입력칸을 신고에 맞는 말로 바꿔 쓴다(칸을 새로 만들지 않는다).
       const report = mode === "report";
-      const whereLabel = byId("fbWhereLabel");
-      const deviceLabel = byId("fbDeviceLabel");
-      const detailLabel = byId("fbDetailLabel");
-      const whereInput = byId("fbWhere");
-      const deviceInput = byId("fbDevice");
-      const detailInput = byId("fbDetail");
-      if (whereLabel) whereLabel.innerHTML = report
-        ? '어느 장소의 어떤 후기인가요? <span class="req">필수</span>'
-        : '어느 화면/장소가 불편했나요? <span class="req">필수</span>';
-      if (deviceLabel) deviceLabel.innerHTML = report
-        ? '신고자 소속·연락처 (결과 통지용) <span class="req">필수</span>'
-        : '사용 기기 또는 지역 <span class="req">필수</span>';
-      if (detailLabel) detailLabel.innerHTML = report
-        ? '권리침해 내용과 원하는 조치 <span class="req">필수</span>'
-        : '불편·수정 내용 <span class="req">필수</span>';
-      if (whereInput) whereInput.placeholder = report
-        ? "예) 포켓몬 화석 박물관 후기"
-        : "예) 지도 화면, 포켓몬 화석 박물관 상세";
-      if (deviceInput) deviceInput.placeholder = report
-        ? "예) ○○동물원 / 010-0000-0000"
-        : "예) 아이폰 / 광주 서구";
-      if (detailInput) detailInput.placeholder = report
-        ? "예) 허위 사실로 영업 피해를 보고 있어 숨김을 요청합니다"
-        : "예) 길찾기를 눌러도 아무 반응이 없어요";
 
       const placeTab = byId("sgTabPlace");
       const feedTab = byId("sgTabFeedback");
@@ -13225,14 +13258,17 @@
     }
 
     function clearSuggestForm() {
-      ["sgName", "sgRegion", "sgReason", "sgUrl", "fbWhere", "fbDevice", "fbDetail", "iqContent", "iqContact", "sgSite"].forEach((id) => {
+      ["sgName", "sgRegion", "sgReason", "sgUrl", "fbWhere", "fbDevice", "fbDetail",
+        "rptWhere", "rptDetail", "rptEmail", "iqContent", "iqContact", "sgSite"].forEach((id) => {
         const el = byId(id);
         if (el) el.value = "";
       });
       suggestReasonWarn("");
       feedbackDetailWarn("");
+      warnBox("rptDetailWarn", "");
+      warnBox("rptEmailWarn", "");
       warnBox("iqContentWarn", "");
-      ["sgReasonCount", "fbDetailCount"].forEach((id) => {
+      ["sgReasonCount", "fbDetailCount", "rptDetailCount"].forEach((id) => {
         const counter = byId(id);
         if (counter) counter.textContent = "0/120";
       });
@@ -13250,9 +13286,19 @@
           contact: fieldValue("iqContact")
         };
       }
-      if (suggestUi.mode === "feedback" || suggestUi.mode === "report") {
+      if (suggestUi.mode === "report") {
+        // 소속은 받지 않는다 — 어느 후기인지 + 침해 내용 + 답변받을 이메일만.
         return {
-          kind: suggestUi.mode,
+          kind: "report",
+          place_name: fieldValue("rptWhere"),
+          reason: fieldValue("rptDetail"),
+          contact: fieldValue("rptEmail"),
+          official_url: null
+        };
+      }
+      if (suggestUi.mode === "feedback") {
+        return {
+          kind: "feedback",
           place_name: fieldValue("fbWhere"),
           region: fieldValue("fbDevice"),
           reason: fieldValue("fbDetail"),
@@ -13293,8 +13339,11 @@
         suggestUi.lastBlocked = checked.code || "invalid";
         if (checked.field === "reason") {
           if (isInquiry) warnBox("iqContentWarn", checked.message);
+          else if (isReport) warnBox("rptDetailWarn", checked.message);
           else if (isFeedback) feedbackDetailWarn(checked.message);
           else suggestReasonWarn(checked.message);
+        } else if (checked.field === "contact" && isReport) {
+          warnBox("rptEmailWarn", checked.message);
         }
         suggestFormMsg(checked.message);
         showToast(checked.message, 2600);

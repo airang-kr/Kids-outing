@@ -737,6 +737,12 @@
   var SUGGEST_INQUIRY_SEP = " / 연락처 ";
   var SUGGEST_CONTACT = { min: 2, max: 30 };
   var SUGGEST_INQUIRY_NO_CONTACT = "연락처 없음";
+  // ⚖️ 후기 신고·게시중단 요청: 소속 같은 항목은 받지 않는다. 신고할 후기 + 침해 내용 + 답변받을 이메일만.
+  // 표(place_suggestions)의 reason 칸에 '신고 내용 / 답변 이메일 …'을 넣고, region 칸에는 출처만 적는다.
+  var SUGGEST_REPORT_SEP = " / 답변 이메일 ";
+  var SUGGEST_REPORT_REGION = "웹앱 신고";
+  var SUGGEST_EMAIL_MAX = 60;
+  var SUGGEST_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function suggestionKind(payload) {
     var body = payload || {};
@@ -787,6 +793,24 @@
     return SUGGEST_REASON.max - (who ? SUGGEST_INQUIRY_SEP.length + who.length : 0);
   }
 
+  // 이메일 주소 형식인지(답변받을 곳). 형식 검사만 하고 저장은 하지 않는다.
+  function isSuggestEmail(value) {
+    return SUGGEST_EMAIL_RE.test(suggestText(value));
+  }
+
+  // 신고 내용 + (적었을 때만) 답변 이메일 → 표의 reason 칸 한 줄.
+  function reportReason(content, email) {
+    var text = suggestText(content);
+    var mail = suggestText(email);
+    return mail ? text + SUGGEST_REPORT_SEP + mail : text;
+  }
+
+  // 답변 이메일을 넣었을 때 신고 내용에 남는 글자 수.
+  function reportRoom(email) {
+    var mail = suggestText(email);
+    return SUGGEST_REASON.max - (mail ? SUGGEST_REPORT_SEP.length + mail.length : 0);
+  }
+
   // 화면과 DB(supabase/schema.sql)가 같은 기준으로 검사한다.
   // 실패하면 어느 칸인지(field)와 이유(code)를 돌려주어 그 자리에 안내할 수 있게 한다.
   // kind: "place"(장소 추천, 기본) / "feedback"(불편·오류 제보 — 같은 표에 접두사를 붙여 넣는다)
@@ -794,7 +818,7 @@
     var body = payload || {};
     var kind = suggestionKind(body);
     var report = kind === "report";
-    var feedback = kind === "feedback" || report;
+    var feedback = kind === "feedback";
     var name = suggestText(body.place_name !== undefined ? body.place_name : body.placeName);
     var region = suggestText(body.region);
     var reason = suggestText(body.reason);
@@ -840,6 +864,43 @@
       };
     }
 
+    // ⚖️ 권리침해 신고: 소속·연락처를 따로 받지 않는다. 어느 후기인지 + 침해 내용 + 답변받을 이메일 셋만 본다.
+    if (report) {
+      var email = suggestText(body.contact);
+      if (!name) return bad("place_name", "required", "어느 장소의 어떤 후기인지 적어 주세요. (장소·축제 이름)");
+      if (name.length < SUGGEST_FEEDBACK_NAME.min) return bad("place_name", "too_short", "2자 이상 적어 주세요.");
+      if (name.length > SUGGEST_FEEDBACK_NAME.max) {
+        return bad("place_name", "too_long", SUGGEST_FEEDBACK_NAME.max + "자까지 적을 수 있어요.");
+      }
+      if (!reason) return bad("reason", "required", "어떤 권리가 침해되었는지와 원하시는 조치(숨김·삭제)를 적어 주세요.");
+      if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "5자 이상 적어 주세요.");
+      if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "120자까지 적을 수 있어요.");
+      if (suggestionHasLink(reason)) {
+        return bad("reason", "link", "신고 내용에는 링크(주소)를 넣을 수 없어요.");
+      }
+      if (!email) return bad("contact", "required", "답변받으실 이메일을 적어 주세요. 처리 결과를 알려 드리는 데만 씁니다.");
+      if (email.length > SUGGEST_EMAIL_MAX) {
+        return bad("contact", "too_long", "이메일은 " + SUGGEST_EMAIL_MAX + "자까지 적을 수 있어요.");
+      }
+      if (!isSuggestEmail(email)) {
+        return bad("contact", "email", "이메일 주소 형식으로 적어 주세요. 예) name@example.com");
+      }
+      var mailRoom = reportRoom(email);
+      if (reason.length > mailRoom) {
+        return bad("reason", "too_long", "답변 이메일까지 넣으면 120자까지 보낼 수 있어요. 신고 내용을 " + mailRoom + "자 안으로 줄여 주세요.");
+      }
+      return {
+        ok: true,
+        kind: kind,
+        row: {
+          place_name: feedbackPlaceName(name, "report"),
+          region: SUGGEST_REPORT_REGION,
+          reason: reportReason(reason, email),
+          official_url: null
+        }
+      };
+    }
+
     if (!name) {
       return bad("place_name", "required", report
         ? "어느 장소의 어떤 후기인지 적어 주세요. (장소·축제 이름)"
@@ -854,8 +915,8 @@
       return bad("region", "required", report
         ? "신고하시는 분의 소속과 연락처를 적어 주세요. 처리 결과를 알려 드리는 데만 씁니다. 예) ○○동물원 / 010-0000-0000"
         : (feedback
-          ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 광주 서구"
-          : "지역을 적어 주세요. 예) 광주 서구"));
+          ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 서울 강남"
+          : "지역을 적어 주세요. 예) 서울 강남"));
     }
     if (region.length < SUGGEST_REGION.min) return bad("region", "too_short", "지역은 2자 이상 적어 주세요.");
     if (region.length > SUGGEST_REGION.max) return bad("region", "too_long", "지역은 30자까지 적을 수 있어요.");
@@ -1989,6 +2050,12 @@
     SUGGEST_CONTACT_MAX: SUGGEST_CONTACT.max,
     inquiryReason: inquiryReason,
     inquiryRoom: inquiryRoom,
+    SUGGEST_REPORT_REGION: SUGGEST_REPORT_REGION,
+    SUGGEST_REPORT_SEP: SUGGEST_REPORT_SEP,
+    SUGGEST_EMAIL_MAX: SUGGEST_EMAIL_MAX,
+    reportReason: reportReason,
+    reportRoom: reportRoom,
+    isSuggestEmail: isSuggestEmail,
     reviewTextIssue: reviewTextIssue,
     SUGGEST_FEEDBACK_NAME_MIN: SUGGEST_FEEDBACK_NAME.min,
     SUGGEST_FEEDBACK_NAME_MAX: SUGGEST_FEEDBACK_NAME.max,

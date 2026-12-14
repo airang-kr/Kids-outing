@@ -266,7 +266,7 @@ def haversine_km(a: dict, b: dict) -> float:
 
 
 def region_guide_slug(item: dict) -> str:
-    """지역 라벨("광주 동구")로 그 시·도 가이드 slug를 찾는다."""
+    """지역 라벨("서울 강남구")로 그 시·도 가이드 slug를 찾는다."""
     label = plain(item.get("regionLabel"))
     for slug, name, _neighbors in REGIONS:
         if label.startswith(name):
