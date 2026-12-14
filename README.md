@@ -175,6 +175,17 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
 - 앱 맨 아래 푸터의 `문의·제보` 버튼과 `?inquiry=1` 링크(`privacy/`·`terms/`의 “문의 창구 바로 열기”)가
   이 탭을 바로 엽니다.
 
+#### v55(2026-12-14) 아이폰에서 시트가 확대되던 문제
+
+- 원인은 두 가지였다. ① 시트를 열자마자 `문의하실 내용`(`#iqContent`) 같은 첫 칸에 `.focus()`가 들어갔고,
+  ② 그 입력칸 글자가 `.sg-input 13px`이라 iOS Safari가 포커스와 함께 화면 전체를 확대했다
+  (16px 미만 입력칸 = 자동 확대).
+- 수정: 시트를 열 때·탭을 바꿀 때·신고/삭제 요청을 미리 채울 때의 **자동 포커스를 걼어냈다**(시트는 맨 위부터 본다).
+  입력칸 글자는 모두 16px 이상 — `.sg-input`·`.search-input`·`.depart-search`·`.rv-input`·`#ownerText`,
+  그리고 클래스를 안 붙인 입력칸(허니팟)까지 잡는 공통 규칙 `input, textarea, select { font-size: 16px }`.
+- `💬`·`✕` 버튼에는 `touch-action: manipulation`으로 두 번 두드림 확대도 막았다.
+- `tests/verify.py`의 `test_ios_zoom_guard()`가 입력칸 16px·자동 포커스 없음을 계속 검사한다.
+
 ### 📊 익명 방문 집계 (page_views)
 
 화면을 열면 `visit`, 장소 상세를 열면 `place_view` 한 줄을 `public.page_views`에 남깁니다.

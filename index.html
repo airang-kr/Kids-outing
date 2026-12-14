@@ -206,6 +206,8 @@
       justify-content: center;
       padding: 0;
       cursor: pointer;
+      /* 두 번 두드려도 화면이 확대되지 않게(입력칸 줌과 별개로 버튼 더블탭 줌을 막는다) */
+      touch-action: manipulation;
     }
     .appbar-icon:active { background: var(--surface-2); }
     .fav-count {
@@ -249,7 +251,8 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13.5px;
+      /* 아이폰 사파리는 16px보다 작은 글자에 포커스가 가면 화면을 확대한다 — 16px 이상 유지 */
+      font-size: 16px;
       font-family: inherit;
       outline: none;
     }
@@ -372,7 +375,8 @@
       color: var(--text);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 13.5px;
+      /* iOS 자동 확대 방지 — 입력칸 글자는 16px 이상 */
+      font-size: 16px;
       font-family: inherit;
     }
     .depart-tabs {
@@ -937,6 +941,7 @@
       font-size: 15px;
       cursor: pointer;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
     .sheet-title {
       margin: 4px 0 3px;
@@ -2048,7 +2053,8 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      /* iOS 자동 확대 방지 — 입력칸 글자는 16px 이상 */
+      font-size: 16px;
       line-height: 1.4;
       padding: 9px 10px;
       min-width: 0;
@@ -2243,7 +2249,8 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      /* iOS 자동 확대 방지 — 입력칸 글자는 16px 이상 */
+      font-size: 16px;
       line-height: 1.45;
       padding: 10px 11px;
       outline: none;
@@ -2538,7 +2545,8 @@
       color: var(--text);
       padding: 11px;
       font-family: inherit;
-      font-size: 13px;
+      /* iOS 자동 확대 방지 — 입력칸 글자는 16px 이상 */
+      font-size: 16px;
       line-height: 1.5;
       resize: vertical;
       outline: none;
@@ -2692,6 +2700,14 @@
     .notrack-switch.on .notrack-switch-knob::after { transform: translateX(10px); }
     /* 안내 제목을 5번 두드릴 때 두 번 탭 확대에 먹히지 않게 */
     .care-t[data-notrack-tap] { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+    /* ── 아이폰 자동 확대 방지 ──
+       iOS Safari는 글자가 16px보다 작은 입력칸(input·textarea·select)에 포커스가 들어가면
+       입력칸을 읽히게 하려고 화면 전체를 확대해 바린다. 클래스를 붙이지 않은 입력칸
+       (예: 허니팟)까지 모두 16px 이상으로 맞춰 어떤 입력칸을 눌러도 확대되지 않게 한다. */
+    input, textarea, select { font-size: 16px; }
+    /* 입력칸을 눌렀을 때 위아래로 튀는 스크롤을 줄이고, 포커스 때 글자를 키우지 않는다 */
+    input, textarea, select { touch-action: manipulation; }
   </style>
 </head>
 <body>
@@ -3214,9 +3230,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=54"></script>
-  <script src="data/tourapi.js?v=54"></script>
-  <script src="data/benefits.js?v=54"></script>
+  <script src="assets/core.js?v=55"></script>
+  <script src="data/tourapi.js?v=55"></script>
+  <script src="data/benefits.js?v=55"></script>
   <script>
     const FESTIVALS = [
       {
@@ -10169,7 +10185,7 @@
         const nick = row && row.nickname ? row.nickname : "익명";
         const when = row && row.created_at ? fmtWhen(row.created_at) : "";
         detail.value = String(`신고: ${nick} 후기${when ? ` (${when})` : ""} — `).slice(0, 120);
-        if (typeof detail.focus === "function") detail.focus();
+        // 시트를 열자마자 커서를 넣지 않는다(아이폰은 포커스와 함께 화면을 확대하고 키보드를 울린다).
       }
       if (typeof refreshSuggestReason === "function") refreshSuggestReason();
     }
@@ -10474,7 +10490,7 @@
         const detail = document.getElementById("fbDetail");
         if (detail) {
           detail.value = "삭제 요청: ";
-          if (typeof detail.focus === "function") detail.focus();
+          // 위와 같은 이유로 자동 포커스 없이 칸만 채운다.
         }
         if (typeof refreshSuggestReason === "function") refreshSuggestReason();
       });
@@ -12840,7 +12856,7 @@
       sgTabsEl.addEventListener("click", (e) => {
         const btn = e && e.target && typeof e.target.closest === "function" ? e.target.closest(".seg-btn") : null;
         if (!btn || !btn.dataset || !btn.dataset.sgmode) return;
-        setSuggestMode(btn.dataset.sgmode, { focus: true });
+        setSuggestMode(btn.dataset.sgmode);
       });
     }
     const sgReasonEl = document.getElementById("sgReason");
@@ -12967,16 +12983,14 @@
         hint: "목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.",
         note: "보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)",
         consent: SG_CONSENT_BASE + "연락처·주소 같은 개인정보는 적지 말아 주세요.",
-        submit: "추천 보내기",
-        first: "sgName"
+        submit: "추천 보내기"
       },
       feedback: {
         title: "💬 불편·오류 제보",
         hint: "불편했던 화면이나 틀린 정보를 알려 주세요. 확인하고 바로 고칠게요.",
         note: "보내 주신 불편사항·수정 제보는 확인 후 바로 개선에 반영할게요.",
         consent: SG_CONSENT_BASE + "연락처·주소 같은 개인정보는 적지 말아 주세요.",
-        submit: "제보 보내기",
-        first: "fbWhere"
+        submit: "제보 보내기"
       },
       // 정보통신망법 제44조의2 — 권리자의 게시중단 요청과 누구나의 신고를 받는 창구
       report: {
@@ -12984,8 +12998,7 @@
         hint: "비방·허위·개인정보 노출·저작권 침해가 있는 후기를 알려 주세요. 확인 후 숨김(임시조치)하거나 삭제해요.",
         note: "접수 후 24시간 안에 확인해 임시조치하고, 처리 결과와 이의제기 방법을 알려 드려요. 허위 신고는 받지 않습니다.",
         consent: SG_CONSENT_BASE + "신고자 소속·연락처는 처리 결과를 알려 드리는 데만 써요.",
-        submit: "신고 보내기",
-        first: "fbWhere"
+        submit: "신고 보내기"
       },
       // 이메일을 화면에 걸지 않고도 정보 수정·장소 등록·제휴 문의를 받는 창구.
       // 받은 문의는 같은 제보함에 [기타문의] 접두사로 쌓인다(연락처는 표의 region 칸과 내용에 함께).
@@ -12994,8 +13007,7 @@
         hint: "정보 수정 요청, 장소 등록, 제휴·기타 문의까지 편하게 남겨 주세요.",
         note: "남겨 주신 문의는 확인 후 답변 드려요. 연락처를 적어 주시면 그곳으로 답을 드리고, 없으면 앱을 고치는 데 참고할게요.",
         consent: SG_CONSENT_BASE + "적어 주신 연락처는 답변에만 쓰고 다른 곳에는 쓰지 않아요.",
-        submit: "문의 보내기",
-        first: "iqContent"
+        submit: "문의 보내기"
       }
     };
 
@@ -13162,10 +13174,10 @@
       suggestFormMsg("");
       refreshSuggestReason();
 
-      if (opts && opts.focus) {
-        const first = byId(text.first);
-        if (first && typeof first.focus === "function") first.focus();
-      }
+      // 탭을 바꿀 때도 입력칸에 자동으로 커서를 넣지 않는다(아이폰은 포커스가 들어가면
+      // 키보드를 울리고 화면을 확대해 시트가 잘려 보인다). 필요하면 사용자가 직접 누르면 된다.
+      const sgBody = byId("suggestBody");
+      if (sgBody) sgBody.scrollTop = 0;
     }
 
     function openSuggestSheet(mode) {
@@ -13183,8 +13195,11 @@
         sheet.setAttribute("aria-hidden", "false");
       }
       if (!wasOpen) lockBodyScroll();
-      const first = byId(SUGGEST_MODES[suggestUi.mode].first);
-      if (first && typeof first.focus === "function") first.focus();
+      // 시트가 열리는 순간 입력칸에 자동 포커스를 주지 않는다.
+      // iOS Safari는 16px 미만 입력칸에 포커스가 들어가면 화면을 확대하고 키보드를 먼저 울려
+      // 시트가 확대·가림 상태로 열렸다. 열리면 맨 위(제목·탭)부터 보이게 스크롤만 맞춘다.
+      const sgOpenBody = byId("suggestBody");
+      if (sgOpenBody) sgOpenBody.scrollTop = 0;
     }
 
     function closeSuggestSheet() {
