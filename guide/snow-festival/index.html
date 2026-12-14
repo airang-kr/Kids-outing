@@ -198,13 +198,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -247,7 +255,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">5곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/phoenix-snow-village-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/phoenix-snow-village-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/phoenix-snow-village-2026/">휘닉스파크 스노우빌리지 (눈썰매장)</a>
           <p class="meta">강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 ·… · 종일권 10,000원 (12.7~ 별도 공지…</p>
@@ -256,7 +264,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-childrens-park-santa-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG" alt="서울어린이대공원 산타마을과 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-childrens-park-santa-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG" alt="서울어린이대공원 산타마을과 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-childrens-park-santa-2026/">서울어린이대공원 산타마을과 눈꽃축제</a>
           <p class="meta">서울 광진구 (어린이대공원 후문) · 2026.12.4(금) ~ 12.27(일) ·… · 무료 (소품 클래스만 재료비 3,000원)</p>
@@ -265,7 +273,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeongju-sunbee/"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeongju-sunbee/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeongju-sunbee/">선비세상 눈꽃 이야기 극장</a>
           <p class="meta">경북 영주시 · 2026.12.5~12.26 (토·일,… · 입장 어른 5,000원 / 공연 무료</p>
@@ -274,7 +282,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/wellihilli-snow-sled-2026/">웰리힐리파크 스노우파크 눈썰매장</a>
           <p class="meta">강원 횡성 둔내면 · 2026.12.7 ~ (12.21~2027.1.31… · 대인·소인 동일 14,000원 (회원 20%…</p>
@@ -283,7 +291,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-1762432/"><img src="https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG" alt="양평빙송어축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-1762432/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG" alt="양평빙송어축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-1762432/">양평빙송어축제</a>
           <p class="meta">경기 양평군 · 2026.12.05 ~ 2027.03.07</p>
@@ -294,7 +302,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">12곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/siheung-geobukseom-skate-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="거북섬 야외 스케이트장·얼음썰매장·씽씽슬라이드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/siheung-geobukseom-skate-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="거북섬 야외 스케이트장·얼음썰매장·씽씽슬라이드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/siheung-geobukseom-skate-2026/">거북섬 야외 스케이트장·얼음썰매장·씽씽슬라이드</a>
           <p class="meta">경기 시흥 · 2026.12.18~2027.2.14. 화~금… · 회차권 관내 3,000원·관외 5,000원 /…</p>
@@ -303,7 +311,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheonan-sonobel-snow-adventure/">소노벨 천안 스노우어드벤처</a>
           <p class="meta">충남 천안 · 2026.12.19~2027.2.14, 매일… · 입장 16,000원(대인·소인 동일).…</p>
@@ -312,7 +320,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jecheon-winter-kingdom-2026/">2026 제천 겨울왕국 페스티벌 시즌2</a>
           <p class="meta">충북 제천 · 2026.12.23(수)~2027.1.30(토)… · 입장 무료(지난 회차 기준). 회전목마·얼음썰매 등…</p>
@@ -321,7 +329,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongyang-chilgapsan-ice-fountain/">제19회 칠갑산 얼음분수축제</a>
           <p class="meta">충남 청양 · 2026.12.24~12.31 임시개장,… · 입장 12,000원 / 입장+눈썰매 34,000원…</p>
@@ -330,7 +338,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-ulsan-seongnam-snow/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제20회 성남동 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ulsan-seongnam-snow/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제20회 성남동 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ulsan-seongnam-snow/">제20회 성남동 눈꽃축제</a>
           <p class="meta">울산 중구 · 2026.12.24~12.27, 인공눈… · 무료</p>
@@ -339,7 +347,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/yangju-snow-festival-sled-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/46/3409546_image2_1.jpg" alt="제14회 양주 눈꽃축제 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/yangju-snow-festival-sled-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/46/3409546_image2_1.jpg" alt="제14회 양주 눈꽃축제 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/yangju-snow-festival-sled-2027/">제14회 양주 눈꽃축제 눈썰매장</a>
           <p class="meta">경기 양주 장흥면 · 2026.12.24(목) ~ 2027.2.14(일)… · 평일 16,000원 / 주말 19,000원…</p>
@@ -348,7 +356,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-pyeongchang-trout-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG" alt="2027 평창송어축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-pyeongchang-trout-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG" alt="2027 평창송어축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-pyeongchang-trout-2027/">2027 평창송어축제</a>
           <p class="meta">강원 평창 · 2027.1.1(금)~1.31(일) 31일,… · 공통 입장권 없이 체험별 요금. 얼음낚시…</p>
@@ -357,7 +365,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-hongcheon-kkongkkong-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG" alt="제15회 홍천강 꽁꽁축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-hongcheon-kkongkkong-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG" alt="제15회 홍천강 꽁꽁축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-hongcheon-kkongkkong-2027/">제15회 홍천강 꽁꽁축제</a>
           <p class="meta">강원 홍천 · 2027.1.8(금)~1.24(일) 17일,… · 얼음·부교낚시터 초등학생 이상…</p>
@@ -366,7 +374,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-hwacheon-sancheoneo-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/46/4071246_image2_1.jpg" alt="2027 얼음나라화천 산천어축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-hwacheon-sancheoneo-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/46/4071246_image2_1.jpg" alt="2027 얼음나라화천 산천어축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-hwacheon-sancheoneo-2027/">2027 얼음나라화천 산천어축제</a>
           <p class="meta">강원 화천 · 2027.1.9(토)~1.31(일) 23일. 평일… · 입장료 없음(체험별 유료).…</p>
@@ -375,7 +383,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-cheorwon-hantangang-ice-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/18/4016918_image2_1.jpg" alt="제15회 철원 한탄강 얼음트레킹 축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-cheorwon-hantangang-ice-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/18/4016918_image2_1.jpg" alt="제15회 철원 한탄강 얼음트레킹 축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-cheorwon-hantangang-ice-2027/">제15회 철원 한탄강 얼음트레킹 축제</a>
           <p class="meta">강원 철원 · 2027.1.16(토)~2.14(일) 30일,… · 성인 10,000원(철원사랑상품권 5,000원…</p>
@@ -384,7 +392,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-taebaeksan-snow-2027/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제34회 태백산 눈축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-taebaeksan-snow-2027/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제34회 태백산 눈축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-taebaeksan-snow-2027/">제34회 태백산 눈축제</a>
           <p class="meta">강원 태백 · 2027.1.30(토)~2.9(화) 11일,… · 지난 회차 기준 입장 무료. 눈썰매·체험 요금은…</p>
@@ -393,7 +401,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-daegwallyeong-snow-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3588789_image2_1.JPG" alt="제35회 대관령눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-daegwallyeong-snow-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3588789_image2_1.JPG" alt="제35회 대관령눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-daegwallyeong-snow-2027/">제35회 대관령눈꽃축제</a>
           <p class="meta">강원 평창 · 2027.1.30(토)~2.9(화) 11일(주최… · 입장 대인 10,000원 / 소인(초등 이하)…</p>

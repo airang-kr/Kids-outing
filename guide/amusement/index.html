@@ -198,13 +198,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -247,7 +255,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">9곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/seoulland-christmas-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoulland-christmas-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoulland-christmas-2026/">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a>
           <p class="meta">경기 과천 · 2026.11.1~12.31. 12.11 이후… · 파크이용권 종일 어른 52,000원 / 청소년…</p>
@@ -256,7 +264,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/phoenix-snow-village-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/phoenix-snow-village-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/phoenix-snow-village-2026/">휘닉스파크 스노우빌리지 (눈썰매장)</a>
           <p class="meta">강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 ·… · 종일권 10,000원 (12.7~ 별도 공지…</p>
@@ -265,7 +273,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/everland-christmas-wish-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3486468_image2_1.jpg" alt="에버랜드 크리스마스 위시(Christmas Wish) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/everland-christmas-wish-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3486468_image2_1.jpg" alt="에버랜드 크리스마스 위시(Christmas Wish) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/everland-christmas-wish-2026/">에버랜드 크리스마스 위시(Christmas Wish)</a>
           <p class="meta">경기 용인 · 2026.11.21~12.31. 12월 평일… · 12월 종일권 대인·청소년 55,000원 /…</p>
@@ -274,7 +282,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld-redmagic/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld-redmagic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld-redmagic/">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a>
           <p class="meta">대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영.… · 동절기 할인(12.1~2027.2.28) — 입장권…</p>
@@ -283,7 +291,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/alpensia-slidingpark-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/alpensia-slidingpark-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/alpensia-slidingpark-2026/">알펜시아 슬라이딩파크 눈썰매장</a>
           <p class="meta">강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 ·… · 1회권 대인 8,000원·소인 6,000원 /…</p>
@@ -292,7 +300,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-legoland-xmas/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-legoland-xmas/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-legoland-xmas/">레고랜드 코리아 크리스마스</a>
           <p class="meta">강원 춘천시 · 2026.12.11~13 · 18~20 ·… · 온라인 32,000원 / 현장 40,000원</p>
@@ -301,7 +309,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/wellihilli-snow-sled-2026/">웰리힐리파크 스노우파크 눈썰매장</a>
           <p class="meta">강원 횡성 둔내면 · 2026.12.7 ~ (12.21~2027.1.31… · 대인·소인 동일 14,000원 (회원 20%…</p>
@@ -310,7 +318,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-daegu-eworld-lightsup/"><img src="https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg" alt="이월드 라이츠업: 윈터 원더랜드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-daegu-eworld-lightsup/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg" alt="이월드 라이츠업: 윈터 원더랜드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-daegu-eworld-lightsup/">이월드 라이츠업: 윈터 원더랜드</a>
           <p class="meta">대구 달서구 · 2026.11.21~12.31(조명은… · 종일 자유이용권 어른 49,000·청소년…</p>
@@ -319,7 +327,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/lotteworld-cookierun-winter-2026/">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a>
           <p class="meta">서울 송파 · 2026.11.21~2027.3.1. 10:00… · 종합이용권 성인 67,000원 / 청소년…</p>
@@ -331,7 +339,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">2곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/bucheon-iceworld-2026/"><img src="https://news.bucheon.go.kr/resource/attach/202612080941335046.jpg" alt="부천 아이스월드 &#x27;빙파니아&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/bucheon-iceworld-2026/" tabindex="-1"><img src="https://news.bucheon.go.kr/resource/attach/202612080941335046.jpg" alt="부천 아이스월드 &#x27;빙파니아&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/bucheon-iceworld-2026/">부천 아이스월드 &#x27;빙파니아&#x27;</a>
           <p class="meta">경기 부천시 (부천종합운동장 원형광장) · 2026.12.19(토) ~ 2027.2.9(화)… · 1회 5,000원 (스케이트·안전모 대여 포함) ·…</p>
@@ -340,7 +348,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-kintex-boardgame-family-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/47/4092847_image2_1.jpg" alt="코리아보드게임즈 패밀리 파크 2027 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-kintex-boardgame-family-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/47/4092847_image2_1.jpg" alt="코리아보드게임즈 패밀리 파크 2027 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-kintex-boardgame-family-2027/">코리아보드게임즈 패밀리 파크 2027</a>
           <p class="meta">경기 고양 · 2027.1.15(금)~1.24(일) 10일,… · 온라인 예매 평일 15,400원·주말…</p>
@@ -352,7 +360,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">6곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/gwangju-energy-park/"><img src="https://tong.visitkorea.or.kr/cms/resource/02/3442402_image2_1.jpg" alt="광주에너지파크 해담마루 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gwangju-energy-park/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/02/3442402_image2_1.jpg" alt="광주에너지파크 해담마루 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gwangju-energy-park/">광주에너지파크 해담마루</a>
           <p class="meta">광주 서구 · 무료 (일부 프로그램 재료비)</p>
@@ -361,7 +369,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-lotteworld-aquarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/45/2384845_image2_1.jpg" alt="롯데월드 아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-lotteworld-aquarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/45/2384845_image2_1.jpg" alt="롯데월드 아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-lotteworld-aquarium/">롯데월드 아쿠아리움</a>
           <p class="meta">서울 송파 · 어른·청소년 37,000원 /…</p>
@@ -370,7 +378,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeonggi-jobworld/"><img src="https://tong.visitkorea.or.kr/cms/resource/82/3053282_image2_1.jpg" alt="한국잡월드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeonggi-jobworld/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/82/3053282_image2_1.jpg" alt="한국잡월드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeonggi-jobworld/">한국잡월드</a>
           <p class="meta">경기 성남 · 어린이체험관 어린이 18,000원 / 보호자…</p>
@@ -379,7 +387,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld/">대전오월드</a>
           <p class="meta">대전 중구 · 입장권 성인 17,000원 / 청소년 13,000원…</p>
@@ -387,7 +395,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/imsil-cheese-park/"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4098456_image2_1.jpg" alt="임실치즈테마파크 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/imsil-cheese-park/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4098456_image2_1.jpg" alt="임실치즈테마파크 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/imsil-cheese-park/">임실치즈테마파크</a>
           <p class="meta">전북 임실 · 입장 무료 · 치즈·피자 체험 1인 18,000원</p>
@@ -396,7 +404,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeongju-birdpark/"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4097461_image2_1.jpg" alt="경주 버드파크 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeongju-birdpark/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4097461_image2_1.jpg" alt="경주 버드파크 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeongju-birdpark/">경주 버드파크</a>
           <p class="meta">경북 경주 · 대인 20,000원 / 소인 15,000원</p>

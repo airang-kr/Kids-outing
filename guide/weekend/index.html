@@ -432,13 +432,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -481,7 +489,7 @@
   <h2>이번 주말 문을 여는 곳 <span class="count">56곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/seoulland-christmas-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoulland-christmas-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoulland-christmas-2026/">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a>
           <p class="meta">경기 과천 · 2026.11.1~12.31. 12.11 이후… · 파크이용권 종일 어른 52,000원 / 청소년…</p>
@@ -490,7 +498,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/phoenix-snow-village-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/phoenix-snow-village-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="휘닉스파크 스노우빌리지 (눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/phoenix-snow-village-2026/">휘닉스파크 스노우빌리지 (눈썰매장)</a>
           <p class="meta">강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 ·… · 종일권 10,000원 (12.7~ 별도 공지…</p>
@@ -499,7 +507,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/everland-christmas-wish-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3486468_image2_1.jpg" alt="에버랜드 크리스마스 위시(Christmas Wish) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/everland-christmas-wish-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3486468_image2_1.jpg" alt="에버랜드 크리스마스 위시(Christmas Wish) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/everland-christmas-wish-2026/">에버랜드 크리스마스 위시(Christmas Wish)</a>
           <p class="meta">경기 용인 · 2026.11.21~12.31. 12월 평일… · 12월 종일권 대인·청소년 55,000원 /…</p>
@@ -508,7 +516,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-busan-village/"><img src="https://tong.visitkorea.or.kr/cms/resource/49/4130849_image2_1.png" alt="크리스마스 빌리지 부산 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-busan-village/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/49/4130849_image2_1.png" alt="크리스마스 빌리지 부산 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-busan-village/">크리스마스 빌리지 부산</a>
           <p class="meta">부산 해운대구 · 2026.11.26 ~ 12.25 (평일… · 주간 5,900원 / 주말야간 7,900원…</p>
@@ -517,7 +525,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-ulsan-christmas-market/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ulsan-christmas-market/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ulsan-christmas-market/">2026 울산 크리스마스 마켓</a>
           <p class="meta">울산 남구 · 2026.11.27~12.26, 금·토… · 무료(공원 입장 무료), 체험 별도(산타요정의 숲…</p>
@@ -526,7 +534,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-christmas-village/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 제주 크리스마스 빌리지 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-christmas-village/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 제주 크리스마스 빌리지 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-christmas-village/">2026 제주 크리스마스 빌리지</a>
           <p class="meta">제주 제주시 · 2026.11.28~12.25, 매일… · 무료</p>
@@ -535,7 +543,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld-redmagic/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld-redmagic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld-redmagic/">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a>
           <p class="meta">대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영.… · 동절기 할인(12.1~2027.2.28) — 입장권…</p>
@@ -544,7 +552,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-gallery-santa-2026/"><img src="https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/guNyXuLuXjoRJcyaSldIgvpXINbDyJOz.jpg" alt="서울갤러리에서 만난 산타마을 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-gallery-santa-2026/" tabindex="-1"><img src="https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/guNyXuLuXjoRJcyaSldIgvpXINbDyJOz.jpg" alt="서울갤러리에서 만난 산타마을 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-gallery-santa-2026/">서울갤러리에서 만난 산타마을</a>
           <p class="meta">서울 중구 (서울시청 지하) · 2026.12.1(화) ~ 12.31(목) ·… · 무료</p>
@@ -553,7 +561,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-childrens-park-santa-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG" alt="서울어린이대공원 산타마을과 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-childrens-park-santa-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG" alt="서울어린이대공원 산타마을과 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-childrens-park-santa-2026/">서울어린이대공원 산타마을과 눈꽃축제</a>
           <p class="meta">서울 광진구 (어린이대공원 후문) · 2026.12.4(금) ~ 12.27(일) ·… · 무료 (소품 클래스만 재료비 3,000원)</p>
@@ -562,7 +570,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/alpensia-slidingpark-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/alpensia-slidingpark-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/alpensia-slidingpark-2026/">알펜시아 슬라이딩파크 눈썰매장</a>
           <p class="meta">강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 ·… · 1회권 대인 8,000원·소인 6,000원 /…</p>
@@ -571,7 +579,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeongju-sunbee/"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeongju-sunbee/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeongju-sunbee/">선비세상 눈꽃 이야기 극장</a>
           <p class="meta">경북 영주시 · 2026.12.5~12.26 (토·일,… · 입장 어른 5,000원 / 공연 무료</p>
@@ -580,7 +588,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gwangju-bitgoeul-winter/"><img src="https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg" alt="2026 빛고을 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gwangju-bitgoeul-winter/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg" alt="2026 빛고을 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gwangju-bitgoeul-winter/">2026 빛고을 겨울축제</a>
           <p class="meta">광주 남구 · 2026.12.5~12.19, 매주 토요일… · 무료</p>
@@ -589,7 +597,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gyeongju-exwinter/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg" alt="경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gyeongju-exwinter/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg" alt="경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gyeongju-exwinter/">경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27;</a>
           <p class="meta">경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션),… · 공원 입장권 성인…</p>
@@ -598,7 +606,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeonju-bunker-christmas/"><img src="https://tong.visitkorea.or.kr/cms/resource/26/3492126_image2_1.jpg" alt="벙커 인 크리스마스(BUNKER IN CHRISTMAS) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeonju-bunker-christmas/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/26/3492126_image2_1.jpg" alt="벙커 인 크리스마스(BUNKER IN CHRISTMAS) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeonju-bunker-christmas/">벙커 인 크리스마스(BUNKER IN CHRISTMAS)</a>
           <p class="meta">전북 전주 · 2026.12.8~12.27, 관람… · 성인 10,000원·청소년 8,000원·어린이…</p>
@@ -607,7 +615,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-legoland-xmas/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-legoland-xmas/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-legoland-xmas/">레고랜드 코리아 크리스마스</a>
           <p class="meta">강원 춘천시 · 2026.12.11~13 · 18~20 ·… · 온라인 32,000원 / 현장 40,000원</p>
@@ -616,7 +624,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-cheonggyecheon-light-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/70/4152170_image2_1.jpg" alt="2026 청계천의 빛 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-cheonggyecheon-light-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/70/4152170_image2_1.jpg" alt="2026 청계천의 빛 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-cheonggyecheon-light-2026/">2026 청계천의 빛</a>
           <p class="meta">서울 중구 (청계광장) · 2026.12.11(금) ~ 12.31(목) ·… · 무료</p>
@@ -625,7 +633,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4058556/"><img src="https://tong.visitkorea.or.kr/cms/resource/21/4058721_image2_1.png" alt="컬처라운지 경기, 장(場) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4058556/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/21/4058721_image2_1.png" alt="컬처라운지 경기, 장(場) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4058556/">컬처라운지 경기, 장(場)</a>
           <p class="meta">경기 수원시 · 2026.04.18 ~ 2026.12.15</p>
@@ -633,7 +641,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-1032770/"><img src="https://tong.visitkorea.or.kr/cms/resource/20/4064420_image2_1.jpg" alt="부산국제매직페스티벌 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-1032770/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/20/4064420_image2_1.jpg" alt="부산국제매직페스티벌 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-1032770/">부산국제매직페스티벌</a>
           <p class="meta">부산 해운대구 · 2026.06.28 ~ 2026.12.26</p>
@@ -641,7 +649,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-3488421/"><img src="https://tong.visitkorea.or.kr/cms/resource/04/4185404_image2_1.jpg" alt="2026 국립극장 쏙쏙들이페스티벌 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-3488421/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/04/4185404_image2_1.jpg" alt="2026 국립극장 쏙쏙들이페스티벌 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-3488421/">2026 국립극장 쏙쏙들이페스티벌</a>
           <p class="meta">경기 파주시 · 2026.03.14 ~ 2026.12.26</p>
@@ -649,7 +657,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-3439947/"><img src="https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg" alt="강남아이즈 미디어 윈터페스타 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-3439947/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg" alt="강남아이즈 미디어 윈터페스타 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-3439947/">강남아이즈 미디어 윈터페스타</a>
           <p class="meta">서울 강남구 · 2026.12.03 ~ 2026.12.27</p>
@@ -657,7 +665,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4185155/"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4185156_image2_1.jpg" alt="2026 강릉 로컬 푸드 팝업스토어 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4185155/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4185156_image2_1.jpg" alt="2026 강릉 로컬 푸드 팝업스토어 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4185155/">2026 강릉 로컬 푸드 팝업스토어</a>
           <p class="meta">강원 강릉시 · 2026.12.01 ~ 2026.12.27</p>
@@ -665,7 +673,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2433596/"><img src="https://tong.visitkorea.or.kr/cms/resource/76/4029576_image2_1.jpg" alt="왕가의 산책 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2433596/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/76/4029576_image2_1.jpg" alt="왕가의 산책 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2433596/">왕가의 산책</a>
           <p class="meta">인천 영종구 · 2026.01.05 ~ 2026.12.31</p>
@@ -673,7 +681,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2598331/"><img src="https://tong.visitkorea.or.kr/cms/resource/68/4059668_image2_1.jpg" alt="문화가 흐르는 서울광장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2598331/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/68/4059668_image2_1.jpg" alt="문화가 흐르는 서울광장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2598331/">문화가 흐르는 서울광장</a>
           <p class="meta">서울 중구 · 2026.05.06 ~ 2026.12.31</p>
@@ -681,7 +689,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2720203/"><img src="https://tong.visitkorea.or.kr/cms/resource/74/4060474_image2_1.png" alt="2026 서울거리공연 구석구석라이브 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2720203/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/74/4060474_image2_1.png" alt="2026 서울거리공연 구석구석라이브 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2720203/">2026 서울거리공연 구석구석라이브</a>
           <p class="meta">서울 종로구 · 2026.05.01 ~ 2026.12.31</p>
@@ -689,7 +697,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2786391/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4163097_image2_1.jpg" alt="광안리 M(Marvelous) 드론 × 레이저쇼 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2786391/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4163097_image2_1.jpg" alt="광안리 M(Marvelous) 드론 × 레이저쇼 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2786391/">광안리 M(Marvelous) 드론 × 레이저쇼</a>
           <p class="meta">부산 수영구 · 2026.01.01 ~ 2026.12.31</p>
@@ -697,7 +705,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2789700/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/3566581_image2_1.jpg" alt="운정호수공원 불꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2789700/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/3566581_image2_1.jpg" alt="운정호수공원 불꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2789700/">운정호수공원 불꽃축제</a>
           <p class="meta">경기 파주시 · 2026.10.31 ~ 2026.12.31</p>
@@ -705,7 +713,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-2809535/"><img src="https://tong.visitkorea.or.kr/cms/resource/57/4001657_image2_1.jpg" alt="남산봉수의식 등 전통문화행사 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-2809535/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/57/4001657_image2_1.jpg" alt="남산봉수의식 등 전통문화행사 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-2809535/">남산봉수의식 등 전통문화행사</a>
           <p class="meta">서울 종로구 · 2026.01.01 ~ 2026.12.31</p>
@@ -713,7 +721,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-292961/"><img src="https://tong.visitkorea.or.kr/cms/resource/79/4039379_image2_1.jpg" alt="서울 왕궁수문장 교대의식 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-292961/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/79/4039379_image2_1.jpg" alt="서울 왕궁수문장 교대의식 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-292961/">서울 왕궁수문장 교대의식</a>
           <p class="meta">서울 중구 · 2026.01.01 ~ 2026.12.31</p>
@@ -721,7 +729,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-3107059/"><img src="https://tong.visitkorea.or.kr/cms/resource/99/4001599_image2_1.jpg" alt="2026 숭례문 파수의식 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-3107059/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/99/4001599_image2_1.jpg" alt="2026 숭례문 파수의식 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-3107059/">2026 숭례문 파수의식</a>
           <p class="meta">서울 중구 · 2026.01.01 ~ 2026.12.31</p>
@@ -729,7 +737,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-3481597/"><img src="https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png" alt="페인터즈 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-3481597/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png" alt="페인터즈 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-3481597/">페인터즈</a>
           <p class="meta">서울 중구 · 2022.11.01 ~ 2026.12.31</p>
@@ -737,7 +745,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4082595/"><img src="https://tong.visitkorea.or.kr/cms/resource/70/4082670_image2_1.png" alt="팔색찬란 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4082595/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/70/4082670_image2_1.png" alt="팔색찬란 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4082595/">팔색찬란</a>
           <p class="meta">서울 종로구 · 2026.06.04 ~ 2026.12.31</p>
@@ -745,7 +753,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-ludensia-christmas/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 루덴시아 크리스마스 &#x27;CHRISTMAS FANTASY&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ludensia-christmas/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 루덴시아 크리스마스 &#x27;CHRISTMAS FANTASY&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ludensia-christmas/">2026 루덴시아 크리스마스 &#x27;CHRISTMAS FANTASY&#x27;</a>
           <p class="meta">경기 여주시 (산북면) · 2026.10.24(토) ~ 2027.1.3(일)… · 12월 온라인가 대인…</p>
@@ -754,7 +762,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gangneung-christmas-winter-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제6회 강릉 크리스마스 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gangneung-christmas-winter-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제6회 강릉 크리스마스 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gangneung-christmas-winter-2026/">제6회 강릉 크리스마스 겨울축제</a>
           <p class="meta">강원 강릉 · 2026.11.22~2027.1.9. 특별행사… · 입장 무료. 회전목마 1인 3분 3,000원</p>
@@ -763,7 +771,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-busan-haeundae-light/"><img src="https://tong.visitkorea.or.kr/cms/resource/41/4155841_image2_1.jpg" alt="제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-busan-haeundae-light/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/41/4155841_image2_1.jpg" alt="제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-busan-haeundae-light/">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a>
           <p class="meta">부산 해운대구 · 2026.11.28~2027.1.10, 매일… · 무료</p>
@@ -772,7 +780,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gwanghwamun-market-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/78/4153378_image2_1.png" alt="2026 광화문 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gwanghwamun-market-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/78/4153378_image2_1.png" alt="2026 광화문 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gwanghwamun-market-2026/">2026 광화문 마켓</a>
           <p class="meta">서울 종로구 (광화문광장) · 2026.12.11(금) ~ 2027.1.10(일)… · 입장 무료 (마켓 소품·먹거리 구매 별도)</p>
@@ -781,7 +789,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-3073454/"><img src="https://tong.visitkorea.or.kr/cms/resource/53/4187853_image2_1.png" alt="서울라이트 광화문 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-3073454/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/53/4187853_image2_1.png" alt="서울라이트 광화문 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-3073454/">서울라이트 광화문</a>
           <p class="meta">서울 종로구 · 2026.12.11 ~ 2027.01.10</p>
@@ -789,7 +797,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4153641/"><img src="https://tong.visitkorea.or.kr/cms/resource/43/4153643_image2_1.jpg" alt="2026 럭키칠곡 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4153641/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/43/4153643_image2_1.jpg" alt="2026 럭키칠곡 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4153641/">2026 럭키칠곡 크리스마스 마켓</a>
           <p class="meta">경북 칠곡군 · 2026.12.01 ~ 2027.01.10</p>
@@ -797,7 +805,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gwangju-yangnim-christmas/"><img src="https://tong.visitkorea.or.kr/cms/resource/54/4118454_image2_1.jpg" alt="2026 양림&amp;크리스마스 문화축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gwangju-yangnim-christmas/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/54/4118454_image2_1.jpg" alt="2026 양림&amp;크리스마스 문화축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gwangju-yangnim-christmas/">2026 양림&amp;크리스마스 문화축제</a>
           <p class="meta">광주 남구 · 2026.11.28~2027.1.15(대형트리·빛의거… · 무료(거리 축제)</p>
@@ -806,7 +814,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-suncheon-garden-christmas/"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg" alt="순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-suncheon-garden-christmas/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg" alt="순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-suncheon-garden-christmas/">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a>
           <p class="meta">전남 순천 · 2026.12.4~2027.1.24, 관람… · 성인 10,000원(야간 5,000원)·청소년…</p>
@@ -815,7 +823,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-seoul-lantern/"><img src="https://tong.visitkorea.or.kr/cms/resource/35/4147235_image2_1.jpg" alt="서울빛초롱축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-seoul-lantern/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/35/4147235_image2_1.jpg" alt="서울빛초롱축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-seoul-lantern/">서울빛초롱축제</a>
           <p class="meta">서울 중구·종로구 · 2026.12.11(금) ~ 2027.1.31(일)… · 무료 (전 연령)</p>
@@ -824,7 +832,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-botanic-winter-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/23/4078223_image2_1.jpg" alt="서울식물원 겨울전시 &#x27;겨울과 식물사이&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-botanic-winter-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/23/4078223_image2_1.jpg" alt="서울식물원 겨울전시 &#x27;겨울과 식물사이&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-botanic-winter-2026/">서울식물원 겨울전시 &#x27;겨울과 식물사이&#x27;</a>
           <p class="meta">서울 강서 · 2026.11.13~2027.1.31.… · 주제원 성인 5,000원 / 청소년 3,000원 /…</p>
@@ -833,7 +841,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-hueree-camellia/"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg" alt="휴애리 동백축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-hueree-camellia/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg" alt="휴애리 동백축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-hueree-camellia/">휴애리 동백축제</a>
           <p class="meta">제주 서귀포 · 2026.11.15~2027.1.31,… · 성인 13,000원·청소년 11,000원·어린이…</p>
@@ -842,7 +850,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-busan-gwangbokro-tree/"><img src="https://tong.visitkorea.or.kr/cms/resource/83/4182583_image2_1.JPG" alt="2026 광복로 겨울빛 트리축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-busan-gwangbokro-tree/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/83/4182583_image2_1.JPG" alt="2026 광복로 겨울빛 트리축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-busan-gwangbokro-tree/">2026 광복로 겨울빛 트리축제</a>
           <p class="meta">부산 중구 · 2026.12.4~2027.1.31, 매일… · 무료</p>
@@ -851,7 +859,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/wellihilli-snow-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg" alt="웰리힐리파크 스노우파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/wellihilli-snow-sled-2026/">웰리힐리파크 스노우파크 눈썰매장</a>
           <p class="meta">강원 횡성 둔내면 · 2026.12.7 ~ (12.21~2027.1.31… · 대인·소인 동일 14,000원 (회원 20%…</p>
@@ -860,7 +868,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/yangjae-winter-snow-playground-2026/"><img src="https://www.seocho.go.kr/upload/board/57/20261209163620_85gkym20seftogrobggjngf0zmmrfvmg.png" alt="양재천 겨울눈놀이터 (양재천 수영장 눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/yangjae-winter-snow-playground-2026/" tabindex="-1"><img src="https://www.seocho.go.kr/upload/board/57/20261209163620_85gkym20seftogrobggjngf0zmmrfvmg.png" alt="양재천 겨울눈놀이터 (양재천 수영장 눈썰매장) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/yangjae-winter-snow-playground-2026/">양재천 겨울눈놀이터 (양재천 수영장 눈썰매장)</a>
           <p class="meta">서울 서초 양재동 · 2026.12.12(토) ~ 2027.2.21(일)… · 서초구민 6,000원 / 그 외 8,000원 (전…</p>
@@ -869,7 +877,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeosu-laterrace-winter-village/">라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27;</a>
           <p class="meta">전남 여수 · 2026.11.6~2027.2.28, 주간 무료개방… · 12.10~17 미들시즌 주중 25,000·주말…</p>
@@ -878,7 +886,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-daegu-eworld-lightsup/"><img src="https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg" alt="이월드 라이츠업: 윈터 원더랜드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-daegu-eworld-lightsup/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg" alt="이월드 라이츠업: 윈터 원더랜드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-daegu-eworld-lightsup/">이월드 라이츠업: 윈터 원더랜드</a>
           <p class="meta">대구 달서구 · 2026.11.21~12.31(조명은… · 종일 자유이용권 어른 49,000·청소년…</p>
@@ -887,7 +895,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4144229/"><img src="https://tong.visitkorea.or.kr/cms/resource/31/4144231_image2_1.jpg" alt="MATERIALISM｜비야케 잉겔스 그룹 기획 전시 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4144229/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/31/4144231_image2_1.jpg" alt="MATERIALISM｜비야케 잉겔스 그룹 기획 전시 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4144229/">MATERIALISM｜비야케 잉겔스 그룹 기획 전시</a>
           <p class="meta">서울 중구 · 2026.11.07 ~ 2027.02.28</p>
@@ -895,7 +903,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/lotteworld-cookierun-winter-2026/">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a>
           <p class="meta">서울 송파 · 2026.11.21~2027.3.1. 10:00… · 종합이용권 성인 67,000원 / 청소년…</p>
@@ -904,7 +912,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/incheon-childrens-science-magnet/"><img src="https://tong.visitkorea.or.kr/cms/resource/17/3516517_image2_1.jpg" alt="인천어린이과학관 기획전 &#x27;끌리는 과학, 자석의 모든 것&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/incheon-childrens-science-magnet/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/17/3516517_image2_1.jpg" alt="인천어린이과학관 기획전 &#x27;끌리는 과학, 자석의 모든 것&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/incheon-childrens-science-magnet/">인천어린이과학관 기획전 &#x27;끌리는 과학, 자석의 모든 것&#x27;</a>
           <p class="meta">인천 계양 · 2026.10.30~2027.3.1,… · 기획전 무료. 상설전시관 어린이(7~12세)·청소년…</p>
@@ -913,7 +921,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-busan-sciport-buildup/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg" alt="국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-busan-sciport-buildup/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg" alt="국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-busan-sciport-buildup/">국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27;</a>
           <p class="meta">부산 기장군 · 2026.10.1~2027.3.1,… · 특별전 유아(13개월~6세) 3,000원·성인…</p>
@@ -922,7 +930,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-baekje-dima/"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3502843_image2_1.jpg" alt="서울백제어린이박물관 특별전 &#x27;DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-baekje-dima/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3502843_image2_1.jpg" alt="서울백제어린이박물관 특별전 &#x27;DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-baekje-dima/">서울백제어린이박물관 특별전 &#x27;DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험&#x27;</a>
           <p class="meta">서울 송파 · 2026.11.17~2027.3.7. 화~금… · 무료(특별전·상설전시 모두)</p>
@@ -931,7 +939,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-1762432/"><img src="https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG" alt="양평빙송어축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-1762432/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/82/4164382_image2_1.JPG" alt="양평빙송어축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-1762432/">양평빙송어축제</a>
           <p class="meta">경기 양평군 · 2026.12.05 ~ 2027.03.07</p>
@@ -939,7 +947,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-4101384/"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4103061_image2_1.jpg" alt="20세기 사진 거장전 - 빛, 시간을 멈추다 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-4101384/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4103061_image2_1.jpg" alt="20세기 사진 거장전 - 빛, 시간을 멈추다 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-4101384/">20세기 사진 거장전 - 빛, 시간을 멈추다</a>
           <p class="meta">서울 중구 · 2026.11.20 ~ 2027.03.28</p>
@@ -947,7 +955,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-robot-ai-andersen/"><img src="https://tong.visitkorea.or.kr/cms/resource/50/4060650_image2_1.jpg" alt="서울로봇인공지능과학관 특별전 &#x27;안데르센 인사이드 아웃: 로봇과 동화의 만남&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-robot-ai-andersen/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/50/4060650_image2_1.jpg" alt="서울로봇인공지능과학관 특별전 &#x27;안데르센 인사이드 아웃: 로봇과 동화의 만남&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-robot-ai-andersen/">서울로봇인공지능과학관 특별전 &#x27;안데르센 인사이드 아웃: 로봇과 동화의 만남&#x27;</a>
           <p class="meta">서울 도봉 · 2026.12.11~2027.9.30,… · 특별전 무료. 3층 상설전시는 성인…</p>
@@ -956,7 +964,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-beach/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg" alt="2026 제주 비치 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-beach/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg" alt="2026 제주 비치 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-beach/">2026 제주 비치 크리스마스</a>
           <p class="meta">제주 함덕·서귀포 · 함덕 12.7~16 / 자구리 12.17~24… · 무료</p>

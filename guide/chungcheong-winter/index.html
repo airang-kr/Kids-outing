@@ -222,13 +222,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -271,7 +279,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">1곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld-redmagic/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld-redmagic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld-redmagic/">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a>
           <p class="meta">대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영.… · 동절기 할인(12.1~2027.2.28) — 입장권…</p>
@@ -283,7 +291,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">9곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/fest-cheongju-sled/"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg" alt="청주 무심천 어린이 썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-cheongju-sled/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg" alt="청주 무심천 어린이 썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-cheongju-sled/">청주 무심천 어린이 썰매장</a>
           <p class="meta">충북 청주시 · 2026.12.18(금) ~ 2027.2.12(금)… · 무료</p>
@@ -292,7 +300,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-nangchugol-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg" alt="낭추골 겨울 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-nangchugol-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg" alt="낭추골 겨울 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-nangchugol-sled-2026/">낭추골 겨울 눈썰매장</a>
           <p class="meta">충북 청주 상당구 · 2026.12.19~2027.2.21,… · 종일권 20,000원(장비 대여 포함),…</p>
@@ -301,7 +309,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheonan-sonobel-snow-adventure/">소노벨 천안 스노우어드벤처</a>
           <p class="meta">충남 천안 · 2026.12.19~2027.2.14, 매일… · 입장 16,000원(대인·소인 동일).…</p>
@@ -310,7 +318,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/natl-science-museum-yangsim/"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/natl-science-museum-yangsim/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/natl-science-museum-yangsim/">국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27;</a>
           <p class="meta">대전 유성 · 2026.12.22~2027.2.14,… · 무료(어린이과학관·생물탐구관 등 무료관).…</p>
@@ -319,7 +327,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jecheon-winter-kingdom-2026/">2026 제천 겨울왕국 페스티벌 시즌2</a>
           <p class="meta">충북 제천 · 2026.12.23(수)~2027.1.30(토)… · 입장 무료(지난 회차 기준). 회전목마·얼음썰매 등…</p>
@@ -328,7 +336,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-saengmyeongnuri-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/57/3503857_image2_1.jpg" alt="생명누리공원 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-saengmyeongnuri-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/57/3503857_image2_1.jpg" alt="생명누리공원 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-saengmyeongnuri-sled-2026/">생명누리공원 눈썰매장</a>
           <p class="meta">충북 청주 청원구 · 2026.12.24~2027.1.31. 1회차… · 입장 무료. 빙어잡기 5,000원, 회전썰매…</p>
@@ -337,7 +345,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongyang-chilgapsan-ice-fountain/">제19회 칠갑산 얼음분수축제</a>
           <p class="meta">충남 청양 · 2026.12.24~12.31 임시개장,… · 입장 12,000원 / 입장+눈썰매 34,000원…</p>
@@ -346,7 +354,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-boryeong-winter-sea-2026/">2026 대천겨울바다사랑축제</a>
           <p class="meta">충남 보령 · 2026.12.24(목)~12.27(일),… · 입장 무료. 족욕·스노우BBQ·크리스마스 체험 4종…</p>
@@ -355,7 +363,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gongju-gunbam-2027/">제10회 겨울공주 군밤축제</a>
           <p class="meta">충남 공주 · 2027.1.20(수)~1.24(일) 5일,… · 입장 무료. 대형화로 군밤구이 체험용 밤, 군밤…</p>
@@ -367,7 +375,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">11곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-science/"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 꿈아띠체험관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-science/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 꿈아띠체험관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-science/">국립중앙과학관 꿈아띠체험관</a>
           <p class="meta">대전 유성구 · 상설 무료 / 꿈아띠 유아전용 유료 확인</p>
@@ -376,7 +384,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-nie-ecorium/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-nie-ecorium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-nie-ecorium/">국립생태원 에코리움</a>
           <p class="meta">충남 서천 · 어른 5,000원 · 청소년 3,000원 · 어린이…</p>
@@ -385,7 +393,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-mabik/"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-mabik/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-mabik/">국립해양생물자원관 씨큐리움</a>
           <p class="meta">충남 서천 · 성인 3,000원 · 청소년 2,000원 · 어린이…</p>
@@ -394,7 +402,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-museum-kids/"><img src="https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg" alt="국립청주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-museum-kids/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg" alt="국립청주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-museum-kids/">국립청주박물관 어린이박물관</a>
           <p class="meta">충북 청주 · 무료</p>
@@ -403,7 +411,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-planetarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-planetarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-planetarium/">대전시민천문대</a>
           <p class="meta">대전 유성 · 무료</p>
@@ -412,7 +420,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/danyang-aquarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/78/3544778_image2_1.jpg" alt="단양 다누리아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/danyang-aquarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/78/3544778_image2_1.jpg" alt="단양 다누리아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/danyang-aquarium/">단양 다누리아쿠아리움</a>
           <p class="meta">충북 단양 · 성인 18,000원(단양사랑상품권 5,000원…</p>
@@ -421,7 +429,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gongju-seokjangni-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG" alt="석장리박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gongju-seokjangni-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG" alt="석장리박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gongju-seokjangni-museum/">석장리박물관</a>
           <p class="meta">충남 공주 · 어른 3,000원 / 청소년·군인 2,000원 /…</p>
@@ -430,7 +438,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/buyeo-national-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4089167_image2_1.jpg" alt="국립부여박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/buyeo-national-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4089167_image2_1.jpg" alt="국립부여박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/buyeo-national-museum/">국립부여박물관</a>
           <p class="meta">충남 부여 · 무료</p>
@@ -439,7 +447,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gongju-krnamu-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/32/3390232_image2_1.JPG" alt="한국자연사박물관(계룡산) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gongju-krnamu-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/32/3390232_image2_1.JPG" alt="한국자연사박물관(계룡산) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gongju-krnamu-museum/">한국자연사박물관(계룡산)</a>
           <p class="meta">충남 공주 · 어른 11,000원 / 초·중·고 8,000원 /…</p>
@@ -448,7 +456,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-wood-culture/"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-wood-culture/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-wood-culture/">대전목재문화체험장</a>
           <p class="meta">대전 중구 · 입장 무료 · 나무상상놀이터 2시간 5,000원 ·…</p>
@@ -457,7 +465,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/sejong-national-children/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/sejong-national-children/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/sejong-national-children/">국립어린이박물관 (세종)</a>
           <p class="meta">세종 (국립박물관단지) · 상설전시 무료 / 기획전 2,000원</p>

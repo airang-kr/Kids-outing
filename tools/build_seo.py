@@ -464,7 +464,10 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   ul {{ margin: 0; padding-left: 18px; font-size: 13.5px; }}
   li {{ margin-bottom: 6px; }}
   ul.links {{ list-style: none; padding: 0; display: grid; gap: 6px; }}
-  ul.links li {{ margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }}
+  ul.links li {{ position: relative; margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }}
+  ul.links li:hover {{ border-color: #cfe2d7; background: #fafcfb; }}
+  ul.links li:focus-within {{ border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }}
+  ul.links a::after {{ content: ""; position: absolute; inset: 0; border-radius: 12px; }}
   ul.links a {{ color: #171a18; font-weight: 800; text-decoration: none; }}
   ul.links a:hover, ul.links a:focus-visible {{ color: #1b6b4a; text-decoration: underline; }}
   ul.links span {{ color: #626965; font-size: 12px; }}
@@ -613,7 +616,7 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True) ->
             meta_bits.append(fee)
         rows.append(
             '      <li class="card">\n'
-            f'        <a class="thumb" href="../../p/{html.escape(pid)}/"><img src="{html.escape(image)}" '
+            f'        <a class="thumb" href="../../p/{html.escape(pid)}/" tabindex="-1"><img src="{html.escape(image)}" '
             f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78" /></a>\n'
             '        <div class="body">\n'
             f'          <a class="name" href="../../p/{html.escape(pid)}/">{html.escape(title)}</a>\n'
@@ -696,13 +699,21 @@ GUIDE_CSS = """
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }

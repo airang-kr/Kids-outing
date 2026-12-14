@@ -132,13 +132,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -181,7 +189,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">1곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/fest-ulsan-christmas-market/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ulsan-christmas-market/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ulsan-christmas-market/">2026 울산 크리스마스 마켓</a>
           <p class="meta">울산 남구 · 2026.11.27~12.26, 금·토… · 무료(공원 입장 무료), 체험 별도(산타요정의 숲…</p>
@@ -193,7 +201,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">2곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/fest-ulsan-seongnam-snow/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제20회 성남동 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ulsan-seongnam-snow/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="제20회 성남동 눈꽃축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ulsan-seongnam-snow/">제20회 성남동 눈꽃축제</a>
           <p class="meta">울산 중구 · 2026.12.24~12.27, 인공눈… · 무료</p>
@@ -202,7 +210,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/tourapi-141375/"><img src="https://tong.visitkorea.or.kr/cms/resource/59/4180859_image2_1.jpg" alt="간절곶 해맞이 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/tourapi-141375/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/59/4180859_image2_1.jpg" alt="간절곶 해맞이 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/tourapi-141375/">간절곶 해맞이</a>
           <p class="meta">울산 울주군 · 2026.12.31 ~ 2027.01.01</p>
@@ -213,7 +221,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">3곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/ulsan-museum-kids/"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg" alt="울산박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/ulsan-museum-kids/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg" alt="울산박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/ulsan-museum-kids/">울산박물관 어린이박물관</a>
           <p class="meta">울산 남구 · 무료</p>
@@ -222,7 +230,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/ulsan-whale-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/94/4195894_image2_1.jpg" alt="장생포 고래박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/ulsan-whale-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/94/4195894_image2_1.jpg" alt="장생포 고래박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/ulsan-whale-museum/">장생포 고래박물관</a>
           <p class="meta">울산 남구 · 어른 2,000원 / 청소년·군인 1,500원 /…</p>
@@ -231,7 +239,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/ulsan-grandpark-zoo/"><img src="https://tong.visitkorea.or.kr/cms/resource/07/3510807_image2_1.jpg" alt="울산대공원 동물원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/ulsan-grandpark-zoo/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/07/3510807_image2_1.jpg" alt="울산대공원 동물원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/ulsan-grandpark-zoo/">울산대공원 동물원</a>
           <p class="meta">울산 남구 · 어른 2,000원 / 청소년 1,000원 / 어린이…</p>

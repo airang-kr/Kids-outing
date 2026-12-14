@@ -534,13 +534,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -583,7 +591,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">15곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/seoulland-christmas-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoulland-christmas-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg" alt="서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoulland-christmas-2026/">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a>
           <p class="meta">경기 과천 · 2026.11.1~12.31. 12.11 이후… · 파크이용권 종일 어른 52,000원 / 청소년…</p>
@@ -592,7 +600,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-ulsan-christmas-market/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-ulsan-christmas-market/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4153340_image2_1.jpg" alt="2026 울산 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-ulsan-christmas-market/">2026 울산 크리스마스 마켓</a>
           <p class="meta">울산 남구 · 2026.11.27~12.26, 금·토… · 무료(공원 입장 무료), 체험 별도(산타요정의 숲…</p>
@@ -601,7 +609,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-christmas-village/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 제주 크리스마스 빌리지 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-christmas-village/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="2026 제주 크리스마스 빌리지 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-christmas-village/">2026 제주 크리스마스 빌리지</a>
           <p class="meta">제주 제주시 · 2026.11.28~12.25, 매일… · 무료</p>
@@ -610,7 +618,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld-redmagic/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld-redmagic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld-redmagic/">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a>
           <p class="meta">대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영.… · 동절기 할인(12.1~2027.2.28) — 입장권…</p>
@@ -619,7 +627,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/alpensia-slidingpark-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/alpensia-slidingpark-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/42/4171742_image2_1.jpg" alt="알펜시아 슬라이딩파크 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/alpensia-slidingpark-2026/">알펜시아 슬라이딩파크 눈썰매장</a>
           <p class="meta">강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 ·… · 1회권 대인 8,000원·소인 6,000원 /…</p>
@@ -628,7 +636,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeongju-sunbee/"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeongju-sunbee/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg" alt="선비세상 눈꽃 이야기 극장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeongju-sunbee/">선비세상 눈꽃 이야기 극장</a>
           <p class="meta">경북 영주시 · 2026.12.5~12.26 (토·일,… · 입장 어른 5,000원 / 공연 무료</p>
@@ -637,7 +645,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gwangju-bitgoeul-winter/"><img src="https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg" alt="2026 빛고을 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gwangju-bitgoeul-winter/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg" alt="2026 빛고을 겨울축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gwangju-bitgoeul-winter/">2026 빛고을 겨울축제</a>
           <p class="meta">광주 남구 · 2026.12.5~12.19, 매주 토요일… · 무료</p>
@@ -646,7 +654,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gyeongju-exwinter/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg" alt="경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gyeongju-exwinter/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg" alt="경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gyeongju-exwinter/">경주APEC기념공원 2026 EX-WINTER &#x27;천년의 서라벌에 겨울이 찾아왔다&#x27;</a>
           <p class="meta">경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션),… · 공원 입장권 성인…</p>
@@ -655,7 +663,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-legoland-xmas/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-legoland-xmas/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="레고랜드 코리아 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-legoland-xmas/">레고랜드 코리아 크리스마스</a>
           <p class="meta">강원 춘천시 · 2026.12.11~13 · 18~20 ·… · 온라인 32,000원 / 현장 40,000원</p>
@@ -664,7 +672,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-suncheon-garden-christmas/"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg" alt="순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-suncheon-garden-christmas/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg" alt="순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-suncheon-garden-christmas/">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a>
           <p class="meta">전남 순천 · 2026.12.4~2027.1.24, 관람… · 성인 10,000원(야간 5,000원)·청소년…</p>
@@ -673,7 +681,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-hueree-camellia/"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg" alt="휴애리 동백축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-hueree-camellia/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg" alt="휴애리 동백축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-hueree-camellia/">휴애리 동백축제</a>
           <p class="meta">제주 서귀포 · 2026.11.15~2027.1.31,… · 성인 13,000원·청소년 11,000원·어린이…</p>
@@ -682,7 +690,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeosu-laterrace-winter-village/">라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27;</a>
           <p class="meta">전남 여수 · 2026.11.6~2027.2.28, 주간 무료개방… · 12.10~17 미들시즌 주중 25,000·주말…</p>
@@ -691,7 +699,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/lotteworld-cookierun-winter-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg" alt="롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/lotteworld-cookierun-winter-2026/">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a>
           <p class="meta">서울 송파 · 2026.11.21~2027.3.1. 10:00… · 종합이용권 성인 67,000원 / 청소년…</p>
@@ -700,7 +708,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-busan-sciport-buildup/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg" alt="국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-busan-sciport-buildup/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/4039597_image2_1.jpg" alt="국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-busan-sciport-buildup/">국립부산과학관 특별기획전 &#x27;빌드업 프로젝트&#x27;</a>
           <p class="meta">부산 기장군 · 2026.10.1~2027.3.1,… · 특별전 유아(13개월~6세) 3,000원·성인…</p>
@@ -709,7 +717,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jeju-beach/"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg" alt="2026 제주 비치 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jeju-beach/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg" alt="2026 제주 비치 크리스마스 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jeju-beach/">2026 제주 비치 크리스마스</a>
           <p class="meta">제주 함덕·서귀포 · 함덕 12.7~16 / 자구리 12.17~24… · 무료</p>
@@ -721,7 +729,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">15곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/fest-incheon-ohslow/"><img src="https://tong.visitkorea.or.kr/cms/resource/24/4136124_image2_1.jpg" alt="오슬로우 빈티지 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-incheon-ohslow/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/24/4136124_image2_1.jpg" alt="오슬로우 빈티지 크리스마스 마켓 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-incheon-ohslow/">오슬로우 빈티지 크리스마스 마켓</a>
           <p class="meta">인천 제물포구 · 2026.12.11~13 · 12.18~20… · 온라인 8,000원 / 현장 10,000원</p>
@@ -730,7 +738,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-cheongju-sled/"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg" alt="청주 무심천 어린이 썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-cheongju-sled/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg" alt="청주 무심천 어린이 썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-cheongju-sled/">청주 무심천 어린이 썰매장</a>
           <p class="meta">충북 청주시 · 2026.12.18(금) ~ 2027.2.12(금)… · 무료</p>
@@ -739,7 +747,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-hampyeong-light/"><img src="https://tong.visitkorea.or.kr/cms/resource/51/4159151_image2_1.jpg" alt="함평 겨울빛축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-hampyeong-light/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/51/4159151_image2_1.jpg" alt="함평 겨울빛축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-hampyeong-light/">함평 겨울빛축제</a>
           <p class="meta">전남 함평군 · 2026.12.18(금) ~ 12.31(목) ·… · 무료</p>
@@ -748,7 +756,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/paju-chorigol-sled-2026/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="법원읍 눈내리는 초리골 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/paju-chorigol-sled-2026/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="법원읍 눈내리는 초리골 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/paju-chorigol-sled-2026/">법원읍 눈내리는 초리골 눈썰매장</a>
           <p class="meta">경기 파주 · 2026.12.18~2027.2.14,… · 현장 대인(중학생 이상) 15,000원 /…</p>
@@ -757,7 +765,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-nangchugol-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg" alt="낭추골 겨울 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-nangchugol-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg" alt="낭추골 겨울 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-nangchugol-sled-2026/">낭추골 겨울 눈썰매장</a>
           <p class="meta">충북 청주 상당구 · 2026.12.19~2027.2.21,… · 종일권 20,000원(장비 대여 포함),…</p>
@@ -766,7 +774,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/nowon-hwarangdae-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/16/3573216_image2_1.jpg" alt="화랑대 철도공원 썰매장(노원기차마을) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/nowon-hwarangdae-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/16/3573216_image2_1.jpg" alt="화랑대 철도공원 썰매장(노원기차마을) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/nowon-hwarangdae-sled-2026/">화랑대 철도공원 썰매장(노원기차마을)</a>
           <p class="meta">서울 노원 · 2026.12.23~2027.1.31,… · 노원구민 무료 / 타 지역 주민 2,000원.…</p>
@@ -775,7 +783,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-jecheon-winter-kingdom-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG" alt="2026 제천 겨울왕국 페스티벌 시즌2 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-jecheon-winter-kingdom-2026/">2026 제천 겨울왕국 페스티벌 시즌2</a>
           <p class="meta">충북 제천 · 2026.12.23(수)~2027.1.30(토)… · 입장 무료(지난 회차 기준). 회전목마·얼음썰매 등…</p>
@@ -784,7 +792,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongyang-chilgapsan-ice-fountain/">제19회 칠갑산 얼음분수축제</a>
           <p class="meta">충남 청양 · 2026.12.24~12.31 임시개장,… · 입장 12,000원 / 입장+눈썰매 34,000원…</p>
@@ -793,7 +801,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-boryeong-winter-sea-2026/">2026 대천겨울바다사랑축제</a>
           <p class="meta">충남 보령 · 2026.12.24(목)~12.27(일),… · 입장 무료. 족욕·스노우BBQ·크리스마스 체험 4종…</p>
@@ -802,7 +810,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-damyang-santa-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/36/4017136_image2_1.jpg" alt="제8회 담양 산타축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-damyang-santa-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/36/4017136_image2_1.jpg" alt="제8회 담양 산타축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-damyang-santa-2026/">제8회 담양 산타축제</a>
           <p class="meta">전남 담양 · 2026.12.24(목)~12.25(금) 2일,… · 메타랜드 입장료 일반 2,000원·청소년·어린이…</p>
@@ -811,7 +819,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/geochang-suseungdae-sled-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3584068_image2_1.jpg" alt="거창 수승대 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/geochang-suseungdae-sled-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/68/3584068_image2_1.jpg" alt="거창 수승대 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/geochang-suseungdae-sled-2026/">거창 수승대 눈썰매장</a>
           <p class="meta">경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌… · 2026-27 시즌 요금 미발표 · 지난 시즌…</p>
@@ -820,7 +828,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-namwon-baraebong-sled/"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3516989_image2_1.jpg" alt="제13회 지리산 남원 바래봉 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-namwon-baraebong-sled/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3516989_image2_1.jpg" alt="제13회 지리산 남원 바래봉 눈썰매장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-namwon-baraebong-sled/">제13회 지리산 남원 바래봉 눈썰매장</a>
           <p class="meta">전북 남원 · 2026.12.25~2027.2.8, 매일… · 일반 11,000원(눈썰매·얼음썰매·눈놀이터 포함)</p>
@@ -829,7 +837,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-imsil-santa/"><img src="https://www.imsil.go.kr/upload_data/board_data/BBS_0000008/179481819131510.jpg" alt="2026 임실 산타축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-imsil-santa/" tabindex="-1"><img src="https://www.imsil.go.kr/upload_data/board_data/BBS_0000008/179481819131510.jpg" alt="2026 임실 산타축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-imsil-santa/">2026 임실 산타축제</a>
           <p class="meta">전북 임실 · 2026.12.25~12.27, 25일 10:30… · 축제 입장료 공식 발표 없음(치즈테마파크 평시 입장…</p>
@@ -838,7 +846,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-hongcheon-kkongkkong-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG" alt="제15회 홍천강 꽁꽁축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-hongcheon-kkongkkong-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG" alt="제15회 홍천강 꽁꽁축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-hongcheon-kkongkkong-2027/">제15회 홍천강 꽁꽁축제</a>
           <p class="meta">강원 홍천 · 2027.1.8(금)~1.24(일) 17일,… · 얼음·부교낚시터 초등학생 이상…</p>
@@ -847,7 +855,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gongju-gunbam-2027/">제10회 겨울공주 군밤축제</a>
           <p class="meta">충남 공주 · 2027.1.20(수)~1.24(일) 5일,… · 입장 무료. 대형화로 군밤구이 체험용 밤, 군밤…</p>
@@ -859,7 +867,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">43곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/sejong-arbor/"><img src="https://tong.visitkorea.or.kr/cms/resource/89/4065589_image2_1.jpg" alt="국립세종수목원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/sejong-arbor/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/89/4065589_image2_1.jpg" alt="국립세종수목원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/sejong-arbor/">국립세종수목원</a>
           <p class="meta">세종 · 성인 유료 / 만 6세 이하 무료(기관 기준 확인)</p>
@@ -867,7 +875,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gwangju-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/01/4106501_image2_1.jpg" alt="국립광주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gwangju-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/01/4106501_image2_1.jpg" alt="국립광주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gwangju-museum/">국립광주박물관 어린이박물관</a>
           <p class="meta">광주 북구 · 무료</p>
@@ -876,7 +884,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-aerospace/"><img src="https://tong.visitkorea.or.kr/cms/resource/84/3546884_image2_1.jpg" alt="제주항공우주박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-aerospace/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/84/3546884_image2_1.jpg" alt="제주항공우주박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-aerospace/">제주항공우주박물관</a>
           <p class="meta">제주 서귀포시 · 유료 (36개월 미만 무료 · 증빙 필요)</p>
@@ -885,7 +893,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seoul-aviation-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/14/3569014_image2_1.jpg" alt="국립항공박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seoul-aviation-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/14/3569014_image2_1.jpg" alt="국립항공박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seoul-aviation-museum/">국립항공박물관</a>
           <p class="meta">서울 강서 · 전시 관람 무료 · 체험관은 프로그램별…</p>
@@ -894,7 +902,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/suwon-namuk/"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4056595_image2_1.jpg" alt="국립농업박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/suwon-namuk/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4056595_image2_1.jpg" alt="국립농업박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/suwon-namuk/">국립농업박물관 어린이박물관</a>
           <p class="meta">경기 수원 · 무료 (일부 전시·교육은 유료)</p>
@@ -903,7 +911,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/incheon-nibr/"><img src="https://tong.visitkorea.or.kr/cms/resource/62/3527262_image2_1.jpg" alt="국립생물자원관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/incheon-nibr/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/62/3527262_image2_1.jpg" alt="국립생물자원관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/incheon-nibr/">국립생물자원관</a>
           <p class="meta">인천 서구 · 무료</p>
@@ -912,7 +920,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/uiwang-rail-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/00/4097700_image2_1.jpg" alt="철도박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/uiwang-rail-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/00/4097700_image2_1.jpg" alt="철도박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/uiwang-rail-museum/">철도박물관</a>
           <p class="meta">경기 의왕 · 어린이·청소년(4~18세) 2,000원 · 일반…</p>
@@ -921,7 +929,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/suwon-dodream/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="수원시기후변화체험교육관 두드림 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/suwon-dodream/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="수원시기후변화체험교육관 두드림 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/suwon-dodream/">수원시기후변화체험교육관 두드림</a>
           <p class="meta">경기 수원 · 무료 (프로그램 수강료 별도)</p>
@@ -930,7 +938,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/yeongwol-byeolmaro/"><img src="https://tong.visitkorea.or.kr/cms/resource/41/3499341_image2_1.jpg" alt="영월 별마로천문대 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/yeongwol-byeolmaro/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/41/3499341_image2_1.jpg" alt="영월 별마로천문대 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/yeongwol-byeolmaro/">영월 별마로천문대</a>
           <p class="meta">강원 영월 · 어른 7,000원 · 청소년·군인 6,000원 ·…</p>
@@ -939,7 +947,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/chuncheon-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/48/4067048_image2_1.jpg" alt="국립춘천박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/chuncheon-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/48/4067048_image2_1.jpg" alt="국립춘천박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/chuncheon-museum/">국립춘천박물관 어린이박물관</a>
           <p class="meta">강원 춘천 · 무료</p>
@@ -948,7 +956,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-nie-ecorium/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-nie-ecorium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-nie-ecorium/">국립생태원 에코리움</a>
           <p class="meta">충남 서천 · 어른 5,000원 · 청소년 3,000원 · 어린이…</p>
@@ -957,7 +965,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-mabik/"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-mabik/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-mabik/">국립해양생물자원관 씨큐리움</a>
           <p class="meta">충남 서천 · 성인 3,000원 · 청소년 2,000원 · 어린이…</p>
@@ -966,7 +974,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-hanbat-arboretum/"><img src="https://tong.visitkorea.or.kr/cms/resource/72/4108472_image2_1.jpg" alt="한밭수목원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-hanbat-arboretum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/72/4108472_image2_1.jpg" alt="한밭수목원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-hanbat-arboretum/">한밭수목원</a>
           <p class="meta">대전 서구 · 무료</p>
@@ -975,7 +983,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-museum-kids/"><img src="https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg" alt="국립청주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-museum-kids/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/11/3504411_image2_1.jpg" alt="국립청주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-museum-kids/">국립청주박물관 어린이박물관</a>
           <p class="meta">충북 청주 · 무료</p>
@@ -984,7 +992,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-planetarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-planetarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-planetarium/">대전시민천문대</a>
           <p class="meta">대전 유성 · 무료</p>
@@ -993,7 +1001,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeonju-eco-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/86/3536986_image2_1.jpg" alt="전주자연생태관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeonju-eco-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/86/3536986_image2_1.jpg" alt="전주자연생태관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeonju-eco-museum/">전주자연생태관</a>
           <p class="meta">전북 전주 · 성인 2,000원 · 청소년·군인 1,000원 ·…</p>
@@ -1002,7 +1010,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeonju-museum-kids/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4111167_image2_1.jpg" alt="국립전주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeonju-museum-kids/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4111167_image2_1.jpg" alt="국립전주박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeonju-museum-kids/">국립전주박물관 어린이박물관</a>
           <p class="meta">전북 전주 · 무료</p>
@@ -1011,7 +1019,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/busan-climate-center/"><img src="https://tong.visitkorea.or.kr/cms/resource/07/3442507_image2_1.jpeg" alt="부산기후변화체험교육관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/busan-climate-center/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/07/3442507_image2_1.jpeg" alt="부산기후변화체험교육관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/busan-climate-center/">부산기후변화체험교육관</a>
           <p class="meta">부산 북구 · 무료</p>
@@ -1020,7 +1028,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/ulsan-museum-kids/"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg" alt="울산박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/ulsan-museum-kids/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg" alt="울산박물관 어린이박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/ulsan-museum-kids/">울산박물관 어린이박물관</a>
           <p class="meta">울산 남구 · 무료</p>
@@ -1029,7 +1037,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/pohang-lighthouse-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/91/3512491_image2_1.JPG" alt="국립등대박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/pohang-lighthouse-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/91/3512491_image2_1.JPG" alt="국립등대박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/pohang-lighthouse-museum/">국립등대박물관</a>
           <p class="meta">경북 포항 · 무료</p>
@@ -1038,7 +1046,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-nexon-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/73/2721573_image2_1.png" alt="넥슨뮤지엄 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-nexon-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/73/2721573_image2_1.png" alt="넥슨뮤지엄 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-nexon-museum/">넥슨뮤지엄</a>
           <p class="meta">제주 제주시 · 성인 14,000원 · 청소년 12,000원 ·…</p>
@@ -1047,7 +1055,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-star-park/"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4234487_image2_1.jpg" alt="제주별빛누리공원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-star-park/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/87/4234487_image2_1.jpg" alt="제주별빛누리공원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-star-park/">제주별빛누리공원</a>
           <p class="meta">제주 제주시 · 통합권 어른 5,000원·어린이 2,000원 /…</p>
@@ -1056,7 +1064,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-haenyeo-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/96/4145596_image2_1.jpg" alt="해녀박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-haenyeo-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/96/4145596_image2_1.jpg" alt="해녀박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-haenyeo-museum/">해녀박물관</a>
           <p class="meta">제주 구좌 · 어른 1,100원 · 청소년 500원 (제주도민…</p>
@@ -1065,7 +1073,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeonggi-gonjiam-ceramic-park/"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/52/3404852_image2_1.jpg" alt="곤지암도자공원·경기도자박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeonggi-gonjiam-ceramic-park/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/52/3404852_image2_1.jpg" alt="곤지암도자공원·경기도자박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeonggi-gonjiam-ceramic-park/">곤지암도자공원·경기도자박물관</a>
           <p class="meta">경기 광주 · 경기도자박물관 성인 3,000원 / 아동·청소년…</p>
@@ -1073,7 +1081,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeonggi-hwaseong-botanic/"><img src="https://tong.visitkorea.or.kr/cms/resource/38/4006438_image2_1.jpg" alt="화성시 우리꽃식물원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeonggi-hwaseong-botanic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/38/4006438_image2_1.jpg" alt="화성시 우리꽃식물원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeonggi-hwaseong-botanic/">화성시 우리꽃식물원</a>
           <p class="meta">경기 화성 · 어른 3,000원 / 청소년·군인 2,000원 /…</p>
@@ -1082,7 +1090,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongju-zoo/"><img src="https://tong.visitkorea.or.kr/cms/resource/02/4118502_image2_1.jpg" alt="청주동물원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongju-zoo/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/02/4118502_image2_1.jpg" alt="청주동물원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongju-zoo/">청주동물원</a>
           <p class="meta">충북 청주 · 어른 1,000원 / 청소년 800원 / 어린이…</p>
@@ -1090,7 +1098,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/danyang-aquarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/78/3544778_image2_1.jpg" alt="단양 다누리아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/danyang-aquarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/78/3544778_image2_1.jpg" alt="단양 다누리아쿠아리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/danyang-aquarium/">단양 다누리아쿠아리움</a>
           <p class="meta">충북 단양 · 성인 18,000원(단양사랑상품권 5,000원…</p>
@@ -1099,7 +1107,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/chuncheon-animation-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/47/4152347_image2_1.jpg" alt="춘천 애니메이션박물관·토이로봇관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/chuncheon-animation-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/47/4152347_image2_1.jpg" alt="춘천 애니메이션박물관·토이로봇관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/chuncheon-animation-museum/">춘천 애니메이션박물관·토이로봇관</a>
           <p class="meta">강원 춘천 · 통합관람권 개인 7,000원 / 춘천시민…</p>
@@ -1108,7 +1116,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gongju-seokjangni-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG" alt="석장리박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gongju-seokjangni-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG" alt="석장리박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gongju-seokjangni-museum/">석장리박물관</a>
           <p class="meta">충남 공주 · 어른 3,000원 / 청소년·군인 2,000원 /…</p>
@@ -1117,7 +1125,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/buyeo-national-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4089167_image2_1.jpg" alt="국립부여박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/buyeo-national-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/4089167_image2_1.jpg" alt="국립부여박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/buyeo-national-museum/">국립부여박물관</a>
           <p class="meta">충남 부여 · 무료</p>
@@ -1126,7 +1134,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-wood-culture/"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-wood-culture/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-wood-culture/">대전목재문화체험장</a>
           <p class="meta">대전 중구 · 입장 무료 · 나무상상놀이터 2시간 5,000원 ·…</p>
@@ -1135,7 +1143,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-aquaplanet/"><img src="https://tong.visitkorea.or.kr/cms/resource/02/4120602_image2_1.jpg" alt="아쿠아플라넷 제주 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-aquaplanet/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/02/4120602_image2_1.jpg" alt="아쿠아플라넷 제주 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-aquaplanet/">아쿠아플라넷 제주</a>
           <p class="meta">제주 서귀포 · 대인 45,500원 / 청소년·경로 43,600원…</p>
@@ -1144,7 +1152,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/mokpo-natural-history/"><img src="https://tong.visitkorea.or.kr/cms/resource/08/4096608_image2_1.jpg" alt="목포자연사박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/mokpo-natural-history/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/08/4096608_image2_1.jpg" alt="목포자연사박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/mokpo-natural-history/">목포자연사박물관</a>
           <p class="meta">전남 목포 · 어른 3,000원 / 청소년·군경 2,000원 /…</p>
@@ -1153,7 +1161,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/imsil-cheese-park/"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4098456_image2_1.jpg" alt="임실치즈테마파크 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/imsil-cheese-park/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/56/4098456_image2_1.jpg" alt="임실치즈테마파크 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/imsil-cheese-park/">임실치즈테마파크</a>
           <p class="meta">전북 임실 · 입장 무료 · 치즈·피자 체험 1인 18,000원</p>
@@ -1162,7 +1170,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/jeju-citrus-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/32/3411132_image2_1.jpg" alt="서귀포 감귤박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/jeju-citrus-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/32/3411132_image2_1.jpg" alt="서귀포 감귤박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/jeju-citrus-museum/">서귀포 감귤박물관</a>
           <p class="meta">제주 서귀포 · 일반 1,500원 / 청소년 1,000원 / 어린이…</p>
@@ -1171,7 +1179,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/haenam-dinosaur-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/45/3564445_image2_1.jpg" alt="해남공룡박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/haenam-dinosaur-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/45/3564445_image2_1.jpg" alt="해남공룡박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/haenam-dinosaur-museum/">해남공룡박물관</a>
           <p class="meta">전남 해남 · 어른 5,000원 / 청소년 4,000원 / 어린이…</p>
@@ -1180,7 +1188,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gurye-wood-culture/"><img src="https://tong.visitkorea.or.kr/cms/resource/18/3378118_image2_1.JPG" alt="구례목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gurye-wood-culture/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/18/3378118_image2_1.JPG" alt="구례목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gurye-wood-culture/">구례목재문화체험장</a>
           <p class="meta">전남 구례 · 입장 무료 · 목공체험 재료비 소품 500원 ~…</p>
@@ -1189,7 +1197,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/ulsan-whale-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/94/4195894_image2_1.jpg" alt="장생포 고래박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/ulsan-whale-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/94/4195894_image2_1.jpg" alt="장생포 고래박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/ulsan-whale-museum/">장생포 고래박물관</a>
           <p class="meta">울산 남구 · 어른 2,000원 / 청소년·군인 1,500원 /…</p>
@@ -1198,7 +1206,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeongju-birdpark/"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4097461_image2_1.jpg" alt="경주 버드파크 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeongju-birdpark/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/61/4097461_image2_1.jpg" alt="경주 버드파크 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeongju-birdpark/">경주 버드파크</a>
           <p class="meta">경북 경주 · 대인 20,000원 / 소인 15,000원</p>
@@ -1206,7 +1214,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gyeongju-car-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/92/4055892_image2_1.jpg" alt="경주세계자동차박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gyeongju-car-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/92/4055892_image2_1.jpg" alt="경주세계자동차박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gyeongju-car-museum/">경주세계자동차박물관</a>
           <p class="meta">경북 경주 · 성인 9,900원 / 청소년 8,000원 /…</p>
@@ -1215,7 +1223,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/yecheon-insect-ecopark/"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3553289_image2_1.JPG" alt="예천 곤충연구소·곤충생태원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/yecheon-insect-ecopark/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/89/3553289_image2_1.JPG" alt="예천 곤충연구소·곤충생태원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/yecheon-insect-ecopark/">예천 곤충연구소·곤충생태원</a>
           <p class="meta">경북 예천 · 보통권 일반 5,000원 / 아동·청소년…</p>
@@ -1224,7 +1232,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/gimhae-buncheong-museum/"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3493872_image2_1.jpg" alt="김해분청도자박물관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/gimhae-buncheong-museum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/72/3493872_image2_1.jpg" alt="김해분청도자박물관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/gimhae-buncheong-museum/">김해분청도자박물관</a>
           <p class="meta">경남 김해 · 무료</p>
@@ -1233,7 +1241,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/sejong-national-children/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/sejong-national-children/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/sejong-national-children/">국립어린이박물관 (세종)</a>
           <p class="meta">세종 (국립박물관단지) · 상설전시 무료 / 기획전 2,000원</p>

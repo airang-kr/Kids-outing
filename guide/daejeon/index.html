@@ -138,13 +138,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -187,7 +195,7 @@
   <h2>지금 열려 있는 축제·특별전 <span class="count">1곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld-redmagic/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld-redmagic/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld-redmagic/">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a>
           <p class="meta">대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영.… · 동절기 할인(12.1~2027.2.28) — 입장권…</p>
@@ -199,7 +207,7 @@
   <h2>곧 문 여는 축제·특별전 <span class="count">1곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/natl-science-museum-yangsim/"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/natl-science-museum-yangsim/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/natl-science-museum-yangsim/">국립중앙과학관 &#x27;양에 대한 심화 탐구, 양심 특별전&#x27;</a>
           <p class="meta">대전 유성 · 2026.12.22~2027.2.14,… · 무료(어린이과학관·생물탐구관 등 무료관).…</p>
@@ -211,7 +219,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">5곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-science/"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 꿈아띠체험관 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-science/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/52/4057052_image2_1.jpg" alt="국립중앙과학관 꿈아띠체험관 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-science/">국립중앙과학관 꿈아띠체험관</a>
           <p class="meta">대전 유성구 · 상설 무료 / 꿈아띠 유아전용 유료 확인</p>
@@ -220,7 +228,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-hanbat-arboretum/"><img src="https://tong.visitkorea.or.kr/cms/resource/72/4108472_image2_1.jpg" alt="한밭수목원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-hanbat-arboretum/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/72/4108472_image2_1.jpg" alt="한밭수목원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-hanbat-arboretum/">한밭수목원</a>
           <p class="meta">대전 서구 · 무료</p>
@@ -229,7 +237,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-planetarium/"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-planetarium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/95/4065395_image2_1.jpg" alt="대전시민천문대 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-planetarium/">대전시민천문대</a>
           <p class="meta">대전 유성 · 무료</p>
@@ -238,7 +246,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-oworld/"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-oworld/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/97/3513197_image2_1.jpg" alt="대전오월드 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-oworld/">대전오월드</a>
           <p class="meta">대전 중구 · 입장권 성인 17,000원 / 청소년 13,000원…</p>
@@ -246,7 +254,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/daejeon-wood-culture/"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/daejeon-wood-culture/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg" alt="대전목재문화체험장 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/daejeon-wood-culture/">대전목재문화체험장</a>
           <p class="meta">대전 중구 · 입장 무료 · 나무상상놀이터 2시간 5,000원 ·…</p>

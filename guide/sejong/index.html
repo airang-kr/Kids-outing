@@ -108,13 +108,21 @@
   h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .card {
+    position: relative;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
     background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
+  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
+  .card:active { background: #f4f8f6; }
+  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name:focus-visible { text-decoration: underline; }
   .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
   .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -157,7 +165,7 @@
   <h2>계절 상관없이 갈 수 있는 나들이 <span class="count">2곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/sejong-arbor/"><img src="https://tong.visitkorea.or.kr/cms/resource/89/4065589_image2_1.jpg" alt="국립세종수목원 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/sejong-arbor/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/89/4065589_image2_1.jpg" alt="국립세종수목원 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/sejong-arbor/">국립세종수목원</a>
           <p class="meta">세종 · 성인 유료 / 만 6세 이하 무료(기관 기준 확인)</p>
@@ -165,7 +173,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/sejong-national-children/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/sejong-national-children/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg" alt="국립어린이박물관 (세종) 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/sejong-national-children/">국립어린이박물관 (세종)</a>
           <p class="meta">세종 (국립박물관단지) · 상설전시 무료 / 기획전 2,000원</p>
@@ -177,7 +185,7 @@
   <h2>가까운 충남·대전에서 함께 볼 만한 곳 <span class="count">6곳</span></h2>
   <ul class="cards">
       <li class="card">
-        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheonan-sonobel-snow-adventure/" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og.png" alt="소노벨 천안 스노우어드벤처 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheonan-sonobel-snow-adventure/">소노벨 천안 스노우어드벤처</a>
           <p class="meta">충남 천안 · 2026.12.19~2027.2.14, 매일… · 입장 16,000원(대인·소인 동일).…</p>
@@ -186,7 +194,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/cheongyang-chilgapsan-ice-fountain/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg" alt="제19회 칠갑산 얼음분수축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/cheongyang-chilgapsan-ice-fountain/">제19회 칠갑산 얼음분수축제</a>
           <p class="meta">충남 청양 · 2026.12.24~12.31 임시개장,… · 입장 12,000원 / 입장+눈썰매 34,000원…</p>
@@ -195,7 +203,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-gongju-gunbam-2027/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg" alt="제10회 겨울공주 군밤축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-gongju-gunbam-2027/">제10회 겨울공주 군밤축제</a>
           <p class="meta">충남 공주 · 2027.1.20(수)~1.24(일) 5일,… · 입장 무료. 대형화로 군밤구이 체험용 밤, 군밤…</p>
@@ -204,7 +212,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-boryeong-winter-sea-2026/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg" alt="2026 대천겨울바다사랑축제 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-boryeong-winter-sea-2026/">2026 대천겨울바다사랑축제</a>
           <p class="meta">충남 보령 · 2026.12.24(목)~12.27(일),… · 입장 무료. 족욕·스노우BBQ·크리스마스 체험 4종…</p>
@@ -213,7 +221,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-nie-ecorium/"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-nie-ecorium/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource/81/4100581_image2_1.jpg" alt="국립생태원 에코리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-nie-ecorium/">국립생태원 에코리움</a>
           <p class="meta">충남 서천 · 어른 5,000원 · 청소년 3,000원 · 어린이…</p>
@@ -222,7 +230,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/seocheon-mabik/"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/seocheon-mabik/" tabindex="-1"><img src="https://tong.visitkorea.or.kr/cms/resource_photo/91/3339191_image2_1.jpg" alt="국립해양생물자원관 씨큐리움 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/seocheon-mabik/">국립해양생물자원관 씨큐리움</a>
           <p class="meta">충남 서천 · 성인 3,000원 · 청소년 2,000원 · 어린이…</p>

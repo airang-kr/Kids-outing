@@ -86,7 +86,10 @@
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
   ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
-  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links li { position: relative; margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links li:hover { border-color: #cfe2d7; background: #fafcfb; }
+  ul.links li:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
+  ul.links a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
   ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
   ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
   ul.links span { color: #626965; font-size: 12px; }
