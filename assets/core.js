@@ -1172,6 +1172,9 @@
   // TourAPI 연계 안내문 같은 껍데기 문장은 '매력'이 아니다(그럴 땐 기간이 더 쓸모 있다).
   function pickWhy(item) {
     if (!item) return "";
+    // 공식 안내로 확인한 한 줄 요약이 있으면 그것부터.
+    var hook = String(item.hook == null ? "" : item.hook).trim();
+    if (hook) return hook;
     var tips = usefulTips(item.kidTips);
     return tips.length ? tips[0] : String(item.period || item.booking || "").trim();
   }

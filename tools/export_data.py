@@ -73,6 +73,11 @@ def load_source():
     kept_ids = {_cid(row) for row in items}
     details = {key: value for key, value in details.items() if key in kept_ids}
 
+    # 공식 안내로 확인한 요금·관람시간 보강(tourapi_enrich.py). 원문은 feeRaw 등에 남는다.
+    import tourapi_enrich  # noqa: E402  (MINI_DIR를 sys.path에 넣은 뒤)
+    for detail in details.values():
+        tourapi_enrich.apply_detail(detail)
+
     checked_at = str(getattr(tourapi_details, "CHECKED_AT", "") or "")
     return items, details, checked_at, excluded + too_far
 

@@ -2734,10 +2734,10 @@
         <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
+        <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
         <li><a href="p/fest-childrens-park-santa-2026/index.html">서울어린이대공원 산타마을과 눈꽃축제</a><span> · 서울 광진구 (어린이대공원 후문)</span></li>
         <li><a href="p/daejeon-oworld-redmagic/index.html">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a><span> · 대전 중구</span></li>
         <li><a href="p/seoul-gallery-santa-2026/index.html">서울갤러리에서 만난 산타마을</a><span> · 서울 중구 (서울시청 지하)</span></li>
-        <li><a href="p/seoul-robot-ai-andersen/index.html">서울로봇인공지능과학관 특별전 &#x27;안데르센 인사이드 아웃: 로봇과 동화의 만남&#x27;</a><span> · 서울 도봉</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3254,9 +3254,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=57"></script>
-  <script src="data/tourapi.js?v=57"></script>
-  <script src="data/benefits.js?v=57"></script>
+  <script src="assets/core.js?v=58"></script>
+  <script src="data/tourapi.js?v=58"></script>
+  <script src="data/benefits.js?v=58"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9830,28 +9830,39 @@
         booking: "unknown"
       };
 
-      if (isTourApiItem(item)) {
-        // TourAPI 항목의 parkingShort는 주소일 뿐이라 주차 정보로 쓰지 않는다.
+      const park = String(item.parkingShort || "");
+      const hasFree = /무료/.test(park);
+      const hasPaid = /유료|\d[\d,]*\s*원/.test(park);
+      const parkUnknown = /공식\s*(?:공지|안내)에?\s*없|미공지|요금·면수.*확인|주차 정보 미공지/.test(park);
+      const parkingState = () => {
+        if (!park.trim() || (parkUnknown && !hasFree && !hasPaid && !/공영/.test(park))) return "unknown";
+        if (/주차[^,\n]{0,4}(없|불가)/.test(park) && !hasPaid && !/공영|주변|인근/.test(park)) return "없음";
+        if (hasFree && hasPaid) return "무료·유료";
+        if (hasPaid) return "유료";
+        if (hasFree) return "무료";
+        if (/공영/.test(park)) return "공영";
+        return "있음";
+      };
+      const bookingState = () => {
+        const book = String(item.booking || "").trim();
+        if (/예약[^,\n]{0,8}없|예매[^,\n]{0,8}없|^없음|^현장만|예약\s*불필요/.test(book)) return "없음";
+        if (/필수|예약제/.test(book)) return "필수";
+        if (/현장|선착순/.test(book)) return "현장";
+        if (book) return "있음";
+        return "unknown";
+      };
+
+      if (isTourApiItem(item) && item.parkingKnown) {
+        // 공식 안내로 주차·예약을 확인해 둔 TourAPI 항목(tourapi_enrich.py).
+        out.parking = parkingState();
+        out.booking = bookingState();
+      } else if (isTourApiItem(item)) {
+        // 확인 전 TourAPI 항목의 parkingShort는 주소일 뿐이라 주차 정보로 쓰지 않는다.
         if (detail && /주차/.test(pool)) out.parking = "안내";
         if (detail && String(detail.bookingPlace || "").trim()) out.booking = "있음";
       } else {
-        const park = String(item.parkingShort || "");
-        const hasFree = /무료/.test(park);
-        const hasPaid = /유료|\d[\d,]*\s*원/.test(park);
-        const parkUnknown = /공식\s*(?:공지|안내)에?\s*없|미공지|요금·면수.*확인/.test(park);
-        if (!park.trim() || (parkUnknown && !hasFree && !hasPaid && !/공영/.test(park))) out.parking = "unknown";
-        else if (hasFree && hasPaid) out.parking = "무료·유료";
-        else if (hasPaid) out.parking = "유료";
-        else if (hasFree) out.parking = "무료";
-        else if (/공영/.test(park)) out.parking = "공영";
-        else if (/주차장\s*없|전용\s*없|주차\s*없/.test(park)) out.parking = "없음";
-        else out.parking = "있음";
-
-        const book = String(item.booking || "").trim();
-        if (/예약[^,\n]{0,8}없|예매[^,\n]{0,8}없|^없음|^현장만|예약\s*불필요/.test(book)) out.booking = "없음";
-        else if (/필수|예약제/.test(book)) out.booking = "필수";
-        else if (/현장/.test(book)) out.booking = "현장";
-        else if (book) out.booking = "있음";
+        out.parking = parkingState();
+        out.booking = bookingState();
       }
       return out;
     }
@@ -9880,6 +9891,7 @@
 
     // 요금을 한 칸에 들어갈 만큼만 줄인다(정확한 조건은 아래 '입장 요금' 줄에서 그대로).
     function feeShort(item, detail) {
+      if (item && item.feeLabel) return String(item.feeLabel);
       const raw = String((detail && detail.fee) || (item && item.fee) || "").trim();
       if (!raw) return "확인 필요";
       const plain = raw.replace(/\([^)]*\)/g, " ").trim();
@@ -11312,8 +11324,9 @@
       }
       if (detail) {
         const partial = detail.partial ? " · 일부 항목은 공식 안내 확인" : "";
+        const enriched = detail.enriched ? " · 요금·주차는 공식 안내에서 확인" : "";
         const addr = detail.addr ? " · " + escapeHtml(detail.addr) : "";
-        html += `<p class="detail-src">한국관광공사 TourAPI 상세정보${partial}${addr}</p>`;
+        html += `<p class="detail-src">한국관광공사 TourAPI 상세정보${partial}${enriched}${addr}</p>`;
       }
       return html;
     }
