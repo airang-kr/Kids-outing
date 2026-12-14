@@ -673,12 +673,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://airang-kr.github.io/Kids-outing/p/fest-geoje-rieul-snow/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://airang-kr.github.io/Kids-outing/p/fest-hwacheon-sancheoneo-2027/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -763,12 +757,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://airang-kr.github.io/Kids-outing/p/fest-jinan-winter-fairy-2026/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://airang-kr.github.io/Kids-outing/p/fest-bonghwa-buncheon-santa-2026/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -842,6 +830,24 @@
   </url>
   <url>
     <loc>https://airang-kr.github.io/Kids-outing/p/seoul-gallery-santa-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://airang-kr.github.io/Kids-outing/p/geochang-suseungdae-sled-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://airang-kr.github.io/Kids-outing/p/fest-namwon-winter-fairy-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://airang-kr.github.io/Kids-outing/p/iksan-christmas-market-2026/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1363,12 +1369,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://airang-kr.github.io/Kids-outing/p/tourapi-1139979/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://airang-kr.github.io/Kids-outing/p/tourapi-140682/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -1532,12 +1532,6 @@
   </url>
   <url>
     <loc>https://airang-kr.github.io/Kids-outing/p/tourapi-4153641/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://airang-kr.github.io/Kids-outing/p/tourapi-4178087/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

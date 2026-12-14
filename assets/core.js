@@ -1224,7 +1224,7 @@
     "tourapi-3073454",               // 서울라이트 광화문
     "tourapi-2640874",               // 서울라이트 DDP 겨울
     "fest-bonghwa-buncheon-santa-2026", // 한겨울 분천 산타마을 축제
-    "fest-jinan-winter-fairy-2026",  // 진안 겨울동화축제
+    "fest-namwon-winter-fairy-2026",  // 남원겨울동화축제
     "fest-daegu-suseong-light",      // 수성빛예술제
     "fest-daegu-eworld-lightsup",    // 이월드 라이츠업
     "fest-busan-oncheoncheon-light-2026", // 온천천 빛축제

@@ -1,6 +1,6 @@
 # 아이랑폴짝 — 독립 웹앱(PWA)
 
-전국 아이 축제·특별전과 상시 나들이 **196곳**(수기 161곳 + TourAPI 53건 중 중복 18건 제외)과
+전국 아이 축제·특별전과 상시 나들이 **195곳**(수기 162곳 + TourAPI 52건 중 중복 19건 제외)과
 지자체 반값여행·관광주민증·가족 할인 혜택 **18건**을 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
 
@@ -12,20 +12,20 @@
 
 ```
 webapp/kids-outing/
-├── index.html            화면 + 앱 로직 (수기 데이터 161곳 = 축제 76 + 상시 85)
+├── index.html            화면 + 앱 로직 (수기 데이터 162곳 = 축제 77 + 상시 85)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록 · 방문 집계
-├── data/tourapi.js       TourAPI 목록 53건 + 상세 53건 + 최종 확인일 (자동 생성)
+├── data/tourapi.js       TourAPI 목록 52건 + 상세 52건 + 최종 확인일 (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-12)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── robots.txt            검색 로봇 허용 + 사이트맵 주소
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
-├── p/<id>/               장소별 정적 페이지 196개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── p/<id>/               장소별 정적 페이지 195개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
 ├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 196 + 법적 안내 2 = 261 URL (자동 생성)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 195 + 법적 안내 2 = 260 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기
