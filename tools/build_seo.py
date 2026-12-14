@@ -1842,14 +1842,28 @@ def main() -> int:
     print(update_home(items, guides, top, args.today))
 
     if args.mirror:
-        mirror = os.path.abspath(os.path.join(APP, args.mirror))
-        if os.path.isdir(mirror):
+        # 기준 폴더는 셋이다: 웹앱 폴더(스크립트 위치) · 실행한 자리 · 작업 공간의 repos/<이름>.
+        # 어느 쪽에도 없으면 조용히 넘기지 않고 알린다 — 예전엔 경로 착오가 그냥 지나가
+        # 배포 저장소만 옛 페이지로 남았다.
+        name = os.path.basename(args.mirror.rstrip("/\\"))
+        candidates = [
+            os.path.abspath(os.path.join(APP, args.mirror)),
+            os.path.abspath(os.path.join(os.getcwd(), args.mirror)),
+            os.path.abspath(os.path.join(APP, "..", "..", "repos", name)),
+        ]
+        mirror = next((c for c in candidates if os.path.isdir(c)), "")
+        if mirror:
             with open(os.path.join(mirror, "sitemap.xml"), "w", encoding="utf-8") as handle:
                 handle.write(sitemap)
-            mirror_guide = os.path.join(mirror, "guide")
-            if os.path.isdir(mirror_guide):
-                shutil.rmtree(mirror_guide)
-            shutil.copytree(guide_root, mirror_guide)
+            for rel, src in (("guide", guide_root), ("p", out_root)):
+                dest = os.path.join(mirror, rel)
+                if os.path.isdir(dest):
+                    shutil.rmtree(dest)
+                shutil.copytree(src, dest)
+            print(f"배포 저장소로 복사: {mirror} (guide/ · p/ · sitemap.xml)")
+        else:
+            print(f"⚠ --mirror 경로를 찾지 못해 복사하지 않았어요: {args.mirror}")
+            print(f"  확인한 자리: {', '.join(candidates)}")
 
     print(
         f"장소 페이지 {written}개 · 가이드 {len(guides)}개(허브 1 포함 {len(guides) + 1}) · "
