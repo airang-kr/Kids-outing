@@ -731,19 +731,28 @@
   var SUGGEST_REPORT_PREFIX = "[권리침해신고] ";
   var SUGGEST_FEEDBACK_NAME = { min: 2, max: 35 };
   var SUGGEST_PLACE_NAME_MAX = 40; // supabase/schema.sql 의 place_name check 와 같은 값
+  // 💬 기타 문의도 같은 제보함을 쓴다(표는 그대로). 답변받을 연락처는 선택이고, 표의 칸 길이에 맞춰
+  // region 칸에 넣고 문의 내용 뒤에도 함께 붙여, 표만 봐도 바로 답장할 수 있게 한다.
+  var SUGGEST_INQUIRY_PREFIX = "[기타문의] ";
+  var SUGGEST_INQUIRY_SEP = " / 연락처 ";
+  var SUGGEST_CONTACT = { min: 2, max: 30 };
+  var SUGGEST_INQUIRY_NO_CONTACT = "연락처 없음";
 
   function suggestionKind(payload) {
     var body = payload || {};
     var kind = String(body.kind || "").toLowerCase();
     if (kind === "feedback") return "feedback";
     if (kind === "report") return "report";
+    if (kind === "inquiry") return "inquiry";
     return "place";
   }
 
   // 화면·장소 이름 → DB에 넣을 place_name. 종류별 접두사를 붙이고 40자에 맞춘다.
   function feedbackPlaceName(name, kind) {
     var text = suggestText(name);
-    var prefix = kind === "report" ? SUGGEST_REPORT_PREFIX : SUGGEST_FEEDBACK_PREFIX;
+    var prefix = kind === "report"
+      ? SUGGEST_REPORT_PREFIX
+      : (kind === "inquiry" ? SUGGEST_INQUIRY_PREFIX : SUGGEST_FEEDBACK_PREFIX);
     var room = SUGGEST_PLACE_NAME_MAX - prefix.length;
     if (text.length > room) {
       text = text.slice(0, room);
@@ -765,6 +774,19 @@
     return SUGGEST_LINK_RE.test(String(value == null ? "" : value));
   }
 
+  // 문의 내용 + (적었을 때만) 연락처 → 표의 reason 칸 한 줄. 화면의 글자 수 안내도 같은 함수를 쓴다.
+  function inquiryReason(content, contact) {
+    var text = suggestText(content);
+    var who = suggestText(contact);
+    return who ? text + SUGGEST_INQUIRY_SEP + who : text;
+  }
+
+  // 연락처를 적었을 때 문의 내용에 남는 글자 수(연락처 몫을 뺀 값).
+  function inquiryRoom(contact) {
+    var who = suggestText(contact);
+    return SUGGEST_REASON.max - (who ? SUGGEST_INQUIRY_SEP.length + who.length : 0);
+  }
+
   // 화면과 DB(supabase/schema.sql)가 같은 기준으로 검사한다.
   // 실패하면 어느 칸인지(field)와 이유(code)를 돌려주어 그 자리에 안내할 수 있게 한다.
   // kind: "place"(장소 추천, 기본) / "feedback"(불편·오류 제보 — 같은 표에 접두사를 붙여 넣는다)
@@ -781,6 +803,41 @@
 
     function bad(field, code, message) {
       return { ok: false, kind: kind, field: field, code: code, message: message };
+    }
+
+    // 💬 기타 문의: 필수는 문의 내용 하나뿐이고, 연락처(이메일·인스타 아이디)는 선택이다.
+    // 내용과 연락처를 합쳐 reason 칸(120자)에 넣으므로 두 칸을 함께 본다.
+    if (kind === "inquiry") {
+      var contact = suggestText(body.contact);
+      if (!reason) return bad("reason", "required", "문의하실 내용을 적어 주세요.");
+      if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "5자 이상 적어 주세요.");
+      if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "문의 내용은 120자까지 쓸 수 있어요.");
+      if (suggestionHasLink(reason)) {
+        return bad("reason", "link", "링크(주소)는 넣을 수 없어요. 사이트 이름이나 아이디로 알려 주세요.");
+      }
+      if (contact) {
+        if (suggestionHasLink(contact)) {
+          return bad("contact", "link", "연락처 칸에는 링크(주소)를 넣을 수 없어요. 이메일이나 인스타그램 아이디만 적어 주세요.");
+        }
+        if (contact.length < SUGGEST_CONTACT.min) return bad("contact", "too_short", "연락처는 2자 이상 적어 주세요.");
+        if (contact.length > SUGGEST_CONTACT.max) {
+          return bad("contact", "too_long", SUGGEST_CONTACT.max + "자까지 적을 수 있어요.");
+        }
+      }
+      var room = inquiryRoom(contact);
+      if (reason.length > room) {
+        return bad("reason", "too_long", "연락처까지 넣으면 120자까지 보낼 수 있어요. 문의 내용을 " + room + "자 안으로 줄여 주세요.");
+      }
+      return {
+        ok: true,
+        kind: kind,
+        row: {
+          place_name: feedbackPlaceName(reason, "inquiry"),
+          region: contact || SUGGEST_INQUIRY_NO_CONTACT,
+          reason: inquiryReason(reason, contact),
+          official_url: null
+        }
+      };
     }
 
     if (!name) {
@@ -1925,6 +1982,13 @@
     SUGGEST_URL_MAX: SUGGEST_URL_MAX,
     SUGGEST_FEEDBACK_PREFIX: SUGGEST_FEEDBACK_PREFIX,
     SUGGEST_REPORT_PREFIX: SUGGEST_REPORT_PREFIX,
+    SUGGEST_INQUIRY_PREFIX: SUGGEST_INQUIRY_PREFIX,
+    SUGGEST_INQUIRY_SEP: SUGGEST_INQUIRY_SEP,
+    SUGGEST_INQUIRY_NO_CONTACT: SUGGEST_INQUIRY_NO_CONTACT,
+    SUGGEST_CONTACT_MIN: SUGGEST_CONTACT.min,
+    SUGGEST_CONTACT_MAX: SUGGEST_CONTACT.max,
+    inquiryReason: inquiryReason,
+    inquiryRoom: inquiryRoom,
     reviewTextIssue: reviewTextIssue,
     SUGGEST_FEEDBACK_NAME_MIN: SUGGEST_FEEDBACK_NAME.min,
     SUGGEST_FEEDBACK_NAME_MAX: SUGGEST_FEEDBACK_NAME.max,

@@ -2220,9 +2220,16 @@
     .pick-viewer-actions .btn-primary, .pick-viewer-actions .btn-secondary { cursor: pointer; font-family: inherit; }
     .pick-viewer-foot { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); text-align: center; }
 
-    /* 제보 시트 안 탭(➕ 장소 추천 / 💬 불편·오류 제보) */
-    .sg-tabs { margin-bottom: -2px; }
-    .sg-tabs .seg-btn { font-size: 12px; padding: 9px 6px; white-space: nowrap; }
+    /* 제보 시트 안 탭(➕ 장소 추천 / 💬 불편·제보 / ⚖️ 신고 / 💬 기타 문의) */
+    /* 탭이 넷이라 좁은 폰(320px)에서는 탭 줄만 옆으로 밀린다 — 화면 전체는 넘치지 않게 한다. */
+    .sg-tabs {
+      margin-bottom: -2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sg-tabs::-webkit-scrollbar { display: none; }
+    .sg-tabs .seg-btn { flex: 0 0 auto; font-size: 12px; padding: 9px 8px; white-space: nowrap; }
     .sg-mode { display: flex; flex-direction: column; gap: 14px; }
 
     .sg-field { display: flex; flex-direction: column; gap: 5px; }
@@ -2605,10 +2612,12 @@
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 4px;
       font-size: 12.5px; font-weight: 700;
     }
-    .app-footer-links a {
+    .app-footer-links a, .app-footer-links button {
       color: var(--text-sub); text-decoration: none; padding: 6px 4px; border-radius: 6px;
+      border: 0; background: none; font-family: inherit; font-size: inherit; font-weight: inherit; cursor: pointer;
     }
-    .app-footer-links a:hover, .app-footer-links a:focus-visible { color: var(--accent); text-decoration: underline; }
+    .app-footer-links a:hover, .app-footer-links a:focus-visible,
+    .app-footer-links button:hover, .app-footer-links button:focus-visible { color: var(--accent); text-decoration: underline; }
     .app-footer-sep { color: var(--text-muted); font-size: 11px; }
     .app-footer-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted); }
     /* 후기·제보 입력칸 위 동의 안내 — 링크는 44px 터치 영역을 해치지 않게 줄 간격으로 둔다 */
@@ -2983,6 +2992,8 @@
         <span class="app-footer-sep" aria-hidden="true">·</span>
         <a href="terms/index.html#report">신고·게시중단</a>
         <span class="app-footer-sep" aria-hidden="true">·</span>
+        <button id="footerInquiryBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">문의·제보</button>
+        <span class="app-footer-sep" aria-hidden="true">·</span>
         <a href="guide/index.html">가이드</a>
       </nav>
       <p class="app-footer-note">아이랑폴짝은 로그인 없이 무료로 쓰는 개인 운영 서비스예요. 운영시간·요금은 참고용이니 방문 전 공식 안내를 확인해 주세요.</p>
@@ -3070,6 +3081,7 @@
         <button class="seg-btn active" id="sgTabPlace" type="button" role="tab" data-sgmode="place" aria-selected="true">➕ 장소 추천</button>
         <button class="seg-btn" id="sgTabFeedback" type="button" role="tab" data-sgmode="feedback" aria-selected="false">💬 불편·제보</button>
         <button class="seg-btn" id="sgTabReport" type="button" role="tab" data-sgmode="report" aria-selected="false">⚖️ 신고</button>
+        <button class="seg-btn" id="sgTabInquiry" type="button" role="tab" data-sgmode="inquiry" aria-selected="false">💬 기타 문의</button>
       </div>
 
       <div class="sg-mode" id="sgPlaceFields" data-sgmode="place">
@@ -3120,6 +3132,24 @@
         </div>
       </div>
 
+      <!-- 💬 기타 문의 — 정보 수정·장소 등록·제휴 같은 얘기를 이메일 노출 없이 받는다. -->
+      <div class="sg-mode" id="sgInquiryFields" data-sgmode="inquiry" hidden>
+        <div class="sg-field">
+          <label class="sg-label" for="iqContent">문의하실 내용 <span class="req">필수</span></label>
+          <textarea class="sg-input sg-area" id="iqContent" maxlength="120" placeholder="예) ○○축제 운영 시간이 바뀐 것 같아요. 확인 부탁드려요"></textarea>
+          <div class="sg-row">
+            <span class="sg-error" id="iqContentWarn" role="alert" hidden></span>
+            <span class="sg-count" id="iqContentCount">0/120</span>
+          </div>
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-label" for="iqContact">답변 받으실 연락처 (선택)</label>
+          <input class="sg-input" id="iqContact" type="text" maxlength="30" placeholder="이메일 또는 인스타그램 아이디" autocomplete="off" />
+          <p class="sg-hint">답을 받으실 이메일이나 인스타그램 아이디를 적어 주세요.</p>
+        </div>
+      </div>
+
       <!-- 봇 차단용 허니팟. 사람에게는 보이지 않고 탭으로도 닿지 않는다. -->
       <div class="sg-hp" aria-hidden="true">
         <label for="sgSite">홈페이지</label>
@@ -3127,7 +3157,7 @@
       </div>
 
       <p class="sg-note" id="sgNote">보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)</p>
-      <p class="sg-consent">보내면 <a href="terms/index.html" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의한 것으로 봐요. 연락처·주소 같은 개인정보는 적지 말아 주세요.</p>
+      <p class="sg-consent" id="sgConsent">보내면 <a href="terms/index.html" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의한 것으로 봐요. 연락처·주소 같은 개인정보는 적지 말아 주세요.</p>
       <button class="btn-primary sg-submit" id="sgSubmit" type="button">추천 보내기</button>
       <p class="sg-form-msg" id="sgFormMsg" role="status" aria-live="polite"></p>
     </div>
@@ -3183,9 +3213,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=53"></script>
-  <script src="data/tourapi.js?v=53"></script>
-  <script src="data/benefits.js?v=53"></script>
+  <script src="assets/core.js?v=54"></script>
+  <script src="data/tourapi.js?v=54"></script>
+  <script src="data/benefits.js?v=54"></script>
   <script>
     const FESTIVALS = [
       {
@@ -12786,7 +12816,7 @@
       }, { passive: true });
     })();
 
-    // ➕ 장소 추천 / 💬 불편·오류 제보 시트 열기·닫기·보내기 (같은 시트, 탭으로 전환)
+    // ➕ 장소 추천 / 💬 불편·오류 제보 / 💬 기타 문의 시트 열기·닫기·보내기 (같은 시트, 탭으로 전환)
     const suggestOpenBtn = document.getElementById("suggestOpenBtn");
     if (suggestOpenBtn) suggestOpenBtn.addEventListener("click", () => openSuggestSheet("place"));
     const suggestCtaBtn = document.getElementById("suggestCtaBtn");
@@ -12795,6 +12825,9 @@
     if (feedbackOpenBtn) feedbackOpenBtn.addEventListener("click", () => openSuggestSheet("feedback"));
     const feedbackCtaBtn = document.getElementById("feedbackCtaBtn");
     if (feedbackCtaBtn) feedbackCtaBtn.addEventListener("click", () => openSuggestSheet("feedback"));
+    // 푸터의 '문의·제보' — 이메일을 화면에 걸지 않고도 문의를 받는 창구로 바로 연결한다.
+    const footerInquiryBtn = document.getElementById("footerInquiryBtn");
+    if (footerInquiryBtn) footerInquiryBtn.addEventListener("click", () => openSuggestSheet("inquiry"));
     const suggestCloseBtn = document.getElementById("suggestClose");
     if (suggestCloseBtn) suggestCloseBtn.addEventListener("click", closeSuggestSheet);
     const suggestBackdropEl = document.getElementById("suggestBackdrop");
@@ -12813,6 +12846,10 @@
     if (sgReasonEl) sgReasonEl.addEventListener("input", refreshSuggestReason);
     const fbDetailEl = document.getElementById("fbDetail");
     if (fbDetailEl) fbDetailEl.addEventListener("input", refreshSuggestReason);
+    const iqContentEl = document.getElementById("iqContent");
+    if (iqContentEl) iqContentEl.addEventListener("input", refreshSuggestReason);
+    const iqContactEl = document.getElementById("iqContact");
+    if (iqContactEl) iqContactEl.addEventListener("input", refreshSuggestReason);
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
         if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
@@ -12920,11 +12957,15 @@
     const suggestUi = { open: false, busy: false, lastBlocked: "", mode: "place" };
 
     // 탭을 바꿀 때 제목·안내·보내기 글자만 갈아 끼운다(입력칸은 감싸는 묶음을 숨기고 보인다).
+    const SG_TERMS_LINK = '<a href="terms/index.html" target="_blank" rel="noopener">이용약관</a>';
+    const SG_PRIVACY_LINK = '<a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a>';
+    const SG_CONSENT_BASE = `보내면 ${SG_TERMS_LINK}과 ${SG_PRIVACY_LINK}에 동의한 것으로 봐요. `;
     const SUGGEST_MODES = {
       place: {
         title: "➕ 장소 추천하기",
         hint: "목록에 없는 나들이 장소를 알려 주세요. 확인하고 직접 올려 드려요.",
         note: "보내 주신 추천은 확인 후 아이랑폴짝 목록에 반영돼요. (광고·홍보성 제보는 제외됩니다)",
+        consent: SG_CONSENT_BASE + "연락처·주소 같은 개인정보는 적지 말아 주세요.",
         submit: "추천 보내기",
         first: "sgName"
       },
@@ -12932,6 +12973,7 @@
         title: "💬 불편·오류 제보",
         hint: "불편했던 화면이나 틀린 정보를 알려 주세요. 확인하고 바로 고칠게요.",
         note: "보내 주신 불편사항·수정 제보는 확인 후 바로 개선에 반영할게요.",
+        consent: SG_CONSENT_BASE + "연락처·주소 같은 개인정보는 적지 말아 주세요.",
         submit: "제보 보내기",
         first: "fbWhere"
       },
@@ -12940,8 +12982,19 @@
         title: "⚖️ 후기 신고·게시중단 요청",
         hint: "비방·허위·개인정보 노출·저작권 침해가 있는 후기를 알려 주세요. 확인 후 숨김(임시조치)하거나 삭제해요.",
         note: "접수 후 24시간 안에 확인해 임시조치하고, 처리 결과와 이의제기 방법을 알려 드려요. 허위 신고는 받지 않습니다.",
+        consent: SG_CONSENT_BASE + "신고자 소속·연락처는 처리 결과를 알려 드리는 데만 써요.",
         submit: "신고 보내기",
         first: "fbWhere"
+      },
+      // 이메일을 화면에 걸지 않고도 정보 수정·장소 등록·제휴 문의를 받는 창구.
+      // 받은 문의는 같은 제보함에 [기타문의] 접두사로 쌓인다(연락처는 표의 region 칸과 내용에 함께).
+      inquiry: {
+        title: "💬 기타 문의",
+        hint: "정보 수정 요청, 장소 등록, 제휴·기타 문의까지 편하게 남겨 주세요.",
+        note: "남겨 주신 문의는 확인 후 답변 드려요. 연락처를 적어 주시면 그곳으로 답을 드리고, 없으면 앱을 고치는 데 참고할게요.",
+        consent: SG_CONSENT_BASE + "적어 주신 연락처는 답변에만 쓰고 다른 곳에는 쓰지 않아요.",
+        submit: "문의 보내기",
+        first: "iqContent"
       }
     };
 
@@ -12955,6 +13008,7 @@
       const mode = String(value == null ? "" : value).toLowerCase();
       if (mode === "feedback") return "feedback";
       if (mode === "report") return "report";
+      if (mode === "inquiry") return "inquiry";
       return "place";
     }
 
@@ -12997,6 +13051,30 @@
     function refreshSuggestReason() {
       refreshSuggestTextField("sgReason", "sgReasonWarn", "sgReasonCount");
       refreshSuggestTextField("fbDetail", "fbDetailWarn", "fbDetailCount");
+      refreshInquiryField();
+    }
+
+    // 💬 기타 문의 — 내용에 링크가 있거나, 연락처까지 합쳐 120자를 넘으면 그 자리에서 알려 준다.
+    // 표에 들어가는 한 줄(내용 + ' / 연락처 …')의 길이를 그대로 보여 주므로 보내기 전에 맞출 수 있다.
+    function refreshInquiryField() {
+      const content = fieldValue("iqContent");
+      const contact = fieldValue("iqContact");
+      const room = (window.KidsCore && KidsCore.inquiryRoom) ? KidsCore.inquiryRoom(contact) : 120;
+      const used = (window.KidsCore && KidsCore.inquiryReason)
+        ? KidsCore.inquiryReason(content, contact).length
+        : content.length;
+      const counter = byId("iqContentCount");
+      if (counter) counter.textContent = `${used}/120`;
+      let msg = "";
+      if (suggestHasLink(content)) {
+        msg = "링크(주소)는 넣을 수 없어요. 사이트 이름이나 아이디로 알려 주세요.";
+      } else if (contact && content.length > room) {
+        msg = `연락처까지 넣으면 120자까지 보낼 수 있어요. 문의 내용을 ${room}자 안으로 줄여 주세요.`;
+      }
+      const el = byId("iqContentWarn");
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = !msg;
     }
 
     function setSuggestMode(value, opts) {
@@ -13008,8 +13086,10 @@
       if (sheet) sheet.setAttribute("data-mode", mode);
       const placeBox = byId("sgPlaceFields");
       const feedBox = byId("sgFeedbackFields");
+      const inquiryBox = byId("sgInquiryFields");
       if (placeBox) placeBox.hidden = mode !== "place";
-      if (feedBox) feedBox.hidden = mode === "place";
+      if (feedBox) feedBox.hidden = !(mode === "feedback" || mode === "report");
+      if (inquiryBox) inquiryBox.hidden = mode !== "inquiry";
       // 신고 모드에서는 같은 입력칸을 신고에 맞는 말로 바꿔 쓴다(칸을 새로 만들지 않는다).
       const report = mode === "report";
       const whereLabel = byId("fbWhereLabel");
@@ -13040,6 +13120,7 @@
       const placeTab = byId("sgTabPlace");
       const feedTab = byId("sgTabFeedback");
       const reportTab = byId("sgTabReport");
+      const inquiryTab = byId("sgTabInquiry");
       if (placeTab) {
         placeTab.classList.toggle("active", mode === "place");
         placeTab.setAttribute("aria-selected", mode === "place" ? "true" : "false");
@@ -13052,6 +13133,10 @@
         reportTab.classList.toggle("active", report);
         reportTab.setAttribute("aria-selected", report ? "true" : "false");
       }
+      if (inquiryTab) {
+        inquiryTab.classList.toggle("active", mode === "inquiry");
+        inquiryTab.setAttribute("aria-selected", mode === "inquiry" ? "true" : "false");
+      }
 
       const title = byId("suggestTitle");
       if (title) title.textContent = text.title;
@@ -13059,6 +13144,8 @@
       if (hint) hint.textContent = text.hint;
       const note = byId("sgNote");
       if (note) note.textContent = text.note;
+      const consent = byId("sgConsent");
+      if (consent && text.consent) consent.innerHTML = text.consent;
       const submit = byId("sgSubmit");
       if (submit) submit.textContent = text.submit;
 
@@ -13113,21 +13200,31 @@
     }
 
     function clearSuggestForm() {
-      ["sgName", "sgRegion", "sgReason", "sgUrl", "fbWhere", "fbDevice", "fbDetail", "sgSite"].forEach((id) => {
+      ["sgName", "sgRegion", "sgReason", "sgUrl", "fbWhere", "fbDevice", "fbDetail", "iqContent", "iqContact", "sgSite"].forEach((id) => {
         const el = byId(id);
         if (el) el.value = "";
       });
       suggestReasonWarn("");
       feedbackDetailWarn("");
+      warnBox("iqContentWarn", "");
       ["sgReasonCount", "fbDetailCount"].forEach((id) => {
         const counter = byId(id);
         if (counter) counter.textContent = "0/120";
       });
+      const iqCounter = byId("iqContentCount");
+      if (iqCounter) iqCounter.textContent = "0/120";
       suggestFormMsg("");
     }
 
     // 모드별로 보낼 칸을 고른다. 불편 제보는 kind로 알려 core.js가 [불편제보] 를 붙인다.
     function suggestPayload() {
+      if (suggestUi.mode === "inquiry") {
+        return {
+          kind: "inquiry",
+          reason: fieldValue("iqContent"),
+          contact: fieldValue("iqContact")
+        };
+      }
       if (suggestUi.mode === "feedback" || suggestUi.mode === "report") {
         return {
           kind: suggestUi.mode,
@@ -13159,7 +13256,8 @@
 
       const isFeedback = suggestUi.mode === "feedback";
       const isReport = suggestUi.mode === "report";
-      const word = isReport ? "신고" : (isFeedback ? "제보" : "추천");
+      const isInquiry = suggestUi.mode === "inquiry";
+      const word = isReport ? "신고" : (isInquiry ? "문의" : (isFeedback ? "제보" : "추천"));
       const payload = suggestPayload();
 
       // core.js가 옛 캐시여도 폼이 멈추지 않게 여기서 한 번 더 확인한다.
@@ -13168,8 +13266,9 @@
         : { ok: false, code: "stale", message: "앱을 새로 고친 뒤 다시 시도해 주세요." };
       if (!checked.ok) {
         suggestUi.lastBlocked = checked.code || "invalid";
-        if (checked.field === "reason" && checked.code === "link") {
-          if (isFeedback) feedbackDetailWarn(checked.message);
+        if (checked.field === "reason") {
+          if (isInquiry) warnBox("iqContentWarn", checked.message);
+          else if (isFeedback) feedbackDetailWarn(checked.message);
           else suggestReasonWarn(checked.message);
         }
         suggestFormMsg(checked.message);
@@ -13207,9 +13306,11 @@
             closeSuggestSheet();
             showToast(isReport
               ? "신고를 접수했어요. 확인 후 24시간 안에 숨김(임시조치)하고 결과를 알려 드릴게요."
-              : (isFeedback
-                ? "제보를 보냈어요. 확인 후 바로 고칠게요. 고마워요!"
-                : "추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!"), 3200);
+              : (isInquiry
+                ? "문의를 보냈어요. 확인하고 답변 드릴게요. 고마워요!"
+                : (isFeedback
+                  ? "제보를 보냈어요. 확인 후 바로 고칠게요. 고마워요!"
+                  : "추천을 보냈어요. 확인 후 목록에 반영할게요. 고마워요!")), 3200);
             return true;
           }
           const text = result && result.reason === "rejected"
@@ -13552,6 +13653,9 @@
     if (pickViewerEl) pickViewerEl.hidden = true;
     const pickSharedItem = pickTargetFromQuery();
     if (pickSharedItem) openPickViewer(pickSharedItem);
+
+    // ?inquiry=1 로 들어오면(약관·안내 페이지의 '문의·제보' 링크) 문의 창구를 바로 연다.
+    if (String(queryParam.get("inquiry") || "") === "1" && !pickSharedItem) openSuggestSheet("inquiry");
 
     // 공유 링크(#p=장소ID)로 들어오면 그 장소를 바로 연다.
     function openFromHash() {

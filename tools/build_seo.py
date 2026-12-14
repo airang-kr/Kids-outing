@@ -10,7 +10,7 @@
   맞춘 지역·테마 가이드 60여 장을 두면, 장소 목록만으로는 잡기 어려운 검색어를 받는다.
   가이드 본문에는 조건에 맞는 장소 목록이 정적 HTML로 그대로 들어 있어 JS 없이도 색인된다.
 
-데이터는 앱과 똑같은 것을 쓴다(FESTIVALS + REGULARS + 중복 제거·6개월 밖 제외한 TourAPI = 194곳).
+데이터는 앱과 똑같은 것을 쓴다(FESTIVALS + REGULARS + 중복 제거·6개월 밖 제외한 TourAPI = 202곳).
 그래서 앱에 장소를 추가하고 이 스크립트를 다시 돌리면 페이지·가이드·사이트맵이 함께 늘어난다.
 
 실행:
@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -43,8 +44,12 @@ BRAND = "아이랑폴짝"
 
 # ────────────────────────── 앱 데이터 읽기 ──────────────────────────
 
-def load_items() -> tuple[list[dict], dict, list[dict], str]:
-    """index.html의 앱 스크립트를 DOM 스텁에서 한 번 돌려 ALL_ITEMS를 받아 온다."""
+def load_items() -> tuple[list[dict], dict, list[dict], str, list[dict]]:
+    """index.html의 앱 스크립트를 DOM 스텁에서 한 번 돌려 ALL_ITEMS를 받아 온다.
+
+    돌아오는 값: (전체 항목, 상세, 혜택, 혜택 확인일, 앱의 인기·진행중 순 상위 20곳)
+    홈 <noscript> 목록은 앱과 같은 정렬(KidsCore.sortByHotness)을 그대로 쓴다.
+    """
     with open(os.path.join(APP, "index.html"), encoding="utf-8") as handle:
         page = handle.read()
     script = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", page, re.S)[-1]
@@ -61,11 +66,19 @@ def load_items() -> tuple[list[dict], dict, list[dict], str]:
         + "items: ALL_ITEMS,"
         + "details: (window.KIDS_TOURAPI && window.KIDS_TOURAPI.details) || {},"
         + "benefits: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.benefits) || [],"
-        + "benefitsCheckedAt: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.checked_at) || ''"
+        + "benefitsCheckedAt: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.checked_at) || '',"
+        + "top: (window.KidsCore && KidsCore.sortByHotness ? KidsCore.sortByHotness(ALL_ITEMS) : ALL_ITEMS)"
+        + ".slice(0, 20).map(function (x) { return {id: x.id, title: x.title, kind: x.kind, region: x.regionLabel || ''}; })"
         + "});"
     )
     bundle = json.loads(ctx.eval("__seo"))
-    return bundle["items"], bundle["details"], bundle["benefits"], bundle["benefitsCheckedAt"]
+    return (
+        bundle["items"],
+        bundle["details"],
+        bundle["benefits"],
+        bundle["benefitsCheckedAt"],
+        bundle.get("top") or [],
+    )
 
 
 # ────────────────────────── 글 다듬기 ──────────────────────────
@@ -238,6 +251,68 @@ def page_description(item: dict) -> str:
 
 # ────────────────────────── 장소 페이지 한 장 ──────────────────────────
 
+def haversine_km(a: dict, b: dict) -> float:
+    try:
+        lat1, lng1 = float(a.get("lat")), float(a.get("lng"))
+        lat2, lng2 = float(b.get("lat")), float(b.get("lng"))
+    except (TypeError, ValueError):
+        return 1e9
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = p2 - p1
+    dl = math.radians(lng2 - lng1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def region_guide_slug(item: dict) -> str:
+    """지역 라벨("광주 동구")로 그 시·도 가이드 slug를 찾는다."""
+    label = plain(item.get("regionLabel"))
+    for slug, name, _neighbors in REGIONS:
+        if label.startswith(name):
+            return slug
+    return ""
+
+
+def theme_guide_slug(item: dict) -> str:
+    """장소 성격에 맞는 테마 가이드 하나 — 가이드가 실제로 있는 slug만 돌려준다."""
+    text = item_text(item)
+    if is_snow_sled(item):
+        return "sled"
+    if "크리스마스" in text or "산타" in text:
+        return "christmas"
+    if is_indoor(item) and is_free(item):
+        return "indoor-free"
+    if is_indoor(item):
+        return "indoor"
+    if is_free(item):
+        return "free"
+    return "weekend"
+
+
+def related_items(item: dict, items: list[dict], limit: int = 4) -> list[dict]:
+    """같은 권역에서 가까운 순으로 limit곳(자기 자신 제외)."""
+    same = [x for x in items if x is not item and x.get("id") != item.get("id")
+            and plain(x.get("region")) == plain(item.get("region"))]
+    same.sort(key=lambda x: haversine_km(item, x))
+    return same[:limit]
+
+
+def breadcrumb_ld(item: dict, url: str, region_slug: str) -> dict:
+    crumbs = [{"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE}]
+    if region_slug:
+        crumbs.append({
+            "@type": "ListItem", "position": 2,
+            "name": f"{plain(item.get('regionLabel'))} 아이랑 가볼만한곳".strip(),
+            "item": SITE + "guide/" + region_slug + "/",
+        })
+    else:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "지역·테마 가이드",
+                       "item": SITE + "guide/index.html"})
+    crumbs.append({"@type": "ListItem", "position": 3, "name": plain(item.get("title")), "item": url})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}
+
+
 def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
     start, end = period_dates(item.get("period"))
     is_event = item.get("kind") == "festival"
@@ -281,7 +356,8 @@ def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
     return data
 
 
-def render_page(item: dict, detail: dict) -> str:
+def render_page(item: dict, detail: dict, items: list[dict] | None = None,
+                guide_labels: dict | None = None) -> str:
     pid = plain(item.get("id"))
     url = SITE + "p/" + pid + "/"
     title = page_title(item)
@@ -301,7 +377,7 @@ def render_page(item: dict, detail: dict) -> str:
         ("주차", plain(item.get("parkingShort"))),
         ("예약", plain(item.get("booking"))),
         ("전화", plain((detail or {}).get("tel"))),
-        ("확인일", plain((detail or {}).get("checkedAt") or "2026-12-12")),
+        ("확인일", plain((detail or {}).get("checkedAt") or item.get("checkedAt") or "2026-12-12")),
     ]
     facts = "".join(
         f'        <div class="row"><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>\n'
@@ -312,6 +388,36 @@ def render_page(item: dict, detail: dict) -> str:
     tip_html = "".join(f"        <li>{html.escape(t)}</li>\n" for t in tips)
 
     data = json_ld(item, detail, url, image, desc)
+    region_slug = region_guide_slug(item)
+    theme_slug = theme_guide_slug(item)
+    labels = guide_labels or {}
+    crumb = breadcrumb_ld(item, url, region_slug)
+
+    # 같은 지역 4곳 + 관련 가이드 2개로 내부링크를 만든다(크롤러가 따라갈 길).
+    near = related_items(item, items or []) if items else []
+    near_html = ""
+    if near:
+        rows_near = "".join(
+            f'      <li><a href="../{html.escape(plain(x.get("id")))}/">{html.escape(plain(x.get("title")))}</a>'
+            f'<span> · {html.escape(plain(x.get("regionLabel")))}</span></li>\n'
+            for x in near
+        )
+        near_html = (
+            "  <h2>같은 지역 아이랑 함께 갈 곳</h2>\n"
+            "    <ul class=\"links\">\n" + rows_near + "    </ul>\n"
+        )
+    guide_rows = []
+    for slug in (region_slug, theme_slug):
+        if slug and slug in labels:
+            guide_rows.append(
+                f'      <li><a href="../../guide/{html.escape(slug)}/">{html.escape(labels[slug])}</a></li>\n'
+            )
+    guide_html = ""
+    if guide_rows:
+        guide_html = (
+            "  <h2>같은 지역·테마 가이드</h2>\n"
+            "    <ul class=\"links\">\n" + "".join(guide_rows) + "    </ul>\n"
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -336,6 +442,9 @@ def render_page(item: dict, detail: dict) -> str:
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
+<script type="application/ld+json">
+{json.dumps(crumb, ensure_ascii=False, indent=2)}
+</script>
 <style>
   :root {{ color-scheme: light dark; }}
   body {{ margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -354,6 +463,11 @@ def render_page(item: dict, detail: dict) -> str:
   h2 {{ font-size: 15px; margin: 18px 0 8px; }}
   ul {{ margin: 0; padding-left: 18px; font-size: 13.5px; }}
   li {{ margin-bottom: 6px; }}
+  ul.links {{ list-style: none; padding: 0; display: grid; gap: 6px; }}
+  ul.links li {{ margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }}
+  ul.links a {{ color: #171a18; font-weight: 800; text-decoration: none; }}
+  ul.links a:hover, ul.links a:focus-visible {{ color: #1b6b4a; text-decoration: underline; }}
+  ul.links span {{ color: #626965; font-size: 12px; }}
   .cta {{ display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }}
   .official {{ display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }}
@@ -374,7 +488,7 @@ def render_page(item: dict, detail: dict) -> str:
   <h2>아이와 가기 전에</h2>
   <ul>
 {tip_html}  </ul>
-  <p>
+{near_html}{guide_html}  <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>
     <a class="official" href="{html.escape(official)}" target="_blank" rel="noopener">공식 안내 보기</a>
   </p>
@@ -1519,6 +1633,95 @@ def build_all_guides(items: list[dict], details: dict, benefits: list[dict]) -> 
 
 # ────────────────────────── 사이트맵 ──────────────────────────
 
+def replace_between(text: str, start: str, end: str, body: str) -> str:
+    """마커 사이를 통째로 교체한다(마커가 없으면 그대로 돌려준다)."""
+    a = text.find(start)
+    b = text.find(end)
+    if a < 0 or b < 0 or b < a:
+        return text
+    return text[: a + len(start)] + "\n" + body.rstrip() + "\n" + text[b:]
+
+
+def korean_date(iso: str) -> str:
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not m:
+        return iso
+    return f"{int(m.group(1))}년 {int(m.group(2))}월 {int(m.group(3))}일"
+
+
+HOME_INTRO_LINKS = [
+    ("weekend", "이번 주말 아이랑"),
+    ("indoor", "비 오는 날 실내"),
+    ("baby", "0~2세 아기랑"),
+    ("free", "무료 나들이"),
+    ("sled", "수도권 눈썰매장"),
+    ("christmas", "크리스마스"),
+    ("upcoming", "이번 주 개막"),
+    ("all", "전국 전체"),
+]
+
+
+def update_home(items: list[dict], guides: list[dict], top: list[dict], today: str) -> str:
+    """홈(index.html)의 정적 SEO 부분을 지금 데이터로 다시 맞춘다.
+
+    - 메타 설명·h1의 장소 수
+    - 눈에 보이는 소개·가이드 링크 블록(SEO:HOME_INTRO)
+    - JS 없이 읽히는 대표 20곳 목록(SEO:NOSCRIPT_LIST)
+    숨김 텍스트가 아니라 실제 화면에 그려지는 내용이다.
+    """
+    path = os.path.join(APP, "index.html")
+    with open(path, encoding="utf-8") as handle:
+        page = handle.read()
+    original = page
+
+    n = len(items)
+    tour = sum(1 for i in items if plain(i.get("id")).startswith("tourapi-"))
+    manual = [i for i in items if not plain(i.get("id")).startswith("tourapi-")]
+    fest = sum(1 for i in manual if plain(i.get("kind")) == "festival")
+    reg = sum(1 for i in manual if plain(i.get("kind")) == "regular")
+
+    page = re.sub(r"상시 나들이 \d+곳", f"상시 나들이 {n}곳", page, count=1)
+    page = re.sub(r"상시 나들이 \d+곳과 반값", f"상시 나들이 {n}곳과 반값", page, count=1)
+    page = re.sub(
+        r'(<h1 class="section-title" id="sectionTitle">)(.*?)(</h1>)',
+        lambda m: m.group(1) + f"전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 {n}곳" + m.group(3),
+        page, count=1, flags=re.S,
+    )
+    page = re.sub(r"전국 아이 축제·특별전과 상시 나들이 <b>\d+곳</b>",
+                  f"전국 아이 축제·특별전과 상시 나들이 <b>{n}곳</b>", page, count=1)
+
+    tour_text = f", TourAPI에서 받은 <b>{tour}곳</b>" if tour else ""
+    links = "\n".join(
+        f'        <a href="guide/{slug}/index.html">{html.escape(label)}</a>'
+        for slug, label in HOME_INTRO_LINKS
+    )
+    intro = (
+        '      <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>\n'
+        f'      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 {fest}건</b>과 '
+        f'<b>상시 나들이 {reg}곳</b>{tour_text}을 합쳐 <b>{n}곳</b>을 한 화면에 모았어요. '
+        '비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, '
+        '주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>\n'
+        '      <nav class="home-intro-links" aria-label="주요 가이드">\n'
+        f'{links}\n'
+        '      </nav>\n'
+        f'      <p class="home-intro-meta">{korean_date(today)} 기준 · 로그인 없이 무료 · '
+        '위치정보는 서버로 보내지 않습니다</p>'
+    )
+    page = replace_between(page, "<!-- SEO:HOME_INTRO start -->", "<!-- SEO:HOME_INTRO end -->", intro)
+
+    rows = "\n".join(
+        f'        <li><a href="p/{html.escape(plain(x.get("id")))}/index.html">{html.escape(plain(x.get("title")))}</a>'
+        f'<span> · {html.escape(plain(x.get("region")))}</span></li>'
+        for x in top[:20]
+    )
+    page = replace_between(page, "<!-- SEO:NOSCRIPT_LIST start -->", "<!-- SEO:NOSCRIPT_LIST end -->", rows)
+
+    if page != original:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(page)
+    return f"홈 정적 SEO 블록 갱신({n}곳 · 축제 {fest} · 상시 {reg} · TourAPI {tour} · noscript {len(top[:20])}곳)"
+
+
 def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1576,13 +1779,20 @@ def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
-    parser.add_argument("--today", default="2026-12-13", help="sitemap lastmod (YYYY-MM-DD)")
+    parser.add_argument("--today", default="2026-12-14", help="sitemap lastmod (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    items, details, benefits, _benefits_checked = load_items()
+    items, details, benefits, _benefits_checked, top = load_items()
     if not items:
         print("장소 데이터를 읽지 못했어요.")
         return 1
+
+    # 가이드를 먼저 만들어야 장소 페이지가 가이드 이름으로 내부링크를 걸 수 있다.
+    guides = build_all_guides(items, details, benefits)
+    guide_labels = {
+        g["slug"]: (f'{g.get("region_name")} 아이랑 가볼만한곳' if g.get("type") == "region" else (g.get("label") or g.get("h1") or g["slug"]))
+        for g in guides
+    }
 
     out_root = os.path.join(APP, "p")
     if os.path.isdir(out_root):
@@ -1599,10 +1809,9 @@ def main() -> int:
         os.makedirs(folder, exist_ok=True)
         detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
-            handle.write(render_page(item, detail))
+            handle.write(render_page(item, detail, items, guide_labels))
         written += 1
 
-    guides = build_all_guides(items, details, benefits)
     guide_root = os.path.join(APP, "guide")
     if os.path.isdir(guide_root):
         shutil.rmtree(guide_root)
@@ -1618,6 +1827,8 @@ def main() -> int:
     sitemap = render_sitemap(items, guides, args.today)
     with open(os.path.join(APP, "sitemap.xml"), "w", encoding="utf-8") as handle:
         handle.write(sitemap)
+
+    print(update_home(items, guides, top, args.today))
 
     if args.mirror:
         mirror = os.path.abspath(os.path.join(APP, args.mirror))
