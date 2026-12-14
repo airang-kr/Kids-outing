@@ -29,6 +29,7 @@ webapp/kids-outing/
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기
+├── tools/make_og.py      카톡·SNS 미리보기(OG) 이미지를 지금 장소 수로 다시 그리기
 ├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록
 └── tests/verify.py       검증 스크립트(브라우저 없이 실행)
 ```
