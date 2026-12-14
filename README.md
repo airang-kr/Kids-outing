@@ -20,7 +20,7 @@ webapp/kids-outing/
 ├── manifest.json         PWA 매니페스트
 ├── robots.txt            검색 로봇 허용 + 사이트맵 주소
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
-├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon)
+├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 가로형 카톡 공유 카드(og-wide 1200×630)
 ├── p/<id>/               장소별 정적 페이지 202개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
@@ -29,7 +29,7 @@ webapp/kids-outing/
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
 ├── tools/make_icons.py   아이콘 다시 그리기
-├── tools/make_og.py      카톡·SNS 미리보기(OG) 이미지를 지금 장소 수로 다시 그리기
+├── tools/make_og.py      사진 없는 장소 페이지의 기본 OG(og.png, 1200×630)를 지금 장소 수로 다시 그리기
 ├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록
 └── tests/verify.py       검증 스크립트(브라우저 없이 실행)
 ```

@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og.png"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=59"
 BRAND = "아이랑폴짝"
 
 
@@ -363,6 +363,10 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     title = page_title(item)
     desc = page_description(item)
     image = item_image(item, detail)
+    og_dims = "" if image != DEFAULT_OG else (
+        '<meta property="og:image:width" content="1200" />\n'
+        '<meta property="og:image:height" content="630" />\n'
+    )
     official = official_link(item, detail)
     start, end = period_dates(item.get("period"))
     status = "진행 중" if item.get("status") == "live" else (
@@ -435,7 +439,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 <meta property="og:title" content="{html.escape(title)}" />
 <meta property="og:description" content="{html.escape(desc)}" />
 <meta property="og:image" content="{html.escape(image)}" />
-<meta property="og:url" content="{url}" />
+{og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg" type="image/svg+xml" />
@@ -1564,8 +1568,11 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:title" content="{html.escape(title)} | {BRAND}" />
 <meta property="og:description" content="{html.escape(desc)}" />
 <meta property="og:image" content="{DEFAULT_OG}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
