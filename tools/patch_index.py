@@ -47,9 +47,9 @@ def main() -> int:
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon.svg?v=60" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=60" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />

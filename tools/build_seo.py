@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=59"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=60"
 BRAND = "아이랑폴짝"
 
 
@@ -1441,7 +1441,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=60" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=60" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -1573,7 +1575,9 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=60" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=60" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
