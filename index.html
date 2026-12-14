@@ -658,7 +658,8 @@
     /* 카드 한 줄 훅 — 데이터에 적힌 사실만. 한 줄을 넘으면 자른다. */
     .card-hook {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 500;
       line-height: 1.35;
       color: var(--text-sub);
       letter-spacing: -0.01em;
@@ -5733,7 +5734,7 @@
             ],
             "url": "https://ludensia.com/guide",
             "hook": "1.3까지 · 36개월 미만 무료",
-            "costLabel": "3인 5.9만원~",
+            "costLabel": "성인2+아이 5.9만원~",
             "checkedAt": "2026-12-14",
             "ages": [
                   "toddler",
@@ -8196,7 +8197,7 @@
         ],
         "url": "https://www.accf.or.kr/main/product/detail/ko/1",
         "hook": "48개월 이하 무료 · 1일 8회차 실내 체험",
-        "costLabel": "3인 1.1만원",
+        "costLabel": "성인2+아이 1.1만원",
         "checkedAt": "2026-12-14",
         "ages": [
           "baby",
@@ -8358,7 +8359,7 @@
         ],
         "url": "https://ngcm.ggcf.kr/",
         "hook": "12.16 재개관 · 영아놀이터 '바다숲'",
-        "costLabel": "3인 1.2만원",
+        "costLabel": "성인2+아이 1.2만원",
         "reopenAt": "2026-12-16",
         "checkedAt": "2026-12-14",
         "ages": [
@@ -12033,13 +12034,15 @@
     function cardFreeLabel(text) {
       const raw = String(text || "").trim();
       if (!raw) return "";
-      if (/전\s*연령|입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
+      if (/전\s*연령/.test(raw)) return "전 연령 무료";
       const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
       if (month) return `${month[1]}개월 미만 무료`;
       const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
       if (age) return `${age[1]}세 ${age[2]} 무료`;
       if (/미취학/.test(raw)) return "미취학 무료";
       if (/초등학생?\s*이하/.test(raw)) return "초등 이하 무료";
+      // "파크 입장 무료"처럼 나이 조건이 붙은 문장을 '전 연령 무료'로 읽지 않는다(위에서 나이를 먼저 본다).
+      if (/입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
       if (/무료/.test(raw)) return "유아 무료";
       // 무료와 상관없는 안내문("연령별 요금 공식 안내 확인")에는 무료 배지를 달지 않는다.
       return "";
@@ -12054,13 +12057,14 @@
       const raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw || raw.indexOf("무료") < 0) return "";
       if (/(무료[^.]{0,12}(없|불가|미적용|아님))|((없|불가)[^.]{0,8}무료)/.test(raw)) return "";
-      if (/전\s*연령|입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
+      if (/전\s*연령/.test(raw)) return "전 연령 무료";
       const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
       if (month) return month[1] + "개월 미만 무료";
       const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
       if (age) return age[1] + "세 " + age[2] + " 무료";
       if (/미취학|미입학/.test(raw)) return "미취학 무료";
       if (/초등/.test(raw)) return "초등 이하 무료";
+      if (/입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
       if (/유아|어린이/.test(raw)) return "유아 무료";
       return "";
     }
@@ -12069,8 +12073,10 @@
     function hookBooking(text) {
       const raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return "";
+      // "사전예약 없음"처럼 부정형이 먼저 — '사전예약'이라는 낱말만 보고 필수로 읽지 않는다.
+      if (/예약\s*(은|는)?\s*(없|불필요)|예약\s*필요\s*없|사전\s*예매\s*없|사전\s*예약\s*없|예매\s*없/.test(raw)) return "예약 없이";
       if (/(사전\s*예매|사전\s*예약|온라인\s*예약|온라인\s*예매|100%\s*사전|예약\s*필수|회차별\s*사전)/.test(raw)) return "사전예약 필수";
-      if (/예약\s*(없|불필요)|자유\s*관람|선착순|현장\s*참여|현장\s*발권|무인발권/.test(raw)) return "예약 없이";
+      if (/자유\s*관람|선착순|현장\s*참여|현장\s*발권|무인발권/.test(raw)) return "예약 없이";
       if (/예약\s*(권장|필요)/.test(raw)) return "예약 권장";
       return "";
     }
@@ -12110,11 +12116,10 @@
     function threePersonLabel(total) {
       if (!total) return "";
       if (total >= 10000) {
-        const man = total / 10000;
-        const num = man >= 10 ? String(Math.round(man)) : String(Math.round(man * 10) / 10).replace(/\.0$/, "");
-        return "3인 " + num + "만원";
+        const num = String(Math.round((total / 10000) * 10) / 10).replace(/\.0$/, "");
+        return "성인2+아이 " + num + "만원";
       }
-      return "3인 " + commaWon(total) + "원";
+      return "성인2+아이 " + commaWon(total) + "원";
     }
 
     // 부모가 바로 판단하는 비용 라벨 — 요금 원문에서 대인·소인 가격이 확인될 때만 계산한다.
@@ -12125,7 +12130,7 @@
       if (!fee || /안내 확인|공식 안내|문의/.test(fee)) return "";
       if (/^무료/.test(fee)) return "우리 가족 무료";
       const priceAfter = function (word) {
-        const m = fee.match(new RegExp(word + "[^0-9]{0,12}([\\d,]{3,})\\s*원"));
+        const m = fee.match(new RegExp(word + ".{0,24}?([\\d,]{3,})\\s*원"));
         return m ? Number(String(m[1]).replace(/,/g, "")) : null;
       };
       let adult = priceAfter("성인");
