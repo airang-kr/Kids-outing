@@ -12,7 +12,7 @@
     gtag('config', 'G-0G1LJBPDSL');
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 195곳, 반값여행·관광주민증 혜택 18건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 202곳, 반값여행·관광주민증 혜택 18건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -654,6 +654,21 @@
       color: var(--text-sub);
     }
     .card-meta .sep { color: var(--text-muted); }
+    .card-meta .cm-env { color: var(--text-muted); font-weight: 700; }
+    /* 카드 한 줄 훅 — 데이터에 적힌 사실만. 한 줄을 넘으면 자른다. */
+    .card-hook {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .badge.hot { background: var(--warm-soft); color: var(--warm); }
+    .badge.cost { background: var(--surface-2); color: var(--text-sub); }
     .card-ticket {
       font-size: 12px;
       font-weight: 800;
@@ -1568,6 +1583,39 @@
     .sheet-box.ticket-box { background: var(--purple-soft); }
     .sheet-box.ticket-box h4 { color: var(--purple); }
     .sheet-box.ticket-box .ics-btn { width: 100%; margin-top: 10px; }
+
+    /* ───────── 첫 화면 시즌 바로가기 줄 (가로 1줄·컴팩트) ───────── */
+    .season-strip {
+      display: flex;
+      gap: 6px;
+      margin: 0 0 8px;
+      padding: 0 0 2px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .season-strip::-webkit-scrollbar { display: none; }
+    .season-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .season-chip:hover, .season-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .season-chip .sc-hot { color: var(--warm); }
 
     /* ───────── 대형 여행앱식 첫 화면: 퀵 테마 타일 + 가로 큐레이션 ───────── */
     .quick-themes {
@@ -2524,6 +2572,24 @@
     .tabbar-inner.owner-mode { grid-template-columns: repeat(4, 1fr); }
     /* 전국 지역·테마별 가이드로 가는 작은 링크 모음(검색 유입용) */
     .guide-hub { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    /* 눈에 보이는 소개 블록 — 검색엔진이 JS 없이도 읽는 본문(숨김 텍스트 아님) */
+    .home-intro { margin-top: 22px; padding: 14px 14px 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .home-intro-title { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .home-intro-text { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); }
+    .home-intro-text b { color: var(--text); }
+    .home-intro-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .home-intro-links a {
+      font-size: 12px; font-weight: 700; color: var(--text-sub); text-decoration: none;
+      background: var(--surface-2); border-radius: 999px; padding: 5px 9px;
+    }
+    .home-intro-links a:hover, .home-intro-links a:focus-visible { color: var(--accent); }
+    .home-intro-meta { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+    /* JS 없이 열었을 때 보이는 대표 장소 링크 — 크롤러·구형 브라우저용 */
+    .noscript-seo { max-width: 620px; margin: 0 auto; padding: 14px 16px 4px; }
+    .noscript-seo h1 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; }
+    .noscript-seo p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: #626965; }
+    .noscript-seo ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+    .noscript-seo a { color: #1b6b4a; font-weight: 700; }
     .guide-hub-all { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
     .guide-hub-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
     .guide-hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -2618,6 +2684,38 @@
   </style>
 </head>
 <body>
+  <!-- JS를 켜지 않은 브라우저·크롤러가 읽는 첫 화면 대체본. 화면을 숨기는 장치가 아니라 실제 대체 목록이다. -->
+  <noscript>
+    <div class="noscript-seo">
+      <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>202곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <ul>
+<!-- SEO:NOSCRIPT_LIST start -->
+        <li><a href="p/fest-cheonggyecheon-light-2026/index.html">2026 청계천의 빛</a><span> · 서울 중구 (청계광장)</span></li>
+        <li><a href="p/everland-christmas-wish-2026/index.html">에버랜드 크리스마스 위시(Christmas Wish)</a><span> · 경기 용인</span></li>
+        <li><a href="p/fest-gwanghwamun-market-2026/index.html">2026 광화문 마켓</a><span> · 서울 종로구 (광화문광장)</span></li>
+        <li><a href="p/lotteworld-cookierun-winter-2026/index.html">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a><span> · 서울 송파</span></li>
+        <li><a href="p/fest-busan-haeundae-light/index.html">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a><span> · 부산 해운대구</span></li>
+        <li><a href="p/fest-suncheon-garden-christmas/index.html">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a><span> · 전남 순천</span></li>
+        <li><a href="p/fest-seoul-lantern/index.html">서울빛초롱축제</a><span> · 서울 중구·종로구</span></li>
+        <li><a href="p/seoulland-christmas-2026/index.html">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a><span> · 경기 과천</span></li>
+        <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
+        <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
+        <li><a href="p/fest-gwangju-bitgoeul-winter/index.html">2026 빛고을 겨울축제</a><span> · 광주 남구</span></li>
+        <li><a href="p/tourapi-4058556/index.html">컬처라운지 경기, 장(場)</a><span> · 경기 수원시</span></li>
+        <li><a href="p/hangang-snow-sled-2026/index.html">2026~27 한강공원 눈썰매장 (뚝섬·여의도)</a><span> · 서울 광진·영등포</span></li>
+        <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
+        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
+        <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
+        <li><a href="p/fest-childrens-park-santa-2026/index.html">서울어린이대공원 산타마을과 눈꽃축제</a><span> · 서울 광진구 (어린이대공원 후문)</span></li>
+        <li><a href="p/daejeon-oworld-redmagic/index.html">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a><span> · 대전 중구</span></li>
+        <li><a href="p/seoul-gallery-santa-2026/index.html">서울갤러리에서 만난 산타마을</a><span> · 서울 중구 (서울시청 지하)</span></li>
+        <li><a href="p/seoul-robot-ai-andersen/index.html">서울로봇인공지능과학관 특별전 &#x27;안데르센 인사이드 아웃: 로봇과 동화의 만남&#x27;</a><span> · 서울 도봉</span></li>
+<!-- SEO:NOSCRIPT_LIST end -->
+      </ul>
+      <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
+    </div>
+  </noscript>
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
@@ -2650,6 +2748,18 @@
       </div>
       <button class="geo-x" id="geoCloseBtn" type="button" aria-label="위치 안내 닫기">✕</button>
     </div>
+
+    <!-- 지금 시즌 바로가기 — 기존 가이드로 바로 가는 가로 1줄(첫 카드를 밀지 않게 30px 칩) -->
+    <nav class="season-strip" id="seasonStrip" aria-label="시즌 바로가기">
+      <a class="season-chip" href="guide/sled/index.html">🎿 눈썰매</a>
+      <a class="season-chip" href="guide/christmas/index.html">🎄 크리스마스</a>
+      <a class="season-chip" href="guide/indoor-free/index.html">🏛️ 0원 실내</a>
+      <a class="season-chip" href="guide/upcoming/index.html">⏰ 이번 주 개막</a>
+      <a class="season-chip" href="guide/weekend/index.html">📅 이번 주말</a>
+      <a class="season-chip" href="guide/january/index.html">❄️ 1월 방학</a>
+      <a class="season-chip" href="guide/baby/index.html">👶 0~2세</a>
+      <a class="season-chip" href="guide/night-light/index.html">🌙 야간·빛축제</a>
+    </nav>
 
     <div class="quick-themes" id="quickThemes" role="group" aria-label="빠른 테마">
       <button class="quick-tile" type="button" data-theme="indoor" aria-pressed="false">
@@ -2700,7 +2810,7 @@
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
     <div class="section-head" id="sectionHead">
-      <h2 class="section-title" id="sectionTitle">이번 주 전국 아이 축제·행사</h2>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 202곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -2842,6 +2952,24 @@
         <span>🚫 내 기기 통계 제외 중</span>
         <button type="button" id="notrackOff">해제</button>
       </p>
+    </section>
+
+    <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
+<!-- SEO:HOME_INTRO start -->
+      <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 78건</b>과 <b>상시 나들이 91곳</b>, TourAPI에서 받은 <b>33곳</b>을 합쳐 <b>202곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <nav class="home-intro-links" aria-label="주요 가이드">
+        <a href="guide/weekend/index.html">이번 주말 아이랑</a>
+        <a href="guide/indoor/index.html">비 오는 날 실내</a>
+        <a href="guide/baby/index.html">0~2세 아기랑</a>
+        <a href="guide/free/index.html">무료 나들이</a>
+        <a href="guide/sled/index.html">수도권 눈썰매장</a>
+        <a href="guide/christmas/index.html">크리스마스</a>
+        <a href="guide/upcoming/index.html">이번 주 개막</a>
+        <a href="guide/all/index.html">전국 전체</a>
+      </nav>
+      <p class="home-intro-meta">2026년 12월 14일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+<!-- SEO:HOME_INTRO end -->
     </section>
 
     <footer class="app-footer" aria-label="법적 안내">
@@ -3054,9 +3182,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=52"></script>
-  <script src="data/tourapi.js?v=52"></script>
-  <script src="data/benefits.js?v=52"></script>
+  <script src="assets/core.js?v=53"></script>
+  <script src="data/tourapi.js?v=53"></script>
+  <script src="data/benefits.js?v=53"></script>
   <script>
     const FESTIVALS = [
       {
@@ -5578,6 +5706,40 @@
             "url": "https://www.iksan.go.kr/tour/",
             "ages": ["baby", "toddler", "kid"]
       },
+      {
+            "id": "fest-ludensia-christmas",
+            "lat": 37.401598,
+            "lng": 127.46144,
+            "kind": "festival",
+            "region": "capital",
+            "regionLabel": "경기 여주시 (산북면)",
+            "title": "2026 루덴시아 크리스마스 'CHRISTMAS FANTASY'",
+            "status": "live",
+            "statusLabel": "진행 중(~2027.1.3)",
+            "env": "outdoor",
+            "period": "2026.10.24(토) ~ 2027.1.3(일) · 월~목 10:00~18:00, 금 20:00, 토·일 21:00 (사전예약일은 22:00)",
+            "fee": "12월 온라인가 대인 21,900원(주중)·24,900원(주말) / 소인 14,900원(주중)·16,900원(주말)",
+            "freeChild": "36개월 미만 무료",
+            "booking": "사전예약일(12.19~20·24~27)은 네이버 예약만 · 12.25 매진 공지",
+            "parkingShort": "전용 주차장 (금품1로 177)",
+            "parkingTips": [
+                  "사전예약일(12.19~20·24~27)은 네이버 예약으로만 입장할 수 있고 현장 구매가 안 돼요. 1일 6,500명으로 제한합니다.",
+                  "12.25은 매진 공지가 났어요. 그 주에 가려면 다른 날짜를 먼저 보세요."
+            ],
+            "kidTips": [
+                  "36개월 미만은 무료라 29개월이면 입장료가 없어요.",
+                  "야외 비중이 높아 한파·눈비엔 불리해요. 실내 갤러리 7개와 섞어 도는 편이 좋습니다.",
+                  "스노우타임(주말 4회)·산타 포토타임·마칭밴드·불꽃놀이 순서로 보면 아이가 지루할 틈이 적어요."
+            ],
+            "url": "https://ludensia.com/guide",
+            "hook": "1.3까지 · 36개월 미만 무료",
+            "costLabel": "3인 5.9만원~",
+            "checkedAt": "2026-12-14",
+            "ages": [
+                  "toddler",
+                  "kid"
+            ]
+      },
 
 ];
 
@@ -8008,6 +8170,202 @@
         ],
         "kind": "regular",
         "checkedAt": "2026-12-12"
+      },
+      {
+        "id": "gwangju-acc-children",
+        "lat": 35.145368,
+        "lng": 126.919786,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "광주 동구 (국립아시아문화전당)",
+        "title": "국립아시아문화전당 어린이문화원",
+        "env": "indoor",
+        "period": "상시 운영(월요일·1월 1일 휴관) · 10:00~18:00 · 어린이체험관 1일 8회차",
+        "fee": "어린이체험관 4~13세 5,000원 / 14세 이상 3,000원",
+        "freeChild": "48개월 이하 무료 (등본·건강보험증 등 증빙 지참)",
+        "booking": "홈페이지 예매 (1인 4매, 회차당 180명)",
+        "parkingShort": "전당 지하주차장 유료(B동 어린이문화원 방향) · 1호선 문화전당역 도보",
+        "parkingTips": [
+          "어린이문화원은 전당 지하주차장 중 '어린이문화원 방향' 출입구가 가장 가까워요. 주차요금은 전당 기준 유료입니다.",
+          "지하철 1호선 문화전당역에서 도보로 5분 안팎이라 유모차 동반이면 지하철이 편해요."
+        ],
+        "kidTips": [
+          "어린이체험관은 1일 8회차(10:00~17:00, 회차당 180명)예요. 회차 10분 전부터 30분 후까지 입장할 수 있어요.",
+          "48개월 이하는 무료지만 생년월일이 적힌 증빙을 챙겨야 해요. 29개월이면 체험관을 무료로 들어갑니다.",
+          "어린이문화원 유아놀이터는 2026.10.6부터 시설 개선으로 12월 중까지 휴관이에요(재개관 공지 대기). 어린이체험관·어린이도서관은 정상 운영합니다."
+        ],
+        "url": "https://www.accf.or.kr/main/product/detail/ko/1",
+        "hook": "48개월 이하 무료 · 1일 8회차 실내 체험",
+        "costLabel": "3인 1.1만원",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "seoul-craft-children",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/01/4159201_image2_1.jpg",
+        "lat": 37.576904,
+        "lng": 126.982896,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 종로구 (안국)",
+        "title": "서울공예박물관 어린이박물관",
+        "env": "indoor",
+        "period": "화~일 10:00~17:50 · 1일 4회차(회차 80분) · 월요일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료 (온라인 사전예약 필수)",
+        "booking": "온라인 사전예약 필수 (이용 7일 전 15:30부터)",
+        "parkingShort": "전용 주차 없음(장애인 구역만) · 3호선 안국역 1번 출구 바로 앞",
+        "parkingTips": [
+          "주차는 장애인 구역만 운영해요. 3호선 안국역 1번 출구에서 바로라 지하철로 가는 편이 확실합니다."
+        ],
+        "kidTips": [
+          "대상은 보호자 동반 0~9세(2026년 기준 2017년 이후 출생)예요. 80분 회차라 29개월도 부담이 적어요.",
+          "이용 7일 전 15:30부터 온라인 예약이 열려요. 주말 회차는 일찍 차니 미리 잡으세요.",
+          "지금은 어린이 체험전 《나무의 비밀》(2026.11.3~)이 열리고 있어요."
+        ],
+        "url": "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+        "hook": "0~9세 무료 · 온라인 사전예약 필수",
+        "costLabel": "우리 가족 무료",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-national-children",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/81/4093881_image2_1.jpg",
+        "lat": 36.488621,
+        "lng": 127.27338,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 (국립박물관단지)",
+        "title": "국립어린이박물관 (세종)",
+        "env": "indoor",
+        "period": "1회차 09:30~13:00 / 2회차 14:00~17:30 · 월요일 휴관",
+        "fee": "상설전시 무료 / 기획전 2,000원",
+        "freeChild": "전 연령 무료 (상설전시)",
+        "booking": "온라인 사전예약 필수 (관람 30일 전 00시, 1인 7매)",
+        "parkingShort": "국립박물관단지 주차장 (기본 1시간 무료)",
+        "parkingTips": [
+          "주차는 기본 1시간 무료이고 이후에는 요금이 붙어요. 2회차로 길게 보면 요금을 감안하세요."
+        ],
+        "kidTips": [
+          "상설전시는 무료지만 36개월 미만 아기도 보호자까지 전원 예약해야 해요.",
+          "관람 30일 전 00시에 온라인 예약이 열리고 1인 7매까지예요. 잔여석만 현장 발권됩니다.",
+          "1회차는 13:00, 2회차는 17:30에 끝나요. 오전 회차가 아이 컨디션에 맞습니다."
+        ],
+        "url": "https://child.nmcik.or.kr/",
+        "hook": "상설전시 무료 · 1일 2회차 운영",
+        "costLabel": "우리 가족 무료",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gimhae-national-children",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/4075236_image2_1.JPG",
+        "lat": 35.242011,
+        "lng": 128.872929,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 김해시",
+        "title": "국립김해박물관 어린이박물관",
+        "env": "indoor",
+        "period": "10:00~17:50 · 1일 7회(회당 50분) · 월요일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "온라인 예약(관람 30일 전~1일 전) · 잔여분 당일 현장 접수",
+        "parkingShort": "박물관 부설 주차장",
+        "parkingTips": [
+          "박물관 부설 주차장을 이용해요. 주말 오전에는 일찍 도착하는 편이 좋습니다."
+        ],
+        "kidTips": [
+          "주 대상은 6~10세예요. 29개월 아이에겐 다소 높으니 초등 형·누나와 함께 갈 때 좋아요.",
+          "1일 7회·회당 50분이고 12:00~13:00은 운영하지 않아요.",
+          "가야 문화를 놀이로 풀어 놓아 비 오는 날 실내 나들이로 괜찮아요."
+        ],
+        "url": "https://gimhae.museum.go.kr/kr/html/sub01/010205.html",
+        "hook": "6~10세 중심 · 1일 7회 50분",
+        "costLabel": "우리 가족 무료",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-world-script",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/31/4090531_image2_1.jpg",
+        "lat": 37.39471,
+        "lng": 126.637887,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 연수구 (송도)",
+        "title": "국립세계문자박물관 '문자 나라 놀이터'",
+        "env": "indoor",
+        "period": "화~일 10:00~18:00 (입장 마감 17:30) · 월요일 휴관",
+        "fee": "무료 (유료 기획전 제외)",
+        "freeChild": "전 연령 무료",
+        "booking": "개인은 예약 없이 입장 (단체만 사전 예약)",
+        "parkingShort": "박물관 공영주차장 (센트럴로 217)",
+        "parkingTips": [
+          "박물관 공영주차장을 이용해요. 주말 낮에는 송도 센트럴파크 쪽이 붐비니 오전을 권합니다."
+        ],
+        "kidTips": [
+          "놀이터 권장 연령은 4~7세예요. 29개월은 조금 이르지만 무료·실내라 비 오는 날 0원 코스로 괜찮아요.",
+          "글자 괴물 모험·글자 수영장처럼 몸으로 노는 전시라 아이가 직접 움직이며 봐요.",
+          "24개월 이하를 동반하면 유모차 대여가 가능해요."
+        ],
+        "url": "https://mow.or.kr/kor/sub12_02.do",
+        "hook": "4~7세 권장 · 예약 없이 입장",
+        "costLabel": "우리 가족 무료",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "dongducheon-north-children",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/4005842_image2_1.jpg",
+        "lat": 37.944764,
+        "lng": 127.064393,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 동두천시",
+        "title": "경기북부어린이박물관",
+        "env": "indoor",
+        "period": "1회차 10:00~12:00 / 2회차 13:00~15:00 / 3회차 15:30~17:30 · 월요일 휴관",
+        "fee": "4,000원",
+        "freeChild": "12개월 미만 무료",
+        "booking": "100% 온라인 사전예매 (현장 매표 없음, 1인 9명까지)",
+        "parkingShort": "박물관 주차장 (평화로2910번길 46)",
+        "parkingTips": [
+          "현장 매표가 없어 관람일 7일 전부터 온라인으로 예매해야 해요. 1인 최대 9명까지예요."
+        ],
+        "kidTips": [
+          "2026.10.13~12.15 특별휴관 뒤 12.16(수) 재개관해요.",
+          "1층 바다숲(영아놀이터)은 0~3세 동반 가구에 드문 실내 놀이 공간이에요. 공룡숲·자연숲도 같은 층입니다.",
+          "회차 중간에 재입장이 안 되니 한 회차 안에서 다 보고 나오세요."
+        ],
+        "url": "https://ngcm.ggcf.kr/",
+        "hook": "12.16 재개관 · 영아놀이터 '바다숲'",
+        "costLabel": "3인 1.2만원",
+        "reopenAt": "2026-12-16",
+        "checkedAt": "2026-12-14",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
       }
 
     ];
@@ -8124,6 +8482,16 @@
       : [];
 
     const ALL_ITEMS = [...FESTIVALS, ...REGULARS, ...TOURAPI_ITEMS];
+
+    /* 📈 카드 라벨에 쓰는 실제 반응 — Supabase page_views 장소 열람 수 상위(2026-12-14 17시 기준).
+     * 후보에 없는 곳에 '인기'를 만들지 않는다. 숫자가 3회 미만인 곳은 라벨을 달지 않는다.
+     * 갱신: page_views를 event_type=place_view로 집계해 이 표만 바꿔 준다. */
+    const POPULAR_VIEWS = {
+      "fest-cheonggyecheon-light-2026": 12,
+      "fest-jinan-winter-fairy-2026": 11,
+      "fest-gwangju-pokemon": 3
+    };
+    const POPULAR_MIN_VIEWS = 3;
 
     // 반값·혜택 번들(data/benefits.js) — 2026-12-12 확인분. 지자체 반값여행·관광주민증·가족 할인.
     const BENEFIT_BUNDLE = (window.KIDS_BENEFITS && typeof window.KIDS_BENEFITS === "object")
@@ -11677,6 +12045,130 @@
       return "";
     }
 
+    /* ───── 카드 한 줄 훅 · 가족 비용 · 근거 라벨 (v53) ─────
+     * 셋 다 데이터에 이미 적힌 사실만 쓴다. 유추로 문장을 만들지 않고,
+     * 확실치 않으면 아무 라벨도 달지 않는다(과장·허위 순위 금지). */
+
+    // 유아 무료 조건을 짧게. 부정문("무료 규정 없음")은 무료로 읽지 않는다.
+    function hookFree(text) {
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
+      if (!raw || raw.indexOf("무료") < 0) return "";
+      if (/(무료[^.]{0,12}(없|불가|미적용|아님))|((없|불가)[^.]{0,8}무료)/.test(raw)) return "";
+      if (/전\s*연령|입장\s*(이\s*)?무료/.test(raw)) return "전 연령 무료";
+      const month = raw.match(/(\d{1,2})\s*개월\s*미만/);
+      if (month) return month[1] + "개월 미만 무료";
+      const age = raw.match(/(\d{1,2})\s*세\s*(이하|미만)/);
+      if (age) return age[1] + "세 " + age[2] + " 무료";
+      if (/미취학|미입학/.test(raw)) return "미취학 무료";
+      if (/초등/.test(raw)) return "초등 이하 무료";
+      if (/유아|어린이/.test(raw)) return "유아 무료";
+      return "";
+    }
+
+    // 예약 방식 한 마디 — 원문에 적힌 방식끼리만 구분한다.
+    function hookBooking(text) {
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
+      if (!raw) return "";
+      if (/(사전\s*예매|사전\s*예약|온라인\s*예약|온라인\s*예매|100%\s*사전|예약\s*필수|회차별\s*사전)/.test(raw)) return "사전예약 필수";
+      if (/예약\s*(없|불필요)|자유\s*관람|선착순|현장\s*참여|현장\s*발권|무인발권/.test(raw)) return "예약 없이";
+      if (/예약\s*(권장|필요)/.test(raw)) return "예약 권장";
+      return "";
+    }
+
+    // 요금 한 마디 — 무료이거나 안내 확인 단계면 붙이지 않는다.
+    function hookFee(text) {
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
+      if (!raw || /^무료|안내 확인|공식 안내/.test(raw)) return "";
+      const adult = raw.match(/(?:성인|대인|어른)[^0-9]{0,10}([\d,]{3,})\s*원/);
+      if (adult) return "성인 " + adult[1] + "원";
+      const any = raw.match(/([\d,]{3,})\s*원/);
+      if (any) return "입장 " + any[1] + "원";
+      return "";
+    }
+
+    // 카드 훅: 수기 hook이 있으면 그 문장, 없으면 사실 2개를 " · "로 이어 만든다.
+    function itemHook(item) {
+      if (!item) return "";
+      if (item.hook) return String(item.hook);
+      const bits = [];
+      const free = hookFree(item.freeChild);
+      if (free) bits.push(free);
+      const book = hookBooking(item.booking);
+      if (book && bits.length < 2) bits.push(book);
+      if (bits.length < 2) {
+        const fee = hookFee(item.fee);
+        if (fee) bits.push(fee);
+      }
+      return bits.slice(0, 2).join(" · ");
+    }
+
+    function commaWon(n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    // 어른 2 + 아이 1(3인) 기준 합계를 짧게. 1만원 미만은 원 단위 그대로.
+    function threePersonLabel(total) {
+      if (!total) return "";
+      if (total >= 10000) {
+        const man = total / 10000;
+        const num = man >= 10 ? String(Math.round(man)) : String(Math.round(man * 10) / 10).replace(/\.0$/, "");
+        return "3인 " + num + "만원";
+      }
+      return "3인 " + commaWon(total) + "원";
+    }
+
+    // 부모가 바로 판단하는 비용 라벨 — 요금 원문에서 대인·소인 가격이 확인될 때만 계산한다.
+    function familyCostLabel(item) {
+      if (!item) return "";
+      if (item.costLabel) return String(item.costLabel);
+      const fee = String(item.fee || "").replace(/\s+/g, " ").trim();
+      if (!fee || /안내 확인|공식 안내|문의/.test(fee)) return "";
+      if (/^무료/.test(fee)) return "우리 가족 무료";
+      const priceAfter = function (word) {
+        const m = fee.match(new RegExp(word + "[^0-9]{0,12}([\\d,]{3,})\\s*원"));
+        return m ? Number(String(m[1]).replace(/,/g, "")) : null;
+      };
+      let adult = priceAfter("성인");
+      if (adult == null) adult = priceAfter("대인");
+      if (adult == null) adult = priceAfter("어른");
+      if (adult == null && /대인[^)]{0,10}소인\s*동일/.test(fee)) {
+        const one = fee.match(/([\d,]{3,})\s*원/);
+        if (one) return threePersonLabel(Number(String(one[1]).replace(/,/g, "")) * 3);
+      }
+      if (adult == null) return "";
+      let child = priceAfter("유아");
+      if (child == null) child = priceAfter("소인");
+      if (child == null) child = priceAfter("어린이");
+      if (child == null) child = priceAfter("청소년");
+      if (child == null) {
+        return /미취학|유아\s*무료|세\s*이하\s*무료/.test(String(item.freeChild || "")) ? "성인만 유료" : "";
+      }
+      return threePersonLabel(adult * 2 + child);
+    }
+
+    function daysUntilIso(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return null;
+      const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target.getTime() - today.getTime()) / 86400000);
+    }
+
+    // 근거 있는 라벨만 — 실제 열람 수 상위 / 이번 주 개관 / 이번 주 재개관.
+    function evidenceLabel(item) {
+      if (!item) return null;
+      const views = Number(POPULAR_VIEWS[String(item.id)]) || 0;
+      if (views >= POPULAR_MIN_VIEWS) return { text: "인기", cls: "hot" };
+      const reopen = daysUntilIso(item.reopenAt);
+      if (reopen != null && reopen >= 0 && reopen <= 7) return { text: "이번 주 재개관", cls: "soon" };
+      if (item.kind === "festival" && item.status === "soon") {
+        const days = startInDays(item);
+        if (days != null && days >= 0 && days <= 7) return { text: "이번 주 개관", cls: "soon" };
+      }
+      return null;
+    }
+
     // 카드 한 줄에 들어갈 만큼만 자른 기간(요일·운영시간은 상세 시트에서).
     function shortPeriod(item) {
       const raw = String(item.period || "").replace(/\s+/g, " ").trim();
@@ -11704,8 +12196,14 @@
       const freeLabel = cardFreeLabel(item.freeChild);
       const envLabel = item.env === "indoor" ? "실내" : "야외";
       const benefit = benefitBadgeHtml(item);
+      const hook = itemHook(item);
+      const evidence = evidenceLabel(item);
+      const costLabel = familyCostLabel(item);
       const freeBadge = freeLabel ? `<span class="badge free">${escapeHtml(freeLabel)}</span>` : "";
-      const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${envLabel}</span>`;
+      // '전 연령 무료'면 '우리 가족 무료'와 같은 말이라 비용 배지를 겹쳐 달지 않는다.
+      const costBadge = (costLabel && !(freeLabel === "전 연령 무료" && costLabel === "우리 가족 무료"))
+        ? `<span class="badge cost">${escapeHtml(costLabel)}</span>` : "";
+      const evidenceBadge = evidence ? `<span class="badge ${evidence.cls}">${escapeHtml(evidence.text)}</span>` : "";
       const rating = ratingBadgeHtml(item.id);
       const visit = visitRecord(item.id);
       const visitBit = visit ? `<span class="cm-visited">✅ ${escapeHtml(visitShortDate(visit.date))} 다녀옴</span>` : "";
@@ -11720,6 +12218,7 @@
       const closed = closedTodayLabel(item);
       const metaBits = [
         visitBit,
+        `<span class="cm-env">${envLabel}</span>`,
         region ? `<span>${escapeHtml(region)}</span>` : "",
         period ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "",
         until ? `<span class="sep">·</span><span class="cm-until">${escapeHtml(until)}</span>` : "",
@@ -11727,7 +12226,7 @@
         distHtml,
         rating
       ].filter(Boolean).join("");
-      const chips = [benefit, freeBadge, envBadge].filter(Boolean).slice(0, 3).join("");
+      const chips = [evidenceBadge, benefit, freeBadge, costBadge].filter(Boolean).slice(0, 3).join("");
 
       return `
             <article class="card" data-open="${item.id}" tabindex="0">
@@ -11738,6 +12237,7 @@
                 <div class="card-text">
                   ${ticket}
                   <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                  ${hook ? `<p class="card-hook">${escapeHtml(hook)}</p>` : ""}
                   <div class="card-meta">${metaBits}</div>
                   ${chips ? `<div class="badges">${chips}</div>` : ""}
                 </div>

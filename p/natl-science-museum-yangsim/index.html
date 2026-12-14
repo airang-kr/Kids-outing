@@ -48,6 +48,32 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "대전 유성 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/daejeon/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "국립중앙과학관 '양에 대한 심화 탐구, 양심 특별전'",
+      "item": "https://airang-kr.github.io/Kids-outing/p/natl-science-museum-yangsim/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -66,6 +92,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -96,6 +127,18 @@
         <li>같은 기간 생물탐구관 &#x27;종이로 남긴 날개&#x27;(12.1~2027.1.31, 무료)를 함께 보면 실내 일정이 된다</li>
         <li>어린이과학관은 관람 90~110분. 29개월은 1시간 안쪽으로 끊는 편이 낫다</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../daejeon-science/">국립중앙과학관 꿈아띠체험관</a><span> · 대전 유성구</span></li>
+      <li><a href="../daejeon-hanbat-arboretum/">한밭수목원</a><span> · 대전 서구</span></li>
+      <li><a href="../daejeon-planetarium/">대전시민천문대</a><span> · 대전 유성</span></li>
+      <li><a href="../daejeon-wood-culture/">대전목재문화체험장</a><span> · 대전 중구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/daejeon/">대전 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/indoor-free/">무료 실내</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=natl-science-museum-yangsim">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://www.science.go.kr/mps/0/bbs/321/moveBbsNttDetail.do?nttSn=50398" target="_blank" rel="noopener">공식 안내 보기</a>

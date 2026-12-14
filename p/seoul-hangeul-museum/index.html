@@ -34,6 +34,32 @@
   "isAccessibleForFree": true
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "서울 용산 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/seoul/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "국립한글박물관 한글놀이터",
+      "item": "https://airang-kr.github.io/Kids-outing/p/seoul-hangeul-museum/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -52,6 +78,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -81,6 +112,18 @@
         <li>9세 이하 어린이 동반 가족만 들어갈 수 있고 한 번에 4명까지 예약됩니다.</li>
         <li>카펫 바닥이라 양말을 꼭 챙기세요. 유모차와 음식은 반입이 안 됩니다.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../seoul-nat-museum/">국립중앙박물관 어린이박물관</a><span> · 서울 용산구</span></li>
+      <li><a href="../tourapi-2828431/">한강페스티벌</a><span> · 서울 영등포구</span></li>
+      <li><a href="../tourapi-3107059/">2026 숭례문 파수의식</a><span> · 서울 중구</span></li>
+      <li><a href="../tourapi-292961/">서울 왕궁수문장 교대의식</a><span> · 서울 중구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/seoul/">서울 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/indoor-free/">무료 실내</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=seoul-hangeul-museum">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://www.hangeul.go.kr/" target="_blank" rel="noopener">공식 안내 보기</a>

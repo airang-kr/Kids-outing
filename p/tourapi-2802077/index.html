@@ -41,6 +41,32 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "서울 강남구 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/seoul/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "2026 과학영재교육 페스티벌",
+      "item": "https://airang-kr.github.io/Kids-outing/p/tourapi-2802077/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -59,6 +85,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -89,6 +120,18 @@
         <li>문의 전화: 02-559-3887</li>
         <li>한국관광공사 TourAPI 실시간 연계 데이터입니다.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../seoul-coex-aquarium/">코엑스 아쿠아리움</a><span> · 서울 강남</span></li>
+      <li><a href="../tourapi-3439947/">강남아이즈 미디어 윈터페스타</a><span> · 서울 강남구</span></li>
+      <li><a href="../yangjae-winter-snow-playground-2026/">양재천 겨울눈놀이터 (양재천 수영장 눈썰매장)</a><span> · 서울 서초 양재동</span></li>
+      <li><a href="../hangang-snow-sled-2026/">2026~27 한강공원 눈썰매장 (뚝섬·여의도)</a><span> · 서울 광진·영등포</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/seoul/">서울 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/weekend/">이번 주말</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=tourapi-2802077">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://sgf.kosac.re.kr/sgf2026" target="_blank" rel="noopener">공식 안내 보기</a>

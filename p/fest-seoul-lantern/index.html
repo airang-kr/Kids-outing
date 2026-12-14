@@ -48,6 +48,32 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "서울 중구·종로구 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/seoul/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "서울빛초롱축제",
+      "item": "https://airang-kr.github.io/Kids-outing/p/fest-seoul-lantern/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -66,6 +92,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -95,6 +126,18 @@
         <li>야간 야외라 아이와 18~19시 사이 밝은 청계광장 구간만 짧게 도는 코스가 좋아요.</li>
         <li>개막 주말과 크리스마스 주간 저녁은 인파가 가장 많습니다.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../fest-cheonggyecheon-light-2026/">2026 청계천의 빛</a><span> · 서울 중구 (청계광장)</span></li>
+      <li><a href="../tourapi-4101384/">20세기 사진 거장전 - 빛, 시간을 멈추다</a><span> · 서울 중구</span></li>
+      <li><a href="../tourapi-4144229/">MATERIALISM｜비야케 잉겔스 그룹 기획 전시</a><span> · 서울 중구</span></li>
+      <li><a href="../tourapi-2720203/">2026 서울거리공연 구석구석라이브</a><span> · 서울 종로구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/seoul/">서울 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/free/">무료 나들이</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=fest-seoul-lantern">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=983" target="_blank" rel="noopener">공식 안내 보기</a>

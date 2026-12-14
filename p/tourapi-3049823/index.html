@@ -41,6 +41,32 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "경기 양평군 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/gyeonggi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "제4회 겨울엔 양평",
+      "item": "https://airang-kr.github.io/Kids-outing/p/tourapi-3049823/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -59,6 +85,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -89,6 +120,18 @@
         <li>문의 전화: 031-770-1072</li>
         <li>한국관광공사 TourAPI 실시간 연계 데이터입니다.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../fest-ludensia-christmas/">2026 루덴시아 크리스마스 &#x27;CHRISTMAS FANTASY&#x27;</a><span> · 경기 여주시 (산북면)</span></li>
+      <li><a href="../tourapi-1762432/">양평빙송어축제</a><span> · 경기 양평군</span></li>
+      <li><a href="../gyeonggi-gonjiam-ceramic-park/">곤지암도자공원·경기도자박물관</a><span> · 경기 광주</span></li>
+      <li><a href="../seoul-baekje-dima/">서울백제어린이박물관 특별전 &#x27;DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험&#x27;</a><span> · 서울 송파</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/gyeonggi/">경기 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/weekend/">이번 주말</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=tourapi-3049823">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://겨울엔양평.kr" target="_blank" rel="noopener">공식 안내 보기</a>

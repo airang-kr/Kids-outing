@@ -41,6 +41,32 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "서울 광진 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/seoul/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SLP 어린이회관 눈썰매장 (어린이대공원 옆)",
+      "item": "https://airang-kr.github.io/Kids-outing/p/slp-childrens-hall-sled-2026/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -59,6 +85,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -89,6 +120,18 @@
         <li>외부 음식 반입 불가(물·이유식·환자식·껍질 벗긴 과일은 가능)</li>
         <li>유로번지·4D체험관·미니바이킹·꼬마기차·에어바운스는 입장권과 별도 현장 결제</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../seoul-childrens-grand-park-zoo/">서울어린이대공원 동물원</a><span> · 서울 광진</span></li>
+      <li><a href="../seoul-sangsang/">서울상상나라</a><span> · 서울 광진구</span></li>
+      <li><a href="../fest-childrens-park-santa-2026/">서울어린이대공원 산타마을과 눈꽃축제</a><span> · 서울 광진구 (어린이대공원 후문)</span></li>
+      <li><a href="../tourapi-674004/">광진구 아차산 새해맞이 축제</a><span> · 서울 광진구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/seoul/">서울 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/sled/">눈썰매장</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=slp-childrens-hall-sled-2026">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://www.waug.com/ko/activities/102321" target="_blank" rel="noopener">공식 안내 보기</a>

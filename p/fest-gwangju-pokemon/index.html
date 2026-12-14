@@ -41,6 +41,32 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "광주 북구 (국립광주과학관) 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/gwangju/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "포켓몬 화석 박물관 특별전",
+      "item": "https://airang-kr.github.io/Kids-outing/p/fest-gwangju-pokemon/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -59,6 +85,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -88,6 +119,18 @@
         <li>12월분은 12.7 오픈 10분 만에 매진됐고, 1월분은 매일 10시에 3주 뒤 관람분이 순서대로 열려요.</li>
         <li>24개월 미만은 무료, 24개월~6세는 5,000원이며 본관과 새 단장한 자연사관도 같이 볼 수 있어요.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../gwangju-science/">국립광주과학관 유아놀이터</a><span> · 광주 북구</span></li>
+      <li><a href="../gwangju-uchi-zoo/">광주 우치공원 동물원</a><span> · 광주 북구</span></li>
+      <li><a href="../gwangju-museum/">국립광주박물관 어린이박물관</a><span> · 광주 북구</span></li>
+      <li><a href="../gwangju-energy-park/">광주에너지파크 해담마루</a><span> · 광주 서구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/gwangju/">광주 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/indoor/">실내 나들이</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=fest-gwangju-pokemon">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://pokemon.sciencecenter.or.kr/" target="_blank" rel="noopener">공식 안내 보기</a>

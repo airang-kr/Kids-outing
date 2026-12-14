@@ -41,6 +41,32 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이랑폴짝",
+      "item": "https://airang-kr.github.io/Kids-outing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "부산 기장군 아이랑 가볼만한곳",
+      "item": "https://airang-kr.github.io/Kids-outing/guide/busan/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "국립부산과학관 특별기획전 '빌드업 프로젝트'",
+      "item": "https://airang-kr.github.io/Kids-outing/p/fest-busan-sciport-buildup/"
+    }
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 20px 16px 40px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -59,6 +85,11 @@
   h2 { font-size: 15px; margin: 18px 0 8px; }
   ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 6px; }
+  ul.links { list-style: none; padding: 0; display: grid; gap: 6px; }
+  ul.links li { margin: 0; padding: 9px 12px; border: 1px solid #eceef0; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  ul.links a { color: #171a18; font-weight: 800; text-decoration: none; }
+  ul.links a:hover, ul.links a:focus-visible { color: #1b6b4a; text-decoration: underline; }
+  ul.links span { color: #626965; font-size: 12px; }
   .cta { display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }
   .official { display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }
@@ -88,6 +119,18 @@
         <li>&#x27;뚝딱뚝딱 건축 놀이터&#x27; 미니 건설 현장 체험이 있어 29개월도 만질 거리가 많습니다.</li>
         <li>전시 관람은 60분 내외이고 퇴장 후 재입장이 안 됩니다. 아이 컨디션에 맞춰 한 번에 도세요.</li>
   </ul>
+  <h2>같은 지역 아이랑 함께 갈 곳</h2>
+    <ul class="links">
+      <li><a href="../busan-science/">국립부산과학관 새싹누리관</a><span> · 부산 기장군</span></li>
+      <li><a href="../busan-sealife/">씨라이프 부산 아쿠아리움</a><span> · 부산 해운대구</span></li>
+      <li><a href="../fest-busan-haeundae-light/">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a><span> · 부산 해운대구</span></li>
+      <li><a href="../fest-busan-village/">크리스마스 빌리지 부산</a><span> · 부산 해운대구</span></li>
+    </ul>
+  <h2>같은 지역·테마 가이드</h2>
+    <ul class="links">
+      <li><a href="../../guide/busan/">부산 아이랑 가볼만한곳</a></li>
+      <li><a href="../../guide/indoor/">실내 나들이</a></li>
+    </ul>
   <p>
     <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=fest-busan-sciport-buildup">지도·후기까지 한 번에 보기</a>
     <a class="official" href="https://www.sciport.or.kr/" target="_blank" rel="noopener">공식 안내 보기</a>
