@@ -20,7 +20,7 @@ webapp/kids-outing/
 ├── manifest.json         PWA 매니페스트
 ├── robots.txt            검색 로봇 허용 + 사이트맵 주소
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
-├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 가로형 카톡 공유 카드(og-wide 1200×630)
+├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
 ├── p/<id>/               장소별 정적 페이지 202개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
@@ -28,7 +28,7 @@ webapp/kids-outing/
 ├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 202 + 법적 안내 2 = 267 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
-├── tools/make_icons.py   아이콘 다시 그리기
+├── tools/make_icons.py   아이콘·파비콘을 로고 원본에서 다시 만들기
 ├── tools/make_og.py      사진 없는 장소 페이지의 기본 OG(og.png, 1200×630)를 지금 장소 수로 다시 그리기
 ├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록
 └── tests/verify.py       검증 스크립트(브라우저 없이 실행)
@@ -260,11 +260,21 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
 ## 아이콘
 
 ```bash
-python3 tools/make_icons.py
+python3 tools/make_icons.py                                   # 기준 로고로 전부 다시 만들기
+python3 tools/make_icons.py --source ../새로고.png            # 로고가 바뀌었을 때(정사각으로 잘라 1024 기준 원본 교체)
 ```
 
-초록 바탕 + 흰 별(앱 상단 로고와 같은 모양)을 코드로 그립니다. 색을 바꾸려면
-`GREEN`/`GREEN_DARK` 값과 `SVG` 문자열을 함께 고쳐 주세요.
+2026-12-14부터 아이콘은 코드로 그리지 않고 **`icons/logo-1024.png`(빨간 풍선 든 아이 로고)**
+에서 크기별로 줄여 만듭니다. 로고가 바뀌면 새 PNG를 `--source`로 넘기면 기준 원본과
+아이콘·파비콘·`icon.svg`가 한 번에 갱신됩니다.
+
+- `icon-512.png` · `icon-192.png`: 매니페스트 `any` — 꽉 찬 정사각(안드로이드·브라우저가 자기 모양으로 깎는다)
+- `icon-maskable-512.png`: `maskable` — 어떤 모양으로 잘려도 안 잘리게 그림을 90%로 줄여 초록 여백
+- `apple-touch-icon.png`(180): iOS 홈 화면 — **투명도 없이** 저장(투명하면 검게 나온다)
+- `favicon-32.png`: 브라우저 탭 — 작은 크기라 살짝만 선명하게 보정
+- `icon.svg`: 같은 그림을 PNG로 심은 SVG(그림을 벡터로 다시 그릴 수 없어서). 264쪽 정적 페이지가 이 파일을 같이 가리킨다
+
+앱 상단 앱바 로고는 `icons/icon-192.png`를 27×27로 줄여 씁니다(둥근 9px).
 
 ## 나중에 앱스토어(Capacitor)로 감쌀 때
 
@@ -278,8 +288,8 @@ npx cap sync
 ```
 
 - `webDir`는 이 폴더입니다. 상대경로만 쓰므로 그대로 복사됩니다.
-- 앱 아이콘은 `icons/icon-1024.png` 규격이 필요합니다. `tools/make_icons.py`의
-  `draw_icon(1024, ...)`을 한 번 더 돌려 `npx @capacitor/assets generate`에 넘기면 됩니다.
+- 앱 아이콘은 `icons/logo-1024.png`가 그대로 1024×1024 규격입니다. `npx @capacitor/assets generate`에
+  `icons/`를 넘기면 됩니다.
 - **서비스워커는 Capacitor 웹뷰(`capacitor://`)에서 등록되지 않습니다.** 앱 안에서는
   이미 파일이 기기에 있으니 오프라인 동작에 문제가 없고, 등록 실패는 조용히 넘어가게 해 두었습니다.
 - 스토어 등록에는 개인정보처리방침 URL, 스크린샷, 개발자 계정이 필요합니다
