@@ -38,8 +38,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=60"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=61"
 BRAND = "아이랑폴짝"
+
+# 장소 페이지(p/<id>/)를 사람이 열면 곧바로 앱의 ?pick= 한 장으로 넘긴다.
+# 가이드 목록에서 카드를 눌러 들어왔으면(카드 링크에 붙은 ?from=guide 또는 referrer)
+# 앱에도 같은 표시와 '보던 가이드 주소(?back=)'를 넘겨 준다.
+# 앱은 그 표시를 보고, 가이드에서 온 상세를 닫을 때 앱 첫 화면 대신 보던 가이드 목록으로 돌아간다.
+PICK_REDIRECT_JS = """
+(function () {
+  var q = location.search || "";
+  var ref = "";
+  try { ref = String(document.referrer || ""); } catch (err) { ref = ""; }
+  var isGuidePage = /\\/guide\\/[^?#]*/.test(ref) || /\\/guide\\/?$/.test(ref);
+  var fromGuide = /[?&]from=guide(?:&|$)/.test(q) || isGuidePage;
+  var next = "../../?pick=" + encodeURIComponent("__PID__");
+  if (fromGuide) {
+    next += "&from=guide";
+    if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
+  }
+  location.replace(next);
+})();
+""".strip()
+
+# 가이드 목록에서 장소를 보러 갔다가 돌아왔을 때 보던 스크롤 자리를 지킨다(assets/guide.js).
+# 가이드 HTML 본문은 그대로 두고, 스크립트는 외부 파일 하나만 붙인다(인라인 스크립트 없음 = 검색·JS 꺼짐 환경 동일).
 
 
 # ────────────────────────── 앱 데이터 읽기 ──────────────────────────
@@ -423,6 +446,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
             "    <ul class=\"links\">\n" + "".join(guide_rows) + "    </ul>\n"
         )
 
+    # 이 장소 페이지를 사람이 열면 곧바로 앱의 ?pick= 한 장으로 넘긴다.
+    # 가이드 목록(guide/*)에서 카드를 눌러 들어왔으면 그 사실과 '보던 가이드 주소'를 함께 넘겨
+    # 상세를 닫았을 때 앱 첫 화면이 아니라 보던 목록으로 돌아갈 수 있게 한다(index.html의 backToGuide).
+    pick_redirect_js = PICK_REDIRECT_JS.replace("__PID__", html.escape(pid))
+
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -442,9 +470,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=60" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=60" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=61" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=61" />
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
@@ -506,7 +534,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
-<script>location.replace('../../?pick=' + encodeURIComponent('{html.escape(pid)}'));</script>
+<script>{pick_redirect_js}</script>
 </body>
 </html>
 """
@@ -622,10 +650,10 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True) ->
             meta_bits.append(fee)
         rows.append(
             '      <li class="card">\n'
-            f'        <a class="thumb" href="../../p/{html.escape(pid)}/" tabindex="-1"><img src="{html.escape(image)}" '
+            f'        <a class="thumb" href="../../p/{html.escape(pid)}/?from=guide" tabindex="-1"><img src="{html.escape(image)}" '
             f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78" /></a>\n'
             '        <div class="body">\n'
-            f'          <a class="name" href="../../p/{html.escape(pid)}/">{html.escape(title)}</a>\n'
+            f'          <a class="name" href="../../p/{html.escape(pid)}/?from=guide">{html.escape(title)}</a>\n'
             f'          <p class="meta">{html.escape(" · ".join(b for b in meta_bits if b))}</p>\n'
             + (f'          <p class="tip">{html.escape(tip)}</p>\n' if tip else "")
             + (f'          <p class="badges">{badge_html}</p>\n' if badge_html else "")
@@ -1443,9 +1471,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=60" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=60" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=61" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=61" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -1480,6 +1508,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
+<script src="../../assets/guide.js" defer></script>
 </body>
 </html>
 """
@@ -1577,9 +1606,9 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=60" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=60" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=60" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=61" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=61" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -1609,6 +1638,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a> · <a href="../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
+<script src="../assets/guide.js" defer></script>
 </body>
 </html>
 """

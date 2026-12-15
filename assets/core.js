@@ -1142,6 +1142,44 @@
     return found.trim();
   }
 
+  // ?from=·?back= 같은 주소 값 하나 읽기(URLSearchParams가 없는 환경도 있다).
+  function queryValue(search, name) {
+    var want = String(name == null ? "" : name);
+    if (!want) return "";
+    var raw = String(search == null ? "" : search).replace(/^\?/, "");
+    if (!raw) return "";
+    var found = "";
+    raw.split("&").forEach(function (pair) {
+      if (!pair) return;
+      var eq = pair.indexOf("=");
+      var key = eq < 0 ? pair : pair.slice(0, eq);
+      var value = eq < 0 ? "" : pair.slice(eq + 1);
+      var decode = function (text) {
+        try { return decodeURIComponent(text.replace(/\+/g, " ")); } catch (err) { return text; }
+      };
+      if (decode(key) === want) found = decode(value);
+    });
+    return found.trim();
+  }
+
+  /* ───────── 가이드 목록 → 장소 페이지(p/) → 앱 ?pick= 로 이어진 경우 ─────────
+   * 가이드에서 카드를 눌러 상세를 본 사람이 그 상세를 닫으면, 앱 첫 화면(전체)이 아니라
+   * 보던 가이드 목록의 그 자리로 돌아가야 한다. 그래서 tools/build_seo.py가 가이드 카드 링크에
+   * ?from=guide를 붙이고, 장소 페이지가 그것을 앱 주소로 넘긴다(?back=에는 보던 가이드 주소).
+   * 메인 앱에서 바로 연 공유 링크(?pick=만 있음)는 이 표시가 없으니 닫으면 앱 첫 화면으로 간다. */
+  function guideArrival(search) {
+    return queryValue(search, "from") === "guide";
+  }
+
+  // 돌아갈 가이드 주소는 같은 사이트의 /guide/ 주소만 받는다(엉뚱한 주소로 보내지 않게).
+  function guideBackUrl(search) {
+    var url = queryValue(search, "back");
+    if (!url) return "";
+    if (!/^https?:\/\//i.test(url)) return "";
+    if (!/\/guide\/[^?#]*/i.test(url) && !/\/guide\/?$/i.test(url)) return "";
+    return url;
+  }
+
   // 공유 링크: https://airang-kr.github.io/Kids-outing/p/장소ID/ (로그인 없이 열린다).
   // 장소마다 정적 페이지가 있어 카톡·SNS 미리보기에 그 장소 사진과 제목이 뜨고,
   // 사람이 열면 그 페이지가 곧바로 메인 앱의 ?pick= 한 장 뷰로 넘긴다(tools/build_seo.py).
@@ -2093,6 +2131,9 @@
     weightedPick: weightedPick,
     pickOne: pickOne,
     pickIdFromSearch: pickIdFromSearch,
+    queryValue: queryValue,
+    guideArrival: guideArrival,
+    guideBackUrl: guideBackUrl,
     pickUrl: pickUrl,
     pickShareTitle: pickShareTitle,
     pickShareText: pickShareText,
