@@ -38,8 +38,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=61"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=62"
 BRAND = "아이랑폴짝"
+
+# 계절이 안 맞는 사진은 가이드 대표 사진(og:image)으로 쓰지 않는다.
+# 2026-12-15: 청주 무심천 썰매장 TourAPI 사진이 봄 벚꽃 하천이라 guide/sled/ 공유 카드가 봄 사진으로 노출됐다.
+SEASON_BLOCKED_IMAGES = {
+    "https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg",
+}
 
 # 장소 페이지(p/<id>/)를 사람이 열면 곧바로 앱의 ?pick= 한 장으로 넘긴다.
 # 가이드 목록에서 카드를 눌러 들어왔으면(카드 링크에 붙은 ?from=guide 또는 referrer)
@@ -470,9 +476,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=61" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=61" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=62" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=62" />
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
@@ -1330,14 +1336,19 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     sections_html, card_count = guide_sections(items, details, guide["mode"])
 
     # 대표 사진: 첫 장소 사진, 없으면 기본 OG.
+    # 겨울 가이드(눈썰매)는 계절이 안 맞는 사진을 쓰지 않는다 — 공유 카드가 봄 벚꽃이면 오해를 준다(2026-12-15).
     hero = DEFAULT_OG
+    winter_guide = "sled" in slug
     for it in items:
         pid = plain(it.get("id"))
         detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
         image = item_image(it, detail)
-        if image != DEFAULT_OG:
-            hero = image
-            break
+        if image == DEFAULT_OG or image in SEASON_BLOCKED_IMAGES:
+            continue
+        if winter_guide and not is_snow_sled(it):
+            continue
+        hero = image
+        break
 
     if guide.get("benefit_count"):
         stat_texts = [
@@ -1471,9 +1482,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=61" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=61" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=62" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=62" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -1606,9 +1617,9 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=61" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=61" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=61" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=62" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=62" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
