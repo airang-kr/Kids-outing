@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import math
@@ -1844,7 +1845,8 @@ def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
-    parser.add_argument("--today", default="2026-12-14", help="sitemap lastmod (YYYY-MM-DD)")
+    parser.add_argument("--today", default=datetime.date.today().isoformat(),
+                        help="sitemap lastmod·가이드 기준일 (YYYY-MM-DD, 기본: 오늘)")
     args = parser.parse_args()
 
     items, details, benefits, _benefits_checked, top = load_items()
