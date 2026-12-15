@@ -140,6 +140,9 @@ grant insert (place_name, region, reason, official_url) on table public.place_su
 --    누가 왔는지는 모르고(이름·번호·IP 없음), 이 기기의 짧은 무작위 visitor_id 하나로만 구분한다.
 --    유입은 utm_source(공유 링크 표시)와 referrer_host(넘어온 사이트 이름)만 본다.
 --    앱은 insert만 하고 응답을 받지 않는다(Prefer: return=minimal). 고치기·지우기는 막는다.
+--    ⚠️ 원본 행은 anon 이 읽을 수 없다(v65). visitor_id 는 기기마다 고정이라, 읽히면
+--       누가 언제 무엇을 보는지 재구성할 수 있다. 그래서 SELECT 정책·권한을 주지 않고
+--       집계는 오너 도구(방문 현황 미니앱)가 service_role 키로 읽는다.
 -- ─────────────────────────────────────────────────────────────
 create table if not exists public.page_views (
   id uuid primary key default gen_random_uuid(),
@@ -164,12 +167,9 @@ create index if not exists page_views_type_created_idx on public.page_views (eve
 
 alter table public.page_views enable row level security;
 
+-- SELECT 정책을 만들지 않는다 → 앱(anon)은 방문 원본을 읽을 수 없다(v65 H1).
+-- 예전판이 만든 '누구나 읽기' 정책이 남아 있으면 지운다.
 drop policy if exists "page_views: everyone can read" on public.page_views;
-create policy "page_views: everyone can read"
-  on public.page_views
-  for select
-  to anon, authenticated
-  using (true);
 
 drop policy if exists "page_views: anyone can add" on public.page_views;
 create policy "page_views: anyone can add"
@@ -185,11 +185,18 @@ create policy "page_views: anyone can add"
   );
 
 -- UPDATE·DELETE 정책은 만들지 않는다 → anon은 남의 방문 기록을 고치거나 지울 수 없다.
+-- SELECT 권한도 주지 않는다(v65 H1: 원본 노출 차단). 남은 SELECT 권한이 있으면 회수한다.
 revoke all on table public.page_views from anon, authenticated;
-grant select on table public.page_views to anon, authenticated;
+revoke select on table public.page_views from anon, authenticated;
 grant insert (event_type, place_id, utm_source, referrer_host, visitor_id) on table public.page_views to anon, authenticated;
+-- 오너 도구(방문 현황 미니앱 백엔드)가 집계를 읽을 수 있게 service_role 에는 SELECT 를 준다.
+-- 이 키는 브라우저에 넣지 않는다(RLS 를 넘어가므로 공개되면 전부 보인다).
+grant select on table public.page_views to service_role;
 
 -- 앱은 id·created_at을 보내지 않는다(기본값으로만 채워져 시각·식별자를 조작할 수 없다).
+-- 오너 도구(방문 현황 미니앱)는 service_role 키로 읽는다. 키는 미니앱 데이터 폴더의
+-- supabase_service_key 파일(600)이나 백엔드 환경변수(KIDS_SUPABASE_SERVICE_KEY)로만 넣는다.
+-- 그래서 anon 키(브라우저에 공개)로는 어떤 원본 행도 나가지 않는다.
 -- 확인용(오너): Supabase SQL Editor
 --   select event_type, count(*) from public.page_views where created_at > now() - interval '7 days' group by 1;
 --   select place_id, count(*) as views from public.page_views

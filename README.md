@@ -589,6 +589,33 @@ GA4 이벤트: `pick_one_draw`(뽑기, `mode`·`place_id`·`has_origin`·`first`
   상세·제보·뽑기·출발 지역·탭에서의 뒤로가기, ✕로 닫은 뒤 칸 정리, 뽑기→상세(닫고 열기), 가이드 복귀를
   계속 검사합니다. 캐시 판올은 **v64**입니다.
 
+## 🛡️ 보안 3종 + 마감일·요금 표기 (v65, 2026-12-15)
+
+2026-12-15 종합 점검(`reports/2026-12-15/full-engineering-audit.md`)에서 나온 **High 3건**과
+사용자가 "하루 헛걸음"할 수 있는 표기 오류 2건을 고쳤습니다.
+
+- **방문 기록 원본 노출 차단(H1)**: `page_views`에 `for select to anon using (true)` 정책과
+  `grant select`가 있어, 공개된 anon 키로 **누구나 전체 방문 기록(기기별 `visitor_id`·시각)**을
+  받아 갈 수 있었습니다. 정책을 지우고 anon·authenticated의 SELECT를 회수했습니다
+  (`supabase/migrations/2026-12-15_page_views_select_revoke.sql`, `schema.sql` 6번도 수정).
+  앱이 쓰는 INSERT 5칸은 그대로라 집계는 계속 쌓입니다. 집계는 오너 도구(방문 현황 미니앱)가
+  **service_role 키**로 읽습니다 — 키는 미니앱 데이터 폴더의 `supabase_service_key`(600)나
+  백엔드 환경변수로만 넣고, 브라우저에는 절대 넣지 않습니다.
+- **오너 전용 API 잠금(H2)**: `X-User-Role: owner` 헤더 한 줄로 열리던 `/api/owner/*`를
+  `Authorization: Bearer <오너 토큰>` 비교(`hmac.compare_digest`)로 바꿨습니다. 토큰은
+  백엔드 환경변수(`KIDS_OWNER_TOKEN`·`OWNER_TOKEN`)에만 두고, 없으면 아무도 통과하지 못합니다(막는 쪽이 기본).
+- **'내 기기 방문 통계 제외'와 GA4 연동(H3)**: 이 스위치가 Supabase 집계만 멈추고 GA4는 계속 보내
+  방침 2-5항의 '거부 수단 ③'이 동작하지 않았습니다. `head`에서 `gtag.js`보다 먼저 저장값을 읽어
+  `window['ga-disable-G-0G1LJBPDSL']`을 세우고, 스위치를 켜고 끌 때도 바로 반영합니다.
+- **마감일 하루 오차(L2)**: `2026 빛고을 겨울축제`가 `~12.20`으로 보였습니다(실제 12.19 종료).
+  기간 문장의 `간식 부스 13~18시, 야경 17~20시` 중 `~20`을 날짜로 읽은 탓이라, `~` 뒤 숫자에
+  **`시`가 따라오면 날짜로 읽지 않게** `endDate`의 정규식을 고쳤습니다(`assets/core.js`).
+- **요금 문구 중복(L3)**: 상세 '입장 요금'이 `무료 (전 연령) (전 연령 무료)`로 나왔습니다.
+  `KidsCore.feeLine()`을 만들어 상대 문구(freeChild)의 낱말이 이미 요금에 다 들어 있으면 괄호를
+  덧붙이지 않습니다(`무료 (전 연령)`).
+- `tests/verify.py`의 `test_v65_security_and_fixes()`, `tests/kids-outing/run_test.py`의 오너 인증 검사,
+  `tests/kids-outing-stats/test_app.py`·`test_page.py`의 키 경로 검사가 이 동작을 지킵니다. 캐시 판올은 **v65**입니다.
+
 ## 지금 상태와 한계
 
 - 데이터는 **2026-12-11 스냅샷**입니다. 자동 갱신은 없고, 갱신은 `tools/export_data.py` 재실행입니다.

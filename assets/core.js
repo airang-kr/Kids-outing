@@ -1233,6 +1233,26 @@
     return /입장\s*무료|관람\s*무료|전\s*연령\s*무료/.test(fee);
   }
 
+  // 상세 '입장 요금' 한 줄 — fee 와 freeChild 를 붙일 때 같은 말을 두 번 쓰지 않는다.
+  //   fee "무료 (전 연령)" + freeChild "전 연령 무료"  → "무료 (전 연령)"        (그대로)
+  //   fee "무료" + freeChild "36개월 미만 무료"        → "무료 (36개월 미만 무료)" (붙인다)
+  // freeChild 의 낱말이 fee 안에 모두 들어 있으면 괄호를 덧붙이지 않는다.
+  function feeLine(fee, freeChild) {
+    var main = String(fee == null ? "" : fee).replace(/\s+/g, " ").trim();
+    var child = String(freeChild == null ? "" : freeChild).replace(/\s+/g, " ").trim();
+    if (!main) return child;
+    if (!child) return main;
+    var squeez = function (text) { return text.replace(/[\s()（）\[\]{}·,./|]+/g, ""); };
+    var mainFlat = squeez(main);
+    var words = child.match(/[0-9]+[가-힣]*|[가-힣]+|[A-Za-z]+/g) || [];
+    var all = words.length > 0;
+    for (var i = 0; i < words.length; i += 1) {
+      if (mainFlat.indexOf(words[i]) < 0) { all = false; break; }
+    }
+    if (all) return main;
+    return main + " (" + child + ")";
+  }
+
   function themeMatch(item, key) {
     var theme = String(key == null ? "" : key).toLowerCase();
     if (!item || THEMES.indexOf(theme) < 0) return theme === "all" || !theme;
@@ -1283,8 +1303,9 @@
       if (taken(m.index)) continue;
       tokens.push({ at: m.index, to: mdRe.lastIndex, month: +m[1], day: +m[2] });
     }
-    // "2026.12.11~13"처럼 일만 적힌 마지막 날
-    var bareRe = /[~\-–]\s*(\d{1,2})(?![\d.:])/g;
+    // "2026.12.11~13"처럼 일만 적힌 마지막 날.
+    // 뒤에 '시'가 붙은 숫자는 날짜가 아니라 시각이다 — "간식 부스 13~18시"의 18 을 12월 18일로 읽지 않는다.
+    var bareRe = /[~\-–]\s*(\d{1,2})(?![\d.:])(?!\s*시)/g;
     while ((m = bareRe.exec(text)) !== null) {
       if (taken(m.index)) continue;
       var prev = null;
@@ -2038,6 +2059,7 @@
     themeMatch: themeMatch,
     ageMatch: ageMatch,
     isFreeEntry: isFreeEntry,
+    feeLine: feeLine,
     endDate: endDate,
     endInDays: endInDays,
     startInDays: startInDays,
