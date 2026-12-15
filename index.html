@@ -22,9 +22,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=63" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=63" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=63" />
+  <link rel="icon" href="icons/icon.svg?v=64" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=64" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=64" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -35,13 +35,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=63" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=64" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 202곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=63" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=64" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <style>
@@ -2747,7 +2747,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=63" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=64" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3255,9 +3255,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=63"></script>
-  <script src="data/tourapi.js?v=63"></script>
-  <script src="data/benefits.js?v=63"></script>
+  <script src="assets/core.js?v=64"></script>
+  <script src="data/tourapi.js?v=64"></script>
+  <script src="data/benefits.js?v=64"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9233,17 +9233,23 @@
       const wasOpen = sheet && sheet.classList.contains("open");
       if (back) back.classList.add("open");
       if (sheet) sheet.classList.add("open");
-      if (!wasOpen) lockBodyScroll();
+      if (!wasOpen) {
+        lockBodyScroll();
+        backLayerOpen("depart");
+      }
     }
 
-    function closeDepartSheet() {
+    function closeDepartSheet(opts) {
       departUi.open = false;
       const sheet = document.getElementById("departSheet");
       const back = document.getElementById("departBackdrop");
       const wasOpen = sheet && sheet.classList.contains("open");
       if (sheet) sheet.classList.remove("open");
       if (back) back.classList.remove("open");
-      if (wasOpen) unlockBodyScroll();
+      if (wasOpen) {
+        unlockBodyScroll();
+        backLayerClose("depart");
+      }
     }
 
     // 고른 지역을 출발지로 삼아 거리순·지도 기준을 그 자리에서 바꾼다
@@ -11720,6 +11726,180 @@
       bindSheetDrag("pickSheet", "pickBody", "pickHandle", "pickBackdrop", closePickSheet);
     }
 
+    /* ───────── 뒤로가기: 앱을 끄지 않고 열린 창부터 닫기 (v64) ─────────
+     * 지인 제보: "크롬(안드로이드 뒤로가기 버튼·제스처)에서 뒤로가기를 누르면 앱이 꺼진다".
+     * iOS 사파리의 화면 가장자리 스와이프도 같은 popstate로 들어온다.
+     *
+     * 예전에는 시트가 열려 있어도 뒤로가기가 곧장 '앱을 나가기'였다. 이제 시트·모달·다른 탭을
+     * 열 때마다 히스토리 한 칸을 쌓아 두고(pushState), 뒤로가기가 오면(popstate) 앱은 그대로 둔 채
+     * 맨 위에 열린 겹 하나만 닫는다. 뒤로가기를 여러 번 누르면 겹을 하나씩 닫다가, 열린 것이
+     * 없을 때에야 앱을 나간다.
+     *
+     * - ✕·배경·끌어내리기로 닫을 때는 우리가 쌓은 칸을 스스로 되돌려(그 popstate는 mute로 삼킴)
+     *   히스토리에 빈 칸이 남지 않게 한다. 한 칸도 남기지 않으므로 뒤로가기가 한 번에 나간다.
+     * - 뽑기 시트 → '상세 보기'처럼 같은 순간에 닫고 여는 경우는 다음 틱에 한 번만 맞춰
+     *   히스토리를 아예 건드리지 않는다(닫았다 열었다 하며 칸이 어긋나지 않게).
+     * - v61의 '가이드에서 온 상세'는 앱을 떠나 보던 가이드로 가야 하므로, 그때는 쌓아 둔 칸까지
+     *   한 번에 되돌린다(history.go(-(칸+1)) → 브라우저가 '뒤로' 이동으로 보고 guide.js의
+     *   스크롤 복원도 그대로 동작한다).
+     */
+    const backGuard = {
+      layers: [],   // 열린 겹의 이름 — 뒤에서부터(맨 뒤가 화면 맨 위) 하나씩 닫는다
+      applied: 0,   // 지금 히스토리에 쌓여 있는 우리 칸 수
+      mute: 0,      // 우리가 스스로 부른 go()/back()의 popstate를 삼키는 수
+      busy: false,  // 우리가 부른 이동의 응답을 기다리는 중
+      dirty: false, // 다음 틱에 맞출 변경이 밀려 있음
+      timer: 0,
+      broken: false // pushState가 막힌 환경(구형 브라우저·file://) — 한 번 실패하면 더 시도하지 않는다
+    };
+
+    // 어떤 겹을 어떻게 닫을지. popstate로 닫을 때는 히스토리를 건드리지 않는다.
+    const BACK_CLOSERS = {
+      detail: () => closeDetail({ stay: true, fromBack: true }),
+      suggest: () => closeSuggestSheet({ fromBack: true }),
+      depart: () => closeDepartSheet({ fromBack: true }),
+      pick: () => closePickSheet({ fromBack: true }),
+      tab: () => closeBackTab()
+    };
+
+    // 앱을 처음 연 화면(이 자리로 뒤로가기가 되돌린다). 처음 연 화면은 히스토리에 쌓지 않는다.
+    let backBaseScreen = null;
+    function backBase() {
+      if (!backBaseScreen) {
+        const tab = state.tab;
+        const view = state.view === "map" || state.view === "benefits" ? state.view : "list";
+        backBaseScreen = { tab: tab, view: view };
+      }
+      return backBaseScreen;
+    }
+
+    function backHistoryOk() {
+      if (backGuard.broken) return false;
+      return typeof history !== "undefined" && !!history
+        && typeof history.pushState === "function" && typeof history.go === "function";
+    }
+
+    function backLayerOpen(name) {
+      if (!name) return false;
+      const at = backGuard.layers.indexOf(name);
+      if (at >= 0) backGuard.layers.splice(at, 1);
+      backGuard.layers.push(name);
+      backFlushSoon();
+      return true;
+    }
+
+    function backLayerClose(name) {
+      const at = backGuard.layers.lastIndexOf(name);
+      if (at < 0) return false;
+      backGuard.layers.splice(at, 1);
+      backFlushSoon();
+      return true;
+    }
+
+    function backFlushSoon() {
+      if (backGuard.dirty) return;
+      backGuard.dirty = true;
+      const run = () => { backGuard.dirty = false; backFlush(); };
+      // 같은 순간에 닫고 여는 짝(뽑기 시트 → 상세)을 한 번에 계산하려고 다음 틱으로 미룬다.
+      if (typeof Promise === "function") Promise.resolve().then(run);
+      else setTimeout(run, 0);
+    }
+
+    // 열린 겹 수(backGuard.layers)와 실제로 쌓인 칸 수(applied)를 맞춘다.
+    function backFlush() {
+      if (backGuard.busy) return; // 우리가 부른 이동의 응답(popstate)이 오면 그때 한 번 더 맞춘다
+      const want = backGuard.layers.length;
+      const have = backGuard.applied;
+      if (want === have) return;
+      if (!backHistoryOk()) { backGuard.applied = want; return; }
+      if (want > have) {
+        let pushed = 0;
+        for (let i = have; i < want; i += 1) {
+          try {
+            history.pushState({ kidsBack: String(backGuard.layers[i] || "") }, "");
+            pushed += 1;
+          } catch (err) { backGuard.broken = true; break; }
+        }
+        backGuard.applied = have + pushed;
+        return;
+      }
+      // 남는 칸은 스스로 되돌린다(그때 오는 popstate는 mute로 삼킨다).
+      backGuard.applied = want;
+      backGuard.busy = true;
+      backGuard.mute += 1;
+      try { history.go(want - have); }
+      catch (err) { backGuard.busy = false; backGuard.mute = Math.max(0, backGuard.mute - 1); backGuard.applied = want; return; }
+      // 응답이 끝내 오지 않는 브라우저(구형·특이 환경)를 위해 스스로 풀어 준다.
+      backGuard.timer = setTimeout(() => {
+        backGuard.timer = 0;
+        if (!backGuard.busy) return;
+        backGuard.busy = false;
+        backGuard.mute = Math.max(0, backGuard.mute - 1);
+        backFlush();
+      }, 400);
+    }
+
+    // 우리가 쌓은 칸까지 한 번에 되돌리며 앱을 나간다(가이드로 복귀). 성공하면 true.
+    function backGoOut() {
+      const steps = Math.max(1, backGuard.applied + 1);
+      let total = 0;
+      try { total = Number(history && history.length) || 0; } catch (err) { total = 0; }
+      const move = total > 1 ? Math.min(steps, total - 1) : 1;
+      backGuard.layers.length = 0;
+      backGuard.applied = 0;
+      if (typeof history === "undefined" || !history || typeof history.go !== "function") return false;
+      backGuard.mute += 1;
+      backGuard.busy = true;
+      try { history.go(-move); }
+      catch (err) { backGuard.mute = Math.max(0, backGuard.mute - 1); backGuard.busy = false; return false; }
+      return true;
+    }
+
+    function onPopState() {
+      // 우리가 부른 정리(✕로 닫기·가이드로 복귀)의 응답이면 화면은 이미 맞춰져 있다 — 그대로 넘긴다.
+      if (backGuard.mute > 0) {
+        backGuard.mute -= 1;
+        backGuard.busy = false;
+        if (backGuard.timer) { clearTimeout(backGuard.timer); backGuard.timer = 0; }
+        backFlush();
+        return;
+      }
+      // 열린 겹이 없으면 정상적인 '앱 나가기'다 — 손대지 않는다.
+      if (!backGuard.layers.length) return;
+      backGuard.applied = Math.max(0, backGuard.applied - 1);
+      const name = backGuard.layers.pop();
+      const close = BACK_CLOSERS[name];
+      if (!close) return;
+      try { close(); } catch (err) { /* 화면은 닫힌 것으로 보고 넘어간다 */ }
+    }
+
+    // 다른 탭(지도·혜택·내 기록·오너)에서 뒤로가기 → 처음 보던 목록 화면으로.
+    function closeBackTab() {
+      const base = backBase();
+      state.tab = base.tab;
+      state.view = base.view;
+      sessionStorage.setItem("kidapp_tab", state.tab);
+      sessionStorage.setItem("kidapp_view", state.view);
+      render();
+      if (typeof window.scrollTo === "function") {
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { /* 스크롤은 못 해도 된다 */ }
+      }
+      return true;
+    }
+
+    // 지금 화면이 '처음 연 화면'이 아니면 겹을 하나 열어 둔다(뒤로가기로 돌아올 자리).
+    function syncBackTab() {
+      const base = backBase();
+      const onBase = state.view === base.view && state.tab === base.tab;
+      if (onBase) { backLayerClose("tab"); return false; }
+      if (backGuard.layers.indexOf("tab") < 0) backLayerOpen("tab");
+      return true;
+    }
+
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("popstate", onPopState);
+    }
+
     /* ───────── 가이드 목록에서 넘어온 사람: 상세를 닫으면 보던 가이드로 ─────────
      * 가이드(guide/*)에서 장소 카드를 누르면 장소 페이지(p/*)를 거쳐 앱의 ?pick= 한 장이 열린다.
      * 그 한 장에서 '상세 보기'로 이어진 상세를 닫으면, 앱 첫 화면(전체)으로 떨어지는 대신
@@ -11731,6 +11911,8 @@
     let guideBack = (window.KidsCore && KidsCore.guideBackUrl) ? KidsCore.guideBackUrl(location.search) : "";
     // 지금 열려 있는 상세가 '가이드에서 온 한 장'에서 이어진 것인지(앱 안 목록에서 연 상세는 아니다).
     let detailFromGuide = false;
+    // 이 상세가 '이번 주말 한 곳' 화면에서 이어졌다면 그 장소 id — 뒤로가기로 닫으면 그 한 장으로 되돌린다.
+    let detailViewerReturn = "";
 
     function backToGuide() {
       const target = guideBack;
@@ -11738,9 +11920,8 @@
       detailFromGuide = false;
       guideBack = "";
       // 뒤로 가기가 되면 그쪽이 제일 빠르고 정확하다(가이드 페이지를 브라우저가 스크롤 위치까지 되돌린다).
-      try {
-        if (typeof history !== "undefined" && history && history.length > 1) history.back();
-      } catch (err) { /* 뒤로 가기가 막혔으면 아래 주소로 보낸다 */ }
+      // 이 앱이 시트를 열며 쌓아 둔 히스토리 칸까지 함께 되돌린다(한 번에 '뒤로' 한 번).
+      backGoOut();
       if (!target) return false;
       // 새 탭에서 열려 뒤로 갈 곳이 없는 경우를 위한 보험 — 아직 이 화면에 남아 있으면 넘겨받은 주소로.
       setTimeout(() => {
@@ -11836,17 +12017,26 @@
       const detailWasOpen = detailSheetEl.classList.contains("open");
       document.getElementById("backdrop").classList.add("open");
       detailSheetEl.classList.add("open");
-      if (!detailWasOpen) lockBodyScroll();
+      if (!detailWasOpen) {
+        lockBodyScroll();
+        // 뒤로가기(안드로이드 버튼·iOS 스와이프)로 이 시트만 닫히도록 히스토리 한 칸을 둔다.
+        backLayerOpen("detail");
+      }
 
       if (needsDetail) loadDetail(item);
     }
 
     // opts.stay: 앱 안에서 다른 화면(제보 시트·기록장·혜택 화면·탭)으로 넘어가며 닫는 경우.
     // 그때는 가이드에서 왔더라도 가이드로 돌아가지 않고 앱에 머문다.
+    // opts.fromBack: 뒤로가기(popstate)로 닫힌 경우 — 앱에 머문다(브라우저가 이미 한 칸 되돌렸다).
     function closeDetail(opts) {
-      const stay = !!(opts && opts.stay);
+      const options = opts || {};
+      // fromBack: 뒤로가기(popstate)가 닫은 경우 — 브라우저가 이미 한 칸 되돌렸으니 가이드로 또 보내지 않는다.
+      const stay = !!options.stay || !!options.fromBack;
       const toGuide = !stay && detailFromGuide && guideOrigin;
+      const viewerReturn = options.fromBack ? detailViewerReturn : "";
       detailFromGuide = false;
+      detailViewerReturn = "";
       activeDetailId = null;
       const sheet = document.getElementById("detailSheet");
       const wasOpen = sheet.classList.contains("open");
@@ -11857,8 +12047,16 @@
         mapFrame.style.display = "none";
         mapFrame.setAttribute("src", "about:blank");
       }
-      if (wasOpen) unlockBodyScroll();
+      if (wasOpen) {
+        unlockBodyScroll();
+        backLayerClose("detail");
+      }
       if (toGuide) backToGuide();
+      // '이번 주말 한 곳'에서 상세로 들어와 뒤로가기로 닫으면, 앱 첫 화면이 아니라 그 한 장으로 돌아간다.
+      if (viewerReturn) {
+        const item = ALL_ITEMS.find((x) => x.id === viewerReturn);
+        if (item) openPickViewer(item);
+      }
     }
 
     /* ───────── 오너 전용 Q&A · 개선요청 ───────── */
@@ -12564,6 +12762,9 @@
         state.tab = "festival";
         sessionStorage.setItem("kidapp_tab", state.tab);
       }
+
+      // 지도·혜택·내 기록처럼 다른 화면으로 옵 때는 뒤로가기로 돌아올 자리를 하나 둔다.
+      syncBackTab();
 
       const isOwnerTab = state.tab === "owner";
       const isListTab = state.tab === "festival" || state.tab === "regular";
@@ -13319,7 +13520,10 @@
         sheet.classList.add("open");
         sheet.setAttribute("aria-hidden", "false");
       }
-      if (!wasOpen) lockBodyScroll();
+      if (!wasOpen) {
+        lockBodyScroll();
+        backLayerOpen("suggest");
+      }
       // 시트가 열리는 순간 입력칸에 자동 포커스를 주지 않는다.
       // iOS Safari는 16px 미만 입력칸에 포커스가 들어가면 화면을 확대하고 키보드를 먼저 울려
       // 시트가 확대·가림 상태로 열렸다. 열리면 맨 위(제목·탭)부터 보이게 스크롤만 맞춘다.
@@ -13327,7 +13531,7 @@
       if (sgOpenBody) sgOpenBody.scrollTop = 0;
     }
 
-    function closeSuggestSheet() {
+    function closeSuggestSheet(opts) {
       suggestUi.open = false;
       const sheet = byId("suggestSheet");
       const back = byId("suggestBackdrop");
@@ -13337,7 +13541,10 @@
         sheet.setAttribute("aria-hidden", "true");
       }
       if (back) back.classList.remove("open");
-      if (wasOpen) unlockBodyScroll();
+      if (wasOpen) {
+        unlockBodyScroll();
+        backLayerClose("suggest");
+      }
     }
 
     // 1분 안에 또 보내지 못하게 한다(같은 폰 기준). 성공했을 때만 시각을 적는다.
@@ -13625,6 +13832,7 @@
       sheet.classList.add("open");
       sheet.setAttribute("aria-hidden", "false");
       lockBodyScroll();
+      backLayerOpen("pick");
       trackEvent("pick_one_draw", {
         mode: pickUi.mode,
         place_id: item ? item.id : "",
@@ -13635,7 +13843,7 @@
       return item;
     }
 
-    function closePickSheet() {
+    function closePickSheet(opts) {
       if (!pickUi.open) return;
       pickUi.open = false;
       document.getElementById("pickBackdrop").classList.remove("open");
@@ -13643,6 +13851,7 @@
       sheet.classList.remove("open");
       sheet.setAttribute("aria-hidden", "true");
       unlockBodyScroll();
+      backLayerClose("pick");
     }
 
     // 조건 칩 — 바꾸면 그 자리에서 그 조건으로 다시 뽑는다(예전 결과를 그대로 두지 않는다).
@@ -13695,8 +13904,11 @@
     // 뽑힌 곳을 상세 시트로 이어 본다(뽑기 시트/공유 화면이 떠 있으면 닫고).
     function openPickDetail(id) {
       if (!id || !ALL_ITEMS.some((x) => x.id === id)) return false;
+      // '이번 주말 한 곳' 화면에서 이어졌다면, 뒤로가기로 상세를 닫을 때 그 한 장으로 되돌린다.
+      const fromViewer = !!pickUi.viewer;
       closePickSheet();
       closePickViewer();
+      detailViewerReturn = fromViewer ? id : "";
       // 가이드에서 온 한 장이면, 이 상세를 닫을 때 보던 가이드 목록으로 돌아간다.
       detailFromGuide = guideOrigin;
       openDetail(id);
