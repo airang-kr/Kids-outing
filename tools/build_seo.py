@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=62"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=63"
 BRAND = "아이랑폴짝"
 
 # 계절이 안 맞는 사진은 가이드 대표 사진(og:image)으로 쓰지 않는다.
@@ -477,9 +477,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=62" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=62" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=63" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=63" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=63" />
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
@@ -986,7 +986,7 @@ THEMES = [
         "title_head": "2026 겨울 눈썰매장 {n}곳 — 전국 아이랑 눈썰매장 모음",
         "desc_tpl": "2026~27 겨울 전국 눈썰매장 {n}곳. 개장일과 요금, 아이 나이·키 기준, 주차·수유 정보까지 공식 공지로 확인해 정리했어요.",
         "lead": "2026~27 시즌 눈썰매장 {n}곳이에요. 진행 중 {live}곳, 개장 예정 {soon}곳이고, 36개월 미만이 탈 수 없는 곳이 많아 아이 나이 기준을 함께 적었어요.",
-        "note": "눈썰매장은 기온과 적설에 따라 개장일이 밀려요. 출발 전날 운영처 공지와 당일 운영 여부를 확인하세요.",
+        "note": "눈썰매장은 기온과 적설에 따라 개장일이 밀려요. 올겨울은 이상고온으로 서울 뚝섬·여의도와 SLP 어린이회관이 12.24로 밀렸고, 성동구 무지개 눈썰매장은 열지 않아요. 양재천은 사계절 슬로프만 여는 중이에요. 출발 전날 운영처 공지와 당일 운영 여부를 확인하세요.",
         "mode": "region",
         "match": lambda it: is_snow_sled(it),
     },
@@ -1190,7 +1190,7 @@ ZONES = [
         "rooms": ("seoul", "서울"),
         "theme_label": "눈썰매장", "theme_phrase": "겨울에 눈썰매를 탈 수 있는",
         "h1": "수도권 눈썰매장 — 서울·경기·인천 겨울 눈썰매",
-        "note": "수도권은 차로 1시간 안쪽에 눈썰매장이 모여 있어요. 개장일과 아이 나이 기준을 보고 오전에 출발하세요.",
+        "note": "수도권은 차로 1시간 안쪽에 눈썰매장이 모여 있어요. 올겨울은 이상고온으로 서울 뚝섬·여의도와 SLP 어린이회관이 12.24 개장으로 밀렸고 성동구는 열지 않아요. 개장일과 아이 나이 기준을 보고 오전에 출발하세요.",
         "lead": "수도권에서 겨울에 눈썰매를 탈 수 있는 {n}곳이에요. 서울·경기·인천에서 차로 1시간 안쪽으로 다녀올 수 있는 곳 위주로 골랐어요.",
         "chips": (("seoul", "서울"), ("gyeonggi", "경기"), ("incheon", "인천")),
         "match": lambda it: is_snow_sled(it),
@@ -1483,9 +1483,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=62" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=62" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=63" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=63" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=63" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -1618,9 +1618,9 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=62" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=62" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=62" />
+<link rel="icon" href="{SITE}icons/icon.svg?v=63" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v=63" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=63" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
