@@ -11482,7 +11482,7 @@
         ? ` · ${weekend.weekday === "Sat" ? "토" : "일"} ${weekend.emoji} ${weekend.cond} ${weekend.low}°~${weekend.high}°`
         : "";
       const airText = pmGrade ? ` · 미세먼지 ${pmGrade}` : "";
-      const title = `${day.emoji} 오늘 ${bundle.label || "서울"} ${day.cond} ${day.low}°~${day.high}°${airText}`;
+      const title = `오늘 ${bundle.label || "서울"} ${day.cond} ${day.low}°~${day.high}°${airText}`;
       const sub = reasons.length
         ? `${reasons.join(" · ")}라서 실내 나들이가 좋아요${weekendText}`
         : `야외 나들이하기 좋은 날이에요${weekendText}`;
