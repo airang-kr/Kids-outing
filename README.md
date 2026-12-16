@@ -22,7 +22,9 @@ webapp/kids-outing/
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── 404.html              없는 주소 안내(한국어·크림 톤·앱으로 가는 버튼, GitHub Pages가 자동 사용)
-├── robots.txt            검색 로봇 허용 + 사이트맵 주소
+├── robots.txt            검색·AI 봇 허용(GPTBot·ClaudeBot 등) + llms.txt 위치 + 사이트맵 주소
+├── llms.txt              AI 검색용 1장 요약 (build_seo.py가 매번 다시 만든다)
+├── llms-full.txt         AI 검색용 전체 목록·FAQ 텍스트판 (같은 생성기, 2026-12-17 v71 신설)
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
 ├── p/<id>/               장소별 정적 페이지 212개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
@@ -31,7 +33,7 @@ webapp/kids-outing/
 ├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
 ├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 212 + 법적 안내 2 = 277 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
-├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
+├── tools/build_seo.py    p/ · guide/ · sitemap.xml · llms.txt · llms-full.txt · 홈 JSON-LD 다시 만들기 (python3 tools/build_seo.py --mirror ../../repos/kids-outing)
 ├── tools/gen_facilities.py  reports/2026-12-17/facilities-50.json → data/facilities.js (휴관일을 요일 규칙으로)
 ├── tools/update_weather.py  weather 명령 → data/weather.js (매일 10시 업데이트에서 실행)
 ├── tools/make_icons.py   아이콘·파비콘을 로고 원본에서 다시 만들기
@@ -677,6 +679,32 @@ TourAPI 사진으로 넣었습니다. 캐시 판올은 **v66**입니다.
   `tests/verify.py`의 `test_v69_guard_404_inapp_og()`가 이 동작을 지킵니다. 캐시 판올은 **v69**입니다.
 - 같이 고친 것: 날짜에 따라 깨지던 테스트 1건(경기북부어린이박물관 `reopenAt`이 지나면 '이번 주 재개관'
   라벨이 사라짐)을 날짜를 만들어 확인하는 방식으로 바꿨습니다.
+
+## 🤖 AI 검색 최적화(GEO/AEO) — llms.txt · AI 크롤러 허용 · 첫 화면 FAQ 구조화 (v71, 2026-12-17)
+
+ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **인용하기 쉬운 형태**로 바꿨습니다.
+
+- **`llms.txt`** 신설: AI가 처음 방문했을 때 읽는 1장 요약. 서비스 개요, 운영 방식(매일 오전 10시 공식 출처 교차
+  확인·광고성 제외), 지금 숫자(211곳·진행 중 62·개막 예정 58·무료 100·실내 97), 주요 가이드 링크
+  (`guide/free/`·`guide/indoor/`·`guide/nursing/`·`guide/sled/`·`guide/christmas/` 등), 지역 가이드 17쪽,
+  기준(무료·실내·개막 예정·나이·편의시설), 인용 시 출처 표기, 운영자 메일을 담았습니다.
+- **`llms-full.txt`** 신설: 지역별·테마별 대표 장소(최대 6곳, 장소 페이지 링크·기간·무료/실내 배지)와
+  FAQ 4문항, 가이드 61쪽 목록을 담은 긴 텍스트판. 둘 다 `tools/build_seo.py`가 **매번 다시 만들어**
+  곳 수·기간·확인일이 그날 데이터와 맞습니다(수작업 파일 아님).
+- **`robots.txt`**: 기존 전체 허용·사이트맵은 그대로 두고 `GPTBot`·`OAI-SearchBot`·`ChatGPT-User`·
+  `ClaudeBot`·`Claude-Web`·`anthropic-ai`·`PerplexityBot`·`Google-Extended`·`Applebot-Extended`·
+  `Bingbot`·`Yeti`·`Bytespider`에 `Allow: /`를 명시하고 `llms.txt` 위치를 주석으로 달았습니다.
+- **첫 화면 `index.html` JSON-LD**: `WebSite` + `WebApplication`("아이랑폴짝 - 전국 아이 나들이·축제·수유실 지도",
+  `offers price 0`, `isAccessibleForFree`, `featureList`) + `FAQPage` 4문항(무료 나들이·수유실/기저귀교환대·
+  개장일/휴관일·로그인 필요 여부). `<!-- SEO:HOME_JSONLD -->` 자리라 `build_seo.py`가 곳 수·확인일을
+  매번 다시 채웁니다. 순수 JSON-LD라 CSP·앱 스크립트와 무관합니다.
+- **가이드 61쪽 Q&A**: 페이지마다 제목·조건에 맞는 질문 2~3개(3문항 45쪽·2문항 16쪽)를
+  ⓐ 본문 하단 '자주 묻는 질문' 문단 ⓑ `FAQPage` JSON-LD에 **같은 문장**으로 넣었습니다.
+   질문은 데이터에서 만들어(예: "서울에서 아이랑 갈 만한 곳은 어디인가요?") 답에 지금 곳 수·대표 3곳·
+  가이드 주소가 들어갑니다. 전부 그 조건인 페이지(무료 100=전체)에서는 묻지 않아 어색한 중복이 없습니다.
+- `tests/verify.py`의 `test_v71_geo()`가 이 동작을 지킵니다(robots 봇 12종, llms 두 파일의 필수 항목·
+  현재 곳 수, 홈 JSON-LD 3종·FAQ 4문항, 가이드 61쪽 문법·본문=JSON-LD 일치, 배포 저장소 동기화).
+  캐시 판올은 **v71**입니다.
 
 ## 지금 상태와 한계
 

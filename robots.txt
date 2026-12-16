@@ -1,3 +1,46 @@
+# 아이랑폴짝 — 전국 아이 나들이·축제·수유실 (https://airang-kr.github.io/Kids-outing/)
+# AI 검색용 안내판: https://airang-kr.github.io/Kids-outing/llms.txt
+# 전체 데이터·FAQ 텍스트: https://airang-kr.github.io/Kids-outing/llms-full.txt
+
 User-agent: *
 Allow: /
+
+# ── 검색·AI 봇 명시 허용 (v71) ──────────────────────────────
+# 공개 정보 사이트이므로 읽고 인용해도 됩니다. 출처는 '아이랑폴짝'으로 적어 주세요.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 Sitemap: https://airang-kr.github.io/Kids-outing/sitemap.xml

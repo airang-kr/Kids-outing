@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="아이랑폴짝" />
 <meta property="og:title" content="산타마을·산타축제 7곳 — 크리스마스 아이랑 | 아이랑폴짝" />
 <meta property="og:description" content="산타마을·산타축제 7곳. 12월에만 열리는 산타 행사와 트리·마켓을 기간·요금·주차 팁과 함께 모았어요. 크리스마스 나들이용이에요." />
-<meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=70" />
+<meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=71" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -20,9 +20,9 @@
 <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/guide/santa/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=70" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=70" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=70" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=71" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=71" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=71" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -110,6 +110,36 @@
      "item": "https://airang-kr.github.io/Kids-outing/guide/santa/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://airang-kr.github.io/Kids-outing/guide/santa/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "산타마을, 아이랑 가기 좋은 곳은 어디인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "산타마을 기준으로 모은 곳은 7곳이에요. 실내 1곳·입장 무료 3곳이고, 진행 중 3곳·개막 예정 4곳이에요. 대표로 서울갤러리에서 만난 산타마을, 서울어린이대공원 산타마을과 눈꽃축제, 라테라스 윈터빌리지 '리치산타의 취미생활' 같은 곳이 있어요. 목록은 https://airang-kr.github.io/Kids-outing/guide/santa/ 에 있어요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "산타마을, 입장이 무료인 곳도 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네, 입장 자체가 무료인 곳이 3곳이에요. 서울갤러리에서 만난 산타마을, 서울어린이대공원 산타마을과 눈꽃축제, 2026 대천겨울바다사랑축제 같은 곳은 따로 입장료를 내지 않아요. 주차비·체험비는 따로 들 수 있어 장소 카드의 요금 표시를 함께 봐 주세요. 무료 가이드 https://airang-kr.github.io/Kids-outing/guide/free/ 도 참고하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "산타마을 — 요금·주차·수유실·휴관일도 같이 볼 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 장소 카드와 상세 화면에 요금(유아 무료 여부), 주차, 한 줄 팁, 최종 확인일과 공식 안내 링크를 함께 표시해요. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수도 있어요. 요금·운영시간·휴관일은 바뀔 수 있으니 출발 전에 공식 안내를 확인하세요. 기준일은 2026-12-17예요."
+     }
+    }
+   ]
   }
  ]
 }
@@ -169,6 +199,11 @@
   .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
   .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
   .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b726e; overflow-wrap: anywhere; }
+  /* v71 — AI 검색용 Q&A 블록(본문에 그대로 읽히는 질문·답) */
+  .qa { display: grid; gap: 8px; margin: 0; }
+  .qa-item { background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 11px 13px; }
+  .qa-q { margin: 0; font-size: 13.5px; font-weight: 800; color: #171a18; overflow-wrap: anywhere; word-break: keep-all; }
+  .qa-a { margin: 5px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
   .note a { color: #1b6b4a; }
   .cta-bottom { margin: 16px 0 0; }
@@ -219,7 +254,7 @@
         </div>
       </li>
       <li class="card">
-        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/?from=guide" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=70" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
+        <a class="thumb" href="../../p/fest-yeosu-laterrace-winter-village/?from=guide" tabindex="-1"><img src="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=71" alt="라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 사진" loading="lazy" width="104" height="78" /></a>
         <div class="body">
           <a class="name" href="../../p/fest-yeosu-laterrace-winter-village/?from=guide">라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27;</a>
           <p class="meta">전남 여수 · 2026.11.6~2027.2.28, 주간 무료개방… · 12.10~17 미들시즌 주중 25,000·주말…</p>
@@ -268,6 +303,21 @@
       </li>
   </ul>
 
+  <h2>자주 묻는 질문</h2>
+  <div class="qa">
+    <div class="qa-item">
+      <p class="qa-q">Q. 산타마을, 아이랑 가기 좋은 곳은 어디인가요?</p>
+      <p class="qa-a">A. 산타마을 기준으로 모은 곳은 7곳이에요. 실내 1곳·입장 무료 3곳이고, 진행 중 3곳·개막 예정 4곳이에요. 대표로 서울갤러리에서 만난 산타마을, 서울어린이대공원 산타마을과 눈꽃축제, 라테라스 윈터빌리지 &#x27;리치산타의 취미생활&#x27; 같은 곳이 있어요. 목록은 https://airang-kr.github.io/Kids-outing/guide/santa/ 에 있어요.</p>
+    </div>
+    <div class="qa-item">
+      <p class="qa-q">Q. 산타마을, 입장이 무료인 곳도 있나요?</p>
+      <p class="qa-a">A. 네, 입장 자체가 무료인 곳이 3곳이에요. 서울갤러리에서 만난 산타마을, 서울어린이대공원 산타마을과 눈꽃축제, 2026 대천겨울바다사랑축제 같은 곳은 따로 입장료를 내지 않아요. 주차비·체험비는 따로 들 수 있어 장소 카드의 요금 표시를 함께 봐 주세요. 무료 가이드 https://airang-kr.github.io/Kids-outing/guide/free/ 도 참고하세요.</p>
+    </div>
+    <div class="qa-item">
+      <p class="qa-q">Q. 산타마을 — 요금·주차·수유실·휴관일도 같이 볼 수 있나요?</p>
+      <p class="qa-a">A. 네. 장소 카드와 상세 화면에 요금(유아 무료 여부), 주차, 한 줄 팁, 최종 확인일과 공식 안내 링크를 함께 표시해요. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수도 있어요. 요금·운영시간·휴관일은 바뀔 수 있으니 출발 전에 공식 안내를 확인하세요. 기준일은 2026-12-17예요.</p>
+    </div>
+  </div>
   <h2>다른 지역 가이드</h2>
   <ul class="nav-grid"><li><a href="../seoul/"><b>서울</b><span>43곳 · 실내 21</span></a></li><li><a href="../gyeonggi/"><b>경기</b><span>28곳 · 실내 11</span></a></li><li><a href="../incheon/"><b>인천</b><span>9곳 · 실내 8</span></a></li><li><a href="../busan/"><b>부산</b><span>14곳 · 실내 7</span></a></li><li><a href="../daegu/"><b>대구</b><span>5곳 · 실내 2</span></a></li><li><a href="../gwangju/"><b>광주</b><span>9곳 · 실내 5</span></a></li><li><a href="../daejeon/"><b>대전</b><span>8곳 · 실내 4</span></a></li><li><a href="../ulsan/"><b>울산</b><span>6곳 · 실내 2</span></a></li><li><a href="../sejong/"><b>세종</b><span>3곳 · 실내 1</span></a></li><li><a href="../gangwon/"><b>강원</b><span>19곳 · 실내 4</span></a></li><li><a href="../chungbuk/"><b>충북</b><span>9곳 · 실내 2</span></a></li><li><a href="../chungnam/"><b>충남</b><span>10곳 · 실내 5</span></a></li><li><a href="../jeonbuk/"><b>전북</b><span>10곳 · 실내 3</span></a></li><li><a href="../jeonnam/"><b>전남</b><span>10곳 · 실내 6</span></a></li><li><a href="../gyeongbuk/"><b>경북</b><span>11곳 · 실내 5</span></a></li><li><a href="../gyeongnam/"><b>경남</b><span>7곳 · 실내 3</span></a></li><li><a href="../jeju/"><b>제주</b><span>10곳 · 실내 8</span></a></li></ul>
   <h2>테마·권역별 가이드</h2>
