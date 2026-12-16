@@ -39,7 +39,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=65"
+# 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
+VER = "69"
+DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
 # 계절이 안 맞는 사진은 가이드 대표 사진(og:image)으로 쓰지 않는다.
@@ -141,6 +143,9 @@ def item_image(item: dict, detail: dict) -> str:
         url = https_url(candidate)
         # TourAPI 썸네일 주소가 아닌 엑박·로고 파일은 걸러 낸다.
         if url and not re.search(r"no_image|noimage|/common/", url, re.I):
+            # 계절이 안 맞는 사진(봄 벚꽃 등)은 카드·공유에 쓰지 않는다(2026-12-15).
+            if url in SEASON_BLOCKED_IMAGES:
+                continue
             return url
     return DEFAULT_OG
 
@@ -1336,20 +1341,11 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     st = guide["stats"]
     sections_html, card_count = guide_sections(items, details, guide["mode"])
 
-    # 대표 사진: 첫 장소 사진, 없으면 기본 OG.
-    # 겨울 가이드(눈썰매)는 계절이 안 맞는 사진을 쓰지 않는다 — 공유 카드가 봄 벚꽃이면 오해를 준다(2026-12-15).
+    # 대표 사진(v69): 공식 심볼 + 따뜻한 크림 톤 가로 카드(og-wide, 1200×630)로 통일한다.
+    # v68까지는 '첫 번째 장소 사진'을 썼는데, 마감 순서가 매일 바뀌어 카드 얼굴이 매일 달라졌고
+    # (크리스마스 가이드는 남의 마켓 세로 포스터) 가이드 61쪽 모두 크기 태그가 없어 작은 썸네일로 떨어졌다.
+    # 장소 페이지(p/<id>/)는 그 장소 사진이 맞으므로 그대로 둔다.
     hero = DEFAULT_OG
-    winter_guide = "sled" in slug
-    for it in items:
-        pid = plain(it.get("id"))
-        detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
-        image = item_image(it, detail)
-        if image == DEFAULT_OG or image in SEASON_BLOCKED_IMAGES:
-            continue
-        if winter_guide and not is_snow_sled(it):
-            continue
-        hero = image
-        break
 
     if guide.get("benefit_count"):
         stat_texts = [
@@ -1480,12 +1476,16 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:title" content="{html.escape(title)}" />
 <meta property="og:description" content="{html.escape(desc)}" />
 <meta property="og:image" content="{html.escape(hero)}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{html.escape(BRAND + ' — ' + guide['label'] + ' 가이드')}" />
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=65" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=65" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=65" />
+<link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>

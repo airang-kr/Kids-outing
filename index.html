@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- 🔒 보안 2차 방어(v69). GitHub Pages는 응답 헤더를 못 붙여서 meta로 넣는다.
+       인라인 스크립트·onerror 속성을 쓰는 구조라 script-src는 아직 조일 수 없고,
+       object·base 납치와 폼 탈취만 막는다(GA4·Supabase·CDN·이미지는 그대로 동작). -->
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <!-- 🚫 '내 기기 방문 통계 제외'(?notrack=1 또는 5연타 스위치)면 GA4 수집도 멈춘다.
        gtag.js 가 첫 요청을 보내기 전에 window['ga-disable-<측정ID>'] 를 세워야 하므로 head 맨 앞에서 읽는다. -->
@@ -24,6 +30,15 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-0G1LJBPDSL');
+    // 알 수 없는 실패를 GA4 exception으로 남긴다(기기·브라우저별로 무엇이 깨지는지 보려고).
+    // 개인정보 없이 메시지·파일 이름만, 150자까지. 실패해도 화면은 그대로.
+    window.addEventListener('error', function (e) {
+      try {
+        var msg = String((e && e.message) || 'error').slice(0, 120);
+        var file = String((e && e.filename) || '').split(/[?#]/)[0].split('/').pop().slice(0, 30);
+        gtag('event', 'exception', { description: msg + (file ? ' @ ' + file : ''), fatal: false });
+      } catch (err) { /* 통계는 없어도 된다 */ }
+    });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
   <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 211곳, 반값여행·관광주민증 혜택 19건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
@@ -36,9 +51,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=68" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=68" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=68" />
+  <link rel="icon" href="icons/icon.svg?v=69" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=69" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=69" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -49,13 +64,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=68" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=69" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 202곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=68" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=69" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <style>
@@ -1746,6 +1761,42 @@
     .theme-banner .tb-x { font-size: 11px; font-weight: 700; opacity: 0.8; flex-shrink: 0; }
 
     /* 첫 방문 위치 안내 — 44px 이하 한 줄 바에서 바로 켜기 */
+    /* 📱 카톡·인스타 등 인앱 브라우저에서만 보이는 1줄 안내 띠(닫기 가능). 일반 Safari·Chrome은 hidden. */
+    .inapp-band {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--warm-soft);
+      border-bottom: 1px solid rgba(217, 93, 36, 0.16);
+      color: var(--text);
+    }
+    .inapp-band-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .inapp-band-x {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(217, 93, 36, 0.12);
+      color: var(--warm);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 24px;
+      cursor: pointer;
+    }
     .geo-banner {
       position: relative;
       display: flex;
@@ -2726,6 +2777,12 @@
   </style>
 </head>
 <body>
+  <!-- 📱 카톡·인스타 인앱 브라우저에서만 열리는 1줄 안내 띠(닫기 가능).
+       일반 Safari·Chrome에서는 hidden 그대로라 화면에 나오지 않는다. -->
+  <div class="inapp-band" id="inappBand" hidden>
+    <p class="inapp-band-text" id="inappBandText">📱 카톡 안에서는 파일 저장·홈 화면 추가가 안 돼요. 오른쪽 아래 ⋯ → Safari로 열기를 눌러주세요.</p>
+    <button class="inapp-band-x" id="inappBandClose" type="button" aria-label="안내 닫기">✕</button>
+  </div>
   <!-- JS를 켜지 않은 브라우저·크롤러가 읽는 첫 화면 대체본. 화면을 숨기는 장치가 아니라 실제 대체 목록이다. -->
   <noscript>
     <div class="noscript-seo">
@@ -2745,14 +2802,14 @@
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
         <li><a href="p/fest-gwangju-bitgoeul-winter/index.html">2026 빛고을 겨울축제</a><span> · 광주 남구</span></li>
+        <li><a href="p/fest-jeju-beach/index.html">2026 제주 비치 크리스마스</a><span> · 제주 함덕·서귀포</span></li>
         <li><a href="p/fest-acc-winter/index.html">ACC 윈터 페스타</a><span> · 광주 동구</span></li>
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
         <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
-        <li><a href="p/gimhae-world-christmas-2026/index.html">제13회 세계 크리스마스 문화축제</a><span> · 경남 김해 (동상동 분성광장·김해시민의 종)</span></li>
-        <li><a href="p/fest-childrens-park-santa-2026/index.html">서울어린이대공원 산타마을과 눈꽃축제</a><span> · 서울 광진구 (어린이대공원 후문)</span></li>
-        <li><a href="p/daejeon-oworld-redmagic/index.html">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a><span> · 대전 중구</span></li>
-        <li><a href="p/seoul-gallery-santa-2026/index.html">서울갤러리에서 만난 산타마을</a><span> · 서울 중구 (서울시청 지하)</span></li>
+        <li><a href="p/fest-namwon-winter-fairy-2026/index.html">2026 남원겨울동화축제 &#x27;Four동 포동&#x27;</a><span> · 전북 남원 (광한루원·예촌지구)</span></li>
+        <li><a href="p/hangang-snow-sled-2026/index.html">2026~27 한강공원 눈썰매장 (뚝섬·여의도)</a><span> · 서울 광진·영등포</span></li>
+        <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -2761,7 +2818,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=68" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=69" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3010,7 +3067,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2026년 12월 16일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2026년 12월 17일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -3269,9 +3326,9 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=68"></script>
-  <script src="data/tourapi.js?v=68"></script>
-  <script src="data/benefits.js?v=68"></script>
+  <script src="assets/core.js?v=69"></script>
+  <script src="data/tourapi.js?v=69"></script>
+  <script src="data/benefits.js?v=69"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9202,6 +9259,86 @@
       }, ms || 2600);
     }
 
+    /* ───────── 📱 인앱 브라우저(카톡·인스타 등) — 파일 저장·설치가 조용히 실패하는 환경 ─────────
+     * 카카오 공식 안내(2025-09)에 따르면 카톡 인앱 브라우저에서 <a download>는 안드로이드만 되고
+     * iOS는 되지 않는다. 그런데 앱은 시도만 하고 "받았어요" 토스트를 띄워 왔다(v68까지) —
+     * 실제로는 아무것도 저장되지 않았는데 성공으로 안내한 셈이다. v69부터는 iOS 인앱에서는
+     * 시도하지 않고 Safari로 여는 방법을 알려 준다(상단 1줄 띠 + 토스트).
+     */
+    function detectInAppName(ua) {
+      const text = String(ua || "");
+      if (/KAKAOTALK/i.test(text)) return "카톡";
+      if (/Instagram/i.test(text)) return "인스타그램";
+      if (/NAVER\(inapp/i.test(text)) return "네이버 앱";
+      if (/FBAN|FBAV/i.test(text)) return "페이스북";
+      if (/Line\//i.test(text)) return "라인";
+      if (/DaumApps|everytimeApp/i.test(text)) return "다음 앱";
+      return "";
+    }
+
+    // 아이폰·아이패드 판별 — 아이패드 사파리는 userAgent가 Mac으로 나와서 터치 수로 가른다.
+    function detectIosDevice(ua, platform, touchPoints) {
+      const text = String(ua || "");
+      if (/iPhone|iPad|iPod/i.test(text)) return true;
+      return String(platform || "") === "MacIntel" && Number(touchPoints || 0) > 1;
+    }
+
+    const APP_UA = String((typeof navigator !== "undefined" && navigator && navigator.userAgent) || "");
+    const IN_APP_NAME = detectInAppName(APP_UA);
+    const IS_IOS_DEVICE = detectIosDevice(
+      APP_UA,
+      (typeof navigator !== "undefined" && navigator) ? navigator.platform : "",
+      (typeof navigator !== "undefined" && navigator) ? navigator.maxTouchPoints : 0
+    );
+    const IN_APP = !!IN_APP_NAME;
+    // iOS 인앱에서만 파일 저장이 확실히 막힌다(안드로이드 인앱은 <a download>가 된다).
+    const IN_APP_FILE_BLOCKED = IN_APP && IS_IOS_DEVICE;
+    const INAPP_BAND_KEY = "kidapp_inapp_band_v1";
+    const INAPP_FILE_HINT = "카톡/인앱 안에서는 파일 저장이 안 돼요. 오른쪽 아래 ⋯ → Safari로 열기를 눌러주세요";
+
+    // 띠에 쓰는 한 줄. 아이폰은 오른쪽 아래 ⋯, 안드로이드는 오른쪽 위 ⋯라서 문구를 가른다.
+    function inAppBandText() {
+      const where = IN_APP_NAME || "이 앱";
+      if (IN_APP_FILE_BLOCKED) {
+        return `📱 ${where} 안에서는 파일 저장·홈 화면 추가가 안 돼요. 오른쪽 아래 ⋯ → Safari로 열기를 눌러주세요.`;
+      }
+      return `📱 ${where} 안에서는 홈 화면 추가(설치)가 안 돼요. 오른쪽 위 ⋯에서 브라우저로 열어 주세요.`;
+    }
+
+    function showInAppBand() {
+      const el = document.getElementById("inappBand");
+      if (!el) return false;
+      const text = document.getElementById("inappBandText");
+      if (text) text.textContent = inAppBandText();
+      el.hidden = false;
+      return true;
+    }
+
+    function closeInAppBand() {
+      const el = document.getElementById("inappBand");
+      if (el) el.hidden = true;
+      sessionSet(INAPP_BAND_KEY, "1");
+    }
+
+    // 인앱이 아니면 아무것도 하지 않는다(띠는 hidden 그대로). 닫은 사람은 이 탭에서는 다시 안 띄운다.
+    function initInAppBand() {
+      if (!IN_APP) return false;
+      const el = document.getElementById("inappBand");
+      if (!el) return false;
+      const closeBtn = document.getElementById("inappBandClose");
+      if (closeBtn) closeBtn.addEventListener("click", closeInAppBand);
+      if (String(sessionGet(INAPP_BAND_KEY) || "") === "1") return false;
+      return showInAppBand();
+    }
+
+    // 파일 저장이 막히는 자리(.ics·기록 백업)에서 부른다. 막히면 안내하고 false.
+    function blockFileDownloadIfInApp() {
+      if (!IN_APP_FILE_BLOCKED) return false;
+      showInAppBand();
+      showToast(INAPP_FILE_HINT, 5200);
+      return true;
+    }
+
     // 두 좌표 사이 직선거리(km) — 하버사인
     function distanceKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
@@ -9912,6 +10049,11 @@
     }
 
     function downloadBackup() {
+      // iOS 카톡·인스타 안에서는 <a download>가 저장되지 않는다 — 성공한 척하지 않고 방법을 알려 준다.
+      if (blockFileDownloadIfInApp()) {
+        showCareResult("카톡·인앱 안에서는 파일 저장이 안 돼요. Safari로 연 뒤 다시 눌러 주세요.");
+        return false;
+      }
       const name = backupFileName();
       const text = JSON.stringify(backupData(), null, 2);
       try {
@@ -10083,6 +10225,8 @@
         showToast("캘린더 일정을 만들지 못했어요. 예매 오픈 날짜를 확인해 주세요.", 2600);
         return false;
       }
+      // iOS 카톡·인스타 안에서는 <a download>가 저장되지 않는다 — "받았어요"라고 말하지 않는다.
+      if (blockFileDownloadIfInApp()) return false;
       const name = (window.KidsCore && KidsCore.bookingIcsFileName)
         ? KidsCore.bookingIcsFileName(item)
         : "booking-open.ics";
@@ -10523,6 +10667,11 @@
 
       return Promise.resolve(reviewStore.add({ place_id: item.id, nickname: nickname, months: monthsVal, rating: rating, text: text }))
         .then((data) => {
+          // 서버가 "10분에 3건까지"·"주소는 못 써요"로 거부하면 그 문구를 그대로 보여 준다.
+          if (data && data.error) {
+            showToast(data.error, 4200);
+            return false;
+          }
           if (!data || !data.item) {
             showToast("후기를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.", 2400);
             return false;
@@ -14366,6 +14515,9 @@
 
     // 바텀시트 네 개에 '손잡이·맨 위에서 아래로 밀어 닫기'를 건다(이미 열린 시트는 건너뜀).
     initSheetSwipe();
+
+    // 카톡·인스타 인앱 브라우저면 위에 1줄 안내 띠를 띄운다(일반 Safari·Chrome은 안 보임).
+    initInAppBand();
 
     // 홈 화면에 설치했을 때 오프라인에서도 열리도록 서비스워커를 붙인다(https에서만 동작).
     if ("serviceWorker" in navigator) {

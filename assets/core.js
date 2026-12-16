@@ -459,9 +459,19 @@
     { label: "주민등록번호", re: /(?:^|[^0-9])\d{6}[-.\s]?\d{7}(?:[^0-9]|$)/ }
   ];
 
+  // 후기에 인터넷 주소(링크)가 들어갔는지 — 광고·스팸 링크를 막는다(제보 reason 칸과 같은 규칙).
+  var REVIEW_LINK_RE = /https?:\/\/|www\.[A-Za-z0-9-]+\.[A-Za-z]{2,}/i;
+
   function reviewTextIssue(text) {
     var body = String(text == null ? "" : text);
     if (!body) return null;
+    if (REVIEW_LINK_RE.test(body)) {
+      return {
+        code: "link",
+        label: "인터넷 주소",
+        message: "인터넷 주소(링크)는 후기에 적을 수 없어요. 알려 주실 곳은 💬 불편·오류 제보로 보내 주세요."
+      };
+    }
     for (var i = 0; i < REVIEW_PII_PATTERNS.length; i += 1) {
       if (REVIEW_PII_PATTERNS[i].re.test(body)) {
         return {
@@ -499,6 +509,33 @@
       if (rating === null) return null;
     }
     return { place_id: placeId, nickname: nickname, months: months, rating: rating, text: text };
+  }
+
+  // 서버(Supabase 트리거·RLS)가 거부한 이유 중, 우리가 쓴 안내 문구만 골라 화면에 보여 준다.
+  // PostgREST 오류 문구를 그대로 띄우면 영어·내부 코드가 나오므로 한국어 안내에만 통과시킨다.
+  var REVIEW_SERVER_HINT_RE = /후기|10분|주소|링크|개인정보|전화번호|이메일/;
+
+  function reviewServerMessage(body) {
+    var message = "";
+    try {
+      if (body && typeof body === "object") {
+        message = String(body.message || body.error_description || "");
+      }
+    } catch (err) {
+      message = "";
+    }
+    message = message.replace(/\s+/g, " ").trim().slice(0, 90);
+    if (!message) return "";
+    return REVIEW_SERVER_HINT_RE.test(message) ? message : "";
+  }
+
+  // 후기 도배를 서버에서 막는 데 쓰는 이 기기의 익명 ID(방문 집계와 같은 키 kidapp_vid_v1).
+  // 저장이 막힌 사생활 모드면 빈 값 → 서버는 '기기 모름'으로 따로 제한한다.
+  function reviewVisitorId() {
+    var store = (typeof localStorage !== "undefined" ? localStorage : null);
+    var id = "";
+    try { id = String(trackVisitorId(store) || ""); } catch (err) { id = ""; }
+    return /^[A-Za-z0-9]{16,40}$/.test(id) ? id : "";
   }
 
   function localReviews(storage) {
@@ -616,6 +653,7 @@
     }
 
     // 실패(네트워크·권한·문법)는 모두 null로 돌려 화면이 멈추지 않게 한다.
+    // 다만 등록이 서버에서 거부된 경우(도배·주소·개인정보)에는 그 안내 문구만 담아 돌려준다.
     function call(query, init) {
       if (!send || !base || !anon) return Promise.resolve(null);
       var options = { cache: "no-store", headers: headers(init && init.headers) };
@@ -632,7 +670,15 @@
       }
       return Promise.resolve(request)
         .then(function (res) {
-          if (!res || !res.ok) return null;
+          if (!res || !res.ok) {
+            if (!res) return null;
+            return Promise.resolve()
+              .then(function () { return res.json(); })
+              .then(function (body) {
+                return { data: null, total: null, error: reviewServerMessage(body) };
+              })
+              .catch(function () { return { data: null, total: null, error: "" }; });
+          }
           var total = null;
           try {
             // Prefer: count=exact 를 보내면 Content-Range: 0-24/137 로 전체 개수를 준다.
@@ -698,12 +744,18 @@
       add: function (payload) {
         var row = reviewRow(payload);
         if (!row) return Promise.resolve(null);
+        // 같은 기기에서 후기를 연속으로 넣는 도배를 서버(schema.sql 트리거)가 막는다.
+        // 그 판단에 쓰는 이 기기의 익명 ID(방문 집계와 같은 값)를 같이 보낸다.
+        var visitor = reviewVisitorId();
+        if (visitor) row.visitor_id = visitor;
         return call("", {
           method: "POST",
           headers: { "Content-Type": "application/json", Prefer: "return=representation" },
           body: JSON.stringify(row)
         }).then(function (res) {
           if (!res) return null;
+          // 서버가 거부한 이유(10분 3건 초과·주소·개인정보)는 화면에 그대로 알려 준다.
+          if (res.error) return { error: res.error };
           var rows = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : []);
           var item = rowOf(rows[0]);
           return item ? { item: item, count: null } : null;
@@ -2097,6 +2149,8 @@
     formatAverage: formatAverage,
     reviewRow: reviewRow,
     createReviews: createReviews,
+    reviewServerMessage: reviewServerMessage,
+    reviewVisitorId: reviewVisitorId,
     SUGGEST_NAME_MIN: SUGGEST_NAME.min,
     SUGGEST_NAME_MAX: SUGGEST_NAME.max,
     SUGGEST_REGION_MIN: SUGGEST_REGION.min,

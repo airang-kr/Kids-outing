@@ -23,18 +23,35 @@ create table if not exists public.reviews (
   months integer check (months is null or (months between 0 and 240)),
   rating integer not null check (rating between 1 and 5),
   text text not null check (char_length(btrim(text)) between 1 and 120),
+  visitor_id text check (visitor_id is null or visitor_id ~ '^[A-Za-z0-9]{8,40}$'),
   created_at timestamptz not null default now()
 );
+
+-- 이미 만들어 둔 표(v68 이전)에도 visitor_id 칸을 더한다(운영 DB 마이그레이션과 같은 모양).
+alter table public.reviews add column if not exists visitor_id text;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.reviews'::regclass and conname = 'reviews_visitor_id_shape'
+  ) then
+    alter table public.reviews
+      add constraint reviews_visitor_id_shape
+      check (visitor_id is null or visitor_id ~ '^[A-Za-z0-9]{8,40}$');
+  end if;
+end $$;
 
 comment on table public.reviews is '아이랑폴짝 — 장소별 한 줄 후기·별점(1~5)';
 comment on column public.reviews.place_id is '앱의 장소 ID (fest-…, regular-…, tourapi-…)';
 comment on column public.reviews.months is '아이 개월 수(선택, 0~240)';
 comment on column public.reviews.rating is '별점 1~5';
 comment on column public.reviews.text is '한 줄 후기(1~120자)';
+comment on column public.reviews.visitor_id is '이 기기에만 두는 짧은 무작위 ID(8~40자). 같은 기기의 연속 도배를 막는 데만 쓴다';
 
 -- 목록: 장소별 최신순 / 카드 배지용 전체 집계
 create index if not exists reviews_place_created_idx on public.reviews (place_id, created_at desc);
 create index if not exists reviews_created_idx on public.reviews (created_at desc);
+create index if not exists reviews_visitor_created_idx on public.reviews (visitor_id, created_at desc);
 
 -- ─────────────────────────────────────────────────────────────
 -- 2. RLS: 읽기·등록만, 수정·삭제는 정책 없음(=거부)
@@ -69,9 +86,75 @@ create policy "reviews: anyone can add"
 -- ─────────────────────────────────────────────────────────────
 revoke all on table public.reviews from anon, authenticated;
 grant select on table public.reviews to anon, authenticated;
-grant insert (place_id, nickname, months, rating, text) on table public.reviews to anon, authenticated;
+grant insert (place_id, nickname, months, rating, text, visitor_id) on table public.reviews to anon, authenticated;
 
 -- PostgREST가 새 행을 돌려주려면(Prefer: return=representation) select 권한이 필요하다 — 위에서 부여됨.
+
+-- ─────────────────────────────────────────────────────────────
+-- 3-1. 후기 서버 측 제한 (v69 · H4)
+--    앱을 거치지 않고 API를 직접 불러도 막히도록 DB에서 한 번 더 본다.
+--      ⓐ 주소(URL) ⓑ 이메일 ⓒ 전화번호·주민등록번호 ⓓ 같은 기기 10분 내 3건 초과
+--    기기 ID(visitor_id)는 page_views 와 같은 익명 ID이고, 저장이 막힌 환경에서는 비어 있다.
+--    그때는 '기기 모름' 묶음으로 10분 8건까지 허용한다(옛 화면·사생활 모드가 막히지 않게).
+-- ─────────────────────────────────────────────────────────────
+create or replace function public.reviews_guard() returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  body text := coalesce(new.text, '');
+  recent integer := 0;
+begin
+  if body ~* 'https?://' or body ~* 'www\.[A-Za-z0-9-]+\.[A-Za-z]{2,}' then
+    raise exception '후기에는 인터넷 주소(링크)를 적을 수 없어요. 알려 주실 곳은 불편·오류 제보로 보내 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  if body ~* '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' then
+    raise exception '이메일 같은 개인정보는 후기에 적을 수 없어요. 불편·오류 제보로 보내 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  if body ~ '01[016789][-. ]?[0-9]{3,4}[-. ]?[0-9]{4}'
+     or body ~ '(^|[^0-9])0[2-9][0-9]?[-.][0-9]{3,4}[-.][0-9]{4}([^0-9]|$)'
+     or body ~ '(^|[^0-9])1[5-9][0-9]{2}[-. ]?[0-9]{4}([^0-9]|$)'
+     or body ~ '[0-9]{6}[-.][0-9]{7}' then
+    raise exception '전화번호·주민등록번호 같은 개인정보는 후기에 적을 수 없어요. 불편·오류 제보로 보내 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  if new.visitor_id is not null then
+    select count(*) into recent
+      from public.reviews
+     where visitor_id = new.visitor_id
+       and created_at > now() - interval '10 minutes';
+    if recent >= 3 then
+      raise exception '같은 기기에서는 10분에 후기를 3건까지 남길 수 있어요. 잠시 뒤 다시 해 주세요.'
+        using errcode = 'check_violation';
+    end if;
+  else
+    select count(*) into recent
+      from public.reviews
+     where visitor_id is null
+       and created_at > now() - interval '10 minutes';
+    if recent >= 8 then
+      raise exception '지금 후기가 많이 몰려 잠시 등록이 제한됐어요. 몇 분 뒤 다시 해 주세요.'
+        using errcode = 'check_violation';
+    end if;
+  end if;
+
+  return new;
+end;
+$$;
+
+comment on function public.reviews_guard() is
+  '아이랑폴짝 v69 — 후기 주소·개인정보·단시간 도배를 DB에서 막는다(앱을 거치지 않은 직접 호출도 포함)';
+
+drop trigger if exists reviews_guard_before_insert on public.reviews;
+create trigger reviews_guard_before_insert
+  before insert on public.reviews
+  for each row execute function public.reviews_guard();
 
 -- ─────────────────────────────────────────────────────────────
 -- 4. 확인용 (필요할 때만)

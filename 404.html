@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>페이지를 찾을 수 없어요 | 아이랑폴짝</title>
+<meta name="description" content="찾으시는 페이지가 없어요. 기간이 끝난 행사는 목록에서 정리되면서 주소가 사라집니다. 아이랑폴짝 첫 화면에서 이번 주말 아이랑 갈 곳을 찾아보세요." />
+<meta name="robots" content="noindex,follow" />
+<meta name="theme-color" content="#1b6b4a" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=69" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=69" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=69" />
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fff8ec;
+    --surface: #fffdf8;
+    --text: #2b2620;
+    --sub: #6f6357;
+    --line: #efe2cd;
+    --accent: #1b6b4a;
+    --accent-dark: #14543a;
+    --warm: #d95d24;
+    --warm-soft: #ffe9dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f;
+      --surface: #211d17;
+      --text: #f6efe2;
+      --sub: #c3b7a6;
+      --line: #3a332a;
+      --accent: #7fd6ac;
+      --accent-dark: #79d3a8;
+      --warm: #f0a077;
+      --warm-soft: #3a271d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 18px calc(40px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  main {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+  }
+  .logo {
+    width: 92px;
+    height: 92px;
+    border-radius: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px;
+    object-fit: contain;
+    box-shadow: 0 8px 22px rgba(120, 88, 40, 0.12);
+  }
+  .brand {
+    margin: 14px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: var(--accent);
+  }
+  .code {
+    display: inline-block;
+    margin: 22px 0 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--warm-soft);
+    color: var(--warm);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  h1 {
+    margin: 12px 0 0;
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+  p.lead {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    color: var(--sub);
+  }
+  .card {
+    margin: 24px 0 0;
+    padding: 18px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: left;
+    font-size: 13.5px;
+    color: var(--sub);
+  }
+  .card b { color: var(--text); }
+  .card ul { margin: 8px 0 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 22px 0 0;
+    padding: 17px 18px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 16.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(27, 107, 74, 0.22);
+  }
+  .btn:active { background: var(--accent-dark); }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0 0;
+  }
+  .links a {
+    padding: 9px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:focus-visible, .btn:focus-visible {
+    outline: 2.5px solid var(--warm);
+    outline-offset: 2px;
+  }
+  footer {
+    margin: 28px 0 0;
+    font-size: 12px;
+    color: var(--sub);
+  }
+  footer a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .logo { box-shadow: none; }
+    .btn { box-shadow: none; color: #10231a; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="https://airang-kr.github.io/Kids-outing/icons/logo-1024.png?v=69" width="92" height="92" alt="아이랑폴짝 로고" />
+  <p class="brand">아이랑폴짝</p>
+  <p class="code">404</p>
+  <h1>기간이 끝났거나<br />주소를 찾을 수 없어요</h1>
+  <p class="lead">링크를 누르셨다면, 그 행사가 끝나 목록에서 정리됐을 수 있어요.</p>
+
+  <div class="card">
+    <b>이런 경우예요</b>
+    <ul>
+      <li>지난주에 카톡으로 받은 <b>끝난 행사</b> 링크</li>
+      <li>주소를 조금 잘못 적으셨거나, 오래된 즐겨찾기</li>
+    </ul>
+    <p style="margin:10px 0 0">아래 버튼으로 앱 첫 화면을 열면 <b>이번 주말 열려 있는 곳</b>부터 다시 찾아볼 수 있어요.</p>
+  </div>
+
+  <a class="btn" href="https://airang-kr.github.io/Kids-outing/">아이랑폴짝 열기 — 이번 주말 갈 곳 찾기</a>
+
+  <nav class="links" aria-label="바로 가는 곳">
+    <a href="https://airang-kr.github.io/Kids-outing/guide/weekend/">📅 이번 주말</a>
+    <a href="https://airang-kr.github.io/Kids-outing/guide/christmas/">🎄 크리스마스</a>
+    <a href="https://airang-kr.github.io/Kids-outing/guide/">📍 지역·테마 가이드</a>
+  </nav>
+
+  <footer>
+    <a href="https://airang-kr.github.io/Kids-outing/privacy/">개인정보처리방침</a> ·
+    <a href="https://airang-kr.github.io/Kids-outing/terms/">이용약관</a>
+    <p style="margin:6px 0 0">아이랑폴짝 — 전국 아이 축제·특별전과 상시 나들이</p>
+  </footer>
+</main>
+</body>
+</html>
