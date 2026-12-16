@@ -1835,28 +1835,28 @@
     /* 내 기록 > 찜 탭의 공유 줄 */
     .picks-share {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
       margin: 8px 0 2px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px dashed var(--border);
       border-radius: 12px;
       background: var(--surface);
     }
     .picks-share-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .picks-share-t b { font-size: 12px; color: var(--text); }
-    .picks-share-t span { font-size: 10.5px; color: var(--text-muted); }
+    .picks-share-t b { font-size: 12.5px; color: var(--text); }
+    .picks-share-t span { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
     .picks-share-btn {
-      flex: 0 0 auto;
-      height: 30px;
-      padding: 0 11px;
+      width: 100%;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--blue);
-      background: var(--surface);
+      background: var(--blue-soft);
       color: var(--blue);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -11584,10 +11584,11 @@
       return out.slice(0, PICKS_MAX);
     }
 
-    function renderPicksBand() {
+    function renderPicksBand(show) {
       const box = document.getElementById("picksBand");
       if (!box) return;
-      if (picksBandClosed || !sharedPicksIds.length) { box.hidden = true; return; }
+      if (show === undefined) show = true;
+      if (!show || picksBandClosed || !sharedPicksIds.length) { box.hidden = true; return; }
       const items = [];
       sharedPicksIds.forEach((id) => {
         const hit = ALL_ITEMS.filter((x) => x.id === id)[0];
@@ -13796,7 +13797,7 @@
       if (geoBar) geoBar.hidden = !(showQuick && !userLoc && !geoDismissed);
 
       // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만.
-      renderPicksBand();
+      renderPicksBand(showQuick && state.view === "list");
       renderWeatherBand(showQuick && !showMap);
 
       // 가로 큐레이션은 검색·테마·지도·혜택 화면에서 접어 목록을 비운다.
