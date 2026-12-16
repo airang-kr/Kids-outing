@@ -17,6 +17,8 @@ webapp/kids-outing/
 ├── assets/guide.js       가이드 목록(guide/*)에서 보던 스크롤 자리를 기억했다가 뒤로 왔을 때 복원
 ├── data/tourapi.js       TourAPI 목록 53건 + 상세 53건 + 최종 확인일 (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-15)
+├── data/facilities.js    주요 50곳 수유실·기저귀교환대·유모차·아기의자·휴관일 (2026-12-17 공식 확인)
+├── data/weather.js       오늘·이번 주 날씨·미세먼지 (매일 10시 업데이트에서 갱신)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
 ├── 404.html              없는 주소 안내(한국어·크림 톤·앱으로 가는 버튼, GitHub Pages가 자동 사용)
@@ -30,6 +32,8 @@ webapp/kids-outing/
 ├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 212 + 법적 안내 2 = 277 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml 다시 만들기 (python3 tools/build_seo.py --mirror ../repos/kids-outing)
+├── tools/gen_facilities.py  reports/2026-12-17/facilities-50.json → data/facilities.js (휴관일을 요일 규칙으로)
+├── tools/update_weather.py  weather 명령 → data/weather.js (매일 10시 업데이트에서 실행)
 ├── tools/make_icons.py   아이콘·파비콘을 로고 원본에서 다시 만들기
 ├── tools/make_og.py      사진 없는 장소 페이지의 기본 OG(og.png, 1200×630)를 지금 장소 수로 다시 그리기
 ├── tools/patch_index.py  미니앱 index.html → 이 폴더 index.html 변환 기록

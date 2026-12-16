@@ -51,9 +51,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=69" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=69" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=69" />
+  <link rel="icon" href="icons/icon.svg?v=70" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=70" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=70" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -64,13 +64,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=69" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=70" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 211곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=69" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=70" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <style>
@@ -1739,6 +1739,189 @@
     }
     .age-chip { height: 26px; font-size: 11px; padding: 0 9px; }
 
+    /* 편의시설 필터(🍼 수유실·🚼 기저귀·🛒 유모차) — 나이 칩과 같은 톤의 작은 칩 */
+    .fac-chip { height: 26px; font-size: 11px; padding: 0 9px; }
+    .fac-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* 공유받은 찜 목록(?picks=) 띠 */
+    .picks-band {
+      margin: 0 0 10px;
+      padding: 10px 11px 9px;
+      border: 1px solid var(--blue);
+      border-radius: 14px;
+      background: var(--blue-soft);
+    }
+    .picks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .picks-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .picks-title b { color: var(--blue); }
+    .picks-x {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+    .picks-sub { margin-top: 2px; font-size: 11px; line-height: 1.4; color: var(--text-sub); }
+    .picks-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 8px 0 2px;
+    }
+    .picks-row::-webkit-scrollbar { display: none; }
+    .pick-card {
+      flex: 0 0 148px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pick-media {
+      display: block;
+      height: 82px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .pick-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pick-img.img-fail { display: none; }
+    .pick-media.noimg { display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .pick-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pick-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .pick-meta {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .picks-acts { display: flex; gap: 6px; margin-top: 7px; }
+    .picks-add {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--blue);
+      background: var(--surface);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .picks-add.on { background: var(--blue); color: #fff; }
+    .picks-add[disabled] { opacity: .8; cursor: default; }
+
+    /* 내 기록 > 찜 탭의 공유 줄 */
+    .picks-share {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 8px 0 2px;
+      padding: 9px 11px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .picks-share-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .picks-share-t b { font-size: 12px; color: var(--text); }
+    .picks-share-t span { font-size: 10.5px; color: var(--text-muted); }
+    .picks-share-btn {
+      flex: 0 0 auto;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--blue);
+      background: var(--surface);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 오늘 날씨·미세먼지 추천 띠 */
+    .wx-band {
+      margin: 0 0 9px;
+      padding: 9px 11px 7px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    .wx-band.cold { background: var(--blue-soft); border-color: transparent; }
+    .wx-band.good { background: var(--accent-soft); border-color: transparent; }
+    .wx-main { display: flex; align-items: center; gap: 9px; }
+    .wx-emoji { flex: 0 0 auto; font-size: 19px; line-height: 1; }
+    .wx-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .wx-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wx-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wx-go {
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wx-src {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+    .wx-src a { color: inherit; }
+    .wx-x {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 1px 3px;
+      font-family: inherit;
+    }
+
     /* 테마 적용 중 안내 줄 */
     .theme-banner {
       display: flex;
@@ -1967,6 +2150,26 @@
     /* 카드 메타: 마감·오늘 휴관 */
     .cm-until { color: var(--warm); font-weight: 800; }
     .cm-closed { color: var(--warm); font-weight: 800; }
+    .cm-open { font-weight: 800; }
+    .cm-open.open { color: var(--accent); }
+    .cm-open.closed { color: var(--warm); }
+    .cm-fac { color: var(--text-muted); letter-spacing: 1px; }
+
+    /* 상세 시트: 시설·휴관일 한 칸 */
+    .fac-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .fac-open { font-size: 11.5px; font-weight: 800; }
+    .fac-open.open { color: var(--accent); }
+    .fac-open.closed { color: var(--warm); }
+    .fac-close-note { font-size: 11px; line-height: 1.45; color: var(--text-sub); }
+    .fac-src { font-size: 10px; color: var(--text-muted); }
 
     /* 상세 시트 핵심 정보 요약 그리드 */
     .kf-grid {
@@ -2818,7 +3021,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=69" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=70" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -2847,6 +3050,12 @@
       </div>
       <button class="geo-x" id="geoCloseBtn" type="button" aria-label="위치 안내 닫기">✕</button>
     </div>
+
+    <!-- 공유받은 찜 목록(?picks=id1,id2) — 보낸 사람이 고른 후보를 먼저 모아 보여 준다 -->
+    <section class="picks-band" id="picksBand" aria-label="공유받은 나들이 후보" hidden></section>
+
+    <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) -->
+    <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천" hidden></section>
 
     <!-- 지금 시즌 바로가기 — 기존 가이드로 바로 가는 가로 1줄(첫 카드를 밀지 않게 30px 칩) -->
     <nav class="season-strip" id="seasonStrip" aria-label="시즌 바로가기">
@@ -2903,6 +3112,7 @@
         <button class="chip near-chip" id="nearChip" type="button" aria-pressed="false">📍 거리순</button>
       </div>
       <div class="chip-row" id="subChips"></div>
+      <div class="age-row fac-chips" id="facilityChips" role="group" aria-label="편의시설로 고르기"></div>
       <div class="age-row" id="ageChips" role="group" aria-label="아이 나이로 고르기"></div>
     </div>
 
@@ -3326,9 +3536,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=69"></script>
-  <script src="data/tourapi.js?v=69"></script>
-  <script src="data/benefits.js?v=69"></script>
+  <script src="assets/core.js?v=70"></script>
+  <script src="data/tourapi.js?v=70"></script>
+  <script src="data/benefits.js?v=70"></script>
+  <script src="data/facilities.js?v=70"></script>
+  <script src="data/weather.js?v=70"></script>
   <script>
     const FESTIVALS = [
       {
@@ -8976,6 +9188,24 @@
       { key: "family", label: "👨‍👩‍👧 가족할인", cats: ["family_discount"] }
     ];
 
+    /* ───────── 시설·휴관일 번율(data/facilities.js) ─────────
+     * 주요 50곳의 수유실·기저귀교환대·유모차·아기의자와 휴관일을 공식 안내에서 확인해 둔 값.
+     * true=있음 / false=없음·불가 / "unknown"=확인 못함. 확인 못한 값은 화면에 단정하지 않는다. */
+    const FACILITY_BUNDLE = (window.KIDS_FACILITY_DATA && typeof window.KIDS_FACILITY_DATA === "object")
+      ? window.KIDS_FACILITY_DATA : { items: {}, checkedAt: "" };
+    const FACILITY_MAP = FACILITY_BUNDLE.items || {};
+    const FACILITY_UI = [
+      { key: "all", label: "전체" },
+      { key: "nursing", label: "🍼 수유실" },
+      { key: "diaper", label: "🚼 기저귀" },
+      { key: "stroller", label: "🛒 유모차" }
+    ];
+    const WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function facilityInfo(item) {
+      return item && FACILITY_MAP[item.id] ? FACILITY_MAP[item.id] : null;
+    }
+
     const state = {
       tab: sessionStorage.getItem("kidapp_tab") || "festival",
       region: sessionStorage.getItem("kidapp_region") || "all",
@@ -8986,6 +9216,8 @@
       // 홈 퀵 테마(실내·동물원·박물관·무료)와 아이 나이 빠른 필터
       theme: sessionStorage.getItem("kidapp_theme") || "all",
       age: sessionStorage.getItem("kidapp_age") || "all",
+      // 시설 필터: "all" | "nursing" | "diaper" | "stroller"
+      fac: sessionStorage.getItem("kidapp_fac") || "all",
       // 찜·기록 화면의 서브 탭: "fav"(찜한 곳) / "visited"(다녀온 곳)
       savedSub: sessionStorage.getItem("kidapp_savedsub") === "visited" ? "visited" : "fav"
     };
@@ -10382,6 +10614,97 @@
         + badge("📅", "예약", fac.booking, bookingText[fac.booking] || "");
     }
 
+    /* ───── 오늘 문 열었나요 · 시설 배지 (v70) ─────
+     * 휴관일을 화면이 요일과 대조할 수 있는 규칙(weekly·monthly·seasonal·fixedDates·tempClosed·alwaysOpen)으로
+     * 받아 두었으므로, 기기 시간의 오늘 날짜로 계산한다. 확인된 곳이 아니면 아무 말도 하지 않는다. */
+    function openStatusOf(item, today) {
+      const info = facilityInfo(item);
+      if (!info) return null;
+      const now = today instanceof Date ? today : new Date();
+      // 축제·특별전은 기간 밖이면 '오늘 운영'이 뜻이 없다 — 카드가 진행 중·D-N으로 알려 준다.
+      if (item.kind === "festival") {
+        const start = startInDays(item);
+        if (start !== null && start > 0) return null;
+        if (window.KidsCore && KidsCore.endInDays) {
+          const left = KidsCore.endInDays(item, now);
+          if (left !== null && left < 0) return null;
+        }
+      }
+      const text = String(info.closedText || "");
+      if (info.tempClosed) {
+        return { state: "closed", cls: "closed", label: "🔧 임시 휴관", detail: text };
+      }
+      if (info.alwaysOpen) {
+        return { state: "open", cls: "open", label: "✅ 오늘 운영", detail: text };
+      }
+      const wd = now.getDay();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const fixed = (info.fixedDates || []).some((x) => x.m === month && x.d === day);
+      if (fixed) {
+        return { state: "closed", cls: "closed", label: "⚠️ 오늘 휴관(정기 휴관일)", detail: text };
+      }
+      const weeklyOff = (info.weekly || []).indexOf(wd) > -1;
+      const seasonal = (info.seasonal || []).some((r) => (r.months || []).indexOf(month) > -1 && r.wd === wd);
+      const nth = Math.floor((day - 1) / 7) + 1;
+      const monthly = (info.monthly || []).some((r) => r.wd === wd && r.nth === nth);
+      if (weeklyOff || seasonal || monthly) {
+        const reason = monthly
+          ? `매월 ${nth}번째 ${WEEK_KO[wd]}요일`
+          : (seasonal ? `${month}월 ${WEEK_KO[wd]}요일` : `매주 ${WEEK_KO[wd]}요일`);
+        return {
+          state: "closed",
+          cls: "closed",
+          label: `⚠️ 오늘 휴관(${reason})`,
+          detail: (info.holidayOpen ? "공휴일이면 정상 개관하는 곳이에요. " : "") + text
+        };
+      }
+      return {
+        state: "open",
+        cls: "open",
+        label: "✅ 오늘 운영",
+        detail: (info.holidayOpen ? "공휴일이면 정상 개관. " : "") + text
+      };
+    }
+
+    function isClosedToday(item) {
+      const open = openStatusOf(item);
+      if (open) return open.state === "closed";
+      return !!closedTodayLabel(item);
+    }
+
+    // 상세 시트: 유모차·아기의자·오늘 운영 여부·휴관일 원문.
+    // 수유실·기저귀는 위의 핵심 6칸 요약에서 보여 주므로 여기서는 겹쳐 적지 않는다.
+    // 수기 메모에만 있던 기존 7곳은 본문 낱말로 판정한 값을 그대로 이어 받는다(facilitiesOf).
+    function facilityValue(item, detail, key) {
+      const info = facilityInfo(item);
+      if (info && info[key] !== undefined) return info[key];
+      const fac = facilitiesOf(item, detail || null);
+      const text = key === "nursing" ? fac.nursing : (key === "diaper" ? fac.diaper : "unknown");
+      return text === "yes" ? true : (text === "no" ? false : "unknown");
+    }
+
+    function facilityStripHtml(item) {
+      const info = facilityInfo(item);
+      if (!info) return "";
+      const stroller = facilityValue(item, null, "stroller");
+      const row = [];
+      if (stroller === true) {
+        row.push(`<span class="fac ok">🛒 ${escapeHtml(info.strollerNote ? "유모차 " + info.strollerNote : "유모차 대여·진입 가능")}</span>`);
+      } else if (stroller === false) {
+        row.push('<span class="fac no">🛒 유모차 반입 제한·보관만</span>');
+      }
+      if (info.babyChair === true) row.push('<span class="fac ok">🪑 아기의자 있음</span>');
+      const open = openStatusOf(item);
+      const openRow = open ? `<div class="fac-open ${open.cls}">${escapeHtml(open.label)}</div>` : "";
+      const closedText = info.closedText ? escapeHtml(info.closedText) : "";
+      const holidayNote = info.holidayOpen ? " · 공휴일이면 정상 개관" : "";
+      const note = closedText ? `<div class="fac-close-note">🗓️ 휴관일: ${closedText}${holidayNote}</div>` : "";
+      const src = `<div class="fac-src">시설·휴관일 ${escapeHtml(FACILITY_BUNDLE.checkedAt || "")} 공식 안내 확인 · 방문 전 공지 확인</div>`;
+      const rowHtml = row.length ? `<div class="fac-row">${row.join("")}</div>` : "";
+      return `<div class="fac-block">${openRow}${rowHtml}${note}${src}</div>`;
+    }
+
     // 요금을 한 칸에 들어갈 만큼만 줄인다(정확한 조건은 아래 '입장 요금' 줄에서 그대로).
     function feeShort(item, detail) {
       if (item && item.feeLabel) return String(item.feeLabel);
@@ -10405,21 +10728,27 @@
       const parkText = { "무료": "무료", "유료": "유료", "무료·유료": "무료·유료", "공영": "공영", "있음": "있음", "없음": "없음", "안내": "안내 있음" };
       const bookText = { "없음": "없음", "필수": "필수", "현장": "현장 발권", "있음": "있음" };
       const cell = (label, value, state) => `<div class="kf-cell ${state || ""}"><span class="kf-k">${label}</span><b class="kf-v" title="${escapeHtml(value)}">${escapeHtml(value)}</b></div>`;
-      const unknown = [fac.nursing, fac.diaper, fac.parking, fac.booking].indexOf("unknown") > -1;
+      // 시설 데이터(data/facilities.js)가 있으면 그 값을, 없으면 본문 낱말로 판정한 값을 쓴다.
+      // 확인 못 한 항목은 '미확인'으로 남기고, 없음으로 확인된 곳만 '없음'이라고 적는다.
+      const nursing = facilityValue(item, detail, "nursing");
+      const diaper = facilityValue(item, detail, "diaper");
+      const facState = (v) => (v === true ? "확인" : (v === false ? "없음" : "미확인"));
+      const facCls = (v) => (v === true ? "ok" : "off");
+      const unknown = nursing === "unknown" || diaper === "unknown" || fac.parking === "unknown" || fac.booking === "unknown";
       return `<div class="kidfit">
           <div class="kf-grid">
             ${cell("👶 월령", String(monthText(item, detail)).replace(/\([^)]*\)/g, "").trim())}
             ${cell("🎫 요금", feeShort(item, detail))}
             ${cell("🅿️ 주차", parkText[fac.parking] || "확인 필요", fac.parking === "unknown" ? "off" : "ok")}
             ${cell("📅 예약", bookText[fac.booking] || "확인 필요", fac.booking === "unknown" ? "off" : "ok")}
-            ${cell("🍼 수유실", fac.nursing === "yes" ? "확인" : "미확인", fac.nursing === "yes" ? "ok" : "off")}
-            ${cell("🚼 기저귀교환대", fac.diaper === "yes" ? "확인" : "미확인", fac.diaper === "yes" ? "ok" : "off")}
+            ${cell("🍼 수유실", facState(nursing), facCls(nursing))}
+            ${cell("🚼 기저귀교환대", facState(diaper), facCls(diaper))}
           </div>
           <div class="kidfit-foot">
             <span>최종 확인 <b>${escapeHtml(checked)}</b> · ${srcLabel}</span>
             ${unknown ? "<span>미확인 = 공식 안내에서 확인 전</span>" : ""}
           </div>
-        </div>`;
+        </div>` + facilityStripHtml(item);
     }
 
     // 상세 시트 하단: 같은 권역에서 가까운 2~3곳(체류시간을 늘리는 연계 추천).
@@ -11099,6 +11428,194 @@
         + AGE_UI.map((a) => `<button class="chip age-chip ${state.age === a.key ? "active" : ""}" type="button" data-age="${a.key}" aria-pressed="${state.age === a.key ? "true" : "false"}">${a.label}</button>`).join("");
     }
 
+    // 시설 필터(🍼 수유실·🚼 기저귀·🛒 유모차) — 공식 안내로 '있음'이 확인된 곳만 남긴다.
+    function renderFacilityChips() {
+      const box = document.getElementById("facilityChips");
+      if (!box) return;
+      box.innerHTML = `<span class="age-label">편의시설</span>`
+        + FACILITY_UI.map((f) => `<button class="chip fac-chip ${state.fac === f.key ? "on" : ""}" type="button" data-fac="${f.key}" aria-pressed="${state.fac === f.key ? "true" : "false"}">${f.label}</button>`).join("");
+    }
+
+    /* ───────── 오늘·이번 주 날씨·미세먼지 띠 (data/weather.js) ─────────
+     * 비·눈·한파·미세먼지 나쁨이면 실내 추천 + 원탭 실내 필터, 공기 좋고 포근하면 야외 나들이를 권한다.
+     * 날씨 자료가 3일 넘게 묵었으면 띄우지 않는다(틀린 날씨보다 아무 말도 안 하는 편이 낫다). */
+    const WEATHER_BUNDLE = (window.KIDS_WEATHER && typeof window.KIDS_WEATHER === "object") ? window.KIDS_WEATHER : null;
+    const WX_HIDE_KEY = "kidapp_wx_hide";
+
+    function isoDate(date) {
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      return date.getFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+    }
+
+    function weatherHiddenToday(todayIso) {
+      try { return localStorage.getItem(WX_HIDE_KEY) === String(todayIso || ""); } catch (err) { return false; }
+    }
+
+    function weatherDayToday(bundle, now) {
+      const list = (bundle && bundle.days) || [];
+      if (!list.length) return null;
+      const key = isoDate(now);
+      let hit = null;
+      list.forEach((d) => { if (d && d.date === key) hit = d; });
+      return hit || list[0];
+    }
+
+    function weatherAdvice(bundle, now) {
+      const day = weatherDayToday(bundle, now);
+      if (!day) return null;
+      const air = bundle.air || {};
+      const pmGrade = String(air.pm10Grade || air.pm25Grade || "");
+      const wet = /비|눈|소나기|진눈/.test(String(day.cond || "")) || Number(day.precip || 0) >= 50;
+      const cold = Number(day.high) <= 0 || Number(day.low) <= -5;
+      const dusty = /나쁨/.test(pmGrade);
+      const reasons = [];
+      if (wet) reasons.push(String(day.cond || "비·눈"));
+      if (cold) reasons.push("한파");
+      if (dusty) reasons.push("미세먼지 " + pmGrade);
+      // 이번 주말(오늘 뒤의 토·일) 짧은 예보 한 마디
+      let weekend = null;
+      (bundle.days || []).forEach((d) => {
+        if (!weekend && d && (d.weekday === "Sat" || d.weekday === "Sun") && String(d.date) > String(day.date)) weekend = d;
+      });
+      const weekendText = weekend
+        ? ` · ${weekend.weekday === "Sat" ? "토" : "일"} ${weekend.emoji} ${weekend.cond} ${weekend.low}°~${weekend.high}°`
+        : "";
+      const airText = pmGrade ? ` · 미세먼지 ${pmGrade}` : "";
+      const title = `${day.emoji} 오늘 ${bundle.label || "서울"} ${day.cond} ${day.low}°~${day.high}°${airText}`;
+      const sub = reasons.length
+        ? `${reasons.join(" · ")}라서 실내 나들이가 좋아요${weekendText}`
+        : `야외 나들이하기 좋은 날이에요${weekendText}`;
+      return {
+        emoji: day.emoji,
+        title: title,
+        sub: sub,
+        tone: reasons.length ? "cold" : "good",
+        action: reasons.length ? "indoor" : "outdoor",
+        day: day
+      };
+    }
+
+    function renderWeatherBand(show) {
+      const box = document.getElementById("wxBand");
+      if (!box) return;
+      const now = new Date();
+      let fresh = false;
+      if (WEATHER_BUNDLE && WEATHER_BUNDLE.generatedAt) {
+        const at = new Date(WEATHER_BUNDLE.generatedAt);
+        fresh = !isNaN(at.getTime()) && (now.getTime() - at.getTime()) < 3 * 86400000;
+      }
+      const todayIso = isoDate(now);
+      if (!show || !fresh || weatherHiddenToday(todayIso)) { box.hidden = true; return; }
+      const adv = weatherAdvice(WEATHER_BUNDLE, now);
+      if (!adv) { box.hidden = true; return; }
+      const src = WEATHER_BUNDLE.attribution || {};
+      box.className = "wx-band " + adv.tone;
+      box.innerHTML = `<div class="wx-main">
+          <span class="wx-emoji" aria-hidden="true">${adv.emoji}</span>
+          <div class="wx-text"><span class="wx-title">${escapeHtml(adv.title)}</span><span class="wx-sub">${escapeHtml(adv.sub)}</span></div>
+          <button class="wx-go" type="button" data-wx-action="${adv.action}">${adv.action === "indoor" ? "실내만 보기" : "야외 보기"}</button>
+        </div>
+        <div class="wx-src"><span>자료: <a href="${escapeHtml(src.appleUrl || "https://developer.apple.com/weatherkit/data-source-attribution/")}" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="${escapeHtml(src.airUrl || "https://www.airkorea.or.kr/")}" target="_blank" rel="noopener">AirKorea</a></span><button class="wx-x" type="button" data-wx-close aria-label="날씨 안내 닫기">✕</button></div>`;
+      box.hidden = false;
+    }
+
+    // 날씨 띠의 버튼: 실내만 보기 → 실내 테마 / 야외 보기 → 상시 나들이·실외
+    function applyWeatherAction(kind) {
+      if (state.tab !== "festival" && state.tab !== "regular") state.tab = "festival";
+      state.view = "list";
+      if (kind === "indoor") {
+        state.theme = "indoor";
+        state.sub = "all";
+      } else {
+        state.tab = "regular";
+        state.theme = "all";
+        state.sub = "outdoor";
+      }
+      sessionStorage.setItem("kidapp_tab", state.tab);
+      sessionStorage.setItem("kidapp_view", state.view);
+      sessionStorage.setItem("kidapp_theme", state.theme);
+      sessionStorage.setItem("kidapp_sub", state.sub);
+      trackEvent("weather_band_action", { kind: kind });
+      render();
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ───────── 찜 목록 공유(?picks=id1,id2) ─────────
+     * 로그인 없이 localStorage에 담은 찜 목록을 주소 하나로 가족에게 보낸다.
+     * 받은 사람 화면에는 '공유받은 나들이 후보 N곳' 띠가 목록 위에 먼저 뜬다. */
+    const PICKS_MAX = 12;
+    let sharedPicksIds = [];
+    let picksBandClosed = false;
+
+    function favouriteIds() {
+      return ALL_ITEMS.filter((x) => isFav(x.id)).map((x) => x.id);
+    }
+
+    function picksUrlFor(ids) {
+      const base = String(location.href || "").split("#")[0].split("?")[0];
+      return base + "?picks=" + ids.map((id) => encodeURIComponent(id)).join(",");
+    }
+
+    function sharePicks() {
+      const ids = favouriteIds().slice(0, PICKS_MAX);
+      if (!ids.length) {
+        showToast("찜한 곳이 없어요. 카드에서 🤍를 눌러 담아 보세요.", 2400);
+        return;
+      }
+      const names = ids.map((id) => {
+        const hit = ALL_ITEMS.filter((x) => x.id === id)[0];
+        return hit ? hit.title : "";
+      }).filter(Boolean);
+      const text = `아이랑폴짝에서 고른 나들이 후보 ${ids.length}곳이에요.\n` + names.slice(0, 6).join("\n");
+      trackEvent("picks_share", { count: ids.length });
+      shareTarget("아이랑폴짝 — 나들이 후보 " + ids.length + "곳", picksUrlFor(ids), text);
+    }
+
+    function sharedPicksFromQuery() {
+      const raw = String(queryParam.get("picks") || "");
+      if (!raw) return [];
+      const out = [];
+      raw.split(",").forEach((part) => {
+        let id = String(part || "").trim();
+        try { id = decodeURIComponent(id); } catch (err) { /* 그대로 쓴다 */ }
+        if (id && out.indexOf(id) < 0 && ALL_ITEMS.some((x) => x.id === id)) out.push(id);
+      });
+      return out.slice(0, PICKS_MAX);
+    }
+
+    function renderPicksBand() {
+      const box = document.getElementById("picksBand");
+      if (!box) return;
+      if (picksBandClosed || !sharedPicksIds.length) { box.hidden = true; return; }
+      const items = [];
+      sharedPicksIds.forEach((id) => {
+        const hit = ALL_ITEMS.filter((x) => x.id === id)[0];
+        if (hit) items.push(hit);
+      });
+      if (!items.length) { box.hidden = true; return; }
+      const cards = items.map((item) => {
+        const photo = itemImage(item);
+        const open = openStatusOf(item);
+        const meta = [compactRegion(item), open ? open.label : cardStatus(item).label].filter(Boolean).join(" · ");
+        return `<article class="pick-card" data-picks-open="${escapeHtml(item.id)}" role="button" tabindex="0">
+            ${photo ? `<span class="pick-media">${imageTag(photo, item.title, "pick-img")}</span>` : `<span class="pick-media noimg" aria-hidden="true">🎈</span>`}
+            <span class="pick-body"><span class="pick-name">${escapeHtml(item.title)}</span><span class="pick-meta">${escapeHtml(meta)}</span></span>
+          </article>`;
+      }).join("");
+      const allSaved = items.every((x) => isFav(x.id));
+      box.innerHTML = `<div class="picks-head">
+          <div class="picks-title">🔗 공유받은 나들이 후보 <b>${items.length}</b>곳</div>
+          <button class="picks-x" type="button" data-picks-close aria-label="공유 목록 닫기">✕</button>
+        </div>
+        <div class="picks-sub">가족이 골라 보낸 곳이에요. 카드를 누르면 자세히 볼 수 있어요.</div>
+        <div class="picks-row">${cards}</div>
+        <div class="picks-acts">
+          <button class="picks-add ${allSaved ? "on" : ""}" type="button" data-picks-addall ${allSaved ? "disabled" : ""}>${allSaved ? "❤️ 모두 내 찜에 담았어요" : "❤️ 모두 내 찜에 담기"}</button>
+        </div>`;
+      box.hidden = false;
+    }
+
     // 테마 타일을 누르면: 목록 탭·검색을 그대로 둔 채 그 테마만 모아 본다.
     function setTheme(key) {
       const info = themeInfo(key);
@@ -11176,7 +11693,7 @@
     function curationData() {
       const near = !!(nearSort && userLoc);
       const order = near ? sortByDistance : sortByHotness;
-      const pool = ALL_ITEMS.filter((x) => !closedTodayLabel(x));
+      const pool = ALL_ITEMS.filter((x) => !isClosedToday(x));
       const now = pool.filter((x) => (window.KidsCore && KidsCore.pickableNow) ? KidsCore.pickableNow(x) : true);
       const sorted = order(now);
       return [
@@ -11244,6 +11761,8 @@
           if (!KidsCore.themeMatch(item, theme)) return false;
         }
         if (window.KidsCore && KidsCore.ageMatch && !KidsCore.ageMatch(item, state.age)) return false;
+        // 찜 화면에서는 시설 필터를 적용하지 않는다(내가 담은 목록이 사라지면 안 된다).
+        if (state.tab !== "saved" && state.fac !== "all" && facilityValue(item, null, state.fac) !== true) return false;
 
         if (state.tab === "festival" && !crossTheme) {
           if (state.sub === "live" && item.status !== "live") return false;
@@ -13039,15 +13558,29 @@
       const period = shortPeriod(item);
       const distHtml = dist == null ? "" : `<span class="cm-dist">📍 ${fmtDistance(dist)}</span>`;
       const until = endSoonLabel(item);
-      const closed = closedTodayLabel(item);
+      // '오늘 문 열었나요' — 휴관일을 공식 안내로 확인해 둔 곳만 말한다(미확인은 그냥 생략).
+      const openNow = openStatusOf(item);
+      const closed = !openNow && closedTodayLabel(item);
+      const openBit = openNow
+        ? `<span class="cm-open ${openNow.cls}">${escapeHtml(openNow.label)}</span>`
+        : (closed ? `<span class="cm-closed">${closed}</span>` : "");
+      const info = facilityInfo(item);
+      const facIcons = info
+        ? [info.nursing === true ? "🍼" : "", info.diaper === true ? "🚼" : "", info.stroller === true ? "🛒" : ""]
+          .filter(Boolean).join("")
+        : "";
+      const facBit = facIcons
+        ? `<span class="cm-fac" title="확인된 편의시설">${facIcons}</span>`
+        : "";
       const metaBits = [
         visitBit,
         `<span class="cm-env">${envLabel}</span>`,
         region ? `<span>${escapeHtml(region)}</span>` : "",
         period ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "",
         until ? `<span class="sep">·</span><span class="cm-until">${escapeHtml(until)}</span>` : "",
-        closed ? `<span class="cm-closed">${closed}</span>` : "",
+        openBit,
         distHtml,
+        facBit,
         rating
       ].filter(Boolean).join("");
       const chips = [evidenceBadge, benefit, freeBadge, costBadge].filter(Boolean).slice(0, 3).join("");
@@ -13117,6 +13650,10 @@
         return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>` + foot;
       }
       let body = "";
+      const shareRow = `<div class="picks-share">
+          <div class="picks-share-t"><b>❤️ 찜 ${favs.length}곳</b><span>링크로 보내면 가족이 함께 고를 수 있어요</span></div>
+          <button class="picks-share-btn" type="button" data-share-picks>🔗 찜 목록 공유하기</button>
+        </div>`;
       if (bookmarked.length) {
         body += `<div class="saved-sec">🎟️ 예매 오픈 찜 <span class="cnt">${bookmarked.length}곳</span></div>`
           + bookmarked.map(cardHtml).join("");
@@ -13128,7 +13665,7 @@
       if (!body) {
         body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
       }
-      return tabs + body + careCardHtml() + foot;
+      return tabs + (favs.length ? shareRow : "") + body + careCardHtml() + foot;
     }
 
     function bindSavedScreen(grid) {
@@ -13157,6 +13694,9 @@
           e.stopPropagation();
           openBenefitView(btn.dataset.benefit);
         });
+      });
+      grid.querySelectorAll("[data-share-picks]").forEach((btn) => {
+        btn.addEventListener("click", () => sharePicks());
       });
       grid.querySelectorAll("[data-care]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -13249,10 +13789,15 @@
         renderQuickThemes();
       }
       renderAgeChips();
+      renderFacilityChips();
 
       // 위치·출발지가 아직 없으면 홈 맨 위에 한 번 터치로 켜는 안내 바를 띄운다.
       const geoBar = document.getElementById("geoBanner");
       if (geoBar) geoBar.hidden = !(showQuick && !userLoc && !geoDismissed);
+
+      // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만.
+      renderPicksBand();
+      renderWeatherBand(showQuick && !showMap);
 
       // 가로 큐레이션은 검색·테마·지도·혜택 화면에서 접어 목록을 비운다.
       const showCuration = showQuick && !showMap && !state.query.trim() && !themeActive && state.view === "list";
@@ -13417,6 +13962,32 @@
       sessionStorage.setItem("kidapp_age", state.age);
       render();
     });
+
+    // 편의시설 필터(🍼 수유실·🚼 기저귀·🛒 유모차)
+    document.getElementById("facilityChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fac]");
+      if (!btn) return;
+      state.fac = btn.dataset.fac || "all";
+      sessionStorage.setItem("kidapp_fac", state.fac);
+      render();
+    });
+
+    // 오늘 날씨 띠 — 실내/야외 원탭 이동 · 닫기(오늘 하루만)
+    (function bindWeatherBand() {
+      const box = document.getElementById("wxBand");
+      if (!box) return;
+      box.addEventListener("click", (e) => {
+        const node = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+        if (!node) return;
+        if (node.closest("[data-wx-close]")) {
+          try { localStorage.setItem(WX_HIDE_KEY, isoDate(new Date())); } catch (err) { /* 저장 막힌 화면 */ }
+          box.hidden = true;
+          return;
+        }
+        const go = node.closest("[data-wx-action]");
+        if (go) applyWeatherAction(go.dataset.wxAction);
+      });
+    })();
 
     // 가로 큐레이션 카드 — 누르면 그 장소 상세로.
     (function bindCuration() {
@@ -14496,6 +15067,41 @@
     if (pickViewerEl) pickViewerEl.hidden = true;
     const pickSharedItem = pickTargetFromQuery();
     if (pickSharedItem) openPickViewer(pickSharedItem);
+
+    // ?picks=id1,id2 — 가족이 보낸 찜 목록. 목록 위에 모아 보여 주고, 카드를 누르면 상세가 열린다.
+    (function bindPicksBand() {
+      sharedPicksIds = sharedPicksFromQuery();
+      const box = document.getElementById("picksBand");
+      if (!box) return;
+      box.addEventListener("click", (e) => {
+        const node = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+        if (!node) return;
+        if (node.closest("[data-picks-close]")) {
+          picksBandClosed = true;
+          box.hidden = true;
+          return;
+        }
+        if (node.closest("[data-picks-addall]")) {
+          sharedPicksIds.forEach((id) => {
+            try { localStorage.setItem("outing_fav_" + id, "1"); } catch (err) { /* 저장 막힌 화면 */ }
+          });
+          trackEvent("picks_add_all", { count: sharedPicksIds.length });
+          render();
+          showToast("공유받은 " + sharedPicksIds.length + "곳을 내 찜에 담았어요.", 2400);
+          return;
+        }
+        const card = node.closest("[data-picks-open]");
+        if (card) openDetail(card.dataset.picksOpen);
+      });
+      box.addEventListener("keydown", (e) => {
+        if (!e || (e.key !== "Enter" && e.key !== " ")) return;
+        const card = e.target && e.target.closest ? e.target.closest("[data-picks-open]") : null;
+        if (!card) return;
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        openDetail(card.dataset.picksOpen);
+      });
+      renderPicksBand();
+    })();
 
     // ?inquiry=1 로 들어오면(약관·안내 페이지의 '문의·제보' 링크) 문의 창구를 바로 연다.
     if (String(queryParam.get("inquiry") || "") === "1" && !pickSharedItem) openSuggestSheet("inquiry");
