@@ -19,6 +19,7 @@ webapp/kids-outing/
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 18건 + 최종 확인일 (2026-12-15)
 ├── supabase/schema.sql   후기·별점 + 장소 추천(제보) + 익명 방문 집계 테이블 + RLS (Supabase에 붙여 실행)
 ├── manifest.json         PWA 매니페스트
+├── 404.html              없는 주소 안내(한국어·크림 톤·앱으로 가는 버튼, GitHub Pages가 자동 사용)
 ├── robots.txt            검색 로봇 허용 + 사이트맵 주소
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
@@ -637,6 +638,41 @@ GA4 이벤트: `pick_one_draw`(뽑기, `mode`·`place_id`·`has_origin`·`first`
 사진은 TourAPI 포토코리아와 지자체 공식 페이지(연수구 포스터, 김해시 공식 블로그)만 썼습니다.
 `tests/verify.py`가 언론사·개인 사이트 사진 호스트를 막고 있어 베어트리파크는 자체 CDN 대신
 TourAPI 사진으로 넣었습니다. 캐시 판올은 **v66**입니다.
+
+## 🛡️ 보안·오류 기본기 4종 — 후기 서버 제한 · 404 · 카톡 인앱 · 공유 카드 (v69, 2026-12-17)
+
+2026-12-16 심층 조사(`reports/2026-12-16/app-improvement-research.md`)에서 '지금 바로 고칠 것'으로
+꼽은 4건을 한 번에 처리했습니다.
+
+- **후기·공개 쓰기의 서버 측 제한(H4)**: insert 정책이 글자수·별점만 봐서, 앱을 거치지 않고 API를
+  직접 부르면 브라우저 검사가 그대로 우회되고 같은 사람이 몇 초에 몇 건을 넣는지 아무도 세지 않았습니다.
+  `reviews`에 `visitor_id`(8~40자, page_views와 같은 기기 익명 ID)를 더하고 **BEFORE INSERT 트리거**
+  `reviews_guard()`가 ⓐ 주소(URL) ⓑ 이메일 ⓒ 전화번호·주민등록번호 ⓓ 같은 기기 10분 내 4건째를
+  거부합니다. 기기 ID가 없는 요청(사생활 모드·옛 화면)은 '기기 모름' 묶음으로 10분 8건까지라
+  정상 사용이 막히지 않습니다. 거부 사유는 한국어 안내로 돌아가 앱이 토스트로 그대로 보여 줍니다.
+  운영 DB에는 `supabase/migrations/2026-12-17_reviews_server_guard.sql`을 실행해 적용했고
+  (정상 후기 201 / URL·전화 400 / 4건째 400 확인, 점검 행은 지웠습니다), `schema.sql` 3-1번에도 같은 내용이 있습니다.
+- **한국어 `404.html`**: 없는 주소가 영어 GitHub 404였습니다. 크림 톤·공식 심볼·"기간이 끝났거나
+  주소를 찾을 수 없어요"·메인 앱으로 가는 큰 버튼을 넣은 한 장을 저장소 루트에 두어 GitHub Pages가
+  자동으로 씁니다(자동 이동 없음, `noindex`). `build_seo.py`는 `p/`·`guide/`만 다시 만들어 이 파일은 건드리지 않습니다.
+- **카톡·인스타 인앱 안내 + 거짓 성공 토스트 제거**: 카톡 인앱은 iOS에서 `<a download>`가 저장되지 않는데
+  앱은 늘 "📅 캘린더 파일을 받았어요"를 띄웠습니다. 이제 `KAKAOTALK|Instagram|NAVER\(inapp|FBAN|Line`
+  감지 시 상단에 닫을 수 있는 1줄 띠를 띄우고(iOS는 "오른쪽 아래 ⋯ → Safari로 열기"),
+  iOS 인앱에서는 `.ics`·기록 백업을 시도하지 않고 같은 안내를 토스트로 보여 줍니다. 안드로이드 인앱은
+  `<a download>`가 되므로 막지 않습니다. 일반 Safari·Chrome에서는 띠가 나오지 않습니다.
+- **가이드 61쪽 공유 카드 통일**: `og:image`가 '첫 번째 장소 사진'이라 마감 순서에 따라 카드 얼굴이
+  매일 바뀌었고(크리스마스 가이드는 남의 마켓 세로 포스터 443×627), 크기 태그도 없어 작은 썸네일로
+  떨어졌습니다. 가이드 61쪽 전부를 공식 심볼 가로 카드 `icons/og-wide.png?v=69`(1200×630)로 바꾸고
+  `og:image:width/height/alt`를 넣었습니다. 장소 페이지는 그 장소 사진 그대로입니다.
+- **보안 메타 + 오류 수집**: GitHub Pages는 응답 헤더를 못 붙여서 `index.html`에
+  `<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">`와
+  `referrer` 정책(`strict-origin-when-cross-origin`)을 넣었습니다(인라인 스크립트 구조라 `script-src`는 아직 못 조임).
+  `window.onerror` 한 줄로 GA4 `exception`(메시지·파일명만, 150자)을 보내 어떤 기기에서 무엇이 깨지는지 보입니다.
+- 부수: 후기 등록이 `visitor_id`를 함께 보내고(`reviewVisitorId`), `reviewTextIssue`가 링크도 막으며,
+  방침 2-1·약관 6항에 "무작위 ID(도배 방지)"·"링크 금지·10분 3건 제한"을 반영했습니다.
+  `tests/verify.py`의 `test_v69_guard_404_inapp_og()`가 이 동작을 지킵니다. 캐시 판올은 **v69**입니다.
+- 같이 고친 것: 날짜에 따라 깨지던 테스트 1건(경기북부어린이박물관 `reopenAt`이 지나면 '이번 주 재개관'
+  라벨이 사라짐)을 날짜를 만들어 확인하는 방식으로 바꿨습니다.
 
 ## 지금 상태와 한계
 
