@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-71q2+ju2ohHnIj/pH4N21y22KLCiLEFlHwARPCTlX48='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-PxC+U91z5uvLbYhZjF2ANogg0noqfloDh0s9pk9juuo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=74" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=74" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=74" />
+  <link rel="icon" href="icons/icon.svg?v=75" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=75" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=75" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=74" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=75" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 220곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=74" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=75" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1809,11 +1809,31 @@
     .sheet-box.ticket-box h4 { color: var(--purple); }
     .sheet-box.ticket-box .ics-btn { width: 100%; margin-top: 10px; }
 
-    /* ───────── 첫 화면 시즌 바로가기 줄 (가로 1줄·컴팩트) ───────── */
-    .season-strip {
+    /* ───────── 첫 화면 '지금' 시즌 줄 (v75: 날짜·데이터로 자동 생성, 가로 1줄·컴팩트) ───────── */
+    .season-row {
       display: flex;
+      align-items: center;
       gap: 6px;
       margin: 0 0 8px;
+      min-width: 0;
+    }
+    .season-now {
+      flex: 0 0 auto;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .season-strip {
+      display: flex;
+      flex: 1 1 auto;
+      gap: 6px;
+      min-width: 0;
+      margin: 0;
       padding: 0 0 2px;
       overflow-x: auto;
       overflow-y: hidden;
@@ -1841,6 +1861,7 @@
     }
     .season-chip:hover, .season-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
     .season-chip .sc-hot { color: var(--warm); }
+    .season-chip .sc-n { color: var(--text-muted); font-size: 11px; font-weight: 800; }
 
     /* ───────── 대형 여행앱식 첫 화면: 퀵 테마 타일 + 가로 큐레이션 ───────── */
     .quick-themes {
@@ -1880,28 +1901,34 @@
     }
     .quick-tile[data-theme="zoo"] .qt-emoji { background: rgba(217, 93, 36, 0.12); }
     .quick-tile[data-theme="museum"] .qt-emoji { background: rgba(31, 99, 158, 0.12); }
+    .quick-tile[data-theme="park"] .qt-emoji { background: rgba(107, 70, 193, 0.12); }
     .quick-tile[data-theme="free"] .qt-emoji { background: rgba(214, 158, 26, 0.16); }
-    .quick-tile[data-theme="benefit"] .qt-emoji { background: rgba(107, 70, 193, 0.12); }
-    .quick-tile[data-theme="pick"] .qt-emoji { background: rgba(23, 26, 24, 0.06); }
     .quick-tile .qt-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 24px;
+      white-space: normal;
+      line-height: 1.15;
+      word-break: keep-all;
       max-width: 100%;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
     .quick-tile .qt-hint {
       font-size: 9.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .quick-tile .qt-hint b { color: var(--accent); font-weight: 900; }
     .quick-tile.on {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -2236,18 +2263,42 @@
     .curation { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
     .cur-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin: 0 0 6px;
     }
     .cur-title {
       margin: 0;
+      flex: 1 1 auto;
+      min-width: 0;
       font-size: 14.5px;
       font-weight: 900;
       letter-spacing: -0.025em;
       color: var(--text);
     }
+    /* v75: '딱 한 곳' 뽑기 버튼 — 타일에서 빠지고 큐레이션 제목 오른쪽 작은 버튼으로 */
+    .cur-pick-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cur-pick-btn:hover, .cur-pick-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .cur-pick-btn:active { transform: scale(0.97); }
     .cur-sub {
       font-size: 10.5px;
       font-weight: 600;
@@ -3206,7 +3257,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=74" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=75" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3242,43 +3293,38 @@
     <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) -->
     <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천" hidden></section>
 
-    <!-- 지금 시즌 바로가기 — 기존 가이드로 바로 가는 가로 1줄(첫 카드를 밀지 않게 30px 칩) -->
-    <nav class="season-strip" id="seasonStrip" aria-label="시즌 바로가기">
-      <a class="season-chip" href="guide/sled/index.html">🎿 눈썰매</a>
-      <a class="season-chip" href="guide/christmas/index.html">🎄 크리스마스</a>
-      <a class="season-chip" href="guide/indoor-free/index.html">🏛️ 0원 실내</a>
-      <a class="season-chip" href="guide/upcoming/index.html">⏰ 이번 주 개막</a>
-      <a class="season-chip" href="guide/weekend/index.html">📅 이번 주말</a>
-      <a class="season-chip" href="guide/january/index.html">❄️ 1월 방학</a>
-      <a class="season-chip" href="guide/baby/index.html">👶 0~2세</a>
-      <a class="season-chip" href="guide/night-light/index.html">🌙 야간·빛축제</a>
-    </nav>
+    <!-- 지금 시즌 바로가기 — v75: 날짜와 실제 데이터로 자동 생성(기존 고정 8칩·중복 칩 제거) -->
+    <div class="season-row" id="seasonRow" hidden>
+      <span class="season-now" aria-hidden="true">지금</span>
+      <nav class="season-strip" id="seasonStrip" aria-label="지금 시즌 바로가기"></nav>
+    </div>
 
+    <!-- v75 추천 1안: 1년 내내 쓰는 장소 유형 타일 5개 — 숫자(N곳)는 화면에서 실제 매칭으로 셈 -->
     <div class="quick-themes" id="quickThemes" role="group" aria-label="빠른 테마">
-      <button class="quick-tile" type="button" data-theme="indoor" aria-pressed="false">
-        <span class="qt-emoji" aria-hidden="true">🏠</span>
-        <span class="qt-label">실내</span>
-        <span class="qt-hint">비·추위</span>
-      </button>
-      <button class="quick-tile" type="button" data-theme="zoo" aria-pressed="false">
-        <span class="qt-emoji" aria-hidden="true">🦁</span>
-        <span class="qt-label">동물원</span>
-        <span class="qt-hint">아쿠아 포함</span>
-      </button>
-      <button class="quick-tile" type="button" data-theme="museum" aria-pressed="false">
+      <button class="quick-tile" id="qtile-museum" type="button" data-theme="museum" aria-pressed="false">
         <span class="qt-emoji" aria-hidden="true">🏛️</span>
-        <span class="qt-label">박물관</span>
-        <span class="qt-hint">과학관 포함</span>
+        <span class="qt-label">박물관·과학</span>
+        <span class="qt-hint" id="qtCount-museum">58곳</span>
       </button>
-      <button class="quick-tile" type="button" data-theme="benefit" aria-pressed="false">
-        <span class="qt-emoji" aria-hidden="true">💸</span>
-        <span class="qt-label">반값·혜택</span>
-        <span class="qt-hint">지자체</span>
+      <button class="quick-tile" id="qtile-zoo" type="button" data-theme="zoo" aria-pressed="false">
+        <span class="qt-emoji" aria-hidden="true">🦁</span>
+        <span class="qt-label">동물·수족관</span>
+        <span class="qt-hint" id="qtCount-zoo">27곳</span>
       </button>
-      <button class="quick-tile" type="button" data-theme="pick" aria-haspopup="dialog" aria-controls="pickSheet">
-        <span class="qt-emoji" aria-hidden="true">🎲</span>
-        <span class="qt-label">딱 한 곳</span>
-        <span class="qt-hint">랜덤</span>
+      <button class="quick-tile" id="qtile-park" type="button" data-theme="park" aria-pressed="false">
+        <span class="qt-emoji" aria-hidden="true">🎢</span>
+        <span class="qt-label">놀이공원</span>
+        <span class="qt-hint" id="qtCount-park">20곳</span>
+      </button>
+      <button class="quick-tile" id="qtile-indoor" type="button" data-theme="indoor" aria-pressed="false">
+        <span class="qt-emoji" aria-hidden="true">☔</span>
+        <span class="qt-label">비 와도 실내</span>
+        <span class="qt-hint" id="qtCount-indoor">100곳</span>
+      </button>
+      <button class="quick-tile" id="qtile-free" type="button" data-theme="free" aria-pressed="false">
+        <span class="qt-emoji" aria-hidden="true">🎟️</span>
+        <span class="qt-label">0원</span>
+        <span class="qt-hint" id="qtCount-free">102곳</span>
       </button>
     </div>
 
@@ -3733,11 +3779,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=74"></script>
-  <script src="data/tourapi.js?v=74"></script>
-  <script src="data/benefits.js?v=74"></script>
-  <script src="data/facilities.js?v=74"></script>
-  <script src="data/weather.js?v=74"></script>
+  <script src="assets/core.js?v=75"></script>
+  <script src="data/tourapi.js?v=75"></script>
+  <script src="data/benefits.js?v=75"></script>
+  <script src="data/facilities.js?v=75"></script>
+  <script src="data/weather.js?v=75"></script>
   <script>
     const FESTIVALS = [
       {
@@ -9713,15 +9759,14 @@
       savedSub: sessionStorage.getItem("kidapp_savedsub") === "visited" ? "visited" : "fav"
     };
 
-    // 퀵 테마 타일 — 대형 여행앱의 카테고리 아이콘 바와 같은 역할.
-    // 목록 탭(축제·상시)을 가로질러 그 테마만 모아 보여 준다.
+    // 퀵 테마 타일 — v75 추천 1안: 1년 내내 쓰는 장소 유형 5개(계절 무관).
+    // '반값·혜택' 타일(하단 탭과 중복)과 '딱 한 곳' 타일(기능)은 빠지고, '딱 한 곳'은 큐레이션 제목 옆 작은 버튼으로 갔다.
     const THEME_UI = [
-      { key: "indoor", label: "실내", emoji: "🏠", title: "🏠 실내 나들이" },
-      { key: "zoo", label: "동물원·아쿠아", emoji: "🦁", title: "🦁 동물원·아쿠아리움" },
-      { key: "museum", label: "박물관·과학", emoji: "🏛️", title: "🏛️ 박물관·과학관" },
-      { key: "free", label: "무료입장", emoji: "🎟️", title: "🎟️ 입장 무료 나들이" },
-      { key: "benefit", label: "반값·혜택", emoji: "💸", title: "💸 반값·혜택" },
-      { key: "pick", label: "딱 한 곳", emoji: "🎲", title: "🎲 딱 한 곳" }
+      { key: "museum", label: "박물관·과학", emoji: "🏛️", title: "🏛️ 박물관·과학", banner: "🏛️ 박물관·과학만 보는 중" },
+      { key: "zoo", label: "동물·수족관", emoji: "🦁", title: "🦁 동물·수족관", banner: "🦁 동물·수족관만 보는 중" },
+      { key: "park", label: "놀이공원", emoji: "🎢", title: "🎢 놀이공원", banner: "🎢 놀이공원만 보는 중" },
+      { key: "indoor", label: "비 와도 실내", emoji: "☔", title: "☔ 비 와도 실내", banner: "☔ 비 와도 실내만 보는 중" },
+      { key: "free", label: "0원", emoji: "🎟️", title: "🎟️ 0원 나들이", banner: "🎟️ 0원만 보는 중" }
     ];
 
     // 아이 나이 빠른 필터 — 데이터의 ages(baby 0~2세 / toddler 3~5세 / kid 6세+)를 그대로 쓴다.
@@ -9734,6 +9779,12 @@
 
     function themeInfo(key) {
       return THEME_UI.find((t) => t.key === key) || null;
+    }
+
+    // v75: 예전 판올에서 고른 '반값·혜택'·'딱 한 곳' 테마는 타일에서 빠졌으니 목록 전체로 되돌린다.
+    if (state.theme !== "all" && !themeInfo(state.theme)) {
+      state.theme = "all";
+      sessionStorage.setItem("kidapp_theme", "all");
     }
 
     const REGION_NAME = {
@@ -11945,18 +11996,48 @@
     /* ───────── 홈 퀵 테마 · 나이 칩 · 가로 큐레이션 ───────── */
 
     function renderQuickThemes() {
-      const tiles = document.querySelectorAll ? document.querySelectorAll("#quickThemes .quick-tile") : [];
-      for (let i = 0; i < tiles.length; i += 1) {
-        const key = tiles[i].dataset ? tiles[i].dataset.theme : "";
-        const on = !!key && key === state.theme;
-        tiles[i].classList.toggle("on", on);
-        if (tiles[i].setAttribute) tiles[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
+      // v75: 타일마다 실제 매칭 장소 수를 지금 데이터(ALL_ITEMS)로 바로 센다 — 장소가 늘어도 자동으로 맞는다.
+      THEME_UI.forEach((t) => {
+        const on = !!t.key && t.key === state.theme;
+        const tile = document.getElementById("qtile-" + t.key);
+        if (tile) {
+          tile.classList.toggle("on", on);
+          if (tile.setAttribute) tile.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        const hint = document.getElementById("qtCount-" + t.key);
+        if (hint) hint.innerHTML = `<b>${quickThemeCount(t.key)}</b>곳`;
+      });
       const banner = document.getElementById("themeBanner");
       const info = themeInfo(state.theme);
       if (banner) banner.hidden = !info;
       const text = document.getElementById("themeBannerText");
-      if (text && info) text.textContent = `${info.emoji} ${info.label}만 보는 중`;
+      if (text && info) text.textContent = info.banner || `${info.emoji} ${info.label}만 보는 중`;
+    }
+
+    // 테마 하나에 매칭되는 장소 수 — KidsCore.themeMatch(가이드와 같은 규칙).
+    function quickThemeCount(key) {
+      if (!window.KidsCore || !KidsCore.themeMatch) return 0;
+      return ALL_ITEMS.filter((it) => KidsCore.themeMatch(it, key)).length;
+    }
+
+    /* v75: 윗줄 '지금' 시즌 칩 — 오늘 날짜와 실제 데이터로 자동 생성(assets/core.js seasonChips).
+     * 매칭이 5곳 미만인 칩은 빠지고, 최대 5개. 12/26부터는 '1월 방학'이 자동으로 들어온다. */
+    function seasonChipHtml(c) {
+      return `<a class="season-chip" href="${escapeHtml(c.href)}"><span class="sc-label">${escapeHtml(c.emoji + " " + c.label)}</span><span class="sc-n">${Number(c.count) || 0}곳</span></a>`;
+    }
+
+    function renderSeasonStrip(show) {
+      const row = document.getElementById("seasonRow");
+      const box = document.getElementById("seasonStrip");
+      if (!row || !box) return;
+      const chips = (window.KidsCore && KidsCore.seasonChips) ? KidsCore.seasonChips(ALL_ITEMS, new Date()) : [];
+      if (!show || !chips.length) {
+        box.innerHTML = "";
+        row.hidden = true;
+        return;
+      }
+      box.innerHTML = chips.map(seasonChipHtml).join("");
+      row.hidden = false;
     }
 
     function renderAgeChips() {
@@ -12159,18 +12240,6 @@
     function setTheme(key) {
       const info = themeInfo(key);
       if (!info) return;
-      if (key === "pick") { openPickSheet(); return; }
-      if (key === "benefit") {
-        if (state.tab !== "festival" && state.tab !== "regular") state.tab = "festival";
-        state.theme = "all";
-        state.view = "benefits";
-        sessionStorage.setItem("kidapp_tab", state.tab);
-        sessionStorage.setItem("kidapp_view", state.view);
-        sessionStorage.setItem("kidapp_theme", state.theme);
-        render();
-        if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
       state.theme = state.theme === key ? "all" : key;
       state.sub = "all";
       state.view = "list";
@@ -12236,7 +12305,7 @@
       const now = pool.filter((x) => (window.KidsCore && KidsCore.pickableNow) ? KidsCore.pickableNow(x) : true);
       const sorted = order(now);
       return [
-        { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", sub: "진행 중 축제 + 상시 나들이", items: sorted.slice(0, 10), free: false }
+        { key: "now", title: "🔥 이번 주말 바로 갈 수 있는 곳", items: sorted.slice(0, 10), free: false, pick: true }
       ];
     }
 
@@ -12253,7 +12322,7 @@
           return curCardHtml(item, freeLabel, cls);
         }).join("");
         return `<div class="cur-block" data-cur="${row.key}">
-          <div class="cur-head"><h3 class="cur-title">${row.title}</h3><span class="cur-sub">${row.sub}</span></div>
+          <div class="cur-head"><h3 class="cur-title">${row.title}</h3>${row.pick ? `<button class="cur-pick-btn" type="button" data-cur-pick aria-haspopup="dialog" aria-controls="pickSheet">🎲 딱 한 곳</button>` : ""}</div>
           <div class="cur-row">${cards}</div>
         </div>`;
       }).join("");
@@ -14440,6 +14509,7 @@
       const themeActive = !!themeInfo(state.theme);
       const showQuick = !isOwnerTab && !showBenefits && !showMap && state.tab !== "saved";
       document.getElementById("quickThemes").style.display = showQuick ? "grid" : "none";
+      renderSeasonStrip(showQuick);
       // 테마를 고르면 축제·상시 하위 칩은 의미가 없으니 접는다(권역·나이 칩은 그대로).
       document.getElementById("subChips").style.display = themeActive ? "none" : "flex";
       if (!showQuick) {
@@ -14702,15 +14772,22 @@
       const box = document.getElementById("curationRows");
       if (!box) return;
       const open = (node) => {
+        const pick = node && node.closest ? node.closest("[data-cur-pick]") : null;
+        if (pick) { openPickSheet(); return; }
         const card = node && node.closest ? node.closest("[data-cur-open]") : null;
         if (!card) return;
         openDetail(card.dataset.curOpen);
       };
       box.addEventListener("click", (e) => open(e.target));
+      const openCard = (node) => {
+        const card = node && node.closest ? node.closest("[data-cur-open]") : null;
+        if (!card) return;
+        openDetail(card.dataset.curOpen);
+      };
       box.addEventListener("keydown", (e) => {
         if (e && (e.key === "Enter" || e.key === " ")) {
           if (typeof e.preventDefault === "function") e.preventDefault();
-          open(e.target);
+          openCard(e.target);
         }
       });
     })();

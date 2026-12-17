@@ -1299,11 +1299,16 @@
   }
 
   /* ───────── 퀵 테마 · 나이 · 마감/휴관 · 근처 추천 ───────── */
-  // 홈 퀵 타일과 같은 키. 화면(index.html)과 테스트가 같은 목록을 쓴다.
-  var THEMES = ["indoor", "zoo", "museum", "free"];
+  // v75 추천 1안: 1년 내내 쓰는 장소 유형 타일 5개. 화면(index.html)과 테스트가 같은 목록을 쓴다.
+  // 낱말 규칙은 tools/build_seo.py의 가이드와 같게 맞춰, 앱 숫자와 가이드 장소 수가 일치한다.
+  //   zoo = ZOO_WORDS(동물원·수족관·생태·수목원·식물원·목장·해양·양떼) → 27곳
+  //   museum = SCI_WORDS(과학관·박물관·체험관·전시관·천문대·로봇·발명·미술관) → 58곳
+  //   park = 놀이공원 가이드(amusement) 규칙 → 20곳
+  var THEMES = ["indoor", "zoo", "museum", "park", "free"];
 
-  var ZOO_RE = /동물원|아쿠아|수족관|아쿠아리움|해양수산|해양박물관|수달|펭귄|상어|돌고래|물개|바다거북|동물농장|목장/;
-  var MUSEUM_RE = /박물관|과학관|미술관|전시관|기념관|전시|과학/;
+  var ZOO_RE = /동물원|수족관|아쿠아|아쿠아리움|생태|수목원|식물원|목장|해양|양떼/;
+  var MUSEUM_RE = /과학관|박물관|체험관|전시관|천문대|로봇|발명|미술관/;
+  var PARK_RE = /놀이공원|랜드|파크|월드|유원지/;
 
   // 입장이 무료인 곳만. "입장료 유료(36개월 미만 무료)" 같은 문장은 무료가 아니다.
   function isFreeEntry(item) {
@@ -1342,7 +1347,92 @@
     var title = String(item.title || "");
     if (theme === "zoo") return ZOO_RE.test(title);
     if (theme === "museum") return MUSEUM_RE.test(title);
+    if (theme === "park") return PARK_RE.test(title);
     return false;
+  }
+
+  /* ───────── v75: 첫 화면 윗줄 '지금' 시즌 칩 (자동 생성) ─────────
+   * 오늘 날짜(from~to)와 실제 장소 데이터로만 고른다. 매칭 규칙은 가이드(build_seo.py)와 같아서
+   * 칩의 숫자가 가이드 페이지 장소 수와 같다. 매칭이 min(5)곳 미만이면 띄우지 않고, 최대 5개(뒤에서 자름).
+   * always: true 는 계절과 상관없이 늘 후보(예: 이번 주 개막·이번 주말). */
+  var SEASON_CHIPS = [
+    { key: "sled", emoji: "🎿", label: "눈썰매", href: "guide/sled/index.html", from: "2026-11-20", to: "2027-02-28", min: 5 },
+    { key: "christmas", emoji: "🎄", label: "크리스마스", href: "guide/christmas/index.html", from: "2026-11-15", to: "2026-12-31", min: 5 },
+    { key: "night-light", emoji: "✨", label: "빛축제", href: "guide/night-light/index.html", from: "2026-11-20", to: "2027-02-15", min: 5 },
+    { key: "january", emoji: "❄️", label: "1월 방학", href: "guide/january/index.html", from: "2026-12-26", to: "2027-01-31", min: 5 },
+    { key: "upcoming", emoji: "⏰", label: "이번 주 개막", href: "guide/upcoming/index.html", always: true, min: 5 },
+    { key: "weekend", emoji: "📅", label: "이번 주말", href: "guide/weekend/index.html", always: true, min: 5 },
+    // 봄 가이드가 생기면 href를 guide/spring/index.html로 바꾼다.
+    { key: "spring", emoji: "🌸", label: "벚꽃·봄 축제", href: "guide/weekend/index.html", from: "2027-03-20", to: "2027-04-30", min: 5 }
+  ];
+  var SEASON_MAX = 5;
+
+  // 가이드의 item_text(title + period + statusLabel + freeChild)와 같은 글자 묶음.
+  function seasonText(item) {
+    return [item.title, item.period, item.statusLabel, item.freeChild]
+      .map(function (v) { return String(v == null ? "" : v); })
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // 기간 문자열에서 첫 두 날짜(YYYY-MM-DD). build_seo.py의 period_dates와 같은 규칙.
+  function periodRange(item) {
+    var text = String(item && item.period != null ? item.period : "").replace(/\s+/g, " ").trim();
+    var re = /(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/g;
+    var found = [], m;
+    while ((m = re.exec(text)) !== null) {
+      var mo = Number(m[2]), da = Number(m[3]);
+      found.push(mo >= 1 && mo <= 12 && da >= 1 && da <= 31 ? m[1] + "-" + pad2(mo) + "-" + pad2(da) : "");
+    }
+    if (!found.length) return ["", ""];
+    return [found[0], found.length > 1 ? found[1] : found[0]];
+  }
+
+  function periodInMonth(item, month) {
+    var range = periodRange(item);
+    if (!range[0]) return false;
+    return range[0].slice(0, 7) <= month && month <= range[1].slice(0, 7);
+  }
+
+  var SEASON_MATCH = {
+    sled: function (item) { return /눈썰매|썰매|스노우|슬라이딩/.test(String(item && item.title || "")); },
+    christmas: function (item) { return /크리스마스|산타|트리/.test(String(item && item.title || "")); },
+    "night-light": function (item) { return item ? /야간|야경|빛|라이트|루미/.test(seasonText(item)) : false; },
+    january: function (item) { return item ? periodInMonth(item, "2027-01") : false; },
+    upcoming: function (item) { return !!item && item.status === "soon"; },
+    weekend: function (item) { return !!item && item.status === "live"; },
+    spring: function (item) { return /벚꽃|봄꽃|튤립|유채/.test(String(item && item.title || "")); }
+  };
+
+  function seasonMatch(item, key) {
+    var fn = SEASON_MATCH[String(key == null ? "" : key)];
+    return fn ? !!fn(item) : false;
+  }
+
+  function seasonCount(items, key) {
+    var list = Array.isArray(items) ? items : [];
+    var n = 0;
+    for (var i = 0; i < list.length; i += 1) if (seasonMatch(list[i], key)) n += 1;
+    return n;
+  }
+
+  // 오늘 날짜 기준으로 지금 띄울 시즌 칩 [{key, emoji, label, href, count}] — 최대 5개.
+  function seasonChips(items, today) {
+    var now = today instanceof Date && !isNaN(today.getTime()) ? today : new Date();
+    var day = todayIso(now);
+    var out = [];
+    for (var i = 0; i < SEASON_CHIPS.length && out.length < SEASON_MAX; i += 1) {
+      var c = SEASON_CHIPS[i];
+      if (!c.always) {
+        if (c.from && day < c.from) continue;
+        if (c.to && day > c.to) continue;
+      }
+      var count = seasonCount(items, c.key);
+      if (count < (c.min || 5)) continue;
+      out.push({ key: c.key, emoji: c.emoji, label: c.label, href: c.href, count: count });
+    }
+    return out;
   }
 
   // 아이 나이: baby 0~2세 / toddler 3~5세 / kid 6세+. ages에 없으면 걸러지지 않게 둔다.
@@ -2140,6 +2230,13 @@
     THEMES: THEMES,
     AGES: AGES,
     themeMatch: themeMatch,
+    SEASON_CHIPS: SEASON_CHIPS,
+    SEASON_MAX: SEASON_MAX,
+    seasonMatch: seasonMatch,
+    seasonCount: seasonCount,
+    seasonChips: seasonChips,
+    periodRange: periodRange,
+    periodInMonth: periodInMonth,
     ageMatch: ageMatch,
     isFreeEntry: isFreeEntry,
     feeLine: feeLine,
