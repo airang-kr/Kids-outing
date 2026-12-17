@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-PxC+U91z5uvLbYhZjF2ANogg0noqfloDh0s9pk9juuo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-LWQ3LOW9l9oe3AAj7Dmt0WGhHdpRg5CGLuSLA4YXPOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=75" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=75" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=75" />
+  <link rel="icon" href="icons/icon.svg?v=76" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=76" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=76" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=75" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=76" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 220곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=75" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=76" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -2711,6 +2711,27 @@
     .pick-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); text-align: center; }
     .pick-empty { margin: 0; padding: 22px 8px; text-align: center; font-size: 13px; color: var(--text-sub); }
 
+    /* v76 — 출발지를 아직 모를 때는 전국 무작위 대신 출발지를 먼지 묻는다.
+     * 30km 안에 맞는 곳이 없을 때도 같은 칸으로 조건 완화를 안내한다. */
+    .pick-origin {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .pick-origin-emoji { margin: 0; font-size: 30px; line-height: 1.1; }
+    .pick-origin-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em; }
+    .pick-origin-sub { margin: 0 0 4px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); }
+    .pick-origin-sub b { color: var(--accent); }
+    .pick-origin .btn-primary, .pick-origin .btn-secondary { width: 100%; cursor: pointer; font-family: inherit; }
+    .pick-radius-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-sub); text-align: center; }
+    .pick-radius-note b { color: var(--accent); }
+
     /* 공유 링크(?pick=)로 들어온 사람에게 먼저 보이는 한 장 — 로그인 없이 이 화면만 뜬다. */
     .pick-viewer {
       position: fixed;
@@ -3257,7 +3278,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=75" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=76" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3737,7 +3758,7 @@
       <div class="sheet-head">
         <div>
           <h3 class="sheet-title" id="pickTitle">🎲 이번 주말 딱 한 곳</h3>
-          <p class="pick-sub" id="pickSub">지금 갈 수 있는 곳(진행 중·상시) 중에서 한 곳만 뽑아요. 조건을 고르면 그 안에서 다시 뽑습니다.</p>
+          <p class="pick-sub" id="pickSub">출발지 30km 안에서 지금 갈 수 있는 곳(진행 중·상시) 한 곳만 뽑아요. 조건을 고르면 그 안에서 다시 뽑습니다.</p>
         </div>
         <button class="sheet-close" id="pickClose" type="button" aria-label="닫기">✕</button>
       </div>
@@ -3749,7 +3770,7 @@
       </div>
       <div class="pick-card-box" id="pickCard"></div>
       <button class="btn-secondary" id="pickAgainBtn" type="button">🔄 다른 곳 뽑기</button>
-      <p class="pick-note">뽑힌 곳은 지도·주차·요금까지 한 장에 담았어요. 마음에 안 들면 몇 번이든 다시 뽑아 보세요.</p>
+      <p class="pick-note" id="pickNote">뽑힌 곳은 지도·주차·요금까지 한 장에 담았어요. 마음에 안 들면 몇 번이든 다시 뽑아 보세요.</p>
     </div>
   </section>
 
@@ -3779,11 +3800,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=75"></script>
-  <script src="data/tourapi.js?v=75"></script>
-  <script src="data/benefits.js?v=75"></script>
-  <script src="data/facilities.js?v=75"></script>
-  <script src="data/weather.js?v=75"></script>
+  <script src="assets/core.js?v=76"></script>
+  <script src="data/tourapi.js?v=76"></script>
+  <script src="data/benefits.js?v=76"></script>
+  <script src="data/facilities.js?v=76"></script>
+  <script src="data/weather.js?v=76"></script>
   <script>
     const FESTIVALS = [
       {
@@ -10218,7 +10239,7 @@
       const options = opts || {};
       if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
         showToast("이 화면에서는 내 위치를 쓸 수 없어요. 출발 지역을 직접 골라 주세요.", 3200);
-        openDepartSheet({ reason: "unsupported" });
+        routeToDepartSheet("unsupported");
         return;
       }
       if (geoBusy) return;
@@ -10233,7 +10254,7 @@
           const lng = Number(pos && pos.coords && pos.coords.longitude);
           if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
             showToast("위치를 읽지 못했어요. 출발 지역을 직접 골라 주세요.", 3200);
-            openDepartSheet({ reason: "failed" });
+            routeToDepartSheet("failed");
             return;
           }
           userLoc = { lat: lat, lng: lng, label: null, source: "gps" };
@@ -10252,6 +10273,8 @@
             centerMapOn(lat, lng);
           }
           render();
+          // v76: 뽑기 시트가 열린 채 위치를 켰다면, 그 자리에서 30km 안 한 곳을 뽑아 준다.
+          redrawPickAfterOrigin();
           if (!here) {
             showToast("위치를 받았어요. 지도 범위(한국) 밖이라 가까운 순 정렬만 켰어요.", 3400);
           } else if (options.center) {
@@ -10271,7 +10294,7 @@
           } else {
             showToast("내 위치를 찾지 못했어요. 출발 지역을 직접 골라 주세요.", 3600);
           }
-          openDepartSheet({ reason: code === 1 ? "denied" : "failed" });
+          routeToDepartSheet(code === 1 ? "denied" : "failed");
         },
         { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
       );
@@ -10468,6 +10491,17 @@
         unlockBodyScroll();
         backLayerClose("depart");
       }
+      // 뽑기에서 넘어와 출발지를 고르지 않고 그냥 닫았으면, 나중에 엉뚝한 때 뽑기 시트가 열리지 않게 표시를 지운다.
+      if (pickUi.pendingOrigin && !pickOrigin()) pickUi.pendingOrigin = false;
+    }
+
+    // 출발지 시트로 사람을 보낸다 — 뽑기 시트가 열려 있으면 겹쳐 뜨지 않게 먼지 닫는다(고르면 뽑기 시트가 다시 열린다).
+    function routeToDepartSheet(reason) {
+      if (pickUi.open) {
+        pickUi.pendingOrigin = true;
+        closePickSheet();
+      }
+      openDepartSheet({ reason: reason });
     }
 
     // 고른 지역을 출발지로 삼아 거리순·지도 기준을 그 자리에서 바꾼다
@@ -10487,6 +10521,8 @@
       closeDepartSheet();
       render();
       showToast(`${place.label} 기준 가까운 순으로 정렬했어요.`, 2400);
+      // v76: 뽑기에서 출발지를 고르러 왔다면, 그 동네 30km 안에서 한 곳을 뽑아 시트를 다시 열어 준다.
+      redrawPickAfterOrigin();
       return place;
     }
 
@@ -14843,8 +14879,7 @@
     document.getElementById("departGps").addEventListener("click", () => {
       closeDepartSheet();
       requestUserLocation({ center: false });
-    });
-    document.getElementById("departClear").addEventListener("click", clearDepartPlace);
+    });    document.getElementById("departClear").addEventListener("click", clearDepartPlace);
 
     document.getElementById("mapLocBtn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -15522,7 +15557,7 @@
      * 후보·가중치·공유 URL 같은 계산은 assets/core.js(순수 함수)에 있고,
      * 여기서는 고른 결과를 카드로 그리고 시트·공유·받은 사람 화면만 다룬다.
      */
-    const pickUi = { open: false, mode: "all", currentId: "", drawn: 0, viewer: false };
+    const pickUi = { open: false, mode: "all", currentId: "", drawn: 0, viewer: false, pendingOrigin: false };
 
     // 출발지(내 위치 또는 고른 출발 지역) — 있으면 가까운 곳이 더 자주 뽌힌다.
     function pickOrigin() {
@@ -15624,19 +15659,95 @@
     }
 
     // 뽑기 한 번 → #pickCard에 그린다. item을 주면 그 장소를 그대로, 안 주면 새로 뽑는다.
+    // v76: 출발지가 없으면 전국에서 무작위로 뽑지 않고, 출발지를 먼저 묻는 칸을 그린다.
     function renderPickCard(item, opts) {
-      const picked = item || ((window.KidsCore && KidsCore.pickOne)
-        ? KidsCore.pickOne(ALL_ITEMS, { mode: pickUi.mode, origin: pickOrigin(), exclude: pickUi.currentId })
-        : null);
       const box = document.getElementById("pickCard");
-      if (box) box.innerHTML = pickCardHtml(picked, opts);
+      const origin = pickOrigin();
+      if (!item && !origin) {
+        pickUi.currentId = "";
+        if (box) box.innerHTML = pickOriginHtml();
+        setPickModeUi("origin");
+        return null;
+      }
+      let picked = item || null;
+      let note = "";
+      if (!picked) {
+        const res = (window.KidsCore && KidsCore.pickNear)
+          ? KidsCore.pickNear(ALL_ITEMS, { mode: pickUi.mode, origin: origin, exclude: pickUi.currentId })
+          : null;
+        picked = res ? res.item : null;
+        if (!picked) {
+          // 30km도 50km도 비었다 — 전국 무작위로 튀지 않고 조건 완화를 안내한다.
+          pickUi.currentId = "";
+          if (box) box.innerHTML = pickNoNearHtml();
+          setPickModeUi("none");
+          return null;
+        }
+        if (res && res.widened) {
+          note = `<p class="pick-radius-note">30km 안에 맞는 곳이 없어 <b>${escapeHtml(String(res.radiusKm))}km</b>까지 넓혀서 뽑았어요.</p>`;
+        }
+      }
+      setPickModeUi("ok");
+      if (box) box.innerHTML = pickCardHtml(picked, opts) + note;
       if (picked) pickUi.currentId = picked.id;
       return picked;
+    }
+
+    // 출발지를 모를 때 보여 줄 칸 — 전국 무작위 대신 내 위치·출발 동네를 먼저 받는다.
+    function pickOriginHtml() {
+      return `<article class="pick-origin" id="pickOrigin">
+          <p class="pick-origin-emoji">📍</p>
+          <h4 class="pick-origin-title">내 위치나 출발 동네를 먼저 고르면 가까운 곳에서만 뽑아드려요</h4>
+          <p class="pick-origin-sub">출발지에서 <b>30km 안</b>에 있는 곳만 후보로 삼아요. 30km 안에 맞는 곳이 없으면 50km까지 한 번 넓혀 봐요.</p>
+          <button class="btn-primary" type="button" data-pick-origin="gps">📍 내 위치 켜기</button>
+          <button class="btn-secondary" type="button" data-pick-origin="depart">🗺️ 출발 동네 고르기</button>
+        </article>`;
+    }
+
+    // 반경 안에 조건에 맞는 곳이 한 곳도 없을 때 — 칩을 풀거나 출발 동네를 바꾸도록 안내한다.
+    function pickNoNearHtml() {
+      return `<article class="pick-origin" id="pickNoNear">
+          <p class="pick-origin-emoji">🧭</p>
+          <h4 class="pick-origin-title">30km 이내에 맞는 곳이 없어요</h4>
+          <p class="pick-origin-sub">50km까지 넓혀 봤는데도 조건에 맞는 곳이 없었어요. 칩을 '전체'로 풀거나 출발 동네를 바꿔 보세요.</p>
+          <button class="btn-secondary" type="button" data-pick-origin="depart">🗺️ 출발 동네 바꾸기</button>
+        </article>`;
+    }
+
+    // 출발지를 아직 모를 때는 조건 칩·다시 뽑기를 숨긴다(눌러도 달라지는 게 없어 고장처럼 보인다).
+    // 반경 안에 0곳일 때는 칩은 남기고(조건 완화 유도) '다시 뽑기'만 숨긴다 — 같은 빈 후보를 또 뽑아도 결과가 없다.
+    function setPickModeUi(mode) {
+      const state_ = String(mode || "ok");
+      const chips = document.getElementById("pickChips");
+      if (chips) chips.hidden = state_ === "origin";
+      const again = document.getElementById("pickAgainBtn");
+      if (again) again.hidden = state_ !== "ok";
+      const note = document.getElementById("pickNote");
+      if (note) note.hidden = state_ === "origin";
+    }
+
+    // 출발지가 새로 정해지면 열려 있는 뽑기 시트에서 그 자리로 한 곳 뽑는다(v76).
+    // 시트를 닫고 출발지를 골랐다면(pendingOrigin) 다시 연다.
+    function redrawPickAfterOrigin() {
+      if (!pickOrigin()) return null;
+      if (!pickUi.open) {
+        if (!pickUi.pendingOrigin) return null;
+        pickUi.pendingOrigin = false;
+        return openPickSheet();
+      }
+      const item = renderPickCard(null, {});
+      if (item) {
+        trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item.id, has_origin: true, reason: "origin" });
+        pickUi.drawn += 1;
+      }
+      return item;
     }
 
     function openPickSheet() {
       if (pickUi.open) return null;
       pickUi.open = true;
+      pickUi.pendingOrigin = false;
+      const hadOrigin = !!pickOrigin();
       renderPickChips();
       const item = renderPickCard(null, {});
       document.getElementById("pickBackdrop").classList.add("open");
@@ -15645,14 +15756,27 @@
       sheet.setAttribute("aria-hidden", "false");
       lockBodyScroll();
       backLayerOpen("pick");
-      trackEvent("pick_one_draw", {
-        mode: pickUi.mode,
-        place_id: item ? item.id : "",
-        has_origin: !!pickOrigin(),
-        first: pickUi.drawn === 0
-      });
-      pickUi.drawn += 1;
+      if (item) {
+        trackEvent("pick_one_draw", {
+          mode: pickUi.mode,
+          place_id: item.id,
+          has_origin: true,
+          first: pickUi.drawn === 0
+        });
+        pickUi.drawn += 1;
+      } else if (!hadOrigin) {
+        // v76: 출발지부터 받아야 뽑을 수 있다 — 이 단계도 이벤트로 남겨 둔다.
+        trackEvent("pick_one_need_origin", {});
+      }
       return item;
+    }
+
+    // '출발 동네 고르기' — 시트가 겹쳐 뜨지 않게 뽑기 시트를 닫고 출발지 시트를 연다.
+    // 출발지를 고르면 pickDepartPlace → redrawPickAfterOrigin이 뽑기 시트를 다시 열어 한 곳을 뽑아 준다.
+    function choosePickOriginDepart() {
+      pickUi.pendingOrigin = true;
+      closePickSheet();
+      openDepartSheet({ reason: "choose" });
     }
 
     function closePickSheet(opts) {
@@ -15673,14 +15797,14 @@
       pickUi.mode = next;
       renderPickChips();
       const item = renderPickCard(null, {});
-      trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item ? item.id : "", reason: "mode" });
+      if (item) trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item.id, reason: "mode" });
       return item;
     }
 
     function drawPickAgain() {
       const item = renderPickCard(null, {});
-      trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item ? item.id : "", reason: "again" });
-      pickUi.drawn += 1;
+      if (item) trackEvent("pick_one_draw", { mode: pickUi.mode, place_id: item.id, reason: "again" });
+      if (item) pickUi.drawn += 1;
       return item;
     }
 
@@ -15699,6 +15823,14 @@
     function handlePickCardClick(ev) {
       const node = ev && ev.target && typeof ev.target.closest === "function" ? ev.target : null;
       if (!node) return;
+      // v76: 출발지 안내 칸의 두 버튼(내 위치 켜기 · 출발 동네 고르기)
+      const originBtn = node.closest("[data-pick-origin]");
+      if (originBtn) {
+        const kind = (originBtn.dataset && originBtn.dataset.pickOrigin) || "";
+        if (kind === "gps") requestUserLocation({ center: false });
+        else choosePickOriginDepart();
+        return;
+      }
       const shareBtn = node.closest("[data-pick-share]");
       if (shareBtn) {
         const id = (shareBtn.dataset && shareBtn.dataset.pickShare) || pickUi.currentId;

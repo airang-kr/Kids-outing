@@ -1186,15 +1186,61 @@
     return list[list.length - 1];
   }
 
-  // 뽑기 한 번. exclude(지금 보고 있는 곳)가 있으면 그곳은 빼고 뽑아 '다른 곳 뽑기'가 늘 바뀐다.
-  function pickOne(items, opts) {
+  /* v76: 출발지 30km 제한 — 박님 결정("일단은 1번으로하고 나중에 이런 재미요소 나오면 또 그걸로 바꾸자").
+   * 출발지를 알면 그 반경 안에서만 뽑는다. 서울에서 경주까지 튀는 일을 없애는 게 목적이다.
+   * 30km 안에 한 곳도 없으면 50km까지 한 번만 넓혀 보고, 그래도 없으면 뽑지 않고 화면이 안내한다. */
+  var PICK_RADIUS_KM = 30;
+  var PICK_RADIUS_WIDE_KM = 50;
+
+  // 조건 칩·현재 장소 제외까지만 거른 후보(반경은 아직 안 건드림).
+  function pickCandidates(items, opts) {
     var options = opts || {};
     var pool = pickPool(items, options.mode);
     var exclude = String(options.exclude == null ? "" : options.exclude);
     var narrowed = exclude ? pool.filter(function (x) { return x.id !== exclude; }) : pool;
-    if (!narrowed.length) narrowed = pool;
+    return narrowed.length ? narrowed : pool;
+  }
+
+  // 뽑기 한 번의 결과를 자세히 돌려준다 — 화면이 '몇 km 안에서 뽑았는지'를 안내해야 해서.
+  // {item, radiusKm, widened, poolSize, radiusPool, hasOrigin}
+  //   item      뽑힌 장소(없으면 null)
+  //   radiusKm  실제로 쓴 반경(30 또는 50)
+  //   widened   30km가 비어 50km로 넓혔는지
+  //   radiusPool 반경 안 후보 수(0이면 화면이 조건 완화를 안내한다)
+  function pickNear(items, opts) {
+    var options = opts || {};
+    var list = pickCandidates(items, options);
     var origin = options.origin || null;
-    return weightedPick(narrowed, function (item) { return pickWeight(item, origin); }, options.rand);
+    var hasOrigin = !!(origin && hasCoord(origin));
+    var out = { item: null, radiusKm: 0, widened: false, poolSize: list.length, radiusPool: 0, hasOrigin: hasOrigin };
+    if (!list.length) return out;
+    // 출발지를 모르면 전국에서 무작위로 뽑지 않는다(v76) — 화면이 먼저 출발지를 묻는다.
+    if (!hasOrigin) return out;
+    var maxKm = options.maxKm == null ? PICK_RADIUS_KM : Number(options.maxKm);
+    var wideKm = options.fallbackKm == null ? PICK_RADIUS_WIDE_KM : Number(options.fallbackKm);
+    if (!isFinite(maxKm) || maxKm <= 0) maxKm = PICK_RADIUS_KM;
+    var within = function (km) {
+      return list.filter(function (item) {
+        return hasCoord(item) && pickDistanceKm(origin.lat, origin.lng, item.lat, item.lng) <= km;
+      });
+    };
+    var near = within(maxKm);
+    out.radiusKm = maxKm;
+    if (!near.length && isFinite(wideKm) && wideKm > maxKm) {
+      var wide = within(wideKm);
+      out.radiusKm = wideKm;
+      out.widened = wide.length > 0;
+      near = wide;
+    }
+    out.radiusPool = near.length;
+    if (!near.length) return out;
+    out.item = weightedPick(near, function (item) { return pickWeight(item, origin); }, options.rand);
+    return out;
+  }
+
+  // 뽑기 한 번. exclude(지금 보고 있는 곳)가 있으면 그곳은 빼고 뽑아 '다른 곳 뽑기'가 늘 바뀐다.
+  function pickOne(items, opts) {
+    return pickNear(items, opts).item;
   }
 
   // ?pick=장소ID 읽기(URLSearchParams가 없는 환경도 있다). 없으면 빈 문자열.
@@ -1360,8 +1406,10 @@
     { key: "christmas", emoji: "🎄", label: "크리스마스", href: "guide/christmas/index.html", from: "2026-11-15", to: "2026-12-31", min: 5 },
     { key: "night-light", emoji: "✨", label: "빛축제", href: "guide/night-light/index.html", from: "2026-11-20", to: "2027-02-15", min: 5 },
     { key: "january", emoji: "❄️", label: "1월 방학", href: "guide/january/index.html", from: "2026-12-26", to: "2027-01-31", min: 5 },
-    { key: "upcoming", emoji: "⏰", label: "이번 주 개막", href: "guide/upcoming/index.html", always: true, min: 5 },
+    // v76: '이번 주말'을 '이번 주 개막'보다 앞에 둔다 — 12/26~31처럼 겨울 칩이 다 차는 기간에도
+    //       주말에 바로 갈 수 있는 곳이 5개 안에 남게(개막 예정보다 지금 갈 수 있는 곳이 먼저).
     { key: "weekend", emoji: "📅", label: "이번 주말", href: "guide/weekend/index.html", always: true, min: 5 },
+    { key: "upcoming", emoji: "⏰", label: "이번 주 개막", href: "guide/upcoming/index.html", always: true, min: 5 },
     // 봄 가이드가 생기면 href를 guide/spring/index.html로 바꾼다.
     { key: "spring", emoji: "🌸", label: "벚꽃·봄 축제", href: "guide/weekend/index.html", from: "2027-03-20", to: "2027-04-30", min: 5 }
   ];
@@ -2334,6 +2382,11 @@
     pickPool: pickPool,
     pickWeight: pickWeight,
     weightedPick: weightedPick,
+    pickDistanceKm: pickDistanceKm,
+    pickCandidates: pickCandidates,
+    pickNear: pickNear,
+    PICK_RADIUS_KM: PICK_RADIUS_KM,
+    PICK_RADIUS_WIDE_KM: PICK_RADIUS_WIDE_KM,
     pickOne: pickOne,
     pickIdFromSearch: pickIdFromSearch,
     queryValue: queryValue,
