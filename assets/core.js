@@ -308,6 +308,8 @@
     }
 
     if (start === null) return null;
+    // v74 B2: 한 번짜리 예매 오픈이 이미 지났으면 일정을 만들지 않는다(과거 .ics·배지 방지).
+    if (start <= now) return null;
     return { start: start, rrule: "" };
   }
 
@@ -485,6 +487,29 @@
     return null;
   }
 
+  // v74 B5: 닉네임도 화면에 그대로 공개되는 자리 — 이메일·전화번호·주민등록번호·주소를 막는다.
+  function reviewNicknameIssue(nickname) {
+    var nick = String(nickname == null ? "" : nickname);
+    if (!nick) return null;
+    if (REVIEW_LINK_RE.test(nick)) {
+      return {
+        code: "link",
+        label: "인터넷 주소",
+        message: "닉네임에는 인터넷 주소(링크)를 적을 수 없어요. 다른 이름으로 바꿔 주세요."
+      };
+    }
+    for (var i = 0; i < REVIEW_PII_PATTERNS.length; i += 1) {
+      if (REVIEW_PII_PATTERNS[i].re.test(nick)) {
+        return {
+          code: "pii",
+          label: REVIEW_PII_PATTERNS[i].label,
+          message: REVIEW_PII_PATTERNS[i].label + " 같은 개인정보는 닉네임에 적을 수 없어요. 다른 이름으로 바꿔 주세요."
+        };
+      }
+    }
+    return null;
+  }
+
   // 저장·수정 요청을 한 곳에서 검증한다. 잘못된 값이면 null.
   function reviewRow(payload) {
     var body = payload || {};
@@ -493,6 +518,8 @@
     var text = cleanLine(body.text, REVIEW_MAX);
     if (!text) return null;
     var nickname = cleanLine(body.nickname, NICK_MAX) || "익명";
+    // 닉네임에 개인정보·주소가 섞이면 저장하지 않는다(v74 B5).
+    if (reviewNicknameIssue(nickname)) return null;
     var months = null;
     if (body.months !== null && body.months !== undefined && String(body.months) !== "") {
       var n = Number(body.months);
@@ -1565,6 +1592,8 @@
     else if (rank === 4) score -= 600;
 
     var start = soon ? startInDays(item, now) : null;
+    // v74 B2: 지난 한 번짜리 예매 오픈은 일정이 없는 것으로 본다(bookingOpenSchedule가 걸러 준다).
+    var bookSchedule = item && item.bookingOpen ? bookingOpenSchedule(item, now) : null;
 
     if (tier > 0) {
       // ② 마감 임박 — 이번 주에 끝나는 진행 중·개막 축제는 먼저 보여 준다.
@@ -1577,7 +1606,7 @@
       }
       // 개막·예매 임박 핫 — 아직 개막 전이어도 화제성 있는 곳(예매 오픈이 잡혔거나 대표 목록 HOT_IDS)이
       // 14일 안에 열리면, 단순 진행 중 비인지 행사보다 위쪽에 함께 보이게 층을 끌어올린다.
-      if (soon && start !== null && start >= 0 && start <= HOT_SOON_WINDOW && (item.bookingOpen || HOT_WEIGHT[String(item.id)])) {
+      if (soon && start !== null && start >= 0 && start <= HOT_SOON_WINDOW && (bookSchedule || HOT_WEIGHT[String(item.id)])) {
         score += HOT_TIER - HOT_SOON_GAP;
       }
       // ② 실제 반응 — 공용 후기 개수(최대 8건까지)와 평균 별점.
@@ -1587,7 +1616,7 @@
       var avg = averageRating(stat);
       if (avg !== null && avg > 3.5) score += Math.round((avg - 3.5) * 40);
       // 예매 오픈이 잡혀 있으면 관심이 몰리는 곳, 오픈이 7일 안이면 더 위로.
-      if (item.bookingOpen) {
+      if (bookSchedule) {
         score += 60;
         var openIn = bookingOpenInDays(item, now);
         if (openIn !== null && openIn >= 0 && openIn <= 7) score += 60;
@@ -2176,6 +2205,7 @@
     reportRoom: reportRoom,
     isSuggestEmail: isSuggestEmail,
     reviewTextIssue: reviewTextIssue,
+    reviewNicknameIssue: reviewNicknameIssue,
     SUGGEST_FEEDBACK_NAME_MIN: SUGGEST_FEEDBACK_NAME.min,
     SUGGEST_FEEDBACK_NAME_MAX: SUGGEST_FEEDBACK_NAME.max,
     SUGGEST_PLACE_NAME_MAX: SUGGEST_PLACE_NAME_MAX,

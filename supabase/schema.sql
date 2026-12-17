@@ -120,6 +120,7 @@ set search_path = public
 as $$
 declare
   body text := coalesce(new.text, '');
+  nick text := coalesce(new.nickname, '');
   recent integer := 0;
 begin
   if body ~* 'https?://' or body ~* 'www\.[A-Za-z0-9-]+\.[A-Za-z]{2,}' then
@@ -137,6 +138,25 @@ begin
      or body ~ '(^|[^0-9])1[5-9][0-9]{2}[-. ]?[0-9]{4}([^0-9]|$)'
      or body ~ '[0-9]{6}[-.][0-9]{7}' then
     raise exception '전화번호·주민등록번호 같은 개인정보는 후기에 적을 수 없어요. 불편·오류 제보로 보내 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  -- v74 B5: 닉네임도 화면에 그대로 공개되는 자리 — 본문과 같은 주소·이메일·전화번호 제한을 건다.
+  if nick ~* 'https?://' or nick ~* 'www\.[A-Za-z0-9-]+\.[A-Za-z]{2,}' then
+    raise exception '닉네임에는 인터넷 주소(링크)를 적을 수 없어요. 다른 이름으로 바꿔 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  if nick ~* '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' then
+    raise exception '이메일 같은 개인정보는 닉네임에 적을 수 없어요. 다른 이름으로 바꿔 주세요.'
+      using errcode = 'check_violation';
+  end if;
+
+  if nick ~ '01[016789][-. ]?[0-9]{3,4}[-. ]?[0-9]{4}'
+     or nick ~ '(^|[^0-9])0[2-9][0-9]?[-.][0-9]{3,4}[-.][0-9]{4}([^0-9]|$)'
+     or nick ~ '(^|[^0-9])1[5-9][0-9]{2}[-. ]?[0-9]{4}([^0-9]|$)'
+     or nick ~ '[0-9]{6}[-.][0-9]{7}' then
+    raise exception '전화번호·주민등록번호 같은 개인정보는 닉네임에 적을 수 없어요. 다른 이름으로 바꿔 주세요.'
       using errcode = 'check_violation';
   end if;
 
@@ -165,7 +185,7 @@ end;
 $$;
 
 comment on function public.reviews_guard() is
-  '아이랑폴짝 v69 — 후기 주소·개인정보·단시간 도배를 DB에서 막는다(앱을 거치지 않은 직접 호출도 포함)';
+  '아이랑폴짝 v69·v74 — 후기 본문·닉네임의 주소·개인정보와 단시간 도배를 DB에서 막는다(앱을 거치지 않은 직접 호출도 포함)';
 
 drop trigger if exists reviews_guard_before_insert on public.reviews;
 create trigger reviews_guard_before_insert
