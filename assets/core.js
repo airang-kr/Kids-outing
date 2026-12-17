@@ -748,7 +748,9 @@
         // 그 판단에 쓰는 이 기기의 익명 ID(방문 집계와 같은 값)를 같이 보낸다.
         var visitor = reviewVisitorId();
         if (visitor) row.visitor_id = visitor;
-        return call("", {
+        // v73: anon SELECT 권한이 공개 칸으로만 제한되어 있어(visitor_id·hidden 비공개),
+        // return=representation이면 돌려받을 칸을 select=로 지정해야 한다(모르면 401).
+        return call("?select=id,place_id,nickname,months,rating,text,created_at", {
           method: "POST",
           headers: { "Content-Type": "application/json", Prefer: "return=representation" },
           body: JSON.stringify(row)
