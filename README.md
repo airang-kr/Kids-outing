@@ -27,11 +27,11 @@ webapp/kids-outing/
 ├── llms-full.txt         AI 검색용 전체 목록·FAQ 텍스트판 (같은 생성기, 2026-12-17 v71 신설)
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
-├── p/<id>/               장소별 정적 페이지 211개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── p/<id>/               장소별 정적 페이지 220개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (허브는 각 가이드에 Q&A 포함) (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
 ├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 211 + 법적 안내 2 = 276 URL (자동 생성)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 220 + 법적 안내 2 = 285 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml · llms.txt · llms-full.txt · 홈 JSON-LD 다시 만들기 (python3 tools/build_seo.py --mirror ../../repos/kids-outing)
 ├── tools/gen_facilities.py  reports/2026-12-17/facilities-50.json → data/facilities.js (휴관일을 요일 규칙으로)
@@ -685,7 +685,7 @@ TourAPI 사진으로 넣었습니다. 캐시 판올은 **v66**입니다.
 ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **인용하기 쉬운 형태**로 바꿨습니다.
 
 - **`llms.txt`** 신설: AI가 처음 방문했을 때 읽는 1장 요약. 서비스 개요, 운영 방식(매일 오전 10시 공식 출처 교차
-  확인·광고성 제외), 지금 숫자(211곳·진행 중 62·개막 예정 58·무료 100·실내 97), 주요 가이드 링크
+  확인·광고성 제외), 지금 숫자(220곳·진행 중 65·개막 예정 64·무료 106·실내 100), 주요 가이드 링크
   (`guide/free/`·`guide/indoor/`·`guide/nursing/`·`guide/sled/`·`guide/christmas/` 등), 지역 가이드 17쪽,
   기준(무료·실내·개막 예정·나이·편의시설), 인용 시 출처 표기, 운영자 메일을 담았습니다.
 - **`llms-full.txt`** 신설: 지역별·테마별 대표 장소(최대 6곳, 장소 페이지 링크·기간·무료/실내 배지)와

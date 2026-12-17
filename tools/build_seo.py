@@ -40,7 +40,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "70"
+VER = "72"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -770,6 +770,11 @@ GUIDE_CSS = """
   .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
   .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
   .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b726e; overflow-wrap: anywhere; }
+  /* v71 — AI 검색용 Q&A 블록(본문에 그대로 읽히는 질문·답) */
+  .qa { display: grid; gap: 8px; margin: 0; }
+  .qa-item { background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 11px 13px; }
+  .qa-q { margin: 0; font-size: 13.5px; font-weight: 800; color: #171a18; overflow-wrap: anywhere; word-break: keep-all; }
+  .qa-a { margin: 5px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
   .note a { color: #1b6b4a; }
   .cta-bottom { margin: 16px 0 0; }
@@ -1332,6 +1337,227 @@ def guide_lead(guide: dict) -> str:
     return lead
 
 
+# ────────────────────────── AI 검색용 문서·Q&A (v71) ──────────────────────────
+#
+# ChatGPT·클로드·퍼플렉시티 같은 AI 검색은 사람이 쓰는 문장으로 된 질문·답을 인용하기 쉽다.
+# 그래서 가이드마다 그 페이지 내용에 맞는 Q&A 2~3개를 만들어 ①본문 하단에 그대로 보이는 문단,
+# ②FAQPage 구조화 데이터(JSON-LD) 두 곳에 같은 문장으로 넣는다.
+# 답은 전부 지금 데이터(곳 수·기간·확인일)에서 만들어 매일 숫자가 맞는다.
+
+_FACILITY_CACHE: dict | None = None
+
+
+def load_facilities() -> dict:
+    """data/facilities.js — 주요 50곳의 공식 확인 시설·휴관일을 읽는다."""
+    global _FACILITY_CACHE
+    if _FACILITY_CACHE is not None:
+        return _FACILITY_CACHE
+    try:
+        with open(os.path.join(APP, "data", "facilities.js"), encoding="utf-8") as handle:
+            text = handle.read()
+        body = text.split("window.KIDS_FACILITY_DATA = ", 1)[1].rstrip().rstrip(";")
+        _FACILITY_CACHE = json.loads(body)
+    except (OSError, IndexError, ValueError):
+        _FACILITY_CACHE = {"checkedAt": "", "count": 0, "items": {}}
+    return _FACILITY_CACHE
+
+
+def facility_counts() -> dict:
+    """공식 안내에서 '있음'으로 확인된 시설 수(미확인은 빼고 센다)."""
+    rows = (load_facilities().get("items") or {}).values()
+    return {
+        "checked": plain(load_facilities().get("checkedAt")),
+        "count": len(rows),
+        "nursing": sum(1 for row in rows if row.get("nursing") is True),
+        "diaper": sum(1 for row in rows if row.get("diaper") is True),
+        "stroller": sum(1 for row in rows if row.get("stroller") is True),
+    }
+
+
+def short_titles(items: list[dict], limit: int = 3) -> str:
+    """답에 넣을 대표 장소 이름 3곳(길면 줄인다)."""
+    names: list[str] = []
+    for item in items:
+        title = plain(item.get("title"))
+        if not title or title in names:
+            continue
+        names.append(title if len(title) <= 24 else title[:23].rstrip() + "…")
+        if len(names) >= limit:
+            break
+    return ", ".join(names)
+
+
+def home_faq(items: list[dict], today: str) -> list[tuple[str, str]]:
+    """첫 화면(index.html) FAQ — 앱 전체에 대한 질문 4개. 홈 JSON-LD와 llms-full.txt가 같이 쓴다."""
+    n = len(items)
+    free = sum(1 for i in items if is_free(i))
+    indoor = sum(1 for i in items if is_indoor(i))
+    sled = [i for i in items if is_snow_sled(i)]
+    sled_live = sum(1 for i in sled if i.get("status") == "live")
+    sled_soon = sum(1 for i in sled if i.get("status") == "soon")
+    fac = facility_counts()
+    return [
+        (
+            "아이랑 무료로 갈 만한 곳 어디 있나요?",
+            f"전국에서 입장 자체가 무료인 아이 나들이 {free}곳을 모았어요. "
+            f"무료 가이드({SITE}guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. "
+            f"주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.",
+        ),
+        (
+            "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
+            f"네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. "
+            f"주요 {fac['count']}곳은 공식 안내에서 직접 확인해 수유실 {fac['nursing']}곳·기저귀교환대 {fac['diaper']}곳·유모차 대여 {fac['stroller']}곳을 표시했고, "
+            f"나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 {indoor}곳이고, 수유실 가이드는 {SITE}guide/nursing/ 에 있어요.",
+        ),
+        (
+            "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
+            f"장소마다 개막·마감일, 휴관일, 마지막 확인일({today})과 공식 안내 링크를 같이 보여 줘요. "
+            f"지금 눈썰매장은 {len(sled)}곳이고 운영 중 {sled_live}곳·개막 예정 {sled_soon}곳이에요. "
+            f"이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.",
+        ),
+        (
+            "로그인이나 앱 설치가 필요한가요?",
+            f"아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이에요. 휴대폰 홈 화면에 추가하면 앱처럼 열려요. "
+            f"위치정보는 서버로 보내지 않고 기기 안에서만 거리 계산에 쓰고, 방문 통계는 개인을 알아볼 수 없는 익명 숫자로만 쌓아요.",
+        ),
+    ]
+
+
+def guide_faq(guide: dict, today: str) -> list[tuple[str, str]]:
+    """가이드 한 장에 맞는 Q&A 2~3개. 제목·곳 수·무료/실내 비율로 질문을 고른다."""
+    st = guide["stats"]
+    label = plain(guide.get("label"))
+    items = guide.get("items") or []
+    n = st["n"]
+    sample = short_titles(sort_items(items, "mixed"), 3)
+    url = SITE + "guide/" + guide["slug"] + "/"
+    faqs: list[tuple[str, str]] = []
+
+    # 반값·지원금 가이드는 질문이 다르다.
+    if guide.get("benefit_count"):
+        return [
+            (
+                f"반값여행·지자체 지원금 {guide['benefit_count']}건은 어떻게 신청하나요?",
+                f"지자체 반값여행·관광주민증·가족 할인 {guide['benefit_count']}건을 신청 기간·대상·환급 조건과 함께 정리했어요. "
+                f"신청이 열려 있는 것과 마감된 것을 구분해 두었고, 혜택을 받을 수 있는 지역의 아이랑 나들이 {n}곳도 같이 볼 수 있어요. "
+                f"자세한 조건과 신청 안내는 {url} 에 있어요.",
+            ),
+            (
+                "지자체 지원금은 숙박·입장료 어디에 쓸 수 있나요?",
+                "사업마다 달라요. 대부분 그 지자체 안의 숙박·식당·체험·입장료에 쓰는 지역화폐형이고, "
+                "관광주민증은 신청한 사람에게 할인·무료 입장을 주는 방식이에요. 결제 전에 사용 가능 지역과 최소 결제 금액을 확인하세요.",
+            ),
+            (
+                "혜택 정보는 언제 기준인가요?",
+                f"{today} 기준으로 확인했고, 마감일·차수·환급 조건이 바뀌면 그날 바로 고쳐요. "
+                "신청 전에 지자체 공식 공고에서 한 번 더 확인하세요.",
+            ),
+        ]
+
+    kind = guide["type"]
+    if kind == "region":
+        near = guide.get("extra_note") or "가까운 지역"
+        if n <= 3:
+            answer = (
+                f"{label}에서 지금 확인된 아이랑 갈 만한 곳은 {n}곳이에요. 목록이 짧아 {near} 나들이까지 함께 골랐어요."
+                + (f" 대표로 {sample} 같은 곳이 있어요." if sample else "")
+                + f" 목록은 {url} 에 있고, 가까운 지역 가이드로 바로 넘어갈 수 있어요."
+            )
+        else:
+            bits = [f"진행 중인 축제·특별전 {st['live']}곳" if st["live"] else "",
+                    f"개막 예정 {st['soon']}곳" if st["soon"] else "",
+                    f"계절 상관없는 상시 나들이 {st['regular']}곳" if st["regular"] else ""]
+            answer = (
+                f"{label}에서 아이랑 갈 만한 곳은 지금 {n}곳이에요. "
+                + ", ".join(b for b in bits if b) + "이고, "
+                f"그중 실내 {st['indoor']}곳·입장 무료 {st['free']}곳이에요."
+                + (f" 대표로 {sample} 같은 곳이 있어요." if sample else "")
+                + f" 전체 목록은 {url} 에서 볼 수 있어요."
+            )
+        faqs.append((f"{label}에서 아이랑 갈 만한 곳은 어디인가요?", answer))
+    else:
+        where = plain(guide.get("region_name"))
+        phrase = plain(guide.get("theme_phrase")) or label
+        if kind == "combo" and where:
+            head = f"{label}, 아이랑 가기 좋은 곳은 어디인가요?"
+            answer = (
+                f"{where}에서 {phrase} {n}곳을 골랐어요. "
+                f"실내 {st['indoor']}곳·입장 무료 {st['free']}곳이고, 진행 중 {st['live']}곳·개막 예정 {st['soon']}곳이에요."
+                + (f" 대표로 {sample} 같은 곳이 있어요." if sample else "")
+                + f" 목록은 {url} 에 있어요."
+            )
+        else:
+            head = f"{label}, 아이랑 가기 좋은 곳은 어디인가요?"
+            answer = (
+                f"{label} 기준으로 모은 곳은 {n}곳이에요. 실내 {st['indoor']}곳·입장 무료 {st['free']}곳이고, "
+                f"진행 중 {st['live']}곳·개막 예정 {st['soon']}곳이에요."
+                + (f" 대표로 {sample} 같은 곳이 있어요." if sample else "")
+                + f" 목록은 {url} 에 있어요."
+            )
+        faqs.append((head, answer))
+
+    # 조건 질문: 무료가 많으면 무료, 아니면 실내. 이미 전부 그 조건이면 묻지 않는다.
+    if 3 <= st["free"] < n and st["free"] >= st["indoor"]:
+        free_items = sort_items([i for i in items if is_free(i)], "mixed")
+        head = (f"{label}에서 아이랑 무료로 갈 수 있는 곳이 있나요?" if kind == "region"
+                else f"{label}, 입장이 무료인 곳도 있나요?")
+        faqs.append((
+            head,
+            f"네, 입장 자체가 무료인 곳이 {st['free']}곳이에요. "
+            + (f"{short_titles(free_items, 3)} 같은 곳은 따로 입장료를 내지 않아요. " if free_items else "")
+            + f"주차비·체험비는 따로 들 수 있어 장소 카드의 요금 표시를 함께 봐 주세요. 무료 가이드 {SITE}guide/free/ 도 참고하세요.",
+        ))
+    elif 3 <= st["indoor"] < n:
+        indoor_items = sort_items([i for i in items if is_indoor(i)], "mixed")
+        head = (f"{label} 비 오는 날 아이랑 갈 실내 나들이는 어디가 좋나요?" if kind == "region"
+                else f"{label}, 비 오는 날·한파에 갈 실내도 있나요?")
+        faqs.append((
+            head,
+            f"{label} 기준으로 모은 곳 중 실내에서 볼 수 있는 곳은 {st['indoor']}곳이에요. "
+            + (f"{short_titles(indoor_items, 3)} 같은 곳은 날씨와 상관없이 다녀올 수 있어요. " if indoor_items else "")
+            + f"밖에서 도는 곳이 {st['outdoor']}곳이라 비·한파 예보가 있으면 실내 위주로 잡는 편이 편해요.",
+        ))
+
+    # 실무 질문(요금·주차·수유실·휴관일) — 모든 가이드 공통.
+    faqs.append((
+        f"{label} — 요금·주차·수유실·휴관일도 같이 볼 수 있나요?",
+        "네. 장소 카드와 상세 화면에 요금(유아 무료 여부), 주차, 한 줄 팁, 최종 확인일과 공식 안내 링크를 함께 표시해요. "
+        "앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수도 있어요. "
+        f"요금·운영시간·휴관일은 바뀔 수 있으니 출발 전에 공식 안내를 확인하세요. 기준일은 {today}예요.",
+    ))
+    return faqs[:3]
+
+
+def render_faq_html(faqs: list[tuple[str, str]]) -> str:
+    """가이드 본문 하단 Q&A(순수 HTML — JS 없이도 검색·AI가 읽는다)."""
+    if not faqs:
+        return ""
+    rows = "\n".join(
+        '    <div class="qa-item">\n'
+        f'      <p class="qa-q">Q. {html.escape(q)}</p>\n'
+        f'      <p class="qa-a">A. {html.escape(a)}</p>\n'
+        "    </div>"
+        for q, a in faqs
+    )
+    return f'  <h2>자주 묻는 질문</h2>\n  <div class="qa">\n{rows}\n  </div>\n'
+
+
+def faq_json_ld(faqs: list[tuple[str, str]], url: str) -> dict:
+    """FAQPage 구조화 데이터. 본문 Q&A와 같은 문장을 넣는다."""
+    return {
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in faqs
+        ],
+    }
+
+
 def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: list[dict],
                  today: str) -> str:
     slug = guide["slug"]
@@ -1340,6 +1566,10 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     items = guide["items"]
     st = guide["stats"]
     sections_html, card_count = guide_sections(items, details, guide["mode"])
+
+    # v71 — AI 검색(GEO)용 Q&A. 본문 하단 문단과 FAQPage 구조화 데이터가 같은 문장을 쓴다.
+    faqs = guide_faq(guide, today)
+    faq_html = render_faq_html(faqs)
 
     # 대표 사진(v69): 공식 심볼 + 따뜻한 크림 톤 가로 카드(og-wide, 1200×630)로 통일한다.
     # v68까지는 '첫 번째 장소 사진'을 썼는데, 마감 순서가 매일 바뀌어 카드 얼굴이 매일 달라졌고
@@ -1455,6 +1685,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
                     {"@type": "ListItem", "position": 3, "name": guide["label"], "item": url},
                 ],
             },
+            faq_json_ld(faqs, url),
         ],
     }
 
@@ -1507,7 +1738,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   </div>
   <ul class="chip-row">{chip_html}</ul>
 {sections_html}{benefit_html}{extra_html}
-  <h2>다른 지역 가이드</h2>
+{faq_html}  <h2>다른 지역 가이드</h2>
   <ul class="nav-grid">{region_links}</ul>
   <h2>테마·권역별 가이드</h2>
   <ul class="nav-grid">{theme_links}</ul>
@@ -1727,7 +1958,8 @@ HOME_INTRO_LINKS = [
 ]
 
 
-def update_home(items: list[dict], guides: list[dict], top: list[dict], today: str) -> str:
+def update_home(items: list[dict], guides: list[dict], top: list[dict], today: str,
+                benefits: list[dict] | None = None) -> str:
     """홈(index.html)의 정적 SEO 부분을 지금 데이터로 다시 맞춘다.
 
     - 메타 설명·h1의 장소 수
@@ -1782,10 +2014,69 @@ def update_home(items: list[dict], guides: list[dict], top: list[dict], today: s
     )
     page = replace_between(page, "<!-- SEO:NOSCRIPT_LIST start -->", "<!-- SEO:NOSCRIPT_LIST end -->", rows)
 
+    # v71 — 첫 화면 구조화 데이터(WebSite + WebApplication + FAQPage).
+    # 가이드 페이지에는 있었지만 정작 첫 화면에는 없어서, AI 검색이 "무료 웹앱"인지
+    # "자주 묻는 질문"이 무엇인지 표식으로 읽을 수 없었다. 순수 JSON-LD라 CSP·스크립트 동작과 무관하다.
+    faqs = home_faq(items, today)
+    home_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": SITE + "#website",
+                "name": BRAND,
+                "alternateName": ["아이랑폴짝", "아이랑 폴짝"],
+                "url": SITE,
+                "description": f"전국 아이 축제·특별전과 상시 나들이 {n}곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+                "inLanguage": "ko-KR",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": BRAND,
+                    "url": SITE,
+                    "email": "onepick_note0@naver.com",
+                },
+            },
+            {
+                "@type": "WebApplication",
+                "@id": SITE + "#webapp",
+                "name": "아이랑폴짝 - 전국 아이 나들이·축제·수유실 지도",
+                "url": SITE,
+                "applicationCategory": "TravelApplication",
+                "applicationSubCategory": "가족·아이 나들이",
+                "operatingSystem": "Web (iOS·Android 브라우저)",
+                "browserRequirements": "최신 브라우저(JavaScript 필요)",
+                "isAccessibleForFree": True,
+                "inLanguage": "ko-KR",
+                "description": (
+                    f"전국 아이 축제·특별전과 상시 나들이 {n}곳, 지자체 반값여행·관광주민증 혜택 {len(benefits)}건. "
+                    "요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다."
+                ),
+                "featureList": [
+                    "전국 아이 축제·특별전·상시 나들이 목록",
+                    "실내·무료·0~2세·이번 주말 조건별 가이드",
+                    "수유실·기저귀교환대·유모차 대여·주차 정보",
+                    "오늘 휴관일·개막 예정 표시와 최종 확인일",
+                    "지도·거리순·한 곳 뽑기",
+                    "반값여행·관광주민증·가족 할인 혜택 정리",
+                ],
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+                "dateModified": today,
+                "publisher": {"@id": SITE + "#website"},
+            },
+            faq_json_ld(faqs, SITE),
+        ],
+    }
+    home_ld_html = (
+        '<script type="application/ld+json">\n'
+        + json.dumps(home_ld, ensure_ascii=False, indent=1)
+        + "\n</script>"
+    )
+    page = replace_between(page, "<!-- SEO:HOME_JSONLD start -->", "<!-- SEO:HOME_JSONLD end -->", home_ld_html)
+
     if page != original:
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(page)
-    return f"홈 정적 SEO 블록 갱신({n}곳 · 축제 {fest} · 상시 {reg} · TourAPI {tour} · noscript {len(top[:20])}곳)"
+    return f"홈 정적 SEO 블록 갱신({n}곳 · 축제 {fest} · 상시 {reg} · TourAPI {tour} · noscript {len(top[:20])}곳 · FAQ {len(faqs)}개)"
 
 
 def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
@@ -1842,6 +2133,202 @@ def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
 
 # ────────────────────────── 실행 ──────────────────────────
 
+# ────────────────────────── llms.txt · llms-full.txt (AI 검색용, v71) ──────────────────────────
+#
+# llms.txt는 AI가 사이트를 처음 만났을 때 읽는 1장짜리 안내판이고, llms-full.txt는 실제 목록·FAQ를
+# 담은 긴 문서다. 둘 다 build_seo.py가 데이터에서 만들어 숫자(곳 수·기간)가 매일 맞는다.
+
+LLMS_MAIN_GUIDES = [
+    ("free", "무료 나들이", "입장 자체가 무료인 곳만 골랐어요(유아 면제는 제외)"),
+    ("indoor", "실내 나들이", "비·한파에도 갈 수 있는 실내 위주"),
+    ("nursing", "수유실·기저귀교환대", "수유실·기저귀교환대가 확인된 곳"),
+    ("baby", "0~2세 아기", "0~2세와 가기 좋은 곳"),
+    ("toddler", "3~5세 유아", "3~5세가 즐길 수 있는 체험·놀이"),
+    ("sled", "눈썰매장", "2026~2027 겨울 눈썰매장 개장일·아이 나이 기준"),
+    ("christmas", "크리스마스 축제·일루미네이션", "12월 크리스마스 마켓·빛축제"),
+    ("weekend", "이번 주말", "이번 주말에 열려 있는 곳"),
+    ("benefits", "반값여행·지자체 지원금", "관광주민증·가족 할인·반값여행 신청 조건"),
+]
+
+LLMS_FULL_THEMES = ["sled", "christmas", "indoor", "free", "nursing", "zoo", "science", "baby", "weekend"]
+
+
+def _llms_bullets(items: list[dict], limit: int = 6) -> list[str]:
+    """llms-full.txt에 넣을 장소 줄 — 제목·지역·기간·무료/실내/진행 표시."""
+    rows = []
+    for item in sort_items(items, "mixed")[:limit]:
+        pid = plain(item.get("id"))
+        flags = []
+        if item.get("status") == "live":
+            flags.append("진행 중")
+        elif item.get("status") == "soon":
+            flags.append("개막 예정")
+        if is_free(item):
+            flags.append("무료")
+        if is_indoor(item):
+            flags.append("실내")
+        period = plain(item.get("period"))
+        line = f"- [{plain(item.get('title'))}]({SITE}p/{pid}/) — {plain(item.get('regionLabel'))}"
+        if period:
+            line += f" · {period}"
+        if flags:
+            line += " · " + ", ".join(flags)
+        rows.append(line)
+    return rows
+
+
+def render_llms_txt(items: list[dict], guides: list[dict], benefits: list[dict], today: str) -> str:
+    by_slug = {g["slug"]: g for g in guides}
+    n = len(items)
+    fest = sum(1 for i in items if plain(i.get("kind")) == "festival")
+    reg = n - fest
+    live = sum(1 for i in items if i.get("status") == "live")
+    soon = sum(1 for i in items if i.get("status") == "soon")
+    free = sum(1 for i in items if is_free(i))
+    indoor = sum(1 for i in items if is_indoor(i))
+    fac = facility_counts()
+
+    lines = [
+        f"# {BRAND} — 전국 아이 나들이·축제·수유실 정보",
+        "",
+        f"> 전국 아이 축제·특별전 {fest}건과 상시 나들이 {reg}곳을 합쳐 {n}곳을 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. "
+        "수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치·광고가 없습니다.",
+        "",
+        f"- 사이트: {SITE}",
+        f"- 전체 데이터·FAQ 문서: {SITE}llms-full.txt",
+        f"- 사이트맵: {SITE}sitemap.xml",
+        "- 운영자·문의: onepick_note0@naver.com (개인 운영)",
+        "- 언어: 한국어(ko-KR) · 요금: 무료 · 회원가입: 없음",
+        f"- 정보 기준일: {today}",
+        "",
+        "## 운영 방식",
+        "",
+        f"- 매일 오전 10시에 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI를 교차 확인해 개막·마감·휴관일·요금을 고칩니다.",
+        "- 광고성·홍보성 항목과 확인되지 않은 정보는 넣지 않습니다. 잘못된 정보는 제보를 받아 그 자리에서 고칩니다.",
+        f"- 지금 상태: 진행 중 {live}곳 · 개막 예정 {soon}곳 · 입장 무료 {free}곳 · 실내 {indoor}곳.",
+        f"- 주요 {fac['count']}곳은 공식 안내에서 시설을 직접 확인했습니다({fac['checked']} 기준): 수유실 {fac['nursing']}곳 · 기저귀교환대 {fac['diaper']}곳 · 유모차 대여 {fac['stroller']}곳.",
+        "",
+        "## 주요 가이드",
+        "",
+    ]
+    for slug, title, note in LLMS_MAIN_GUIDES:
+        guide = by_slug.get(slug)
+        if not guide:
+            continue
+        if slug == "benefits" and guide.get("benefit_count"):
+            head = f"{title} {guide['benefit_count']}건"
+        else:
+            head = f"{title} {guide['stats']['n']}곳"
+        if slug == "nursing":
+            note = (
+                f"장소 안내문에 수유실·기저귀교환대가 적힌 곳. "
+                f"공식 안내로 직접 확인한 {fac['count']}곳(수유실 {fac['nursing']}·기저귀교환대 {fac['diaper']})은 앱의 편의시설 필터에서 골라 볼 수 있어요"
+            )
+        lines.append(f"- [{head}]({SITE}guide/{slug}/): {note}")
+    lines += [
+        f"- [전국 전체 목록 {by_slug['all']['stats']['n'] if 'all' in by_slug else n}곳]({SITE}guide/all/): 지역·테마 가이드 전체",
+        f"- [가이드 허브]({SITE}guide/): 지역 17개 + 테마·권역 가이드 모음",
+        "",
+        "## 지역 가이드",
+        "",
+    ]
+    for guide in guides:
+        if guide["type"] != "region":
+            continue
+        st = guide["stats"]
+        extra = f" · 실내 {st['indoor']}곳 · 무료 {st['free']}곳" if st["n"] else ""
+        lines.append(f"- [{guide['label']} 아이랑 가볼만한곳 {st['n']}곳]({SITE}guide/{guide['slug']}/){extra}")
+    lines += [
+        "",
+        "## 기준",
+        "",
+        "- 지역: 서울·경기·인천·강원·충북·충남·대전·세종·전북·전남·광주·경북·경남·대구·울산·부산·제주 17개 시·도",
+        "- 나이: 0~2세(영아)·3~5세(유아)·6~7세·초등 순으로 아이가 실제로 즐길 수 있는 곳을 나눕니다. 장소 카드에 나이 조건과 유아 요금을 표시합니다.",
+        "- 무료: 입장 자체가 0원인 곳만 셉니다(36개월 미만 무료 같은 유아 면제는 무료로 세지 않음). 주차비·체험비는 따로 표시합니다.",
+        "- 실내: 비·한파에도 다녀올 수 있는 실내 시설.",
+        "- 개막 예정: 아직 열리지 않았지만 개막일이 공지된 행사. 6개월 넘게 먼 것은 넣지 않습니다.",
+        "- 편의시설: 주차·수유실·기저귀교환대·유모차 대여·아기의자·휴관일. 공식 안내에서 확인한 값과 미확인을 구분해 표시합니다.",
+        "",
+        "## 인용할 때",
+        "",
+        f"- 출처는 '아이랑폴짝({SITE})'과 확인일을 함께 적어 주세요.",
+        "- 요금·운영시간·휴관일은 바뀔 수 있어, 방문 안내에는 공식 안내를 함께 확인하라는 문장을 붙이는 게 안전합니다.",
+        f"- 더 자세한 목록과 자주 묻는 질문은 {SITE}llms-full.txt 에 있습니다.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict], today: str) -> str:
+    by_slug = {g["slug"]: g for g in guides}
+    n = len(items)
+    fac = facility_counts()
+    lines = [
+        f"# {BRAND} 전체 데이터 — 전국 아이 나들이 {n}곳",
+        "",
+        f"> {today} 기준입니다. 사이트는 {SITE} , 1장짜리 요약은 {SITE}llms.txt 입니다. "
+        "이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.",
+        "",
+        "## 요약",
+        "",
+        f"- 전국 아이 축제·특별전과 상시 나들이 {n}곳 (진행 중 {sum(1 for i in items if i.get('status') == 'live')}곳 · 개막 예정 {sum(1 for i in items if i.get('status') == 'soon')}곳 · 상시 {sum(1 for i in items if i.get('status') not in ('live', 'soon'))}곳)",
+        f"- 입장 무료 {sum(1 for i in items if is_free(i))}곳 · 실내 {sum(1 for i in items if is_indoor(i))}곳 · 지역 17개 시·도",
+        f"- 지자체 반값여행·관광주민증·가족 할인 혜택 {len(benefits)}건",
+        f"- 주요 {fac['count']}곳 공식 확인 시설: 수유실 {fac['nursing']}곳 · 기저귀교환대 {fac['diaper']}곳 · 유모차 대여 {fac['stroller']}곳 ({fac['checked']} 기준)",
+        "- 매일 오전 10시 갱신 · 로그인 없이 무료 · 광고 없음",
+        "",
+        "## 지역별 대표 장소",
+        "",
+    ]
+    for guide in guides:
+        if guide["type"] != "region":
+            continue
+        st = guide["stats"]
+        lines.append(f"### {guide['label']} ({st['n']}곳 · 실내 {st['indoor']} · 무료 {st['free']})")
+        lines.append("")
+        lines.extend(_llms_bullets(guide["items"], 6))
+        lines.append(f"- 전체 목록: {SITE}guide/{guide['slug']}/")
+        lines.append("")
+
+    lines += ["## 테마별 대표 장소", ""]
+    for slug in LLMS_FULL_THEMES:
+        guide = by_slug.get(slug)
+        if not guide:
+            continue
+        st = guide["stats"]
+        lines.append(f"### {guide['label']} ({st['n']}곳)")
+        lines.append("")
+        lines.extend(_llms_bullets(guide["items"], 5))
+        lines.append(f"- 전체 목록: {SITE}guide/{slug}/")
+        lines.append("")
+
+    lines += ["## 자주 묻는 질문", ""]
+    for q, a in home_faq(items, today):
+        lines.append(f"### Q. {q}")
+        lines.append("")
+        lines.append(f"A. {a}")
+        lines.append("")
+
+    lines += ["## 가이드 전체 목록", ""]
+    for guide in guides:
+        if guide.get("benefit_count"):
+            count = f"{guide['benefit_count']}건"
+        else:
+            count = f"{guide['stats']['n']}곳"
+        lines.append(f"- [{guide['label']} — {count}]({SITE}guide/{guide['slug']}/)")
+    lines += [
+        "",
+        "## 출처·한계",
+        "",
+        "- 장소 정보는 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI에서 확인한 내용입니다.",
+        "- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다.",
+        "- 요금·운영시간·휴관일·개장일은 주최 측 사정과 날씨로 바뀔 수 있습니다. 방문 전 공식 안내를 확인하세요.",
+        f"- 문의·정정 요청: onepick_note0@naver.com (또는 앱의 '💬 기타 문의' 탭)",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
@@ -1895,7 +2382,15 @@ def main() -> int:
     with open(os.path.join(APP, "sitemap.xml"), "w", encoding="utf-8") as handle:
         handle.write(sitemap)
 
-    print(update_home(items, guides, top, args.today))
+    # v71 — AI 검색용 문서. 데이터에서 만들어 곳 수·기간이 매일 맞는다.
+    llms_txt = render_llms_txt(items, guides, benefits, args.today)
+    with open(os.path.join(APP, "llms.txt"), "w", encoding="utf-8") as handle:
+        handle.write(llms_txt)
+    llms_full = render_llms_full(items, guides, benefits, args.today)
+    with open(os.path.join(APP, "llms-full.txt"), "w", encoding="utf-8") as handle:
+        handle.write(llms_full)
+
+    print(update_home(items, guides, top, args.today, benefits))
 
     if args.mirror:
         # 기준 폴더는 셋이다: 웹앱 폴더(스크립트 위치) · 실행한 자리 · 작업 공간의 repos/<이름>.
@@ -1911,12 +2406,15 @@ def main() -> int:
         if mirror:
             with open(os.path.join(mirror, "sitemap.xml"), "w", encoding="utf-8") as handle:
                 handle.write(sitemap)
+            for name, body in (("llms.txt", llms_txt), ("llms-full.txt", llms_full)):
+                with open(os.path.join(mirror, name), "w", encoding="utf-8") as handle:
+                    handle.write(body)
             for rel, src in (("guide", guide_root), ("p", out_root)):
                 dest = os.path.join(mirror, rel)
                 if os.path.isdir(dest):
                     shutil.rmtree(dest)
                 shutil.copytree(src, dest)
-            print(f"배포 저장소로 복사: {mirror} (guide/ · p/ · sitemap.xml)")
+            print(f"배포 저장소로 복사: {mirror} (guide/ · p/ · sitemap.xml · llms.txt · llms-full.txt)")
         else:
             print(f"⚠ --mirror 경로를 찾지 못해 복사하지 않았어요: {args.mirror}")
             print(f"  확인한 자리: {', '.join(candidates)}")
