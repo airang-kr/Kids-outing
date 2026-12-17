@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-LWQ3LOW9l9oe3AAj7Dmt0WGhHdpRg5CGLuSLA4YXPOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-BA/dVKcsXGBGlfteIF8/S4GcvfV1Ehz6zE3j5WLXWC0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -42,7 +42,7 @@
     });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 220곳, 반값여행·관광주민증 혜택 19건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 221곳, 반값여행·관광주민증 혜택 19건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=76" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=76" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=76" />
+  <link rel="icon" href="icons/icon.svg?v=77" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=77" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=77" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=76" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=77" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 220곳 나들이 지도" />
+  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 221곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=76" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=77" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -90,7 +90,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airang-kr.github.io/Kids-outing/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 220곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 221곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -110,7 +110,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 220곳, 지자체 반값여행·관광주민증 혜택 19건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 221곳, 지자체 반값여행·관광주민증 혜택 19건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -124,7 +124,7 @@
     "price": "0",
     "priceCurrency": "KRW"
    },
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-18",
    "publisher": {
     "@id": "https://airang-kr.github.io/Kids-outing/#website"
    }
@@ -138,7 +138,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 102곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 103곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -154,7 +154,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-17)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 19곳이고 운영 중 4곳·개막 예정 15곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-18)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 19곳이고 운영 중 4곳·개막 예정 15곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -626,7 +626,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
-      /* 전국 202곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
+      /* 전국 221곳 — 목록만 따로 스크롤해서 검색창·권역 탭·아래 버튼이 늘 손 닿게 */
       flex: 0 0 auto;
       min-height: 140px;
       max-height: min(46vh, 430px);
@@ -2077,42 +2077,49 @@
       cursor: pointer;
     }
 
-    /* 오늘 날씨·미세먼지 추천 띠 */
+    /* 오늘 날씨·미세먼지 추천 띠 — v77: 78px 두 줄 + 출처 줄 → 45px 한 줄(제목·한 줄 안내·이동·닫기) */
     .wx-band {
       margin: 0 0 8px;
-      padding: 7px 11px 5px;
+      padding: 1px 1px 1px 10px;
       border: 1px solid var(--border);
       border-radius: 13px;
       background: var(--surface);
     }
     .wx-band.cold { background: var(--blue-soft); border-color: transparent; }
     .wx-band.good { background: var(--accent-soft); border-color: transparent; }
-    .wx-main { display: flex; align-items: center; gap: 9px; }
-    .wx-emoji { flex: 0 0 auto; font-size: 19px; line-height: 1; }
-    .wx-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .wx-main { display: flex; align-items: center; gap: 7px; min-height: 44px; }
+    .wx-emoji { flex: 0 0 auto; font-size: 17px; line-height: 1; }
+    .wx-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
     .wx-title {
       font-size: 12.5px;
       font-weight: 800;
+      line-height: 1.3;
       color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .wx-sub {
-      font-size: 11px;
-      line-height: 1.4;
+      font-size: 10.5px;
+      line-height: 1.35;
       color: var(--text-sub);
       overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      white-space: normal;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       word-break: keep-all;
     }
     .wx-go {
+      position: relative;
       flex: 0 0 auto;
-      height: 28px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 9px;
       border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--surface);
@@ -2120,27 +2127,27 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .wx-src {
+    /* 손가락 닿는 넓이만 44px로 넓힌다(보이는 크기는 그대로) */
+    .wx-go::after { content: ""; position: absolute; inset: -5px -3px; }
+    .wx-x {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 3px;
-      font-size: 9.5px;
-      color: var(--text-muted);
-    }
-    .wx-src a { color: inherit; }
-    .wx-x {
+      justify-content: center;
+      width: 44px;
+      height: 44px;
       border: 0;
+      border-radius: 999px;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 13px;
       cursor: pointer;
-      padding: 1px 3px;
       font-family: inherit;
     }
+    .wx-x:active { background: var(--surface-2); }
 
     /* 테마 적용 중 안내 줄 */
     .theme-banner {
@@ -2208,7 +2215,7 @@
       gap: 5px;
       width: 100%;
       margin: 0 0 10px;
-      padding: 5px 6px 5px 10px;
+      padding: 2px 4px 2px 10px;
       box-sizing: border-box;
       border: 1px solid rgba(31, 99, 158, 0.16);
       border-radius: 12px;
@@ -2228,32 +2235,35 @@
     }
     .geo-banner-acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
     .geo-btn {
+      position: relative;
       flex: 0 0 auto;
-      height: 30px;
-      padding: 0 9px;
+      height: 34px;
+      padding: 0 10px;
       border: 1px solid var(--blue);
       border-radius: 999px;
       background: var(--surface);
       color: var(--blue);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
+    /* v77: 보이는 높이는 그대로, 손가락이 닿는 넓이만 44px로 */
+    .geo-btn::after { content: ""; position: absolute; inset: -5px -3px; }
     .geo-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .geo-btn:active { transform: scale(0.97); }
     .geo-x {
       flex: 0 0 auto;
-      width: 26px;
-      height: 30px;
+      width: 44px;
+      height: 44px;
       padding: 0;
       border: 0;
       border-radius: 999px;
       background: transparent;
       color: var(--blue);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       opacity: 0.75;
       cursor: pointer;
@@ -2319,7 +2329,7 @@
     }
     .cur-row::-webkit-scrollbar { display: none; }
     .cur-card {
-      flex: 0 0 132px;
+      flex: 0 0 172px;
       scroll-snap-align: start;
       padding: 0;
       border: 1px solid var(--border);
@@ -2335,7 +2345,7 @@
     .cur-card:active { transform: scale(0.99); }
     .cur-media {
       position: relative;
-      height: 72px;
+      height: 96px;
       background: var(--surface-2);
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -2367,29 +2377,37 @@
     .cur-badge.soon { background: rgba(84, 58, 158, 0.9); }
     .cur-badge.regular { background: rgba(30, 84, 130, 0.9); }
     .cur-badge.free { background: rgba(180, 108, 20, 0.92); }
-    .cur-body { padding: 8px 9px 9px; }
+    .cur-body { padding: 8px 10px 10px; }
     .cur-name {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.3;
       letter-spacing: -0.02em;
       color: var(--text);
-      min-height: 2.64em;
+      min-height: 2.6em;
     }
+    /* v77: 지역 · 요금/마감을 두 줄로 나눠 …으로 잘리지 않게 */
     .cur-meta {
       margin-top: 4px;
-      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 11.5px;
       line-height: 1.3;
       color: var(--text-sub);
+    }
+    .cur-meta-line {
+      display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .cur-meta .warm { color: var(--warm); font-weight: 800; }
+    .cur-meta .free { color: var(--accent); font-weight: 800; }
 
     /* 카드 메타: 마감·오늘 휴관 */
     .cm-until { color: var(--warm); font-weight: 800; }
@@ -3252,7 +3270,7 @@
   <noscript>
     <div class="noscript-seo">
       <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
-      <p>전국 아이 축제·특별전과 상시 나들이 <b>220곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>221곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-cheonggyecheon-light-2026/index.html">2026 청계천의 빛</a><span> · 서울 중구 (청계광장)</span></li>
@@ -3267,14 +3285,14 @@
         <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
         <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
-        <li><a href="p/fest-gwangju-bitgoeul-winter/index.html">2026 빛고을 겨울축제</a><span> · 광주 남구</span></li>
-        <li><a href="p/fest-jeju-beach/index.html">2026 제주 비치 크리스마스</a><span> · 제주 함덕·서귀포</span></li>
         <li><a href="p/fest-acc-winter/index.html">ACC 윈터 페스타</a><span> · 광주 동구</span></li>
-        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
-        <li><a href="p/fest-namwon-winter-fairy-2026/index.html">2026 남원겨울동화축제 &#x27;Four동 포동&#x27;</a><span> · 전북 남원 (광한루원·예촌지구)</span></li>
-        <li><a href="p/hangang-snow-sled-2026/index.html">2026~27 한강공원 눈썰매장 (뚝섬·여의도)</a><span> · 서울 광진·영등포</span></li>
-        <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
+        <li><a href="p/fest-gwangju-bitgoeul-winter/index.html">2026 빛고을 겨울축제</a><span> · 광주 남구</span></li>
+        <li><a href="p/fest-taehwagang-media-facade-2026/index.html">태화강 대숲 미디어파사드 &#x27;울산, 빛으로 흐르다&#x27;</a><span> · 울산 중구 (태화강 국가정원)</span></li>
+        <li><a href="p/fest-jeju-beach/index.html">2026 제주 비치 크리스마스</a><span> · 제주 함덕·서귀포</span></li>
+        <li><a href="p/fest-busan-village/index.html">크리스마스 빌리지 부산</a><span> · 부산 해운대구</span></li>
+        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
+        <li><a href="p/fest-jeju-christmas-village/index.html">2026 제주 크리스마스 빌리지</a><span> · 제주 제주시</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3283,7 +3301,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=76" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=77" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3388,7 +3406,7 @@
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
     <div class="section-head" id="sectionHead">
-      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 220곳</h1>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 221곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -3535,7 +3553,7 @@
     <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
 <!-- SEO:HOME_INTRO start -->
       <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
-      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 96건</b>과 <b>상시 나들이 91곳</b>, TourAPI에서 받은 <b>33곳</b>을 합쳐 <b>220곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 97건</b>과 <b>상시 나들이 91곳</b>, TourAPI에서 받은 <b>33곳</b>을 합쳐 <b>221곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
       <nav class="home-intro-links" aria-label="주요 가이드">
         <a href="guide/weekend/index.html">이번 주말 아이랑</a>
         <a href="guide/indoor/index.html">비 오는 날 실내</a>
@@ -3546,7 +3564,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2026년 12월 17일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2026년 12월 18일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -3565,6 +3583,8 @@
         <a href="guide/index.html">가이드</a>
       </nav>
       <p class="app-footer-note">아이랑폴짝은 로그인 없이 무료로 쓰는 개인 운영 서비스예요. 운영시간·요금은 참고용이니 방문 전 공식 안내를 확인해 주세요.</p>
+      <!-- v77: 날씨 띠에서 빠진 출처 표기를 여기에 남긴다(Apple WeatherKit·AirKorea 이용 조건) -->
+      <p class="app-footer-note" id="wxCredit">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a> · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
     </footer>
   </main>
 
@@ -3792,7 +3812,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 220곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 221곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -3805,11 +3825,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=76"></script>
-  <script src="data/tourapi.js?v=76"></script>
-  <script src="data/benefits.js?v=76"></script>
-  <script src="data/facilities.js?v=76"></script>
-  <script src="data/weather.js?v=76"></script>
+  <script src="assets/core.js?v=77"></script>
+  <script src="data/tourapi.js?v=77"></script>
+  <script src="data/benefits.js?v=77"></script>
+  <script src="data/facilities.js?v=77"></script>
+  <script src="data/weather.js?v=77"></script>
   <script>
     const FESTIVALS = [
       {
@@ -6968,6 +6988,39 @@
                 "toddler",
                 "kid"
               ]
+            },
+            {
+                  "id": "fest-taehwagang-media-facade-2026",
+                  "checkedAt": "2026-12-18",
+                  "lat": 35.5483,
+                  "lng": 129.2984,
+                  "kind": "festival",
+                  "region": "yeongnam",
+                  "regionLabel": "울산 중구 (태화강 국가정원)",
+                  "title": "태화강 대숲 미디어파사드 '울산, 빛으로 흐르다'",
+                  "status": "live",
+                  "statusLabel": "진행 중(~12.20) · 무료",
+                  "env": "outdoor",
+                  "period": "2026.12.15(화) ~ 12.20(일) · 18:00~22:00(마지막 회차 21:40), 20분 간격",
+                  "fee": "무료 (태화강 국가정원 입장 무료)",
+                  "freeChild": "전 연령 무료",
+                  "booking": "예약 없이 현장",
+                  "parkingShort": "국가정원 5공영(233면) 30분 500원·1일 1만원 · 09:00~19:00 카드 결제",
+                  "parkingTips": [
+                        "울산시가 안내센터 방문용으로 권하는 국가정원 5공영주차장(중구 태화강국가정원길 135 맞은편, 233면)을 쓰세요. 안내센터까지 도보 7분(450m)이에요.",
+                        "5공영은 09:00~19:00 유료(최초 30분 500원, 1일 1만원)이고 무인정산기 카드 결제만 돼요. 관람이 22시까지라 19시 이후 입·출차와 정산은 주차관제센터(052-229-3146)에 먼저 물어보세요."
+                  ],
+                  "kidTips": [
+                        "대숲을 스크린으로 쓰는 야외 영상 6개 장면을 20분 간격으로 하루 12번(18:00~21:40) 돌려요. 한 회차는 영상 4분 + 포토타임 6분이에요.",
+                        "나비마당 우측 광장이 상영 자리이고 십리대밭교를 건너 걸어서 5분이에요. 같은 기간 정원의 성탄 트리·빛 터널(11.1~2027.1.3, 무료)과 묶으면 저녁 한나절 코스가 돼요.",
+                        "비·강풍이면 상영을 멈추고 당일 16시에 결정돼요. 밤 야외라 패딩·장갑·핫팩을 챙기고, 주말 저녁은 사람이 몰려요."
+                  ],
+                  "url": "https://www.ulsanculture.kr/",
+                  "ages": [
+                        "baby",
+                        "toddler",
+                        "kid"
+                  ]
             }
 
 ];
@@ -9728,11 +9781,13 @@
 
     const ALL_ITEMS = [...FESTIVALS, ...REGULARS, ...TOURAPI_ITEMS];
 
-    /* 📈 카드 라벨에 쓰는 실제 반응 — Supabase page_views 장소 열람 수 상위(2026-12-14 17시 기준).
-     * 후보에 없는 곳에 '인기'를 만들지 않는다. 숫자가 3회 미만인 곳은 라벨을 달지 않는다.
+    /* 📈 카드 라벨에 쓰는 실제 반응 — Supabase page_views 장소 열람 수 상위.
+     * v77(2026-12-18 07:40 집계): 2026-12-13 09:43~12-18 07:20 전체 52건에서
+     * 운영자 점검 시간대(12-14 00:00~01:10 · 12-15 14:00~15:30 · 12-17 11:19~12:33)를 빼고 셈.
+     * 뺀 값: 진안 겨울동화 11 · 광주 포켓몬 3 (그 밖의 곳은 1회 이하).
+     * ※ 청계천의 빛 15·올림픽공원 등은 거의 전부 점검 세션이라 넣지 않았다.
      * 갱신: page_views를 event_type=place_view로 집계해 이 표만 바꿔 준다. */
     const POPULAR_VIEWS = {
-      "fest-cheonggyecheon-light-2026": 12,
       "fest-jinan-winter-fairy-2026": 11,
       "fest-gwangju-pokemon": 3
     };
@@ -11175,11 +11230,21 @@
       };
       const bookingState = () => {
         const book = String(item.booking || "").trim();
-        if (/예약[^,\n]{0,8}없|예매[^,\n]{0,8}없|^없음|^현장만|예약\s*불필요/.test(book)) return "없음";
+        if (!book) return "unknown";
+        // v77: "평일은 자율관람(예약 없이). 주말·공휴일은 회차별 사전예약·현장접수"처럼
+        // 한 문장에 '예약 없이'와 '사전예약'이 같이 있으면, 예약 없이가 먼저 걸려 '예약 없음'으로
+        // 오판했다. 문장(절)별로 나눠 한 쪽이라도 예약이 필요한 날이 있으면 '있음'으로 본다.
+        const clauseNo = (c) => /예약[^,\n]{0,8}없|예매[^,\n]{0,8}없|^없음|^현장만|예약\s*불필요/.test(c);
+        const clauseNeed = (c) => !clauseNo(c)
+          && /사전\s*예약|회차별|예약제|예약\s*필수|예매\s*필수|예약\s*권장|예매\s*권장/.test(c);
+        const clauses = book.split(/[.。\n]|·|,/).map((c) => c.trim()).filter(Boolean);
+        const hasNone = clauses.some(clauseNo);
+        const hasNeed = clauses.some(clauseNeed);
+        if (hasNeed && hasNone) return "있음";
+        if (hasNone) return "없음";
         if (/필수|예약제/.test(book)) return "필수";
         if (/현장|선착순/.test(book)) return "현장";
-        if (book) return "있음";
-        return "unknown";
+        return "있음";
       };
 
       if (isTourApiItem(item) && item.parkingKnown) {
@@ -12133,19 +12198,24 @@
       if (wet) reasons.push(String(day.cond || "비·눈"));
       if (cold) reasons.push("한파");
       if (dusty) reasons.push("미세먼지 " + pmGrade);
+      // v77: 제목에 이미 적은 미세먼지는 둘째 줄에서 뺄다(같은 말을 두 번 쓰면 한 줄을 넘긴다).
+      const subReasons = reasons.filter((r) => !dusty || r.indexOf("미세먼지") < 0);
       // 이번 주말(오늘 뒤의 토·일) 짧은 예보 한 마디
       let weekend = null;
       (bundle.days || []).forEach((d) => {
         if (!weekend && d && (d.weekday === "Sat" || d.weekday === "Sun") && String(d.date) > String(day.date)) weekend = d;
       });
+      // v77: 한 줄에 들어가도록 주말 예보는 "토/일 + 비·눈일 때만 날씨 + 기온"으로 줄인다.
+      const weekendCond = weekend && /비| 눈|소나기|진눈/.test(String(weekend.cond || "")) ? `${weekend.cond} ` : "";
       const weekendText = weekend
-        ? ` · ${weekend.weekday === "Sat" ? "토" : "일"} ${weekend.emoji} ${weekend.cond} ${weekend.low}°~${weekend.high}°`
+        ? ` · ${weekend.weekday === "Sat" ? "토" : "일"} ${weekendCond}${weekend.low}°~${weekend.high}°`
         : "";
-      const airText = pmGrade ? ` · 미세먼지 ${pmGrade}` : "";
-      const title = `오늘 ${bundle.label || "서울"} ${day.cond} ${day.low}°~${day.high}°${airText}`;
-      const sub = reasons.length
-        ? `${reasons.join(" · ")}라서 실내 나들이가 좋아요${weekendText}`
-        : `야외 나들이하기 좋은 날이에요${weekendText}`;
+      // 미세먼지는 '나쁨'일 때만 띠에 적는다(좋음·보통은 길이만 먹고 할 일이 없다).
+      const airText = dusty ? ` · 미세 ${pmGrade}` : "";
+      const title = `${bundle.label || "서울"} ${day.cond} ${day.low}°~${day.high}°${airText}`;
+      const sub = subReasons.length
+        ? `${subReasons.join("·")}라서 실내 추천${weekendText}`
+        : `야외 나들이 좋아요${weekendText}`;
       return {
         emoji: day.emoji,
         title: title,
@@ -12169,14 +12239,14 @@
       if (!show || !fresh || weatherHiddenToday(todayIso)) { box.hidden = true; return; }
       const adv = weatherAdvice(WEATHER_BUNDLE, now);
       if (!adv) { box.hidden = true; return; }
-      const src = WEATHER_BUNDLE.attribution || {};
       box.className = "wx-band " + adv.tone;
+      // v77: 띠는 한 줄(45px)만 쓴다. 출처 표기는 앱 하단(법적 안내 푸터)에 같은 링크로 남긴다.
       box.innerHTML = `<div class="wx-main">
           <span class="wx-emoji" aria-hidden="true">${adv.emoji}</span>
           <div class="wx-text"><span class="wx-title">${escapeHtml(adv.title)}</span><span class="wx-sub">${escapeHtml(adv.sub)}</span></div>
-          <button class="wx-go" type="button" data-wx-action="${adv.action}">${adv.action === "indoor" ? "실내만 보기" : "야외 보기"}</button>
-        </div>
-        <div class="wx-src"><span>자료: <a href="${escapeHtml(src.appleUrl || "https://developer.apple.com/weatherkit/data-source-attribution/")}" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="${escapeHtml(src.airUrl || "https://www.airkorea.or.kr/")}" target="_blank" rel="noopener">AirKorea</a></span><button class="wx-x" type="button" data-wx-close aria-label="날씨 안내 닫기">✕</button></div>`;
+          <button class="wx-go" type="button" data-wx-action="${adv.action}" aria-label="${adv.action === "indoor" ? "비·한파·미세먼지 때 실내 장소만 보기" : "야외 장소만 보기"}">${adv.action === "indoor" ? "실내만" : "야외만"}</button>
+          <button class="wx-x" type="button" data-wx-close aria-label="날씨 안내 닫기">✕</button>
+        </div>`;
       box.hidden = false;
     }
 
@@ -12315,15 +12385,40 @@
       return KidsCore.closedToday(item, today) ? "오늘 휴관" : "";
     }
 
+    // v77: 가로 카드의 둘째·셋째 줄 — (지역·거리) / (무료·유료 · 마감일). 한 줄에 다 넣으면
+    // '전 연령 …'처럼 뒤가 잘려 부모가 판단할 요금·마감을 못 본다.
+    function railFeeShort(item) {
+      if (window.KidsCore && KidsCore.isFreeEntry && KidsCore.isFreeEntry(item)) return "무료";
+      const fee = String(item.fee || "").replace(/\s+/g, " ").trim();
+      if (/^무료|무료\s*\(|입장\s*무료/.test(fee)) return "무료";
+      const hit = fee.match(/([\d,]{3,})\s*원/);
+      if (hit) {
+        const won = Number(String(hit[1]).replace(/,/g, ""));
+        if (won >= 10000) return `${Math.round(won / 1000) / 10}만원~`;
+        return `${won.toLocaleString("ko-KR")}원~`;
+      }
+      if (item.feeLabel) return String(item.feeLabel);
+      return "유료";
+    }
+
+    function railUntilShort(item) {
+      const soon = endSoonLabel(item);
+      if (soon) return soon;
+      if (!item || item.kind !== "festival") return "";
+      const end = (window.KidsCore && KidsCore.endDate) ? KidsCore.endDate(item) : null;
+      if (!end) return "";
+      return `${end.month}.${end.day}까지`;
+    }
+
     // 가로 큐레이션 카드 한 장(작게). 사진이 없으면 사진 칸만 접힌다.
     function curCardHtml(item, badgeText, badgeCls) {
       const photo = itemImage(item);
       const dist = itemDistance(item);
-      const until = endSoonLabel(item);
-      const metaBits = [escapeHtml(compactRegion(item))];
-      if (dist != null) metaBits.push(`<span>📍 ${fmtDistance(dist)}</span>`);
-      else if (until) metaBits.push(`<span class="warm">${escapeHtml(until)}</span>`);
-      else if (item.freeChild) metaBits.push(`<span>${escapeHtml(cardFreeLabel(item.freeChild) || "")}</span>`);
+      const fee = railFeeShort(item);
+      const until = railUntilShort(item);
+      const region = compactRegion(item);
+      const line1 = [region, dist != null ? `📍 ${fmtDistance(dist)}` : ""].filter(Boolean).join(" · ");
+      const line2 = [fee, until].filter(Boolean).join(" · ");
       const media = photo
         ? `<div class="cur-media">${imageTag(photo, item.title, "cur-img")}<span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`
         : `<div class="cur-media noimg"><span class="cur-mark" aria-hidden="true">🎈</span><span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`;
@@ -12332,7 +12427,10 @@
           ${media}
           <div class="cur-body">
             <div class="cur-name">${escapeHtml(item.title)}</div>
-            <div class="cur-meta">${metaBits.filter(Boolean).join(" · ")}</div>
+            <div class="cur-meta">
+              <span class="cur-meta-line region">${escapeHtml(line1)}</span>
+              <span class="cur-meta-line"><span class="${fee === "무료" ? "free" : ""}">${escapeHtml(fee)}</span>${until ? ` · <span class="warm">${escapeHtml(until)}</span>` : ""}</span>
+            </div>
           </div>
         </article>`;
     }

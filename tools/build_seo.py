@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "76"
+VER = "77"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -2015,6 +2015,9 @@ def update_home(items: list[dict], guides: list[dict], top: list[dict], today: s
     )
     page = re.sub(r"전국 아이 축제·특별전과 상시 나들이 <b>\d+곳</b>",
                   f"전국 아이 축제·특별전과 상시 나들이 <b>{n}곳</b>", page, count=1)
+    # v77: 공유 카드 대체 텍스트(og:image:alt)의 곳 수 — 지금은 손으로 고쳐야 해서 낡기 쉬웠다.
+    page = re.sub(r'(<meta property="og:image:alt" content="[^"]*전국 )\d+(곳)',
+                  lambda m: m.group(1) + str(n) + m.group(2), page, count=1)
 
     tour_text = f", TourAPI에서 받은 <b>{tour}곳</b>" if tour else ""
     links = "\n".join(
