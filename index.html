@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- 🔒 보안 2차 방어(v69). GitHub Pages는 응답 헤더를 못 붙여서 meta로 넣는다.
-       인라인 스크립트·onerror 속성을 쓰는 구조라 script-src는 아직 조일 수 없고,
-       object·base 납치와 폼 탈취만 막는다(GA4·Supabase·CDN·이미지는 그대로 동작). -->
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <!-- 🔒 보안 2차 방어(v73). GitHub Pages는 응답 헤더를 못 붙여서 meta로 넣는다.
+       script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
+       tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
+       connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-vdAYC49Ema5JC1BaLo8FOSG04QMfmyNY978D73xjSN0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -51,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=72" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=72" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=72" />
+  <link rel="icon" href="icons/icon.svg?v=73" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=73" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=73" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -64,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=72" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=73" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 220곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=72" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=73" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -137,7 +138,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 106곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 102곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -427,13 +428,13 @@
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
-      height: 30px;
+      height: 34px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
       font-size: 12.5px;
       font-weight: 600;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
@@ -2303,14 +2304,6 @@
       -webkit-box-orient: vertical;
       word-break: break-word;
     }
-    .sheet-map {
-      width: 100%;
-      height: 155px;
-      border: 0;
-      border-radius: 12px;
-      display: block;
-      background: var(--surface-2);
-    }
     /* 6칸 요약 — 배경은 한 가지로 통일하고, 확인됨/미확인은 글자색과 테두리만 은은하게 */
     .kf-cell.ok { background: var(--surface-2); border-color: var(--accent-soft); }
     .kf-cell.ok .kf-v { color: var(--accent); }
@@ -3118,7 +3111,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=72" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=73" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3633,11 +3626,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=72"></script>
-  <script src="data/tourapi.js?v=72"></script>
-  <script src="data/benefits.js?v=72"></script>
-  <script src="data/facilities.js?v=72"></script>
-  <script src="data/weather.js?v=72"></script>
+  <script src="assets/core.js?v=73"></script>
+  <script src="data/tourapi.js?v=73"></script>
+  <script src="data/benefits.js?v=73"></script>
+  <script src="data/facilities.js?v=73"></script>
+  <script src="data/weather.js?v=73"></script>
   <script>
     const FESTIVALS = [
       {
@@ -3650,7 +3643,7 @@
             "regionLabel": "광주 북구 (국립광주과학관)",
             "title": "포켓몬 화석 박물관 특별전",
             "status": "soon",
-            "statusLabel": "12.19 개막 · 매일 10시 3주 뒤 예매",
+            "statusLabel": "12.19 개막 · 매일 10시 예매 오픈",
             "env": "indoor",
             "period": "2026.12.19(토) ~ 2027.8.31 · 09:30~18:00 (월 휴관)",
             "fee": "성인 15,000원 / 청소년 10,000원 / 유아 5,000원",
@@ -6342,7 +6335,6 @@
             },
       {
               "id": "gimhae-world-christmas-2026",
-              "image": "https://blogthumb.pstatic.net/MjAyNjEyMDlfOTgg/MDAxNzk2NzkzOTcyNDc4.KSk7HFa_7khEIpIsgxaQtvTeGdN1I4xVlghtb6Gt-dAg.Yz01ugAKj0pVmDUY3SGmONQ-7DzJjB0OyB5a0tpV0KYg.JPEG/%BC%BC%B0%E8%C5%A9%B8%AE%BD%BA%B8%B6%BD%BA%B9%AE%C8%AD%C3%E0%C1%A6.jpg?type=w2",
               "lat": 35.236392,
               "lng": 128.8824892,
               "kind": "festival",
@@ -10088,6 +10080,9 @@
           userLoc = { lat: lat, lng: lng, label: null, source: "gps" };
           nearSort = true;
           saveUserLoc();
+          // v73: '내 위치'를 눌러 실제로 허용한 기기로 기억해 둔다 — 다음에 앱을 열 때
+          // 권한만 '허용'이라는 이유로 묻지 않고 좌표를 읽지 않도록(autoNearOnBoot).
+          lsSet("kidapp_loc_ok_v1", "1");
           const here = inKorea(lat, lng);
           if (options.center && here) {
             // 고른 권역 안에 내 주변이 없으면 전체 권역으로 넓힌다
@@ -10151,9 +10146,11 @@
       return true;
     }
 
-    // 첫 화면 진입: 저장된 출발지는 이미 거리순이고, 권한이 'granted'면 묻지 않고 최신 좌표로 맞춘다.
-    // 아직 허용 전(prompt)이면 팝업을 띄우지 않고 상단 안내 바에 맡긴다.
+    // 첫 화면 진입: 저장된 출발지는 이미 거리순이고,
+    // v73: '📍 내 위치'를 눌러 위치 사용을 실제로 허용한 적 있는 기기에서만 팝업 없이 최신 좌표로 맞춘다.
+    // (브라우저 권한이 granted라는 이유만으로는 앱을 열 때마다 위치를 읽지 않는다 — 방침 2-4와 같은 동작.)
     function autoNearOnBoot() {
+      if (lsGet("kidapp_loc_ok_v1") !== "1") return false;
       if (typeof navigator === "undefined" || !navigator || !navigator.permissions) return false;
       if (typeof navigator.permissions.query !== "function") return false;
       let asked = null;
@@ -10369,8 +10366,21 @@
 
     /* ───────── 장소 사진 ─────────
      * 수기 항목은 데이터에 image(공식·공공 이미지)가 있고, TourAPI 52건은 상세(details)의 image를 쓴다.
-     * http 주소는 https로 바꿔 혼합 콘텐츠 차단을 막고, 로드에 실패하면 onerror가 사진 칸만 접어
-     * 엑박 아이콘 없이 글이 그대로 보이게 한다. */
+     * http 주소는 https로 바꿔 혼합 콘텐츠 차단을 막고, 로드에 실패하면 아래 전역 error 리스너가
+     * 사진 칸만 접어 엑박 아이콘 없이 글이 그대로 보이게 한다(인라인 onerror 금지 — CSP v73). */
+    document.addEventListener("error", function (e) {
+      const img = e && e.target;
+      if (!img || !img.tagName || img.tagName !== "IMG") return;
+      const mode = img.getAttribute ? img.getAttribute("data-img-fail") : "";
+      if (mode === "ben") {
+        const box = img.closest ? img.closest(".ben-media") : null;
+        if (box) box.classList.add("noimg");
+      } else if (mode === "box") {
+        if (img.parentNode && img.parentNode.classList && img.parentNode.classList.add) img.parentNode.classList.add("img-fail");
+      }
+      if (img.parentNode) img.parentNode.removeChild(img);
+    }, true);
+
     function normalizeImageUrl(value) {
       let url = String(value == null ? "" : value).trim();
       if (!url) return "";
@@ -10399,12 +10409,11 @@
       // 화면 읽어 주는 프로그램이 "무엇을 찍은 사진인지" 알 수 있게 장소명에 '사진'을 붙인다.
       const rawAlt = String(alt == null ? "" : alt).trim();
       const altText = !rawAlt ? "" : (/사진$/.test(rawAlt) ? rawAlt : rawAlt + " 사진");
-      const onerror = failSelf
-        ? "this.remove()"
-        : "this.parentNode.classList.add('img-fail');this.remove()";
+      // v73: 인라인 onerror 대신 전역 error 리스너가 data-img-fail을 보고 칸을 접는다(CSP script-src).
+      const failMode = failSelf ? "self" : "box";
       // eager는 화면의 주인공 한 장(뽑기 결과)에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
       const loading = eager ? "eager" : "lazy";
-      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" onerror="${onerror}">`;
+      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" data-img-fail="${failMode}">`;
     }
 
     // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·기관 홍보 이미지).
@@ -12772,14 +12781,12 @@
       const photo = itemImage(item, detail);
       // 방문 동선 순서: 사진·배지 → 핵심 6칸 요약 → 지도 → 길찾기·공식 안내 버튼 → 상세 정보
       // → 근처 추천 → 한 줄 후기. 후기(스탬프·목록·작성 폼)는 늘 맨 아래에 둔다.
-      const map = sheetMapSrc(item);
-      const mapHtml = map
-        ? `<iframe class="sheet-map" id="sheetMap" src="${escapeHtml(map)}" title="위치 지도" loading="lazy" style="display:block"></iframe>`
-        : `<iframe class="sheet-map" id="sheetMap" src="about:blank" title="위치 지도" style="display:none"></iframe>`;
+      // v73: 구글 지도 무키 임베드(output=embed)를 걷어냈다(약관·로딩). 위치는 바로 아래
+      // 카카오맵·네이버지도 길찾기 버튼으로 연다.
       document.getElementById("sheetDetail").innerHTML =
         (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
         + kidFitHtml(item, detail)
-        + mapHtml + sheetActionsHtml(item)
+        + sheetActionsHtml(item)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
@@ -12824,13 +12831,6 @@
         });
       detailInflight[id] = job;
       return job;
-    }
-
-    function sheetMapSrc(item) {
-      if (!hasCoord(item)) return null;
-      const lat = Number(item.lat), lng = Number(item.lng);
-      // 키 없이 쓰는 구글 지도 임베드(output=embed). 미니앱의 embed/ 경로는 웹에선 열리지 않는다.
-      return `https://maps.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}&hl=ko&z=15&output=embed`;
     }
 
     /* ───────── 상세 시트 버튼: 공식 안내 · 카카오/네이버 길찾기 · 공유 ───────── */
@@ -13340,17 +13340,6 @@
         });
       });
 
-      const mapFrame = document.getElementById("sheetMap");
-      const src = sheetMapSrc(item);
-      if (!mapFrame) { /* 상세가 없으면 지도도 없다 */ }
-      else if (src) {
-        mapFrame.style.display = "block";
-        if (mapFrame.getAttribute("src") !== src) mapFrame.setAttribute("src", src);
-      } else {
-        mapFrame.style.display = "none";
-        mapFrame.setAttribute("src", "about:blank");
-      }
-
       // 공식 안내·길찾기·공유 버튼은 항목마다 매번 새로 건다(웹앱은 링크 개수 제한이 없다).
       applySheetActions(item, detailCache[id] || null);
 
@@ -13409,11 +13398,6 @@
       const wasOpen = sheet.classList.contains("open");
       document.getElementById("backdrop").classList.remove("open");
       sheet.classList.remove("open");
-      const mapFrame = document.getElementById("sheetMap");
-      if (mapFrame) {
-        mapFrame.style.display = "none";
-        mapFrame.setAttribute("src", "about:blank");
-      }
       if (wasOpen) {
         unlockBodyScroll();
         backLayerClose("detail");
@@ -13620,7 +13604,7 @@
       return `<div class="ben-media">
             <img class="ben-photo" src="${escapeHtml(src)}" alt="${alt}"
               loading="lazy" decoding="async" referrerpolicy="no-referrer"
-              onerror="this.closest('.ben-media').classList.add('noimg');this.remove();">
+              data-img-fail="ben">
             <span class="ben-media-mark" aria-hidden="true">${mark}</span>
             ${credit}
           </div>`;
@@ -14661,7 +14645,7 @@
     visitTracker.visit();
 
     // 첫 화면을 그린 다음: 저장된 출발지가 있으면 이미 거리순이고,
-    // 위치 권한이 허용돼 있으면 팝업 없이 최신 좌표로 가까운 순을 맞춘다(허용 전이면 안내 바에 맡김).
+    // '내 위치'를 눌러 허용한 적 있는 기기(권한 granted)면 팝업 없이 최신 좌표로 가까운 순을 맞춘다.
     autoNearOnBoot();
 
     // 🚫 내 폰 방문 통계 제외: ?notrack=1 로 한 번 열면 이 기기는 집계에서 빠진다(createTracker가 저장까지 마쳤다).

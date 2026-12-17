@@ -954,40 +954,32 @@
     }
 
     if (!name) {
-      return bad("place_name", "required", report
-        ? "어느 장소의 어떤 후기인지 적어 주세요. (장소·축제 이름)"
-        : (feedback
-          ? "어느 화면이나 장소가 불편했는지 적어 주세요."
-          : "장소·축제 이름을 적어 주세요."));
+      return bad("place_name", "required", feedback
+        ? "어느 화면이나 장소가 불편했는지 적어 주세요."
+        : "장소·축제 이름을 적어 주세요.");
     }
     if (name.length < nameLimit.min) return bad("place_name", "too_short", "2자 이상 적어 주세요.");
     if (name.length > nameLimit.max) return bad("place_name", "too_long", nameLimit.max + "자까지 적을 수 있어요.");
 
     if (!region) {
-      return bad("region", "required", report
-        ? "신고하시는 분의 소속과 연락처를 적어 주세요. 처리 결과를 알려 드리는 데만 씁니다. 예) ○○동물원 / 010-0000-0000"
-        : (feedback
-          ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 서울 강남"
-          : "지역을 적어 주세요. 예) 서울 강남"));
+      return bad("region", "required", feedback
+        ? "사용 기기나 지역을 적어 주세요. 예) 아이폰 / 서울 강남"
+        : "지역을 적어 주세요. 예) 서울 강남");
     }
     if (region.length < SUGGEST_REGION.min) return bad("region", "too_short", "지역은 2자 이상 적어 주세요.");
     if (region.length > SUGGEST_REGION.max) return bad("region", "too_long", "지역은 30자까지 적을 수 있어요.");
 
     if (!reason) {
-      return bad("reason", "required", report
-        ? "어떤 권리가 침해되었는지와 원하시는 조치(숨김·삭제)를 적어 주세요."
-        : (feedback
-          ? "불편하거나 고쳤으면 하는 점을 적어 주세요."
-          : "추천 이유를 적어 주세요."));
+      return bad("reason", "required", feedback
+        ? "불편하거나 고쳤으면 하는 점을 적어 주세요."
+        : "추천 이유를 적어 주세요.");
     }
     if (reason.length < SUGGEST_REASON.min) return bad("reason", "too_short", "5자 이상 적어 주세요.");
     if (reason.length > SUGGEST_REASON.max) return bad("reason", "too_long", "120자까지 적을 수 있어요.");
     if (suggestionHasLink(reason)) {
-      return bad("reason", "link", report
-        ? "신고 내용에는 링크(주소)를 넣을 수 없어요. 주소는 소속·연락처 칸에 적어 주세요."
-        : (feedback
-          ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
-          : "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."));
+      return bad("reason", "link", feedback
+        ? "링크(주소)는 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요."
+        : "추천 이유에는 링크(주소)를 넣을 수 없어요. 광고·홍보성 제보는 받지 않고 있어요.");
     }
 
     if (feedback) {
@@ -1223,12 +1215,20 @@
     return queryValue(search, "from") === "guide";
   }
 
-  // 돌아갈 가이드 주소는 같은 사이트의 /guide/ 주소만 받는다(엉뚱한 주소로 보내지 않게).
+  // 돌아갈 가이드 주소는 같은 사이트(origin)의 /guide/ 주소만 받는다(엉뚱한 주소로 보내지 않게).
+  // v73: 예전에는 주소 속에 '/guide/'만 있으면 외부 사이트도 통과했다(오픈 리다이렉트).
+  // URL 객체가 없는 환경(테스트·구형 브라우저)에서도 동작하도록 정규식으로 origin을 뗀다.
   function guideBackUrl(search) {
     var url = queryValue(search, "back");
     if (!url) return "";
-    if (!/^https?:\/\//i.test(url)) return "";
-    if (!/\/guide\/[^?#]*/i.test(url) && !/\/guide\/?$/i.test(url)) return "";
+    var m = /^(https?:)\/\/([^\/?#]+)(\/[^?#]*)?(?:[?#].*)?$/i.exec(url);
+    if (!m) return "";
+    var origin = "";
+    try { origin = String((global.location && global.location.origin) || ""); } catch (err) { origin = ""; }
+    var targetOrigin = (m[1] + "//" + m[2]).toLowerCase();
+    if (!origin || targetOrigin !== origin.toLowerCase()) return "";
+    var path = m[3] || "/";
+    if (!/\/guide\/[^?#]*/i.test(path) && !/\/guide\/?$/i.test(path)) return "";
     return url;
   }
 

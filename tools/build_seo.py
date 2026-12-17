@@ -20,7 +20,9 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime
+import hashlib
 import html
 import json
 import math
@@ -40,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "72"
+VER = "73"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -50,22 +52,21 @@ SEASON_BLOCKED_IMAGES = {
     "https://tong.visitkorea.or.kr/cms/resource/36/3503536_image2_1.jpg",
 }
 
-# 장소 페이지(p/<id>/)를 사람이 열면 곧바로 앱의 ?pick= 한 장으로 넘긴다.
-# 가이드 목록에서 카드를 눌러 들어왔으면(카드 링크에 붙은 ?from=guide 또는 referrer)
-# 앱에도 같은 표시와 '보던 가이드 주소(?back=)'를 넘겨 준다.
-# 앱은 그 표시를 보고, 가이드에서 온 상세를 닫을 때 앱 첫 화면 대신 보던 가이드 목록으로 돌아간다.
+# 장소 페이지(p/<id>/)를 사람이 열면 앱의 ?pick= 한 장으로 넘긴다.
+# v73: 검색·직접 방문(검색 유입)에서는 자동 이동하지 않는다 — 이 페이지의 내용을 그대로 읽고
+#      상단 버튼으로 앱에 가게 한다. 우리 가이드 카드에서 누른 경우(?from=guide)에만 이어서 보낸다.
+# 가이드 목록에서 카드를 눌러 들어왔으면 보던 가이드 주소(?back=)도 함께 넘겨 주어
+# 상세를 닫았을 때 앱 첫 화면이 아니라 보던 가이드 목록으로 돌아갈 수 있게 한다.
 PICK_REDIRECT_JS = """
 (function () {
   var q = location.search || "";
+  // 검색·직접 열람은 이 정적 페이지에서 내용을 읽도록 자동 이동하지 않는다(v73).
+  if (!/[?&]from=guide(?:&|$)/.test(q)) return;
   var ref = "";
   try { ref = String(document.referrer || ""); } catch (err) { ref = ""; }
   var isGuidePage = /\\/guide\\/[^?#]*/.test(ref) || /\\/guide\\/?$/.test(ref);
-  var fromGuide = /[?&]from=guide(?:&|$)/.test(q) || isGuidePage;
-  var next = "../../?pick=" + encodeURIComponent("__PID__");
-  if (fromGuide) {
-    next += "&from=guide";
-    if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
-  }
+  var next = "../../?pick=" + encodeURIComponent("__PID__") + "&from=guide";
+  if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
   location.replace(next);
 })();
 """.strip()
@@ -199,25 +200,19 @@ def period_dates(period: str) -> tuple[str, str]:
     return start, end
 
 
-FREE_PREFIXES = (
-    "무료",
-    "입장 무료",
-    "전시 관람 무료",
-    "전시·해설·체험교육 무료",
-    "공원·동물원 모두 무료",
-    "상설 무료",
-    "상설전시 전 연령 무료",
-)
-
-
 def is_free(item: dict) -> bool:
-    """입장 자체가 무료인 곳.
+    """입장 자체가 무료인 곳 — 앱의 무료 필터(KidsCore.isFreeEntry)와 같은 규칙(v73 통일).
 
+    ① 괄호 안 비고를 지운 뒤 ② 유료·할인·예매가 있으면 무료가 아니고
+    ③ '무료'로 시작하거나 입장 무료·관람 무료·전 연령 무료가 있으면 무료로 센다.
     '36개월 미만 무료'처럼 유아만 면제되는 곳은 무료로 세지 않는다.
-    요금 칸이 무료로 시작하는 경우만 인정해서, 유아 할인과 헷갈리지 않게 한다.
     """
-    fee = plain(item.get("fee"))
-    return any(fee.startswith(prefix) for prefix in FREE_PREFIXES)
+    fee = re.sub(r"\([^)]*\)", " ", str(item.get("fee") or ""))
+    if re.search(r"유료|할인|예매", fee):
+        return False
+    if re.match(r"^\s*무료", fee):
+        return True
+    return re.search(r"입장\s*무료|관람\s*무료|전\s*연령\s*무료", fee) is not None
 
 
 def is_indoor(item: dict) -> bool:
@@ -258,6 +253,27 @@ def has_facility(item: dict, word: str) -> bool:
             return True
         at = text.find(word, at + len(word))
     return False
+
+
+def app_facility_true(item: dict, key: str) -> bool:
+    """앱의 편의시설 필터와 같은 판정(v73): 공식 확인값이 있으면 그 값을 먼저 쓴다.
+
+    data/facilities.js에 그 장소가 있으면 그 값(true/false/unknown)이 우선이고,
+    없을 때만 안내문(has_facility)으로 본다. 그래서 가이드와 앱 필터 숫자가 같아진다.
+    """
+    info = (load_facilities().get("items") or {}).get(plain(item.get("id")))
+    if isinstance(info, dict) and key in info:
+        return info.get(key) is True
+    if key == "nursing":
+        return has_facility(item, "수유실")
+    if key == "diaper":
+        return has_facility(item, "기저귀")
+    return False
+
+
+def nursing_ok(item: dict) -> bool:
+    """수유실 가이드 = 앱 🍼 수유실 필터와 같은 기준(공식 확인 47곳 + 안내문 9곳 = 56곳)."""
+    return app_facility_true(item, "nursing")
 
 
 def in_month(item: dict, month: str) -> bool:
@@ -462,6 +478,12 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     # 가이드 목록(guide/*)에서 카드를 눌러 들어왔으면 그 사실과 '보던 가이드 주소'를 함께 넘겨
     # 상세를 닫았을 때 앱 첫 화면이 아니라 보던 목록으로 돌아갈 수 있게 한다(index.html의 backToGuide).
     pick_redirect_js = PICK_REDIRECT_JS.replace("__PID__", html.escape(pid))
+    # v73: 사진 출처 표시(공공누리 출처표시) — 장소 사진이 실제 사진일 때만 한국관광공사·기관 표기를 붙인다.
+    # 기본 공유 카드(og-wide)는 우리 심볼이라 사진 출처를 적지 않는다.
+    credit_html = (
+        '  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>\n'
+        if image != DEFAULT_OG else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -482,9 +504,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=65" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=65" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=65" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v={VER}" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v={VER}" />
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
@@ -501,6 +523,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   h1 {{ margin: 0 0 6px; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }}
   .status {{ display: inline-block; margin: 0 0 12px; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; background: #e7f4ed; color: #1b6b4a; }}
   img.hero {{ display: block; width: 100%; height: auto; border-radius: 14px; background: #f0f2ef; }}
+  .credit {{ margin: 6px 0 0; font-size: 11.5px; color: #6b726e; text-align: right; }}
+  .app-open {{ margin: 12px 0 0; }}
+  .app-open .cta {{ margin-top: 0; }}
   dl {{ display: grid; gap: 0; margin: 16px 0; border: 1px solid #eceef0; border-radius: 14px; overflow: hidden; }}
   .row {{ display: grid; grid-template-columns: 68px 1fr; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #eceef0; font-size: 13px; }}
   .row:last-child {{ border-bottom: 0; }}
@@ -532,6 +557,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <h1>{html.escape(plain(item.get("title")))}</h1>
   <p class="status">{html.escape(status)}</p>
   <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진" />
+{credit_html}  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
   <dl>
 {facts}  </dl>
   <h2>아이와 가기 전에</h2>
@@ -777,6 +803,7 @@ GUIDE_CSS = """
   .qa-a { margin: 5px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
   .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
   .note a { color: #1b6b4a; }
+  .credit { margin: 14px 0 0; font-size: 11.5px; color: #6b726e; text-align: center; }
   .cta-bottom { margin: 16px 0 0; }
   footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }
   footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }
@@ -1084,11 +1111,11 @@ THEMES = [
         "slug": "nursing", "label": "수유실", "nav_sub": "수유·기저귀 확인",
         "h1": "수유실 있는 아이랑 나들이 — 아기랑 가기 편한 곳",
         "title_head": "수유실 있는 나들이 {n}곳 — 수유·기저귀 확인된 곳",
-        "desc_tpl": "수유실이 있다고 안내된 아이랑 나들이 {n}곳. 수유실·기저귀 교환대 언급과 요금·주차 정보를 함께 정리했어요.",
-        "lead": "공식 안내나 아이 팁에 수유실이 적힌 곳 {n}곳이에요. 아기랑 반나절 나설 때 중간에 쉬어 갈 곳이 있는지가 중요해요.",
-        "note": "'확인'은 안내문에 수유실이 적혀 있다는 뜻이에요. 운영 시간·위치는 방문 전에 시설에 확인하세요.",
+        "desc_tpl": "수유실이 확인된 아이랑 나들이 {n}곳. 공식 안내로 확인한 곳과 안내문에 적힌 곳을 합쳤고, 요금·주차 정보를 함께 정리했어요.",
+        "lead": "공식 안내로 수유실을 확인한 곳과 아이 팁·안내문에 수유실이 적힌 곳을 합쳐 {n}곳이에요. 앱의 🍼 수유실 필터와 같은 기준이라 앱에서 보는 목록과 숫자가 같아요.",
+        "note": "'확인'은 공식 안내에서 수유실을 확인했거나 장소 안내문에 수유실이 적혀 있다는 뜻이에요. 운영 시간·위치는 방문 전에 시설에 확인하세요.",
         "mode": "region",
-        "match": lambda it: has_facility(it, "수유실"),
+        "match": lambda it: nursing_ok(it),
     },
     {
         "slug": "night-light", "label": "겨울 야간·빛", "nav_sub": "빛축제·야간개장",
@@ -1746,6 +1773,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <div class="cta-row cta-bottom">
     <a class="cta" href="../../">가까운 곳부터 지도로 보기</a>
   </div>
+  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>
 </div>
 <footer>
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
@@ -1849,9 +1877,9 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{SITE}icons/icon.svg?v=65" type="image/svg+xml" />
-<link rel="icon" href="{SITE}icons/favicon-32.png?v=65" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v=65" />
+<link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -2079,6 +2107,47 @@ def update_home(items: list[dict], guides: list[dict], top: list[dict], today: s
     return f"홈 정적 SEO 블록 갱신({n}곳 · 축제 {fest} · 상시 {reg} · TourAPI {tour} · noscript {len(top[:20])}곳 · FAQ {len(faqs)}개)"
 
 
+def refresh_csp() -> str:
+    """index.html의 CSP meta를 지금 인라인 스크립트들의 sha256 해시로 다시 쓴다(v73 · A11).
+
+    매일 데이터가 바뀌면 본문 인라인 스크립트도 바뀌므로 build_seo.py를 돌릴 때마다 자동으로 맞춘다.
+    (tests/verify.py가 해시가 실제 스크립트와 같은지 검사한다.)
+    """
+    path = os.path.join(APP, "index.html")
+    with open(path, encoding="utf-8") as handle:
+        page = handle.read()
+    blocks = []
+    for m in re.finditer(r"<script([^>]*)>(.*?)</script>", page, re.S):
+        attrs = m.group(1)
+        if re.search(r"\bsrc\s*=", attrs):
+            continue
+        if re.search(r"type\s*=\s*[\"']application/ld\+json[\"']", attrs):
+            continue
+        blocks.append(hashlib.sha256(m.group(2).encode("utf-8")).digest())
+    hashes = " ".join("'sha256-" + base64.b64encode(d).decode("ascii") + "'" for d in blocks)
+    content = (
+        "default-src 'self'; "
+        f"script-src 'self' https://www.googletagmanager.com {hashes}; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: https:; "
+        "font-src 'self'; "
+        "connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com "
+        "https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; "
+        "frame-src 'none'; worker-src 'self'; manifest-src 'self'; "
+        "object-src 'none'; base-uri 'self'; form-action 'self'"
+    )
+    pattern = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*"\s*/>')
+    m = pattern.search(page)
+    if not m:
+        raise SystemExit("index.html에서 CSP meta를 찾지 못했어요")
+    new_tag = f'<meta http-equiv="Content-Security-Policy" content="{content}" />'
+    new_page = page[:m.start()] + new_tag + page[m.end():]
+    if new_page != page:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(new_page)
+    return f"CSP 해시 갱신(인라인 스크립트 {len(blocks)}개)"
+
+
 def render_sitemap(items: list[dict], guides: list[dict], today: str) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -2221,8 +2290,8 @@ def render_llms_txt(items: list[dict], guides: list[dict], benefits: list[dict],
             head = f"{title} {guide['stats']['n']}곳"
         if slug == "nursing":
             note = (
-                f"장소 안내문에 수유실·기저귀교환대가 적힌 곳. "
-                f"공식 안내로 직접 확인한 {fac['count']}곳(수유실 {fac['nursing']}·기저귀교환대 {fac['diaper']})은 앱의 편의시설 필터에서 골라 볼 수 있어요"
+                f"공식 안내로 수유실을 확인한 {fac['nursing']}곳과 안내문에 수유실이 적힌 곳을 합친 {guide['stats']['n']}곳"
+                f"(앱 🍼 수유실 필터와 같은 기준). 주요 {fac['count']}곳 공식 확인 시설은 수유실 {fac['nursing']}·기저귀교환대 {fac['diaper']}곳이에요"
             )
         lines.append(f"- [{head}]({SITE}guide/{slug}/): {note}")
     lines += [
@@ -2391,6 +2460,7 @@ def main() -> int:
         handle.write(llms_full)
 
     print(update_home(items, guides, top, args.today, benefits))
+    print(refresh_csp())
 
     if args.mirror:
         # 기준 폴더는 셋이다: 웹앱 폴더(스크립트 위치) · 실행한 자리 · 작업 공간의 repos/<이름>.

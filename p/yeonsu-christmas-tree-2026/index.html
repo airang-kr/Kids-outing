@@ -17,9 +17,9 @@
 <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/p/yeonsu-christmas-tree-2026/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=65" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=65" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=65" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v=73" type="image/svg+xml" />
+<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v=73" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v=73" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,9 @@
   h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }
   .status { display: inline-block; margin: 0 0 12px; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; background: #e7f4ed; color: #1b6b4a; }
   img.hero { display: block; width: 100%; height: auto; border-radius: 14px; background: #f0f2ef; }
+  .credit { margin: 6px 0 0; font-size: 11.5px; color: #6b726e; text-align: right; }
+  .app-open { margin: 12px 0 0; }
+  .app-open .cta { margin-top: 0; }
   dl { display: grid; gap: 0; margin: 16px 0; border: 1px solid #eceef0; border-radius: 14px; overflow: hidden; }
   .row { display: grid; grid-template-columns: 68px 1fr; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #eceef0; font-size: 13px; }
   .row:last-child { border-bottom: 0; }
@@ -117,6 +120,8 @@
   <h1>2026 연수구 크리스마스트리 문화축제</h1>
   <p class="status">진행 중</p>
   <img class="hero" src="https://www.yeonsu.go.kr/tour/images/contents/christmas_poster2026_01.png" alt="2026 연수구 크리스마스트리 문화축제 사진" />
+  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>
+  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick=yeonsu-christmas-tree-2026">앱에서 지도·후기 보기</a></p>
   <dl>
         <div class="row"><dt>지역</dt><dd>인천 연수구 (구청 한마음광장·송도한마당)</dd></div>
         <div class="row"><dt>기간</dt><dd>2026.11.26(목) ~ 2027.1.15(금) · 매일 17:00~22:00 점등(제2청사 송도한마당 트리는 11.25부터)</dd></div>
@@ -155,15 +160,13 @@
 </footer>
 <script>(function () {
   var q = location.search || "";
+  // 검색·직접 열람은 이 정적 페이지에서 내용을 읽도록 자동 이동하지 않는다(v73).
+  if (!/[?&]from=guide(?:&|$)/.test(q)) return;
   var ref = "";
   try { ref = String(document.referrer || ""); } catch (err) { ref = ""; }
   var isGuidePage = /\/guide\/[^?#]*/.test(ref) || /\/guide\/?$/.test(ref);
-  var fromGuide = /[?&]from=guide(?:&|$)/.test(q) || isGuidePage;
-  var next = "../../?pick=" + encodeURIComponent("yeonsu-christmas-tree-2026");
-  if (fromGuide) {
-    next += "&from=guide";
-    if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
-  }
+  var next = "../../?pick=" + encodeURIComponent("yeonsu-christmas-tree-2026") + "&from=guide";
+  if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
   location.replace(next);
 })();</script>
 </body>

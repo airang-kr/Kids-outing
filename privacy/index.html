@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://airang-kr.github.io/Kids-outing/privacy/" />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#1b6b4a" />
-<link rel="icon" href="../icons/icon.svg?v=65" type="image/svg+xml" />
-<link rel="icon" href="../icons/favicon-32.png?v=65" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png?v=65" />
+<link rel="icon" href="../icons/icon.svg?v=73" type="image/svg+xml" />
+<link rel="icon" href="../icons/favicon-32.png?v=73" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png?v=73" />
 <style>
   :root {
     color-scheme: light dark;
@@ -200,13 +200,13 @@
 
 <main id="content">
   <h1>개인정보처리방침</h1>
-  <p class="meta">시행일 2026년 12월 14일 · 버전 1.2 · 아이랑폴짝(https://airang-kr.github.io/Kids-outing/)</p>
+  <p class="meta">시행일 2026년 12월 17일 · 버전 1.3 · 아이랑폴짝(https://airang-kr.github.io/Kids-outing/)</p>
 
   <div class="summary">
     <strong>먼저 한눈에</strong>
     <ul>
       <li>회원가입·로그인이 없습니다. 이름·주민등록번호를 받지 않고, 답변받으실 이메일은 후기 신고·문의에 답을 드려야 할 때만 받습니다.</li>
-      <li>위치는 <b>‘내 위치’를 눌렀을 때 거리 계산에만</b> 쓰고, 서버로 보내거나 저장하지 않습니다.</li>
+      <li>위치는 <b>‘내 위치’를 직접 눌러 허용한 기기에서만</b> 가까운 순 정렬에 쓰고, 서버로 보내거나 저장하지 않습니다. 길찾기를 누를 때만 그 지도 서비스에 출발·장소 좌표가 전달됩니다.</li>
       <li>한 줄 후기·장소 추천·불편 제보·후기 신고·기타 문의는 남기실 때만 받고, 익명 방문·행태 통계는 기기 무작위 ID로만 셉니다.</li>
       <li>브라우저 쿠키 차단·Google 차단 부가기능·앱 안 통계 제외 스위치로 <b>행태정보 수집을 거부</b>할 수 있습니다.</li>
       <li>남기신 글은 언제든 삭제를 요청하실 수 있고, 확인하는 대로 지체 없이 지웁니다.</li>
@@ -222,9 +222,9 @@
 
   <h3>2-1. 한 줄 후기·별점 (이용자가 남길 때)</h3>
   <dl class="facts">
-    <div><dt>받는 것</dt><dd>닉네임(선택, 비우면 ‘익명’, 최대 16자), 아이 개월 수(선택, 0~240), 별점(1~5), 한 줄 후기(최대 120자), 등록 시각, 기기에만 두는 무작위 ID(20자 — 같은 기기의 연속 도배를 막는 데만 씀)</dd></div>
+    <div><dt>받는 것</dt><dd>닉네임(선택, 비우면 ‘익명’, 최대 16자), 아이 개월 수(선택, 0~240), 별점(1~5), 한 줄 후기(최대 120자), 등록 시각, 기기마다 다른 무작위 ID(20자 — 도배 방지를 위해 서버에 함께 저장하되, 다른 사람에게는 공개하지 않습니다)</dd></div>
     <div><dt>목적</dt><dd>장소별 별점과 후기를 다른 이용자에게 보여 주기</dd></div>
-    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(해외 서버). 서버가 없는 환경에서는 그 기기 안에만 저장</dd></div>
+    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(대한민국 서울 리전). 서버가 없는 환경에서는 그 기기 안에만 저장</dd></div>
     <div><dt>공개 범위</dt><dd>닉네임·별점·후기·개월 수는 서비스를 여는 모든 사람에게 보입니다. 연락처·주소 같은 개인정보는 적지 마세요. 전화번호·이메일·주민등록번호·인터넷 주소(링크)가 들어간 후기는 자동으로 걸러 등록되지 않으며, 같은 기기에서 10분에 3건을 넘는 후기는 잠시 제한됩니다(도배·광고 방지).</dd></div>
   </dl>
 
@@ -237,22 +237,24 @@
     <div><dt>목적</dt><dd>제보 확인 후 목록·화면을 고치기, 후기 신고의 확인과 게시중단(임시조치)·삭제 처리 및 결과 통지, 문의 확인과 답변·서비스 개선 참고</dd></div>
     <div><dt>공개 범위</dt><dd>보낸 내용은 화면에 바로 공개되지 않습니다. 기타 문의에 적어 주신 연락처는 답변에만 쓰고, 후기나 게시물처럼 다른 사람에게 보이는 곳에 올리지 않습니다.</dd></div>
     <div><dt>신고자 보호</dt><dd>답변받으실 이메일은 신고 처리와 결과 통지에만 쓰고, 신고 대상자나 다른 이용자에게 알리지 않습니다.</dd></div>
-    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(해외 서버). 읽기 권한은 운영자만 가집니다.</dd></div>
+    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(대한민국 서울 리전). 읽기 권한은 운영자만 가집니다.</dd></div>
   </dl>
 
   <h3>2-3. 익명 방문·장소 열람 통계 (자동)</h3>
   <p>어떤 장소가 많이 열리는지, 어디서 들어오는지 알기 위해 아래 정보를 자동으로 셉니다. 앱이 이름·전화번호를 받지 않고, IP 주소를 따로 저장하지도 않습니다. 다만 접속 과정에서 호스팅·데이터베이스 사업자(GitHub·Supabase)의 접속 기록에 IP가 남을 수 있습니다.</p>
   <dl class="facts">
-    <div><dt>받는 것</dt><dd>앱을 열었는지/장소를 열었는지, 장소 ID, 기기에만 두는 무작위 ID(20자), 공유 링크의 <code>utm_source</code>(최대 40자), 넘어온 사이트 이름(최대 80자), 시각</dd></div>
+    <div><dt>받는 것</dt><dd>앱을 열었는지/장소를 열었는지, 장소 ID, 기기마다 다른 무작위 ID(20자 — 이름·전화번호와 연결하지 않습니다), 공유 링크의 <code>utm_source</code>(최대 40자), 넘어온 사이트 이름(최대 80자), 시각</dd></div>
     <div><dt>목적</dt><dd>인기 장소 파악, 유입 경로 확인, 서비스 개선</dd></div>
-    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(해외 서버)</dd></div>
+    <div><dt>저장 곳</dt><dd>Supabase 데이터베이스(대한민국 서울 리전)</dd></div>
     <div><dt>끄는 법</dt><dd>앱 👣 내 기록 탭의 ‘기록은 이 휴대폰에만’ 안내 제목을 2초 안에 5번 누르면 ‘🚫 내 기기 방문 통계 제외’ 스위치가 열립니다. 켜 두면 그 기기는 통계를 보내지 않습니다.</dd></div>
   </dl>
 
-  <h3>2-4. 위치정보 — 수집·전송하지 않습니다</h3>
+  <h3>2-4. 위치정보 — 기기 안에서만, ‘내 위치’를 눌렀을 때만</h3>
   <ul>
     <li>‘📍 내 위치’를 직접 누르셨을 때만 브라우저에 위치 사용 허락을 묻습니다. 허락하지 않아도 출발 지역을 골라 가까운 순으로 볼 수 있습니다.</li>
+    <li>한 번 ‘📍 내 위치’를 눌러 허용한 기기에서는 다음에 앱을 열 때 최신 좌표를 한 번 더 확인해 가까운 순을 자동으로 맞춥니다. 허용 전에는 묻지 않으며, 이 기기인지 기억하려고 <code>kidapp_loc_ok_v1</code> 값만 기기 저장소에 둡니다.</li>
     <li>받은 좌표는 <b>그 화면(탭) 안에서 거리 계산에만</b> 쓰고, 탭을 닫으면 사라집니다. 서버로 전송하거나 데이터베이스에 저장하지 않습니다.</li>
+    <li><b>길찾기를 누를 때만:</b> ‘카카오맵 길찾기’·‘네이버지도 길찾기’를 누르면 출발 기준 좌표(내 위치를 허용한 경우 그 좌표, 출발 지역을 직접 고른 경우 그 지역의 대표 좌표)와 장소 좌표가 그 지도 서비스의 주소에 담겨 전달됩니다. 그때의 위치 처리와 보관은 카카오·네이버의 개인정보처리방침을 따릅니다. 누르지 않으면 전달되지 않습니다.</li>
     <li><b>허용을 끄거나 철회하는 방법:</b> 아이폰은 설정 › 개인정보 보호 및 보안 › 위치 서비스에서 Safari(또는 홈 화면에 추가한 아이랑폴짝)를 ‘안 함’으로 바꾸고, 이미 허용한 사이트는 브라우저 주소창의 사이트 설정에서 위치 권한을 끄면 됩니다. 안드로이드 Chrome은 주소창의 자물쇠 › 권한 › 위치 › 차단을 고릅니다. 앱을 지우거나 브라우저의 사이트 데이터를 삭제해도 허용이 취소됩니다.</li>
     <li>그래서 현재 서비스는 위치정보를 서버에서 수집·이용하지 않으며, 「위치정보의 보호 및 이용 등에 관한 법률」 제16조의 개인위치정보 이용·제공사실 확인자료도 만들지 않습니다. 같은 이유로 위치기반서비스사업 신고 대상이 아니라고 판단하고 있습니다.</li>
     <li>사업 형태가 바뀌어 위치정보를 서버에서 다루게 되면 관련 법에 따라 신고하고 이 방침을 먼저 고치겠습니다.</li>
@@ -278,6 +280,7 @@
   <dl class="facts">
     <div><dt>찜·다녀온 기록</dt><dd><code>outing_fav_*</code>, <code>outing_bookmark_*</code>, <code>outing_visit_*</code>, <code>kidapp_visit_log_v1</code>, <code>kidapp_savedsub</code> — 이 기기에만 저장</dd></div>
     <div><dt>출발 지역</dt><dd><code>kidapp_userloc</code>, <code>kidapp_userloc_label</code>, <code>kidapp_userloc_src</code>, <code>kidapp_near</code>, <code>kidapp_geo_banner</code> — 그 탭에서만 쓰고 탭을 닫으면 사라짐</dd></div>
+    <div><dt>위치 허용 기억</dt><dd><code>kidapp_loc_ok_v1</code> — ‘내 위치’를 눌러 위치 사용을 허용한 기기인지 기억(다음에 열 때 최신 좌표 확인용). 이 기기에만 저장</dd></div>
     <div><dt>익명 통계</dt><dd><code>kidapp_vid_v1</code>(무작위 방문자 ID), <code>kidapp_pv_visit_v1</code>, <code>kidapp_pv_places_v1</code>(같은 탭 중복 집계 방지), <code>kidapp_notrack_v1</code>(통계 제외 설정)</dd></div>
     <div><dt>후기 입력</dt><dd><code>outing_review_nick</code>, <code>outing_review_months</code>, <code>outing_review_rating</code>, <code>kidsout_reviews_v1</code>(서버가 없을 때만), <code>kidsout_suggest_last</code>(연속 제출 방지)</dd></div>
     <div><dt>Google</dt><dd><code>_ga</code>, <code>_ga_*</code> — Google 애널리틱스 쿠키. 브라우저 설정이나 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google 애널리틱스 차단 부가기능</a>으로 거부할 수 있습니다.</dd></div>
@@ -292,12 +295,12 @@
   </ul>
 
   <h2>5. 처리 위탁 및 국외 이전</h2>
-  <p>서비스는 아래 외부 서비스를 이용하며, 그 과정에서 정보가 해외 서버에 저장될 수 있습니다.</p>
+  <p>서비스는 아래 외부 서비스를 이용합니다. 개인정보보호법 제28조의8에 따라 국외로 이전되는 경우 이전 항목·국가·시기와 방법·받는 자·목적과 보유 기간·거부 방법을 아래에 함께 안내합니다.</p>
   <dl class="facts">
-    <div><dt>GitHub Pages</dt><dd>GitHub, Inc. — 웹페이지 호스팅. 접속 기록은 GitHub 정책에 따릅니다.</dd></div>
-    <div><dt>Supabase</dt><dd>Supabase, Inc. — 후기·제보·익명 방문 통계 저장. 프로젝트 리전에 따라 데이터가 저장됩니다.</dd></div>
-    <div><dt>Google</dt><dd>Google LLC — 애널리틱스(GA4)와 지도 임베드. 장소 상세의 지도는 Google 지도로 열리며, 그때 장소 좌표와 접속 정보가 Google에 전달됩니다. 카카오맵·네이버지도는 새 창으로 이동하는 링크만 제공하고 서비스 안에 설치하지 않습니다.</dd></div>
-    <div><dt>한국관광공사</dt><dd>사진을 <code>tong.visitkorea.or.kr</code>에서 직접 불러오므로, 사진을 보실 때 접속 정보가 한국관광공사 서버에 전달됩니다.</dd></div>
+    <div><dt>GitHub Pages</dt><dd><b>받는 자</b> GitHub, Inc.(미국) · <b>목적</b> 웹페이지 호스팅 · <b>항목</b> 접속 정보(IP 주소, 브라우저 정보, 요청 기록) · <b>시기·방법</b> 페이지를 열 때마다 인터넷으로 전송 · <b>보유</b> GitHub 정책에 따름 · <b>거부</b> 사이트를 열지 않으면 전송되지 않음(호스팅에 꼭 필요)</dd></div>
+    <div><dt>Supabase</dt><dd><b>받는 자</b> Supabase, Inc.(데이터 저장지 대한민국 서울 리전, ap-northeast-2) · <b>목적</b> 후기·제보·익명 방문 통계 저장 · <b>항목</b> 2-1~2-3의 항목 · <b>시기·방법</b> 후기·제보를 보내거나 통계가 생길 때 HTTPS로 즉시 전송 · <b>보유</b> 4항의 보관 기간 · <b>거부</b> 후기·제보를 남기지 않고 ‘내 기기 방문 통계 제외’를 켜면 전송되지 않음. 국내 저장이라 국외 이전에는 해당하지 않음</dd></div>
+    <div><dt>Google</dt><dd><b>받는 자</b> Google LLC(미국) · <b>목적</b> 애널리틱스(GA4) 통계 분석 · <b>항목</b> 2-5의 행태정보(방문 화면·장소 ID, 버튼 사용, 방문 시각, 유입, 기기·브라우저 종류, 대략적인 지역) · <b>시기·방법</b> 앱을 열 때 gtag.js로 즉시 전송 · <b>보유</b> GA4 데이터 보존 설정에 따름 · <b>거부</b> 2-5의 4가지 방법(쿠키 차단, Google 애널리틱스 차단 부가기능, 앱 ‘통계 제외’ 스위치, 시크릿 모드)</dd></div>
+    <div><dt>한국관광공사</dt><dd><b>받는 자</b> 한국관광공사(대한민국) · <b>목적</b> 사진 표시 · <b>항목</b> 사진 요청 시 접속 정보(IP 주소, 브라우저 정보) · <b>시기·방법</b> 사진이 있는 화면을 열 때 <code>tong.visitkorea.or.kr</code>에서 직접 불러오며 전송 · <b>보유</b> 한국관광공사 정책에 따름 · <b>거부</b> 사진이 없는 화면에서는 전송되지 않음</dd></div>
   </dl>
   <p>각 사업자의 개인정보 처리 내용은 <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub</a>, <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>의 방침에서 확인하실 수 있습니다.</p>
 
@@ -322,13 +325,25 @@
     <li>광고·홍보 링크와 연속 제출을 막아 스팸성 입력을 줄입니다.</li>
   </ul>
 
-  <h2>9. 방침의 변경</h2>
+  <h2>9. 권익침해 구제방법</h2>
+  <p>개인정보 침해로 인한 구제가 필요하시면 아래 기관에 상담·분쟁 조정·신고를 요청하실 수 있습니다.</p>
+  <ul>
+    <li>개인정보침해신고센터 — <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a> / 국번 없이 118</li>
+    <li>개인정보분쟁조정위원회 — <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">kopico.go.kr</a> / 1833-6972</li>
+    <li>개인정보보호위원회 — <a href="https://www.pipc.go.kr" target="_blank" rel="noopener">www.pipc.go.kr</a> / 02-2100-2490</li>
+    <li>경찰청 사이버수사국 — <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">ecrm.police.go.kr</a> / 국번 없이 182</li>
+  </ul>
+
+  <h2>10. 제3자 제공</h2>
+  <p>서비스는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 이용자가 직접 ‘길찾기(카카오맵·네이버지도)’나 공식 홈페이지·예매처 같은 외부 안내 링크를 눌러 이동한 사이트에는 그 서비스가 요구하는 정보(길찾기의 출발·도착 좌표, 접속 정보 등)가 전달되며, 그때의 처리는 해당 사이트의 개인정보처리방침을 따릅니다. 누르지 않으면 전달되지 않습니다.</p>
+
+  <h2>11. 방침의 변경</h2>
   <p>내용이 바뀌면 이 페이지에 시행일과 버전을 올려 공지합니다. 이용자에게 불리한 변경은 시행 전에 앱 화면이나 이 페이지에서 미리 알립니다.</p>
 
-  <h2>10. 문의처</h2>
+  <h2>12. 문의처</h2>
   <p>개인정보 처리에 관한 문의·불만·삭제 요청: 앱 안 <b>💬 불편·오류 제보</b>, 또는 앱 맨 아래 <b>문의·제보</b> → <b>💬 기타 문의</b> 탭(<a href="../?inquiry=1">문의 창구 바로 열기</a>), <a href="https://github.com/airang-kr/Kids-outing/issues" target="_blank" rel="noopener">GitHub 저장소 문의</a>, 운영자 이메일 <a href="mailto:onepick_note0@naver.com">onepick_note0@naver.com</a>. 개인정보 보호책임자: 아이랑폴짝 운영자 · onepick_note0@naver.com.</p>
 
-  <p class="note">이 방침은 2026년 12월 14일부터 적용합니다(버전 1.2 — 💬 기타 문의 창구와 답변용 연락처(선택) 수집 항목을 더했습니다). 서비스에 유료 기능이나 광고가 붙으면 그전에 방침을 고쳐 다시 알리겠습니다.</p>
+  <p class="note">이 방침은 2026년 12월 17일부터 적용합니다(버전 1.3 — 위치 자동 확인 범위와 길찾기 좌표 전달을 실제 동작에 맞춰 적고, 국외 이전 고지 요건·권익침해 구제방법·제3자 제공 없음 항목과 후기 기기 ID 설명을 보강했습니다). 서비스에 유료 기능이나 광고가 붙으면 그전에 방침을 고쳐 다시 알리겠습니다.</p>
 </main>
 
 <footer>

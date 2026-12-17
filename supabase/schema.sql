@@ -24,6 +24,9 @@ create table if not exists public.reviews (
   rating integer not null check (rating between 1 and 5),
   text text not null check (char_length(btrim(text)) between 1 and 120),
   visitor_id text check (visitor_id is null or visitor_id ~ '^[A-Za-z0-9]{8,40}$'),
+  hidden boolean not null default false,
+  hidden_at timestamptz,
+  hidden_reason text,
   created_at timestamptz not null default now()
 );
 
@@ -41,12 +44,21 @@ begin
   end if;
 end $$;
 
+-- v73: 임시조치(숨김) — 약관 7항의 24시간 임시조치·30일 뒤 복원/삭제에 쓴다.
+--     운영자가 Table Editor/SQL에서 hidden=true로 바꾸면 공개 조회에서 빠진다(줄은 남아 되돌릴 수 있다).
+alter table public.reviews add column if not exists hidden boolean not null default false;
+alter table public.reviews add column if not exists hidden_at timestamptz;
+alter table public.reviews add column if not exists hidden_reason text;
+
 comment on table public.reviews is '아이랑폴짝 — 장소별 한 줄 후기·별점(1~5)';
 comment on column public.reviews.place_id is '앱의 장소 ID (fest-…, regular-…, tourapi-…)';
 comment on column public.reviews.months is '아이 개월 수(선택, 0~240)';
 comment on column public.reviews.rating is '별점 1~5';
 comment on column public.reviews.text is '한 줄 후기(1~120자)';
-comment on column public.reviews.visitor_id is '이 기기에만 두는 짧은 무작위 ID(8~40자). 같은 기기의 연속 도배를 막는 데만 쓴다';
+comment on column public.reviews.visitor_id is '기기마다 다른 짧은 무작위 ID(8~40자). 같은 기기의 연속 도배를 막는 데만 쓰며 공개 조회 칸에는 넣지 않는다(v73)';
+comment on column public.reviews.hidden is 'v73 임시조치(숨김) 여부. true면 공개 목록·별점 집계에서 빠진다';
+comment on column public.reviews.hidden_at is '임시조치한 시각(30일 뒤 복원/삭제 판단용)';
+comment on column public.reviews.hidden_reason is '임시조치 사유(신고 접수 내용 등 운영자 메모)';
 
 -- 목록: 장소별 최신순 / 카드 배지용 전체 집계
 create index if not exists reviews_place_created_idx on public.reviews (place_id, created_at desc);
@@ -63,7 +75,7 @@ create policy "reviews: everyone can read"
   on public.reviews
   for select
   to anon, authenticated
-  using (true);
+  using (not hidden);
 
 drop policy if exists "reviews: anyone can add" on public.reviews;
 create policy "reviews: anyone can add"
@@ -81,11 +93,15 @@ create policy "reviews: anyone can add"
 -- UPDATE·DELETE 정책은 만들지 않는다 → anon은 남의 후기를 고치거나 지울 수 없다.
 
 -- ─────────────────────────────────────────────────────────────
--- 3. 역할 권한: 표 전체가 아니라 필요한 칸만
---    (id·created_at은 기본값으로만 채워지게 두어, 앱이 시각을 조작하지 못한다)
+-- 3. 역할 권한: 표 전체가 아니라 필요한 칸만 (v73 · 보안 A1)
+--    id·created_at은 기본값으로만 채워지게 두어, 앱이 시각을 조작하지 못한다.
+--    visitor_id·hidden 칸은 공개 조회에서 뺀다 — 공개 키로 부르면 401 permission denied.
+--    앱은 core.js에서 필요한 칸만 지정해 읽는다(select=id,place_id,nickname,months,rating,text,created_at).
 -- ─────────────────────────────────────────────────────────────
 revoke all on table public.reviews from anon, authenticated;
-grant select on table public.reviews to anon, authenticated;
+revoke select on table public.reviews from anon, authenticated;
+revoke select (visitor_id, hidden, hidden_at, hidden_reason) on table public.reviews from anon, authenticated;
+grant select (id, place_id, nickname, months, rating, text, created_at) on table public.reviews to anon, authenticated;
 grant insert (place_id, nickname, months, rating, text, visitor_id) on table public.reviews to anon, authenticated;
 
 -- PostgREST가 새 행을 돌려주려면(Prefer: return=representation) select 권한이 필요하다 — 위에서 부여됨.
@@ -186,13 +202,23 @@ create table if not exists public.place_suggestions (
   region text not null check (char_length(btrim(region)) between 2 and 30),
   reason text not null check (char_length(btrim(reason)) between 5 and 120 and reason !~* 'https?://'),
   official_url text check (official_url is null or (char_length(official_url) <= 200 and official_url ~* '^https://')),
-  status text not null default 'pending' check (status = 'pending'),
+  status text not null default 'pending' check (status in ('pending', 'resolved', 'dismissed')),
+  handled_at timestamptz,
   created_at timestamptz not null default now()
 );
 
+-- v73: 처리 완료 표시가 가능하도록 상태를 '대기/처리 완료/반려'로 허용하고 처리 시각 칸을 더한다.
+--     (앱은 4개 칸만 insert할 수 있어 status·handled_at을 조작할 수 없다. 운영자가 Table Editor에서 바꾼다.)
+alter table public.place_suggestions add column if not exists handled_at timestamptz;
+alter table public.place_suggestions drop constraint if exists place_suggestions_status_check;
+alter table public.place_suggestions
+  add constraint place_suggestions_status_check
+  check (status in ('pending', 'resolved', 'dismissed'));
+
 comment on table public.place_suggestions is '아이랑폴짝 — 방문자가 보낸 나들이 장소 추천·불편 제보·후기 신고(제보함). 확인 후 목록 반영';
-comment on column public.place_suggestions.place_name is '접두사로 종류를 구분: [불편제보] / [권리침해신고] (정보통신망법 제44조의2 신고·게시중단 요청)';
-comment on column public.place_suggestions.status is '처리 상태(pending만 허용). 앱은 보내지 않는다';
+comment on column public.place_suggestions.place_name is '접두사로 종류를 구분: [불편제보] / [권리침해신고] / [기타문의]';
+comment on column public.place_suggestions.status is '처리 상태: pending(대기) / resolved(처리 완료) / dismissed(반려·문제없음). 앱은 보내지 않는다';
+comment on column public.place_suggestions.handled_at is '처리한 시각(v73)';
 
 create index if not exists suggestions_created_idx on public.place_suggestions (created_at desc);
 
