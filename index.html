@@ -2678,6 +2678,11 @@
     }
     .pick-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .pick-media.img-fail { display: none; }
+    /* v76: 위쪽 '찜한 곳 공유' 줄(.picks-row .pick-card — 폭 148px 카드)와 클래스 이름이 겹쳐
+     * 뽑기 결과 카드가 높이 148px로 잘리고 사진·공식 안내·공유 버튼이 가려지던 문제를 막는다.
+     * 뽑기 카드는 .pick-card-box 안에만 있으니 범위를 좁혀 그쪽만 되돌린다. */
+    .pick-card-box .pick-card { flex: 0 0 auto; padding: 0; gap: 0; cursor: default; }
+    .pick-card-box .pick-media { flex: 0 0 auto; }
     .pick-body { display: flex; flex-direction: column; gap: 9px; padding: 14px; }
     .pick-title { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.28; letter-spacing: -0.01em; }
     .pick-why {
