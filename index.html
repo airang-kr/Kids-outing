@@ -423,8 +423,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      /* v79: 버튼 높이는 그대로, 줄 높이만 44px 로 두어 ::after 터치 넓이가 잘리지 않게 한다 */
-      min-height: 44px;
+      /* v79: 버튼 높이는 그대로, 줄 높이만 46px 로 두어 ::after 터치 넓이(44px)가 잘리지 않게 한다 */
+      min-height: 46px;
       margin: 0 0 5px;
       min-width: 0;
     }
@@ -529,9 +529,9 @@
       overflow-x: auto;
       scrollbar-width: none;
       /* v79: 칩은 34px 그대로 두고, 손가락 닿는 넓이만 위아래로 5px씩 넓혀 44px 로 만든다.
-         넘침 잘림이 없도록 줄 높이도 44px(34 + 5 + 5)로 맞춘다. */
-      min-height: 44px;
-      padding: 5px 0;
+         줄 높이는 46px — 넓힌 44px 가 스크롤 상자 가장자리에서 1px 씩 잘리지 않게 여유를 둔다. */
+      min-height: 46px;
+      padding: 6px 0;
       min-width: 0;
     }
     .chip-row::-webkit-scrollbar { display: none; }
@@ -1872,9 +1872,9 @@
       gap: 6px;
       min-width: 0;
       margin: 0;
-      /* v79: 칩 34px + 위아래 5px = 줄 44px. 시즌 칩 터치 넓이 44px 를 잘리지 않게 둔다 */
-      min-height: 44px;
-      padding: 5px 0;
+      /* v79: 칩 34px + 위아래 5px = 터치 44px. 줄은 46px 로 두어 가장자리에서 잘리지 않게 한다 */
+      min-height: 46px;
+      padding: 6px 0;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -1996,9 +1996,9 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      /* v79: 나이·시설 칩도 터치 넓이 44px(칩 34 + 위아래 5) */
-      min-height: 44px;
-      padding: 5px 0;
+      /* v79: 나이·시설 칩도 터치 넓이 44px(칩 34 + 위아래 5), 줄은 46px */
+      min-height: 46px;
+      padding: 6px 0;
       min-width: 0;
     }
     .age-row::-webkit-scrollbar { display: none; }
