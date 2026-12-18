@@ -1636,7 +1636,7 @@
     "fest-daegwallyeong-snow-2027",  // 대관령눈꽃축제
     "cheongyang-chilgapsan-ice-fountain", // 칠갑산 얼음분수축제
     "fest-kintex-boardgame-family-2027", // 코리아보드게임즈 패밀리 파크
-    "tourapi-2702333",               // 카운트다운 부산
+    "countdown-busan-2027",        // 카운트다운 부산(수기 이관)
     // 상시 명소
     "seoul-nfm-kids",                // 국립민속박물관 어린이박물관
     "seoul-nat-childrens-science",   // 국립어린이과학관
