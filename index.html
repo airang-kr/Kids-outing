@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=78" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=78" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=78" />
+  <link rel="icon" href="icons/icon.svg?v=79" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=79" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=79" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=78" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=79" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 240곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=78" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=79" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -423,11 +423,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin: 0 0 9px;
+      /* v79: 버튼 높이는 그대로, 줄 높이만 44px 로 두어 ::after 터치 넓이가 잘리지 않게 한다 */
+      min-height: 44px;
+      margin: 0 0 5px;
       min-width: 0;
     }
     .filter-toggle {
       flex: 0 0 auto;
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -466,6 +469,16 @@
       transition: transform 0.15s ease;
     }
     .filter-toggle[aria-expanded="true"] .ft-caret { transform: rotate(180deg); }
+    /* v79 터치 타깃 44px — 필터 버튼(36px)·전체 해제(34px)의 손가락 넓이만 넓힌다 */
+    .filter-toggle::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -4px;
+      bottom: -4px;
+      border-radius: inherit;
+    }
     .filter-active {
       flex: 1 1 auto;
       min-width: 0;
@@ -478,6 +491,7 @@
     }
     .filter-clear {
       flex: 0 0 auto;
+      position: relative;
       height: 34px;
       padding: 0 11px;
       border: 1px solid var(--border);
@@ -489,6 +503,15 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+    }
+    .filter-clear::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -5px;
+      bottom: -5px;
+      border-radius: inherit;
     }
 
     /* 필터 스트립 */
@@ -505,12 +528,16 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 2px;
+      /* v79: 칩은 34px 그대로 두고, 손가락 닿는 넓이만 위아래로 5px씩 넓혀 44px 로 만든다.
+         넘침 잘림이 없도록 줄 높이도 44px(34 + 5 + 5)로 맞춘다. */
+      min-height: 44px;
+      padding: 5px 0;
       min-width: 0;
     }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
+      position: relative;
       height: 34px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -540,6 +567,16 @@
       color: var(--blue);
     }
     .chip.near-chip { border-style: dashed; }
+    /* v79 터치 타깃 44px — 보이는 모양은 그대로, ::after 로 위아래 5px씩 넓힌다 */
+    .chip::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -5px;
+      bottom: -5px;
+      border-radius: inherit;
+    }
 
     .me-tag {
       fill: var(--blue);
@@ -1831,10 +1868,13 @@
     .season-strip {
       display: flex;
       flex: 1 1 auto;
+      align-items: center;
       gap: 6px;
       min-width: 0;
       margin: 0;
-      padding: 0 0 2px;
+      /* v79: 칩 34px + 위아래 5px = 줄 44px. 시즌 칩 터치 넓이 44px 를 잘리지 않게 둔다 */
+      min-height: 44px;
+      padding: 5px 0;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -1843,6 +1883,7 @@
     .season-strip::-webkit-scrollbar { display: none; }
     .season-chip {
       flex: 0 0 auto;
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1860,6 +1901,16 @@
       -webkit-tap-highlight-color: transparent;
     }
     .season-chip:hover, .season-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+    /* v79 터치 타깃 44px — 시즌 칩도 보이는 모양 34px 그대로, ::after 로 위아래 5px씩 */
+    .season-chip::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -5px;
+      bottom: -5px;
+      border-radius: inherit;
+    }
     .season-chip .sc-hot { color: var(--warm); }
     .season-chip .sc-n { color: var(--text-muted); font-size: 11px; font-weight: 800; }
 
@@ -1877,6 +1928,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      /* v79: 한 줄 5개 카테고리 타일은 실제 높이 74px(좁은 폰 66px)에 폭 67px 이상 —
+         손가락 넓이 44px 를 넘긴다. 줄어들지 않도록 min-height 로 못 박아 둔다. */
+      min-height: 44px;
       gap: 3px;
       padding: 6px 3px 5px;
       border: 1px solid var(--border);
@@ -1942,7 +1996,9 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 2px;
+      /* v79: 나이·시설 칩도 터치 넓이 44px(칩 34 + 위아래 5) */
+      min-height: 44px;
+      padding: 5px 0;
       min-width: 0;
     }
     .age-row::-webkit-scrollbar { display: none; }
@@ -3301,7 +3357,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=78" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=79" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3825,11 +3881,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=78"></script>
-  <script src="data/tourapi.js?v=78"></script>
-  <script src="data/benefits.js?v=78"></script>
-  <script src="data/facilities.js?v=78"></script>
-  <script src="data/weather.js?v=78"></script>
+  <script src="assets/core.js?v=79"></script>
+  <script src="data/tourapi.js?v=79"></script>
+  <script src="data/benefits.js?v=79"></script>
+  <script src="data/facilities.js?v=79"></script>
+  <script src="data/weather.js?v=79"></script>
   <script>
     const FESTIVALS = [
       {
