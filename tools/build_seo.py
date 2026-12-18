@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "77"
+VER = "80"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -495,6 +495,8 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 <link rel="canonical" href="{url}" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta name="theme-color" content="#1b6b4a" />
+<!-- v79: 이 페이지가 어느 장소인지 — assets/track.js 가 검색 유입을 셀 때 함께 보낸다 -->
+<meta name="kids-place" content="{html.escape(pid)}" />
 <!-- 카톡·SNS 미리보기 -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{BRAND}" />
@@ -573,6 +575,8 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 <script>{pick_redirect_js}</script>
+<!-- v79: 검색으로 이 페이지에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
+<script src="../../assets/track.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -1780,6 +1784,8 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 <script src="../../assets/guide.js" defer></script>
+<!-- v79: 검색으로 가이드에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
+<script src="../../assets/track.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -1910,6 +1916,8 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
 <script src="../assets/guide.js" defer></script>
+<!-- v79: 검색으로 가이드 허브에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
+<script src="../assets/track.js?v={VER}" defer></script>
 </body>
 </html>
 """

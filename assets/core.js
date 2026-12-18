@@ -1319,6 +1319,35 @@
     return base + "p/" + encodeURIComponent(placeId) + "/";
   }
 
+  // v80: 공유 링크 정리 — 주소에 남아 있는 추적·점검용 파라미터(notrack=1 · check=1 · v= · utm_*)를 떼고
+  // 공유 표시(utm_source=share&utm_medium=social)를 붙인다. 해시(#p=장소ID)는 그대로 둔다.
+  // 내 폰에서 복사한 주소에 notrack=1이 따라가 남의 기기까지 집계에서 빠지던 문제를 막는다.
+  var SHARE_DROP_PARAM = /^(notrack|check|v|utm_source|utm_medium|utm_campaign|utm_term|utm_content|fbclid|gclid)$/i;
+  var SHARE_UTM = "utm_source=share&utm_medium=social";
+  function shareUrl(rawUrl) {
+    var raw = String(rawUrl == null ? "" : rawUrl).trim();
+    if (!raw) return "";
+    var hashAt = raw.indexOf("#");
+    var hash = hashAt >= 0 ? raw.slice(hashAt) : "";
+    var noHash = hashAt >= 0 ? raw.slice(0, hashAt) : raw;
+    var qAt = noHash.indexOf("?");
+    var base = qAt >= 0 ? noHash.slice(0, qAt) : noHash;
+    var query = qAt >= 0 ? noHash.slice(qAt + 1) : "";
+    var kept = [];
+    var parts = query.split("&");
+    for (var i = 0; i < parts.length; i += 1) {
+      var pair = parts[i];
+      if (!pair) continue;
+      var eq = pair.indexOf("=");
+      var key = eq < 0 ? pair : pair.slice(0, eq);
+      var name = key;
+      try { name = decodeURIComponent(key.replace(/\+/g, " ")); } catch (err) { name = key; }
+      if (SHARE_DROP_PARAM.test(name)) continue;
+      kept.push(pair);
+    }
+    return base + "?" + kept.concat([SHARE_UTM]).join("&") + hash;
+  }
+
   function pickShareTitle(item) {
     var title = String(item && item.title ? item.title : "").trim();
     return title ? "이번 주말엔 " + title + " 어때요?" : "이번 주말 아이랑 딱 한 곳";
@@ -2393,6 +2422,7 @@
     guideArrival: guideArrival,
     guideBackUrl: guideBackUrl,
     pickUrl: pickUrl,
+    shareUrl: shareUrl,
     pickShareTitle: pickShareTitle,
     pickShareText: pickShareText,
     pickWhy: pickWhy
