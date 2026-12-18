@@ -423,8 +423,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      /* v79: 버튼 높이는 그대로, 줄 높이만 46px 로 두어 ::after 터치 넓이(44px)가 잘리지 않게 한다 */
-      min-height: 46px;
+      /* v79: 버튼 높이는 그대로, 줄 높이만 48px 로 두어 ::after 터치 넓이(44px)가 잘리지 않게 한다 */
+      min-height: 48px;
       margin: 0 0 5px;
       min-width: 0;
     }
@@ -528,10 +528,10 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      /* v79: 칩은 34px 그대로 두고, 손가락 닿는 넓이만 위아래로 5px씩 넓혀 44px 로 만든다.
-         줄 높이는 46px — 넓힌 44px 가 스크롤 상자 가장자리에서 1px 씩 잘리지 않게 여유를 둔다. */
-      min-height: 46px;
-      padding: 6px 0;
+      /* v79: 칩은 34px 그대로 두고, 손가락 닿는 넓이만 위아래로 6px씩 넓혀 46px 로 만든다(최소 44px).
+         줄 높이는 48px — 넓힌 넓이가 스크롤 상자 가장자리에서 잘리지 않게 1px 씩 여유를 둔다. */
+      min-height: 48px;
+      padding: 7px 0;
       min-width: 0;
     }
     .chip-row::-webkit-scrollbar { display: none; }
@@ -573,8 +573,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: -5px;
-      bottom: -5px;
+      top: -6px;
+      bottom: -6px;
       border-radius: inherit;
     }
 
@@ -1872,9 +1872,9 @@
       gap: 6px;
       min-width: 0;
       margin: 0;
-      /* v79: 칩 34px + 위아래 5px = 터치 44px. 줄은 46px 로 두어 가장자리에서 잘리지 않게 한다 */
-      min-height: 46px;
-      padding: 6px 0;
+      /* v79: 칩 34px + 위아래 6px = 터치 46px. 줄은 48px 로 두어 가장자리에서 잘리지 않게 한다 */
+      min-height: 48px;
+      padding: 7px 0;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -1907,8 +1907,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: -5px;
-      bottom: -5px;
+      top: -6px;
+      bottom: -6px;
       border-radius: inherit;
     }
     .season-chip .sc-hot { color: var(--warm); }
@@ -1996,9 +1996,9 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      /* v79: 나이·시설 칩도 터치 넓이 44px(칩 34 + 위아래 5), 줄은 46px */
-      min-height: 46px;
-      padding: 6px 0;
+      /* v79: 나이·시설 칩도 터치 넓이 46px(칩 34 + 위아래 6), 줄은 48px */
+      min-height: 48px;
+      padding: 7px 0;
       min-width: 0;
     }
     .age-row::-webkit-scrollbar { display: none; }
