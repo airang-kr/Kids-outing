@@ -469,14 +469,14 @@
       transition: transform 0.15s ease;
     }
     .filter-toggle[aria-expanded="true"] .ft-caret { transform: rotate(180deg); }
-    /* v79 터치 타깃 44px — 필터 버튼(36px)·전체 해제(34px)의 손가락 넓이만 넓힌다 */
+    /* v79 터치 타깃 — 필터 버튼(36px) 46px·전체 해제(34px) 46px 로 손가락 넓이만 넓힌다 */
     .filter-toggle::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      top: -4px;
-      bottom: -4px;
+      top: -5px;
+      bottom: -5px;
       border-radius: inherit;
     }
     .filter-active {
@@ -509,8 +509,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: -5px;
-      bottom: -5px;
+      top: -6px;
+      bottom: -6px;
       border-radius: inherit;
     }
 
