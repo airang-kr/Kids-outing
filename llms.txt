@@ -1,54 +1,54 @@
 # 아이랑폴짝 — 전국 아이 나들이·축제·수유실 정보
 
-> 전국 아이 축제·특별전 149건과 상시 나들이 91곳을 합쳐 240곳을 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. 수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치·광고가 없습니다.
+> 전국 아이 축제·특별전 169건과 상시 나들이 91곳을 합쳐 260곳을 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. 수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치·광고가 없습니다.
 
 - 사이트: https://airang-kr.github.io/Kids-outing/
 - 전체 데이터·FAQ 문서: https://airang-kr.github.io/Kids-outing/llms-full.txt
 - 사이트맵: https://airang-kr.github.io/Kids-outing/sitemap.xml
 - 운영자·문의: onepick_note0@naver.com (개인 운영)
 - 언어: 한국어(ko-KR) · 요금: 무료 · 회원가입: 없음
-- 정보 기준일: 2026-12-18
+- 정보 기준일: 2026-12-19
 
 ## 운영 방식
 
 - 매일 오전 10시에 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI를 교차 확인해 개막·마감·휴관일·요금을 고칩니다.
 - 광고성·홍보성 항목과 확인되지 않은 정보는 넣지 않습니다. 잘못된 정보는 제보를 받아 그 자리에서 고칩니다.
-- 지금 상태: 진행 중 85곳 · 개막 예정 64곳 · 입장 무료 114곳 · 실내 107곳.
+- 지금 상태: 진행 중 114곳 · 개막 예정 55곳 · 입장 무료 124곳 · 실내 112곳.
 - 주요 50곳은 공식 안내에서 시설을 직접 확인했습니다(2026-12-17 기준): 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳.
 
 ## 주요 가이드
 
-- [무료 나들이 114곳](https://airang-kr.github.io/Kids-outing/guide/free/): 입장 자체가 무료인 곳만 골랐어요(유아 면제는 제외)
-- [실내 나들이 107곳](https://airang-kr.github.io/Kids-outing/guide/indoor/): 비·한파에도 갈 수 있는 실내 위주
+- [무료 나들이 124곳](https://airang-kr.github.io/Kids-outing/guide/free/): 입장 자체가 무료인 곳만 골랐어요(유아 면제는 제외)
+- [실내 나들이 112곳](https://airang-kr.github.io/Kids-outing/guide/indoor/): 비·한파에도 갈 수 있는 실내 위주
 - [수유실·기저귀교환대 56곳](https://airang-kr.github.io/Kids-outing/guide/nursing/): 공식 안내로 수유실을 확인한 47곳과 안내문에 수유실이 적힌 곳을 합친 56곳(앱 🍼 수유실 필터와 같은 기준). 주요 50곳 공식 확인 시설은 수유실 47·기저귀교환대 36곳이에요
-- [0~2세 아기 144곳](https://airang-kr.github.io/Kids-outing/guide/baby/): 0~2세와 가기 좋은 곳
-- [3~5세 유아 233곳](https://airang-kr.github.io/Kids-outing/guide/toddler/): 3~5세가 즐길 수 있는 체험·놀이
+- [0~2세 아기 159곳](https://airang-kr.github.io/Kids-outing/guide/baby/): 0~2세와 가기 좋은 곳
+- [3~5세 유아 252곳](https://airang-kr.github.io/Kids-outing/guide/toddler/): 3~5세가 즐길 수 있는 체험·놀이
 - [눈썰매장 21곳](https://airang-kr.github.io/Kids-outing/guide/sled/): 2026~2027 겨울 눈썰매장 개장일·아이 나이 기준
-- [크리스마스 축제·일루미네이션 38곳](https://airang-kr.github.io/Kids-outing/guide/christmas/): 12월 크리스마스 마켓·빛축제
-- [이번 주말 85곳](https://airang-kr.github.io/Kids-outing/guide/weekend/): 이번 주말에 열려 있는 곳
+- [크리스마스 축제·일루미네이션 45곳](https://airang-kr.github.io/Kids-outing/guide/christmas/): 12월 크리스마스 마켓·빛축제
+- [이번 주말 114곳](https://airang-kr.github.io/Kids-outing/guide/weekend/): 이번 주말에 열려 있는 곳
 - [반값여행·지자체 지원금 19건](https://airang-kr.github.io/Kids-outing/guide/benefits/): 관광주민증·가족 할인·반값여행 신청 조건
-- [전국 전체 목록 240곳](https://airang-kr.github.io/Kids-outing/guide/all/): 지역·테마 가이드 전체
+- [전국 전체 목록 260곳](https://airang-kr.github.io/Kids-outing/guide/all/): 지역·테마 가이드 전체
 - [가이드 허브](https://airang-kr.github.io/Kids-outing/guide/): 지역 17개 + 테마·권역 가이드 모음
 
 ## 지역 가이드
 
-- [서울 아이랑 가볼만한곳 47곳](https://airang-kr.github.io/Kids-outing/guide/seoul/) · 실내 25곳 · 무료 28곳
-- [경기 아이랑 가볼만한곳 33곳](https://airang-kr.github.io/Kids-outing/guide/gyeonggi/) · 실내 13곳 · 무료 7곳
-- [인천 아이랑 가볼만한곳 10곳](https://airang-kr.github.io/Kids-outing/guide/incheon/) · 실내 9곳 · 무료 6곳
-- [부산 아이랑 가볼만한곳 14곳](https://airang-kr.github.io/Kids-outing/guide/busan/) · 실내 7곳 · 무료 9곳
-- [대구 아이랑 가볼만한곳 7곳](https://airang-kr.github.io/Kids-outing/guide/daegu/) · 실내 2곳 · 무료 3곳
+- [서울 아이랑 가볼만한곳 52곳](https://airang-kr.github.io/Kids-outing/guide/seoul/) · 실내 26곳 · 무료 30곳
+- [경기 아이랑 가볼만한곳 36곳](https://airang-kr.github.io/Kids-outing/guide/gyeonggi/) · 실내 14곳 · 무료 9곳
+- [인천 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/incheon/) · 실내 10곳 · 무료 7곳
+- [부산 아이랑 가볼만한곳 15곳](https://airang-kr.github.io/Kids-outing/guide/busan/) · 실내 7곳 · 무료 10곳
+- [대구 아이랑 가볼만한곳 8곳](https://airang-kr.github.io/Kids-outing/guide/daegu/) · 실내 2곳 · 무료 4곳
 - [광주 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/gwangju/) · 실내 5곳 · 무료 8곳
 - [대전 아이랑 가볼만한곳 9곳](https://airang-kr.github.io/Kids-outing/guide/daejeon/) · 실내 4곳 · 무료 4곳
 - [울산 아이랑 가볼만한곳 7곳](https://airang-kr.github.io/Kids-outing/guide/ulsan/) · 실내 2곳 · 무료 5곳
 - [세종 아이랑 가볼만한곳 4곳](https://airang-kr.github.io/Kids-outing/guide/sejong/) · 실내 2곳 · 무료 1곳
-- [강원 아이랑 가볼만한곳 23곳](https://airang-kr.github.io/Kids-outing/guide/gangwon/) · 실내 5곳 · 무료 8곳
+- [강원 아이랑 가볼만한곳 24곳](https://airang-kr.github.io/Kids-outing/guide/gangwon/) · 실내 6곳 · 무료 8곳
 - [충북 아이랑 가볼만한곳 10곳](https://airang-kr.github.io/Kids-outing/guide/chungbuk/) · 실내 2곳 · 무료 7곳
-- [충남 아이랑 가볼만한곳 12곳](https://airang-kr.github.io/Kids-outing/guide/chungnam/) · 실내 5곳 · 무료 4곳
+- [충남 아이랑 가볼만한곳 13곳](https://airang-kr.github.io/Kids-outing/guide/chungnam/) · 실내 5곳 · 무료 4곳
 - [전북 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/jeonbuk/) · 실내 3곳 · 무료 6곳
-- [전남 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/jeonnam/) · 실내 6곳 · 무료 4곳
-- [경북 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/gyeongbuk/) · 실내 5곳 · 무료 5곳
-- [경남 아이랑 가볼만한곳 9곳](https://airang-kr.github.io/Kids-outing/guide/gyeongnam/) · 실내 4곳 · 무료 6곳
-- [제주 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/jeju/) · 실내 8곳 · 무료 3곳
+- [전남 아이랑 가볼만한곳 12곳](https://airang-kr.github.io/Kids-outing/guide/jeonnam/) · 실내 6곳 · 무료 4곳
+- [경북 아이랑 가볼만한곳 12곳](https://airang-kr.github.io/Kids-outing/guide/gyeongbuk/) · 실내 5곳 · 무료 5곳
+- [경남 아이랑 가볼만한곳 11곳](https://airang-kr.github.io/Kids-outing/guide/gyeongnam/) · 실내 4곳 · 무료 8곳
+- [제주 아이랑 가볼만한곳 14곳](https://airang-kr.github.io/Kids-outing/guide/jeju/) · 실내 9곳 · 무료 4곳
 
 ## 기준
 
