@@ -767,6 +767,16 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
 
+## 🛠️ ACC 윈터 페스타 현장 정보 보강 (v82, 2026-12-19)
+
+박님이 12/19 현장에서 직접 찍은 안내판 사진(지도·회전목마·주차장 B)으로 확인한 팩트를 `fest-acc-winter`에 반영했습니다.
+
+- **kidTips**: 겨울 마켓 1차(12.18~22)·2차(12.23~27), 회차마다 부스 50개가 새로 교체되고 푸드트럭 10대 운영 · 회전목마 키 100cm 미만 보호자 동반 필수, 음료·큰 짐·풍선 반입 불가
+- **fee·booking**: 회전목마 탑승권은 매표소에서 구매, 출발 10분 전까지 탑승장소 대기
+- **parkingTips**: 주차장 A는 예술극장 방면, 주차장 B는 어린이문화원 방면(방문자 동선 확인 후 진입) · 08:00~22:00 외 입출차 불가 · 카드전용
+- **checkedAt**: 2026-12-19 · `mini-apps/kids-outing/index.html`의 `fest-acc-winter`도 같은 내용으로 맞춤
+- 캐시 판올 **v82**(sw.js `CACHE_VERSION`·자산 `?v=82`·guide/p 페이지 빌드). `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과.
+
 ## 지금 상태와 한계
 
 - 데이터는 **2026-12-11 스냅샷**입니다. 자동 갱신은 없고, 갱신은 `tools/export_data.py` 재실행입니다.
