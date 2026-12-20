@@ -1,11 +1,11 @@
-/* 아이랑폴짝 — 반값·혜택 데이터 (2026-12-19 확인)
+/* 아이랑폴짝 — 반값·혜택 데이터 (2026-12-20 확인)
  *
  * 지자체 반값여행·디지털 관광주민증·가족 할인을 화면에서 바로 보여 주려고 정적으로 묶어 둔다.
  * 원본: reports/2026-12-12/travel-benefits.json · 공식 안내는 각 지자체·기관 페이지로 연결한다.
  * 카테고리: local_support(반값여행 안내) · halfprice(지자체 반값여행) · tourcard(관광주민증) · family_discount(가족 할인)
  */
 window.KIDS_BENEFITS = {
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-20",
   "benefits": [
     {
       "id": "benefit-halfprice-overview",
@@ -14,11 +14,11 @@ window.KIDS_BENEFITS = {
       "region": "전국",
       "region_keywords": [],
       "status": "open",
-      "badge": "25곳 중 3곳 접수중 · 충주 오늘(12/19)·거창 12/23 마감",
-      "summary": "지자체별로 여행경비의 50%(청년 70%·가족 최대 50만 원)를 지역화폐로 돌려주는 사업. 2026-12-19 기준 신청접수중인 곳은 3곳이에요. 강진 4차는 1/3, 거창 3차는 12/23, 화천 2차는 12/31까지 접수해요. 시 자체 사업인 충주 12월분은 오늘(12/19) 24시에 마감돼요. 완도 7차와 밀양 8차는 12월 14일 마감됐어요.",
+      "badge": "25곳 중 3곳 접수중 · 거창 12/23 마감 · 충주 12월분 마감",
+      "summary": "지자체별로 여행경비의 50%(청년 70%·가족 최대 50만 원)를 지역화폐로 돌려주는 사업. 2026-12-20 기준 신청접수중인 곳은 3곳이에요. 강진 4차는 1/3, 거창 3차는 12/23, 화천 2차는 12/31까지 접수해요. 시 자체 사업인 충주 12월분은 12/19 24시에 마감됐어요. 완도 7차와 밀양 8차는 12월 14일 마감됐어요.",
       "target": "지자체별 상이 (대부분 관외 거주자, 인접 시·군 거주자는 제외)",
       "amount_limit": "1인 최대 10만 원 / 2인 이상 최대 20만 원 / 가족(최대 5인) 최대 50만 원 / 청년 최대 70%·14만 원 (지자체별 상이)",
-      "apply_period": "지자체별 차수별 모집 (2026-12-19 기준 3곳 접수중)",
+      "apply_period": "지자체별 차수별 모집 (2026-12-20 기준 3곳 접수중)",
       "travel_period": "지자체별 상이 (2026-12-01 ~ 2027-01-03)",
       "how_to": "한국관광공사 '대한민국 반값여행' 페이지에서 접수중인 지역 확인 → 해당 지자체 반값여행 사이트에서 사전신청 → 여행 후 정산신청",
       "caution": "차수별 선착순이라 예산이 소진되면 조기 마감돼요. 신청 승인·지급 등 행정처리는 평일에만 이뤄집니다.",
@@ -26,7 +26,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "대한민국 반값여행 지역사랑 휴가지원사업",
       "image_credit": "한국관광공사",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/tour50.do",
-      "checked_at": "2026-12-19"
+      "checked_at": "2026-12-20"
     },
     {
       "id": "benefit-gangjin-halfprice",
@@ -49,7 +49,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "강진다원 녹차밭과 산 풍경",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.gangjintour.com/",
-      "checked_at": "2026-12-19"
+      "checked_at": "2026-12-20"
     },
     {
       "id": "benefit-wando-halfprice",
@@ -95,7 +95,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "거창 솔향기돌담마을 돌담길",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://geochangtour.kr/",
-      "checked_at": "2026-12-19"
+      "checked_at": "2026-12-20"
     },
     {
       "id": "benefit-miryang-halfprice",
@@ -128,8 +128,8 @@ window.KIDS_BENEFITS = {
       "region_keywords": [
         "충주"
       ],
-      "status": "open",
-      "badge": "숙박 50%·당일 30% · 오늘(12/19) 24시 마감",
+      "status": "closed",
+      "badge": "12월분 마감(12/19) · 여행 ~12/20",
       "summary": "충주에서 쓴 여행경비를 충주사랑상품권 모바일 포인트로 돌려주는 시 자체 사업. 숙박 여행은 50%, 당일치기 30%이고 여행 종료일 기준 만 6세 미만 아이는 인원 산정에서 빠져요.",
       "target": "충주시 관외 거주 관광객 (1인 연 1회·외국인 제외, 신청대표자 만 18세 이상)",
       "amount_limit": "개인 5만 원 이상 소비 시 최대 10만 원 / 2인 이상 팀 10만 원 이상 소비 시 최대 20만 원 (숙박여행 50%·당일여행 30%)",
@@ -141,7 +141,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "충주 탄금대",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.cjhalfprice.com/",
-      "checked_at": "2026-12-19"
+      "checked_at": "2026-12-20"
     },
     {
       "id": "benefit-hwacheon-halfprice",
@@ -164,7 +164,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "화천 파로호 호수길",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://ihctour.kr/",
-      "checked_at": "2026-12-19"
+      "checked_at": "2026-12-20"
     },
     {
       "id": "benefit-digital-tourcard",
