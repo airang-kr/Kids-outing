@@ -1453,17 +1453,52 @@
       .trim();
   }
 
-  // 기간 문자열에서 첫 두 날짜(YYYY-MM-DD). build_seo.py의 period_dates와 같은 규칙.
+  // 기간 문자열에서 첫 날짜와 마지막 날짜(YYYY-MM-DD). build_seo.py의 period_dates와 같은 규칙.
+  // v84: "2026.12.18(금) ~ 12.27(일)"처럼 뒤 날짜에 연도가 없어도 시작일로 덮어쓰지 않고
+  //      endDate()처럼 연도 없는 날짜·줄임표기(~20, ~1.3)를 모두 모아 가장 늦은 날을 고른다.
   function periodRange(item) {
     var text = String(item && item.period != null ? item.period : "").replace(/\s+/g, " ").trim();
-    var re = /(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})/g;
-    var found = [], m;
-    while ((m = re.exec(text)) !== null) {
-      var mo = Number(m[2]), da = Number(m[3]);
-      found.push(mo >= 1 && mo <= 12 && da >= 1 && da <= 31 ? m[1] + "-" + pad2(mo) + "-" + pad2(da) : "");
+    if (!text) return ["", ""];
+    var tokens = [], m;
+    var fullRe = /(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+    while ((m = fullRe.exec(text)) !== null) {
+      tokens.push({ at: m.index, to: fullRe.lastIndex, year: +m[1], month: +m[2], day: +m[3] });
     }
-    if (!found.length) return ["", ""];
-    return [found[0], found.length > 1 ? found[1] : found[0]];
+    var taken = function (at) {
+      for (var i = 0; i < tokens.length; i += 1) if (at >= tokens[i].at && at < tokens[i].to) return true;
+      return false;
+    };
+    var mdRe = /(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+    while ((m = mdRe.exec(text)) !== null) {
+      if (taken(m.index)) continue;
+      tokens.push({ at: m.index, to: mdRe.lastIndex, month: +m[1], day: +m[2] });
+    }
+    var bareRe = /[~\-–]\s*(\d{1,2})(?![\d.:])(?!\s*시)/g;
+    while ((m = bareRe.exec(text)) !== null) {
+      if (taken(m.index)) continue;
+      var prev = null;
+      for (var j = 0; j < tokens.length; j += 1) {
+        if (tokens[j].at < m.index && (!prev || tokens[j].at > prev.at)) prev = tokens[j];
+      }
+      if (prev) tokens.push({ at: m.index, to: bareRe.lastIndex, month: prev.month, day: +m[1] });
+    }
+    if (!tokens.length) return ["", ""];
+    tokens.sort(function (a, b) { return a.at - b.at; });
+    var now = new Date();
+    var year = now.getFullYear();
+    var lo = null, hi = null;
+    for (var k = 0; k < tokens.length; k += 1) {
+      var t = tokens[k];
+      if (t.year) year = t.year;
+      else if (t.month < now.getMonth() + 1 - 6) year += 1;
+      if (t.month < 1 || t.month > 12 || t.day < 1) continue;
+      if (t.day > daysInMonth(year, t.month)) continue;
+      var iso = year + "-" + pad2(t.month) + "-" + pad2(t.day);
+      if (!lo || iso < lo) lo = iso;
+      if (!hi || iso > hi) hi = iso;
+    }
+    if (!lo) return ["", ""];
+    return [lo, hi];
   }
 
   function periodInMonth(item, month) {
@@ -1609,7 +1644,8 @@
       while (at >= 0 && at < cut) {
         var before = text.charAt(m.index + at - 1);
         // "월요일"의 '일'처럼 요일 이름 안의 글자를 오늘로 읽지 않는다.
-        if (!/[0-9요]/.test(before)) return true;
+        // v84: "1월 1일·설·추석 당일 휴관"의 '당일'에 있는 '일'도 일요일로 읽지 않는다.
+        if (!/[0-9요당]/.test(before)) return true;
         at = span.indexOf(todayName, at + 1);
       }
     }
