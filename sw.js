@@ -7,19 +7,19 @@
  *
  * 내용을 고칠 때는 CACHE_VERSION을 올린다. 예전 캐시는 activate에서 지운다.
  */
-const CACHE_VERSION = "v84";
+const CACHE_VERSION = "v85";
 const CACHE_NAME = `kids-outing-${CACHE_VERSION}`;
 
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./assets/core.js?v=84",
-  "./assets/guide.js?v=84",
-  "./data/tourapi.js?v=84",
-  "./data/benefits.js?v=84",
-  "./data/facilities.js?v=84",
-  "./data/weather.js?v=84",
+  "./assets/core.js?v=85",
+  "./assets/guide.js?v=85",
+  "./data/tourapi.js?v=85",
+  "./data/benefits.js?v=85",
+  "./data/facilities.js?v=85",
+  "./data/weather.js?v=85",
   "./robots.txt",
   "./privacy/index.html",
   "./terms/index.html",
