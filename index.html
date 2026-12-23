@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-ltOaTqCU1JoGB3kMRDOjlmyS61TSTfB4YZ3iXmw5HT4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-80eFHBtGIUiOwQ3X0RHsHrG/jmIAKAbj9+zcsgY1rxs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=87" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=87" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=87" />
+  <link rel="icon" href="icons/icon.svg?v=88" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=88" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=88" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=87" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=88" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 277곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=87" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=88" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -881,6 +881,7 @@
     .badge.soon { background: var(--purple-soft); color: var(--purple); }
     .badge.indoor { background: var(--blue-soft); color: var(--blue); }
     .badge.free { background: var(--warm-soft); color: var(--warm); }
+    .badge.discount { background: var(--warm-soft); color: var(--warm); }
     .badge.dist { background: var(--blue-soft); color: var(--blue); }
     .badge.tourapi {
       background: transparent;
@@ -1847,6 +1848,10 @@
 
     .sheet-box.ticket-box { background: var(--purple-soft); }
     .sheet-box.ticket-box h4 { color: var(--purple); }
+    /* v88: 유료 장소 공식 할인·무료 조건 꿀팁 박스 */
+    .sheet-box.discount-box { background: var(--warm-soft); }
+    .sheet-box.discount-box h4 { color: var(--warm); }
+    .sheet-box .discount-src { margin: 8px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--text-sub); }
     .sheet-box.ticket-box .ics-btn { width: 100%; margin-top: 10px; }
 
     /* ───────── 첫 화면 '지금' 시즌 줄 (v75: 날짜·데이터로 자동 생성, 가로 1줄·컴팩트) ───────── */
@@ -3367,7 +3372,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=87" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=88" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3891,11 +3896,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=87"></script>
-  <script src="data/tourapi.js?v=87"></script>
-  <script src="data/benefits.js?v=87"></script>
-  <script src="data/facilities.js?v=87"></script>
-  <script src="data/weather.js?v=87"></script>
+  <script src="assets/core.js?v=88"></script>
+  <script src="data/tourapi.js?v=88"></script>
+  <script src="data/benefits.js?v=88"></script>
+  <script src="data/facilities.js?v=88"></script>
+  <script src="data/weather.js?v=88"></script>
   <script>
     const FESTIVALS = [
       {
@@ -3978,6 +3983,9 @@
             "period": "2026.12.11~13 · 18~20 · 12.24~1.3 매일 (10:00~17:00)",
             "fee": "온라인 32,000원 / 현장 40,000원",
             "freeChild": "36개월 미만 무료 (증빙 필수)",
+            "discountTips": ["공식 홈페이지 사전 예매 시 정상가 40,000원 → 32,000원(20% 할인). 당일 온라인·현장 구매는 할인 없이 40,000원이에요.", "36개월 미만(만 3세 미만)은 무료 입장 — 입장일 기준 나이 증빙서류를 꼭 챙기세요.", "공식 홈페이지 특가 1일 이용권은 어른·어린이 22,000원(사용기간 2026.12.24~2027.3.14 중 1회, 일부 제한일 제외)."],
+            "discountSource": "https://legoland.kr/%ED%8B%B0%EC%BC%93%EC%9A%94%EA%B8%88%ED%95%A0%EC%9D%B8/",
+            "discountCheckedAt": "2026-12-23",
             "booking": "방문 날짜 지정 예매",
             "parkingShort": "핑크 주차장 1시간 무료 · 일 최대 12,000원 (셔틀 운행)",
             "parkingTips": [
@@ -4354,6 +4362,9 @@
             "period": "2026.11.1~12.31. 12.11 이후 월~금 10:00~19:00(24·31일 20시), 일 10~20시, 토·12.25 10~21시",
             "fee": "파크이용권 종일 어른 52,000원 / 청소년 46,000원 / 어린이 43,000원, 야간(16시~) 45,000/39,000/36,000원",
             "freeChild": "36개월 미만 무료(증빙). 36개월~초등 입학 전은 카카오채널 할인으로 평일 20,900원·주말 21,500원",
+            "discountTips": ["36개월 미만은 무료입장(증빙서류 지참) — 어린이 요금은 36개월~만 12세부터예요.", "미취학 어린이(36개월~초등 입학 전)는 카카오플러스 친구 추가 + 증빙 제시 시 평일 종일 20,900원·야간 17,900원 / 주말 종일 21,500원·야간 18,500원(2026.11.1~12.31, 정상가 43,000/36,000원).", "오후 4시 이후 야간권은 어른 45,000·청소년 39,000·어린이 36,000원으로 종일권보다 7,000원 저렴해요.", "장애인(동반 1인 포함)·국가유공자 및 유족은 파크이용권 50% 할인(증빙 지참), 만 65세 이상은 어린이 요금이에요."],
+            "discountSource": "https://seoulland.co.kr/?p=38",
+            "discountCheckedAt": "2026-12-23",
             "booking": "없음(현장·온라인). KT멤버십 1+1(각 15,000원) 등 12월 할인 다수",
             "parkingShort": "동문 주차장, 당일 이용권·영수증 사전정산 시 1일 1회 무료",
             "parkingTips": [
@@ -4387,6 +4398,9 @@
             "period": "2026.11.21~2027.3.1. 10:00 개장, 일~목 21:00·금·토 22:00(입장 마감 1시간 전)",
             "fee": "종합이용권 성인 67,000원 / 청소년 58,000원 / 어린이 50,000원, After4 55,000/47,000/39,000원",
             "freeChild": "12개월 이상 36개월 미만 파크 입장 무료. 유아 놀이시설은 '베이비' 요금 별도",
+            "discountTips": ["12개월 미만은 파크 입장·유아 놀이시설 모두 무료, 12개월~36개월 미만은 파크 입장이 무료예요(유아 놀이시설은 베이비 이용권 17,000원 별도).", "오후 4시부터 입장하는 After4는 종합이용권 55,000/47,000/39,000원(어른/청소년/어린이)으로 1Day보다 12,000/11,000/11,000원 저렴해요.", "36개월~만 12세가 어린이 요금이고, 만 65세 이상은 어린이 정상가가 적용되며 다른 우대는 겹치지 않아요."],
+            "discountSource": "https://adventure.lotteworld.com/price/price",
+            "discountCheckedAt": "2026-12-23",
             "booking": "온라인 예매 권장(수험생 12.31까지 27,000원)",
             "parkingShort": "약 5,400대, 종합이용권 인증 시 3시간 무료 후 10분당 1,000원",
             "parkingTips": [
@@ -4662,6 +4676,9 @@
             "period": "2026.12.1~12.31 중 주말·공휴일 운영. 공연·미션 이벤트 12.31까지",
             "fee": "동절기 할인(12.1~2027.2.28) — 입장권 성인 12,000원(온라인 6,000원)·어린이 5,000원(3,000원), 자유이용권 성인 29,000원(온라인 17,000원)·어린이 20,000원(11,000원). 보도 기준 현장 성인 입장 10,000원·자유이용권 20,000원",
             "freeChild": "만 3세 미만 무료(증빙, 온라인 예매 없이 현장 입장) → 29개월 무료",
+            "discountTips": ["동절기 온라인 예매(2026.12.1~2027.2.28): 입장권 성인 12,000→6,000원·청소년 7,000→4,000원·어린이 5,000→3,000원.", "자유이용권 온라인 예매: 성인 29,000→17,000원·청소년 23,000→14,000원·어린이 20,000→11,000원.", "만 3세 미만은 온라인 예매 없이 무료입장이에요.", "온라인 예매는 당일~14일 후 방문일을 지정할 수 있고 주문당 최대 10명, 할인 대상자는 현장에서 증빙서류를 확인해요."],
+            "discountSource": "https://www.oworld.kr/newkfsweb/kfs/ticket/use.do?mn=KFS_34_06_01&rs=use",
+            "discountCheckedAt": "2026-12-23",
             "booking": "온라인 예매(당일~14일 후 날짜 지정) 또는 현장",
             "parkingShort": "주차장 무료",
             "parkingTips": [
@@ -4956,6 +4973,9 @@
             "period": "2026.12.4~2027.1.24, 관람 09:00~20:00(매표 마감 19:00), 야간권 17시부터",
             "fee": "성인 10,000원(야간 5,000원)·청소년 7,000원(야간 3,500원)·어린이 5,000원(야간 2,500원)",
             "freeChild": "만 6세 이하 무료(증빙), 순천시민 성인 2,000원",
+            "discountTips": ["야간권(17~19시 매표, 17~20시 관람): 성인 5,000·청소년·군인 3,500·어린이 2,500원 — 주간 요금의 50%. 단 동물원·스카이큐브·순천만습지는 야간권 불가.", "만 6세 이하·만 65세 이상·장애인(중증 보호자 1명)·국가유공자·기초수급자는 무료입장.", "순천시민은 성인 2,000·청소년·군인 1,500원·어린이 무료, 순천시 다자녀가정(막내 13세까지)도 무료.", "협력·자매도시 주민(여수·광양·곡성·구례 등) 50%, 순천시 식당·숙소 이용자 1,000원 할인(최대 4인·3만원 이상 영수증), 람사르SB·I♥Suncheon 카드 50%(최대 4인)."],
+            "discountSource": "https://scbay.suncheon.go.kr/garden/0016/0003/0001/",
+            "discountCheckedAt": "2026-12-23",
             "booking": "없음(현장 발권). 12.5 가든뮤직 페스티벌은 입장권 외 추가 요금 없음",
             "parkingShort": "동문·서문 주차장 모두 무료, 크리스마스 경관은 동문이 가까움",
             "parkingTips": [
@@ -5135,6 +5155,9 @@
             "period": "2026.11.15~2027.1.31, 09:00~18:00(동절기 입장 마감 16:30), 개화 절정 12월 중순",
             "fee": "성인 13,000원·청소년 11,000원·어린이 10,000원, 감귤체험 콤보 15,000원",
             "freeChild": "7세 이하 무료(증빙), 임산부+동반 1인 50%",
+            "discountTips": ["7세까지 어린이는 무료입장(단체 제외, 증빙서류 필수).", "임산부는 본인과 동반 1인까지 입장료 50% 할인(증빙서류 필수).", "2027학년도 수능 수험생 본인은 무료입장(~2027.1.31, 수험표 실물 지참)."],
+            "discountSource": "http://www.hueree.com/bbs/board.php?bo_table=7_1_1_1&wr_id=428",
+            "discountCheckedAt": "2026-12-23",
             "booking": "없음(현장 발권)",
             "parkingShort": "공원 입구 전용 주차장 무료",
             "parkingTips": [
@@ -5386,6 +5409,9 @@
             "period": "2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13",
             "fee": "공원 입장권 성인 12,000원·소인(36개월~18세) 10,000원, 경주시민·경북도민 8,000원(소인 6,000원). 행사 자체의 별도 요금은 공식 안내 없음",
             "freeChild": "36개월 미만 무료(29개월 해당), 다자녀가정 6,000원",
+            "discountTips": ["36개월 미만은 무료(단체 관람은 단체요금). 경주시민·경북도민은 성인 8,000·소인 6,000원(신분증 지참).", "다자녀가정(초등학생 이하 2자녀 이상) 6,000원, 만 65세 이상 4,000원.", "단체·우대권 10,000/8,000원: 내국인 10명 이상 단체, 경증 장애인, 현역 군인(병장 이하), 다문화가정, 북한이탈주민, 병역명문가.", "중증 장애인 본인+보호자 1인, 국가보훈등록증 본인·배우자, 기초수급자는 무료 · 야간 루미나이트는 별도(공원 입장객 우대 3,000원)."],
+            "discountSource": "https://www.cultureexpo.or.kr/open.content/ko/guide/information.use/",
+            "discountCheckedAt": "2026-12-23",
             "booking": "없음(현장 발권·온라인 예매)",
             "parkingShort": "동문·서문 주차장 무료",
             "parkingTips": [
@@ -6394,6 +6420,9 @@
             "period": "2026.10.24(토) ~ 2027.1.3(일) · 월~목 10:00~18:00, 금 20:00, 토·일 21:00 (사전예약일 12.19~20·24~27은 10:00~22:00)",
             "fee": "12월 온라인가 대인 21,900원(주중)·24,900원(주말) / 소인 14,900원(주중)·16,900원(주말)",
             "freeChild": "36개월 미만 무료",
+            "discountTips": ["12월 온라인 판매가: 주말 대인 24,900·소인 16,900원 / 주중 대인 21,900·소인 14,900원(현장 27,000/18,000원).", "여주·동주 시민은 주중 현장 결제 시 대인 20,250·소인 14,400원, 경로(만 65세)·국가유공자·군인·경찰·소방은 20,250원.", "장애인은 동반 1인까지 대인 20,250·소인 14,400원, 단체 20인 이상은 대인 19,900·소인 14,900원(현장 결제·증빙 지참, 중복 불가).", "소인은 36개월~초등학생 — 36개월 미만은 무료예요."],
+            "discountSource": "https://ludensia.com/guide",
+            "discountCheckedAt": "2026-12-23",
             "booking": "사전예약일(12.19~20·24~27)은 네이버 예약만(현장 판매 없음·할인권 사용 불가) · 12.19·25·26 매진, 24일 매진 임박, 20·27일 예약 가능",
             "parkingShort": "전용 주차장 (금품1로 177)",
             "parkingTips": ["사전예약일(12.19~20·24~27)은 네이버 예약으로만 입장할 수 있고 현장 판매가 안 돼요. 할인권도 쓸 수 없어요.", "12.19·25·26은 매진, 24일은 매진 임박이에요. 20·27일은 예약 가능하니 그 날짜를 먼저 보세요."],
@@ -6773,6 +6802,9 @@
               "period": "2026.12.4(금) ~ 2027.3.14(일) · 10:00~21:00(토 23:00), 점등 17:00 · 입장 마감은 운영 종료 1시간 전",
               "fee": "어른 11,000 · 청소년 8,500 · 어린이(36개월~초등) 7,500원 (경로·유공자·장애인 9,000/6,500, 가평군민 8,000/6,000)",
               "freeChild": "36개월 미만 무료 — 요금표 기준 어린이는 36개월부터",
+              "discountTips": ["경로(만 65세)·유공자·장애인은 어른 11,000→9,000원, 어린이·청소년(장애인) 8,500/7,500→6,500원(신분증 제시).", "가평군민은 어른 8,000원·어린이·청소년 6,000원(신분증 제시, 단체할인 없음).", "30인 이상 단체(주중)는 어른 10,000·청소년 7,500·어린이 6,500원 — 주말·공휴일은 단체요금이 없어요.", "요금표상 어린이는 36개월부터(36개월 미만은 무료)."],
+              "discountSource": "https://www.morningcalm.co.kr/",
+              "discountCheckedAt": "2026-12-23",
               "booking": "예약 없음(현장 매표소에서만 판매)",
               "parkingShort": "수목원 주차장(무료)",
               "parkingTips": [
@@ -7262,6 +7294,9 @@
               "period": "2026.12.24(목) 부분 개장 → 12.31(목) 전체 개장 ~ 2027.3.1(월) · 10:00~16:00(발권 마감 14:30)",
               "fee": "입장권 40,000원(대·소인 동일, 마운틴 케이블카 왕복 포함) · 스노우 돔 4인 70,000원·6인 90,000원(현장)",
               "freeChild": "만 2세 미만 무료입장(탑승·발권 불가) — 29개월은 40,000원, 보호자 동반 탑승",
+              "discountTips": ["지역주민(정선·태백·영월·삼척·문경·보령·화순 7개 시군) 본인 50% 할인 → 20,000원(신분증 지참).", "국가유공자 동반 1인 50%, 하이원 투숙객 동반 4인 30%(예약번호·객실키), 제휴카드 동반 3인 20% 할인.", "만 2세 이상~65세 미만 탑승 가능 — 만 2세 미만은 발권·탑승이 안 돼요.", "입장권 40,000원에 마운틴 케이블카 왕복 1회 포함 · 10:00~16:00(발권 마감 14:30)."],
+              "discountSource": "https://www.high1.com/ski/contents.do?key=2718",
+              "discountCheckedAt": "2026-12-23",
               "booking": "마운틴 스키하우스 매표소 현장 구매 (온라인 예약 별도 안내 확인)",
               "parkingShort": "하이원리조트 주차장 · 마운틴 스키하우스 3층 승강장에서 케이블카 탑승",
               "parkingTips": [
@@ -7361,6 +7396,9 @@
               "period": "2026.12.25(금) ~ 2027.1.24(토) · 동절기 10:00~17:00(입장 마감 16:00) · 매주 월요일·1월 1일·설·추석 당일 휴관",
               "fee": "일반 4,000원 · 청소년·군인·어린이 2,000원 · 단체(20명 이상) 일반 3,000원·청소년·어린이 1,500원",
               "freeChild": "만 6세 이하 무료 · 만 65세 이상·장애인·국가유공자·의령군민 무료 · 한부모·다자녀·자매도시 50%",
+              "discountTips": ["만 6세 이하·만 65세 이상·장애인·국가유공자·기초수급자·의령군민은 무료입장(증빙 지참).", "한부모가족·둘째 이상 자녀를 둔 가정·자매도시 주민(사천·무안·용산)은 50% 할인.", "감면 사유가 겹치면 가장 유리한 한 가지만 적용돼요."],
+              "discountSource": "http://urinsect.com/?page_id=1699",
+              "discountCheckedAt": "2026-12-23",
               "booking": "예약 없이 관람 (단체·체험은 학습관 문의)",
               "parkingShort": "의령곤충생태학습관 주차장 · 경남 의령군 의령읍 의합대로 28",
               "parkingTips": ["경남 의령군 의령읍 의합대로 28 의령곤충생태학습관이에요. 관람 문의 055-572-0871.", "겨울방학 체험행사(쿠키·트리·리스 만들기)도 함께 운영해요. 동절기 입장 마감이 16:00이라 늦은 오후엔 못 들어가요."],
@@ -7589,6 +7627,9 @@
               "period": "2026.11.28(토) ~ 2027.1.24(일) · 평일 10:00~19:00, 금·토·일·공휴일 10:00~20:00",
               "fee": "주말 종일권 성인 39,000원·아동 32,000원 / 주중 성인 37,000원·아동 30,000원 · 12~3월 주말 오후 3시 입장권 성인 25,000원·아동 23,000원",
               "freeChild": "36개월 미만 무료(증빙서류 지참)",
+              "discountTips": ["36개월 미만 유아는 증빙서류 지참 시 무료입장(소인은 36개월~초등학생).", "12~3월 오후 3시 입장권(주말): 성인 25,000원·아동 23,000원 — 종일권(주말 39,000/32,000원)보다 크게 저렴해요.", "현역 일반 병사·국가유공자는 무료입장(증빙 지참), 병역명문가 23,000원, 경찰(경기지방청, 27년 2월까지)·외국인(2026년까지) 21,000~22,000원."],
+              "discountSource": "https://koreanfolk.co.kr/ticket/admission-fees",
+              "discountCheckedAt": "2026-12-23",
               "booking": "현장·온라인 예매 (오후 입장권은 12~3월 주말 오후 3시 이후 입장)",
               "parkingShort": "민속촌 정문 주차장(유료) · 수인분당선 상갈역에서 버스 10분",
               "parkingTips": [
@@ -8219,6 +8260,9 @@
               "period": "2026.12.1(화) ~ 12.27(일) · 만들기·메이커캠프 12.22~27, 산타 포토타임·공연(벌룬쇼·밴드·마술) 12.24~26 · 회차 10:00~13:30 / 14:00~17:30",
               "fee": "전시 관람료 1인 5,000원 (고양시민 30% 할인) · 크리스마스 행사는 사전 신청 없이 현장 참여",
               "freeChild": "36개월 미만 무료(증빙 지참) · 고양시민 30%",
+              "discountTips": ["36개월 미만은 무료(등본·의료보험증·아기수첩 지참).", "고양시민은 30% 할인(신분증·등본) — 고양시 거주 어린이는 주민등록등본을 따로 챙기세요.", "단체 20인 이상 30% 할인 · 만 65세 이상·기초수급·한부모·장애인(1~3급 보호자 1인)·국가유공자 배우자·자녀는 무료.", "관람료는 1인 5,000원, 100% 온라인 사전예약제(매달 20일 10시에 다음 달 예매)."],
+              "discountSource": "https://www.goyangcm.or.kr/product/ticketguide",
+              "discountCheckedAt": "2026-12-23",
               "booking": "100% 온라인 사전예약제 (개인은 매달 20일 10시부터 다음 달 예매) · 크리스마스 행사는 현장 참여",
               "parkingShort": "부설주차장 유료(관람객 최초 3시간 1,000원·이후 5분당 190원) · 3호선 화정역 2번 출구 도보 약 10분",
               "parkingTips": [
@@ -8614,6 +8658,9 @@
               "period": "2026.12.5(토) ~ 12.31(목) · 10:00~22:00(발권 마감 21:00) · 점등 17:00~22:00 (연중무휴)",
               "fee": "대인 평일 10,000원·주말·공휴일 12,000원 / 소인(36개월~초등) 평일 9,000원·주말·공휴일 11,000원 · 빅3 대인 21,000~23,000원·빅5 28,000~30,000원",
               "freeChild": "36개월 미만 무료(증빙서류 지참 필수) · 36개월 이상~초등학생 이하 소인 요금",
+              "discountTips": ["36개월 미만은 무료입장(개인에 한함, 증빙서류 지참 필수).", "우대입장권(경로·국가유공자·장애인): 대인 주말 11,000원·평일 9,000원(일반 12,000/10,000원), 소인 장애인 10,000/8,000원.", "20인 이상 1,000원·30인 이상 2,000원 단체 할인(타 할인과 중복 불가, 도토리 이용 10% 할인 별도)."],
+              "discountSource": "https://www.firstgarden.co.kr/content/guide",
+              "discountCheckedAt": "2026-12-23",
               "booking": "현장 발권 · 온라인 예매 가능 · 12.24 콘서트·12.25 매직쇼는 별도 사전 확인",
               "parkingShort": "제1~6주차장 무료 · 경기 파주시 탑삭골길 260",
               "parkingTips": [
@@ -8647,6 +8694,9 @@
               "period": "2026.12.24(목) ~ 2027.2.28(일) · 섬 입장 08:00~21:00(연중무휴) · 달오름 눈썰매장 12.24 개장 예정(기상에 따라 변경)",
               "fee": "입장권(왕복 선박 포함) 일반 19,000원 / 우대(중·고등학생·70세 이상 등) 16,000원 / 특별우대(36개월~초등학생) 13,000원 · 눈썰매는 입장객 추가요금 없음 · 12~3월 18:01 이후 매표·08:00 이전 매표는 13,000원",
               "freeChild": "36개월 미만 보호자 동반 유아 무료(증빙서류 지참 필수) · 36개월~초등학생 13,000원",
+              "discountTips": ["36개월 미만 보호자 동반 유아는 무료(증빙서류 지참) · 36개월~초등학생은 특별우대 13,000원이에요.", "12~3월 18:01 이후 매표(또는 08:00 이전 매표·탑승) 시 성인도 13,000원 — 일반 19,000원에서 6,000원 저렴해요.", "우대 16,000원: 중학생~고등학생, 중증 장애인 본인, 국가유공자·유족증 소지자 본인, 만 70세 이상.", "일반 입장객 20인 이상 단체는 총 결제금액 10% 할인(일반선박 입출도 한정)."],
+              "discountSource": "https://www.namisum.com/35/?bmode=view&idx=5556118",
+              "discountCheckedAt": "2026-12-23",
               "booking": "현장 매표 또는 온라인 예약 · 화덕피자 만들기·도자기·페인팅 등 일부 체험은 사전예약",
               "parkingShort": "가평 남이섬 선착장 제1~4주차장(소형 6,000원·대형 10,000원, 최초 12시간) · 내비 '남이섬 선착장'",
               "parkingTips": [
@@ -8702,6 +8752,9 @@
         period: "상시 운영 (화~일 09:30~17:30, 발권 마감 16:30) · 매주 월요일·1월 1일·설·추석 당일 휴관 · 크리스마스 주간 무료 프로그램 12.16~27 (상설전시관 입장권 별도)",
         fee: "유아체험관 무료(상설전시관 입장권 별도: 성인 4,000원·7~19세 2,000원·7세 미만 무료) · 매월 마지막 수요일 50%",
         freeChild: "7세 미만 상설전시 무료 · 미취학 어린이+보호자만 유아체험관 입장",
+        "discountTips": ["7세 미만 유아·만 65세 이상·장애인(중증 보호자 1인)·국가유공자·기초수급자·차상위·한부모가족은 상설전시관 무료.", "매월 마지막 주 수요일 '문화가 있는 날'에는 상설전시 개인요금이 50% 할인돼요(성인 4,000→2,000원).", "미성년 자녀 2명 이상 다자녀가구는 상설전시관 단체요금 적용(성인 3,000·어린이·청소년 1,500원).", "20인 이상 단체는 성인 3,000·어린이·청소년 1,500원이에요."],
+        "discountSource": "https://www.sciencecenter.go.kr/gnsm/",
+        "discountCheckedAt": "2026-12-23",
         booking: "유아체험관은 관람일 3일 전 21시 온라인 선착순 예약(계정당 4명·초등학생 이상 입장 불가·하루 1회)",
         parkingShort: "주차장 기본 3,000원(2시간)·이후 30분당 500원 · 4호선 대공원역 6번 출구",
         parkingTips: [
@@ -8726,6 +8779,9 @@
         period: "화~일 10:00~18:00 (월 휴관)",
         fee: "36개월 이상 어린이·성인 4,000원 · 36개월 미만 무료(등본·건강보험증·아기수첩 증빙)",
         freeChild: "36개월 미만 무료(증빙 지참) · 36개월 미만 2명당 보호자 1인 동반",
+        "discountTips": ["36개월 미만은 무료(등본·건강보험증·아기수첩) — 36개월 미만 2명당 보호자 1인 동반 필수.", "서울시 다둥이 행복카드 소지자(서울시 거주)와 가족은 무료입장(카드·신분증 지참, 단체 불가).", "한부모·기초수급·장애인(동반 성인 1인)·만 65세 이상·국가유공자 등은 무료 — 서울온 앱 자격 확인으로 대체 가능.", "개인 4,000원, 20명 이상 단체 3,000원."],
+        "discountSource": "https://www.seoulchildrensmuseum.org/reservation/viewAdmission.do",
+        "discountCheckedAt": "2026-12-23",
         booking: "온라인 사전예약 권장(방문일 2주 전 0시 오픈·입장 30분 전까지) · 현장 구매 가능하나 대기",
         parkingShort: "어린이대공원 정문 주차장 397면(10분당 300원·09~22시) · 유모차 대여 없음",
         parkingTips: [
@@ -8839,6 +8895,9 @@
         period: "매일 09:00~18:00(매표 마감 17:00) · 매월 셋째 월요일 휴관",
         fee: "성인 10,000원 · 청소년·군경 9,000원 · 어린이·경로 8,000원 (36개월 미만 무료 · 증빙 지참)",
         freeChild: "36개월 미만 무료",
+        "discountTips": ["36개월 미만 영유아는 무료 · 기초수급자·중증장애인(동반 1인 포함)도 무료(증빙 지참).", "제주도민·경증장애인(4~6급)·다자녀가정(19세 미만 2자녀 이상)·독립유공자·새터민은 감경요금(성인 8,000·청소년 7,000·어린이 6,000원).", "10인 이상 단체는 감경가에서 1,000원 더 할인돼요.", "주차와 야외 항공기 전시장·전망대는 무료 · 매월 셋째 월요일 휴관."],
+        "discountSource": "https://www.jdc-jam.com/jamEng/visit/info.do",
+        "discountCheckedAt": "2026-12-23",
         booking: "현장 및 온라인 예매",
         parkingShort: "야외 대형 주차장 무료",
         parkingTips: ["주차장이 무료이고 야외 항공기 전시장·전망대도 무료예요. 서귀포시 안덕면 항공우주로 83이에요.", "매월 셋째 월요일이 휴관이라 날짜를 확인하세요. 테마관(폴라리스·카노푸스 등)은 각 2,000원이에요."],
@@ -9175,6 +9234,9 @@
           "period": "화~일 09:00~17:00 (입장 16:00까지 · 12~2월은 화~토 운영 · 월요일 휴원)",
           "fee": "어른 1,000원 · 청소년 700원 · 어린이 500원",
           "freeChild": "만 6세 이하 무료",
+          "discountTips": ["만 6세 이하·만 65세 이상·장애인·국가유공자·기초수급자·다자녀가구는 무료입장(증빙 지참).", "매달 마지막 주 수요일 '문화가 있는 날' 입장객은 무료예요.", "지역주민(포천시·남양주시·의정부시 송산1·2·3동·고산동) 무료, 국군의 날 입장 군인·어린이날 입장 어린이도 무료.", "무료 대상자도 차량으로 가면 주차 예약이 필요하고 주차료는 별도예요."],
+          "discountSource": "https://kna.forest.go.kr/kfsweb/kfi/kfs/cms/cmsView.do?cmsId=FC_003474&mn=UKNA_01_02_01",
+          "discountCheckedAt": "2026-12-23",
           "booking": "차량은 주차예약 필수 · 도보·대중교통은 예약 없이 현장 발권",
           "parkingShort": "주차 3,000원/일 · 예약 차량만 진입",
           "parkingTips": [
@@ -9206,6 +9268,9 @@
           "period": "11~2월 09:00~17:00(입장 16:00까지) · 5~8월 09:00~19:00 · 연중무휴",
           "fee": "어른 5,000원 · 청소년 3,000원 · 어린이 2,000원",
           "freeChild": "만 5세 이하 무료",
+          "discountTips": ["만 5세 이하·만 65세 이상은 무료입장(동물원·테마가든).", "서울시 다둥이 행복카드·경기도 아이플러스 카드 소지자와 등재 가족은 동물원·테마가든 입장료 무료.", "기후동행카드 소지자는 50% 할인, 30인 이상 단체는 30% 이내 할인.", "장애인(중증 보호자 1인 포함)·국가유공자·기초수급자·임산부도 무료 — 서울온 앱으로 자격 확인이 돼요."],
+          "discountSource": "https://grandpark.seoul.go.kr/conts/contsView.do?menu_id=S001001001001",
+          "discountCheckedAt": "2026-12-23",
           "booking": "예약 없음 (온라인 티켓은 평일 20% 할인)",
           "parkingShort": "대공원 주차장 유료(기본 2시간 4,000원, 카카오T 정산 3,000원)",
           "parkingTips": [
@@ -9379,6 +9444,9 @@
           "period": "09:30~17:30 (입장 16:30 · 월요일 휴관)",
           "fee": "어른 5,000원 · 청소년 3,000원 · 어린이 2,000원 (미디리움·4D 각 1,000원)",
           "freeChild": "만 4세 이하 무료 (증빙 지참)",
+          "discountTips": ["만 4세 이하 유아는 무료(증명서 지참), 만 65세 이상·장애인·국가유공자·기초수급자도 무료예요.", "서천군민·서천군 고향사랑기부자(1년 이내)·다자녀 가정은 50% 할인(증빙 지참).", "그린카드 소지자, 국립해양생물자원관·군산근대역사박물관 당일 입장권 소지자는 30% 할인.", "국세청 세금포인트 1P로 입장료 1,000원 할인 · 이용요금은 카드 결제만 가능해요."],
+          "discountSource": "https://www.nie.re.kr/nie/main/contents.do?menuNo=200212",
+          "discountCheckedAt": "2026-12-23",
           "booking": "개인은 현장 발권 · 단체·체험은 예약",
           "parkingShort": "정문 주차장 약 1,000면 무료",
           "parkingTips": [
@@ -9409,6 +9477,9 @@
           "period": "09:30~18:00 (입장 17:00 · 월요일 휴관)",
           "fee": "성인 3,000원 · 청소년 2,000원 · 어린이 1,000원",
           "freeChild": "5세 미만 무료",
+          "discountTips": ["5세 미만 유아·65세 이상·장애인(인솔자 1인 포함)·국가유공자·기초수급자는 무료입장(증빙 지참).", "서천군민(사이버 서천군민 포함)·서천군 고향사랑기부자·다자녀 가정은 50% 할인.", "국립생태원·군산근대역사박물관 입장권(2일 이내)을 보여주면 25~50% 할인돼요.", "국세청 세금포인트 1P당 1,000원 할인 · 단체는 20인 이상부터예요."],
+          "discountSource": "https://mabik.re.kr/kor/sub01_01_01.do",
+          "discountCheckedAt": "2026-12-23",
           "booking": "개인 예약 없음",
           "parkingShort": "전용 주차장 무료",
           "parkingTips": [
@@ -9873,6 +9944,9 @@
           "period": "화~일 10:00~18:00 (매표 17:30 · 월요일·설·추석 당일 휴관)",
           "fee": "성인 14,000원 · 청소년 12,000원 · 어린이(36개월~초6) 10,000원",
           "freeChild": "36개월 미만 무료",
+          "discountTips": ["제주도민·경로자·국가유공자·장애인·군인·경찰·소방공무원은 3,000원 할인(증빙 지참).", "중증장애인 보호자는 무료입장 · 넥슨 PRIME 회원은 50% 할인이에요.", "도외 단체 3,000원·도민 단체 5,000원 할인, 학교 단체는 학생 10명당 인솔교사 1명 무료.", "어린이는 36개월~초등 6학년이 10,000원(36개월 미만 무료) · 예약 없이 현장 발권, 주차 무료."],
+          "discountSource": "https://www.nexonmuseum.org/ko/plan-your-visit",
+          "discountCheckedAt": "2026-12-23",
           "booking": "예약 없음 (현장 발권)",
           "parkingShort": "주차장 무료",
           "parkingTips": [
@@ -11309,6 +11383,9 @@
               "period": "연중무휴 · 10:30~19:30 (매표 마감 18:30) · 12.24~27 '산타의 깜짝 선물' · 12.28 물범 테마존 '더 하버 씰 랜드' 개장",
               "fee": "14세 이상 30,000원 · 13세 이하·65세 이상 27,000원 · 36개월 미만 무료(증빙 지참)",
               "freeChild": "36개월 미만 무료 (증빙서류 지참 필수·직계가족 동반·단체 제외)",
+              "discountTips": ["36개월 미만은 무료 입장(증빙서류 지참, 직계가족 동반, 단체 제외).", "13세 이하·65세 이상은 특별 할인가 27,000원(정상가 30,000원, 다른 할인과 중복 불가).", "공식 아쿠아플라넷몰 온라인 입장권은 24,000원(20% 할인, ~12.31)이에요.", "입구에 모바일티켓·영수증을 제시하면 주차 최대 2시간 무료(초과 시 갤러리아 백화점 주차장 10분당 1,000원)."],
+              "discountSource": "https://www.aquaplanet.co.kr/gwanggyo/information/use_price.do",
+              "discountCheckedAt": "2026-12-23",
               "booking": "현장 매표·온라인 예매",
               "parkingShort": "갤러리아 광교·포레나 광교 주차장(관람 인증 시 2시간 무료) · 경기 수원시 영통구 광교호수공원로 300",
               "parkingTips": [
@@ -14182,7 +14259,7 @@
 
     // 한 장소에서 검색어를 찾아볼 글자들 — 기본 칸에 더해 확인된 편의시설·휴관 정보도 넣는다.
     function searchHaystack(item) {
-      let hay = (item.title + " " + item.regionLabel + " " + item.parkingShort + " " + item.freeChild).toLowerCase();
+      let hay = (item.title + " " + item.regionLabel + " " + item.parkingShort + " " + item.freeChild + " " + (item.discountTips || []).join(" ")).toLowerCase();
       SEARCH_FACILITY_WORDS.forEach((w) => {
         if (facilityValue(item, null, w.key) === true) hay += " " + w.words;
       });
@@ -14855,6 +14932,14 @@
 
     function detailBoxesHtml(item, detail) {
       let html = "";
+      if (item.discountTips && item.discountTips.length) {
+        const checked = item.discountCheckedAt ? ` · ${escapeHtml(item.discountCheckedAt)} 확인` : "";
+        html += `<div class="sheet-box discount-box">
+          <h4>💡 할인·무료 꿀팁</h4>
+          <ul>${item.discountTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          <p class="discount-src">공식 홈페이지 안내 기준${checked}</p>
+        </div>`;
+      }
       if (hasBookingOpen(item)) {
         const open = item.bookingOpen;
         html += `<div class="sheet-box ticket-box">
@@ -16125,7 +16210,8 @@
         facBit,
         rating
       ].filter(Boolean).join("");
-      const chips = [evidenceBadge, benefit, freeBadge, costBadge].filter(Boolean).slice(0, 3).join("");
+      const discountBadge = (item.discountTips && item.discountTips.length) ? `<span class="badge discount">💡 할인 꿀팁</span>` : "";
+      const chips = [evidenceBadge, benefit, discountBadge, freeBadge, costBadge].filter(Boolean).slice(0, 3).join("");
 
       return `
             <article class="card" data-open="${item.id}" tabindex="0" role="button">

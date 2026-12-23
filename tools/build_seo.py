@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "87"
+VER = "88"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -493,6 +493,26 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     tips = [plain(t) for t in (item.get("kidTips") or []) if plain(t)][:4]
     tip_html = "".join(f"        <li>{html.escape(t)}</li>\n" for t in tips)
 
+    # v88: 유료 장소 공식 할인·무료 조건 꿀팁 박스
+    discount_tips = [plain(t) for t in (item.get("discountTips") or []) if plain(t)]
+    discount_html = ""
+    if discount_tips:
+        d_items = "".join(f"        <li>{html.escape(t)}</li>\n" for t in discount_tips)
+        d_checked = plain(item.get("discountCheckedAt"))
+        d_src = plain(item.get("discountSource")) or official
+        d_src_html = (
+            f' · <a href="{html.escape(d_src, quote=True)}" target="_blank" rel="noopener">공식 안내</a>'
+            if d_src else ""
+        )
+        d_checked_html = f" · {html.escape(d_checked)} 확인" if d_checked else ""
+        discount_html = (
+            '  <div class="discount-box">\n'
+            '    <h2>💡 할인·무료 꿀팁</h2>\n'
+            '    <ul>\n' + d_items + '    </ul>\n'
+            f'    <p class="src">공식 홈페이지 안내 기준{d_checked_html}{d_src_html}</p>\n'
+            '  </div>\n'
+        )
+
     data = json_ld(item, detail, url, image, desc)
     region_slug = region_guide_slug(item)
     theme_slug = theme_guide_slug(item)
@@ -597,6 +617,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   ul.links span {{ color: #626965; font-size: 12px; }}
   .cta {{ display: inline-block; margin-top: 18px; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
           font-size: 13.5px; font-weight: 800; text-decoration: none; }}
+  .discount-box {{ margin: 16px 0 0; padding: 12px 14px; border: 1px solid #f6d9c4; border-radius: 14px; background: #fff6ee; }}
+  .discount-box h2 {{ margin: 0 0 6px; font-size: 14.5px; color: #b34a12; }}
+  .discount-box ul {{ margin: 0; padding-left: 18px; font-size: 13px; }}
+  .discount-box .src {{ margin: 6px 0 0; font-size: 11.5px; color: #6b726e; }}
+  .discount-box .src a {{ color: #1f639e; }}
   .official {{ display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }}
   footer {{ max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }}
   footer nav {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }}
@@ -613,7 +638,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {credit_html}  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
   <dl>
 {facts}  </dl>
-  <h2>아이와 가기 전에</h2>
+{discount_html}  <h2>아이와 가기 전에</h2>
   <ul>
 {tip_html}  </ul>
 {near_html}{guide_html}  <p>
