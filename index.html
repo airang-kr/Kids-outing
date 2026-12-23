@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-PMmdj82rRNHZtvnPvVqzB5kcsxSS9jTcP7xPz6fbxRo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-eKuqYNzVwHNdWpjM3MBQOA9Nf6j4zu0828PlxWrKe8s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -13630,7 +13630,7 @@
       const month = String(monthText(item, detail)).replace(/\([^)]*\)/g, "").trim() || "연령 안내 확인";
       const monthShort = shortFreeChild(item) || (month.length > 22 ? month.slice(0, 21).trim() + "…" : month);
       const facText = (v) => (v === true ? "확인" : (v === false ? "없음" : "미확인"));
-      const pills = [`<span class="kf-pill">👶 월령 ${escapeHtml(monthShort)}</span>`];
+      const pills = [`<span class="kf-pill">👶 ${escapeHtml(monthShort)}</span>`];
       if (nursing === true) pills.push('<span class="kf-pill ok">🍼 수유실</span>');
       if (diaper === true) pills.push('<span class="kf-pill ok">🚼 기저귀</span>');
       if (stroller === true) pills.push('<span class="kf-pill ok">🛒 유모차</span>');
@@ -15428,7 +15428,15 @@
       };
       // 문장·절 경계를 먼저 찾고, 없을 때만 가운뎃점(·) 목록 경계에서 자른다.
       pick([" · ", ". ", " — ", ", "]);
-      if (cut < 12) pick(["·"]);
+      if (cut < 12) {
+        // 가운뎃점은 '12.25·26' 같은 숫자 사이가 아닐 때만 목록 경계로 본다.
+        let at = head.indexOf("·", 10);
+        while (at > 0) {
+          const prev = head.charAt(at - 1), next = head.charAt(at + 1);
+          if (!(/[0-9]/.test(prev) && /[0-9]/.test(next))) { cut = at; break; }
+          at = head.indexOf("·", at + 1);
+        }
+      }
       if (cut < 12) {
         cut = s.lastIndexOf(" ", limit);
         if (cut < Math.floor(limit * 0.6)) cut = limit;
