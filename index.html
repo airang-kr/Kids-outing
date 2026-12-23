@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-IwPvdkf/BIxrjp2YscGJMTMjFnce8LX9CqJQqrmp/Qk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-0IukbwIpzIa9puF2pUBQs860GafRNV4v5Si4NZN0rjc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=90" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=90" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=90" />
+  <link rel="icon" href="icons/icon.svg?v=91" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=91" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=91" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=90" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=91" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 277곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=90" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=91" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -124,7 +124,7 @@
     "price": "0",
     "priceCurrency": "KRW"
    },
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-24",
    "publisher": {
     "@id": "https://airang-kr.github.io/Kids-outing/#website"
    }
@@ -154,7 +154,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-23)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 25곳이고 운영 중 12곳·개막 예정 13곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-24)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 25곳이고 운영 중 12곳·개막 예정 13곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -1338,16 +1338,29 @@
       text-overflow: ellipsis;
     }
     .summary-card .route-note:empty { display: none; }
-    .summary-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 4px; }
-    .summary-links .inline-official {
-      font-size: 11.5px;
+    /* v91: 전체 장소명 — 요약 카드 맨 위에 줄바꿈 허용(절단 없음)으로 한 번 더 보여 준다(스티키 헤더는 1줄 유지). */
+    .summary-title {
+      margin: 0 0 3px;
+      font-size: 15.5px;
       font-weight: 800;
-      color: var(--blue);
-      text-decoration: none;
-      padding: 1px 0;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
     }
-    .summary-links .inline-official:active { text-decoration: underline; }
-    .summary-links .copy-url-btn { padding: 2px 6px; font-size: 10.5px; }
+    /* v91: 공식 안내 컨트롤 1개 통일 — 할인 박스가 없는 곳만 요약 카드 하단에 44px 단일 CTA */
+    .summary-card .official-cta {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 6px;
+      font-size: 13.5px;
+      border-radius: 12px;
+      box-sizing: border-box;
+    }
 
     /* 접기(<details>) 공통 */
     details.more-box { margin-top: 4px; }
@@ -3569,25 +3582,25 @@
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
-        <li><a href="p/fest-acc-winter/index.html">ACC 윈터 페스타</a><span> · 광주 동구</span></li>
         <li><a href="p/fest-cheonggyecheon-light-2026/index.html">2026 청계천의 빛</a><span> · 서울 중구 (청계광장)</span></li>
         <li><a href="p/everland-christmas-wish-2026/index.html">에버랜드 크리스마스 위시(Christmas Wish)</a><span> · 경기 용인</span></li>
+        <li><a href="p/fest-acc-winter/index.html">ACC 윈터 페스타</a><span> · 광주 동구</span></li>
+        <li><a href="p/seoulland-christmas-2026/index.html">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a><span> · 경기 과천</span></li>
         <li><a href="p/fest-gwanghwamun-market-2026/index.html">2026 광화문 마켓</a><span> · 서울 종로구 (광화문광장)</span></li>
         <li><a href="p/lotteworld-cookierun-winter-2026/index.html">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a><span> · 서울 송파</span></li>
         <li><a href="p/fest-busan-haeundae-light/index.html">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a><span> · 부산 해운대구</span></li>
         <li><a href="p/fest-suncheon-garden-christmas/index.html">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a><span> · 전남 순천</span></li>
         <li><a href="p/fest-seoul-lantern/index.html">서울빛초롱축제</a><span> · 서울 중구·종로구</span></li>
-        <li><a href="p/seoulland-christmas-2026/index.html">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a><span> · 경기 과천</span></li>
+        <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
+        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
         <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
-        <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
         <li><a href="p/fest-jeju-beach/index.html">2026 제주 비치 크리스마스</a><span> · 제주 함덕·서귀포</span></li>
         <li><a href="p/iksan-christmas-market-2026/index.html">제3회 익산 크리스마스 마켓</a><span> · 전북 익산 (익산근대역사관·원도심)</span></li>
         <li><a href="p/fest-busan-village/index.html">크리스마스 빌리지 부산</a><span> · 부산 해운대구</span></li>
-        <li><a href="p/tourapi-2802077/index.html">2026 과학영재교육 페스티벌</a><span> · 서울 강남구</span></li>
-        <li><a href="p/fest-ulsan-christmas-market/index.html">2026 울산 크리스마스 마켓</a><span> · 울산 남구</span></li>
-        <li><a href="p/fest-yeongju-sunbee/index.html">선비세상 눈꽃 이야기 극장</a><span> · 경북 영주시</span></li>
+        <li><a href="p/fest-jeonju-bunker-christmas/index.html">벙커 인 크리스마스(BUNKER IN CHRISTMAS)</a><span> · 전북 전주</span></li>
+        <li><a href="p/fest-childrens-park-santa-2026/index.html">서울어린이대공원 산타마을과 눈꽃축제</a><span> · 서울 광진구 (어린이대공원 후문)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3596,7 +3609,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=90" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=91" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3859,7 +3872,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2026년 12월 23일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2026년 12월 24일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -4128,11 +4141,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=90"></script>
-  <script src="data/tourapi.js?v=90"></script>
-  <script src="data/benefits.js?v=90"></script>
-  <script src="data/facilities.js?v=90"></script>
-  <script src="data/weather.js?v=90"></script>
+  <script src="assets/core.js?v=91"></script>
+  <script src="data/tourapi.js?v=91"></script>
+  <script src="data/benefits.js?v=91"></script>
+  <script src="data/facilities.js?v=91"></script>
+  <script src="data/weather.js?v=91"></script>
   <script>
     const FESTIVALS = [
       {
@@ -4927,9 +4940,9 @@
             "statusLabel": "진행 중(~12.31, 주말·공휴일)",
             "env": "outdoor",
             "period": "2026.12.1~12.31 중 주말·공휴일 운영. 공연·미션 이벤트 12.31까지",
-            "fee": "동절기 할인(12.1~2027.2.28) — 입장권 성인 12,000원(온라인 6,000원)·어린이 5,000원(3,000원), 자유이용권 성인 29,000원(온라인 17,000원)·어린이 20,000원(11,000원). 보도 기준 현장 성인 입장 10,000원·자유이용권 20,000원",
+            "fee": "동절기 할인(12.1~2027.2.28) — 입장권 성인 12,000원(온라인 6,000원)·어린이 5,000원(3,000원), 자유이용권 성인 29,000원(온라인 17,000원)·어린이 20,000원(11,000원)",
             "freeChild": "만 3세 미만 무료(증빙, 온라인 예매 없이 현장 입장) → 36개월 미만 무료",
-            "discountTips": ["동절기 온라인 예매(2026.12.1~2027.2.28): 입장권 성인 12,000→6,000원·청소년 7,000→4,000원·어린이 5,000→3,000원.", "자유이용권 온라인 예매: 성인 29,000→17,000원·청소년 23,000→14,000원·어린이 20,000→11,000원.", "만 3세 미만은 온라인 예매 없이 무료입장이에요.", "온라인 예매는 당일~14일 후 방문일을 지정할 수 있고 주문당 최대 10명, 할인 대상자는 현장에서 증빙서류를 확인해요."],
+            "discountTips": ["동절기 온라인 예매(2026.12.1~2027.2.28) 입장권 성인 12,000→6,000원.", "입장권 청소년 7,000→4,000원·어린이 5,000→3,000원.", "자유이용권 온라인 예매: 성인 29,000→17,000원·청소년 23,000→14,000원·어린이 20,000→11,000원.", "만 3세 미만은 온라인 예매 없이 무료입장이에요.", "온라인 예매는 당일~14일 후 방문일을 지정할 수 있고 주문당 최대 10명, 할인 대상자는 현장에서 증빙서류를 확인해요."],
             "discountSource": "https://www.oworld.kr/newkfsweb/kfs/ticket/use.do?mn=KFS_34_06_01&rs=use",
             "discountCheckedAt": "2026-12-23",
             "booking": "온라인 예매(당일~14일 후 날짜 지정) 또는 현장",
@@ -15188,9 +15201,12 @@
       const routes = (window.KidsCore && KidsCore.routeLinks) ? KidsCore.routeLinks(item, userLoc) : null;
       const official = (window.KidsCore && KidsCore.officialUrl) ? KidsCore.officialUrl(item, detail) : String(item.url || "");
       const search = (window.KidsCore && KidsCore.searchUrl) ? KidsCore.searchUrl(item, detail) : "";
-      const navLink = official
-        ? `<a class="btn-secondary" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내</a>`
-        : (search ? `<a class="btn-secondary" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : "");
+      // v91: 할인 박스 CTA가 있으면 지도 인라인 상세에서도 공식 안내 버튼을 겹쳐 보여 주지 않는다.
+      const navLink = discountCtaUrl(item)
+        ? ""
+        : (official
+          ? `<a class="btn-secondary" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
+          : (search ? `<a class="btn-secondary" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : ""));
       const photo = itemImage(item, detail);
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
         ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
@@ -15523,16 +15539,24 @@
     }
 
     function summaryCardHtml(item, detail) {
+      // v91: 공식 안내 컨트롤은 장소마다 1개만 보이게 한다.
+      //   할인 박스가 있으면 그 안의 '🎫 공식 예매·안내 보기'가 단일 CTA이고, 없을 때만 아래 버튼을 노출한다.
+      //   officialLink·searchLink·officialCopyBtn ID는 기존 JS·테스트 계약을 위해 DOM에만 남긴다(복사 버튼은 숨김).
       return `<div class="summary-card" id="summaryCard">
+          <h2 class="summary-title" id="sheetFullTitle">${escapeHtml(item.title)}</h2>
           <p class="summary-line">${escapeHtml(summaryLine(item, detail))}</p>
           <div class="summary-chips">${summaryChipsHtml(item, detail)}</div>
           <p class="route-note" id="routeNote"></p>
-          <div class="summary-links">
-            <a class="inline-official" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
-            <a class="inline-official" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
-            <button class="copy-url-btn" id="officialCopyBtn" type="button" style="display:none">📋 공식 안내 주소 복사</button>
-          </div>
+          <a class="btn-primary official-cta" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
+          <a class="btn-secondary official-cta" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
+          <button class="copy-url-btn" id="officialCopyBtn" type="button" tabindex="-1" aria-hidden="true" style="display:none">📋 공식 안내 주소 복사</button>
         </div>`;
+    }
+
+    // 할인 박스 CTA가 가리킬 주소(없으면 빈 문자열 = 할인 박스도 CTA 없음).
+    function discountCtaUrl(item) {
+      const tips = (item && item.discountTips) || [];
+      return (tips.length && item.discountSource) ? String(item.discountSource) : "";
     }
 
     // 💡 할인·무료 꿀팁: 첫 1~2줄만 보이고 나머지는 접기 + 공식 예매·안내 CTA 한 개
@@ -15546,7 +15570,7 @@
       const more = rest.length
         ? `<details class="more-box discount-more"><summary>할인·우대 더 보기 (${tips.length}개)</summary><div class="more-body"><ul>${rest.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div></details>`
         : "";
-      const src = item.discountSource ? String(item.discountSource) : "";
+      const src = discountCtaUrl(item);
       const cta = src
         ? `<a class="btn-primary discount-cta" href="${escapeHtml(src)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>`
         : "";
@@ -15683,10 +15707,12 @@
       const link = document.getElementById("officialLink");
       const searchLink = document.getElementById("searchLink");
       const copyBtn = document.getElementById("officialCopyBtn");
+      // v91: 할인 박스의 '🎫 공식 예매·안내 보기'가 공식 안내 컨트롤이면 요약 카드 버튼은 숨긴다(화면에 1개만).
+      const hasDiscountCta = !!discountCtaUrl(item);
       if (link) {
         if (official) {
           link.href = official;
-          link.style.display = "inline-flex";
+          link.style.display = hasDiscountCta ? "none" : "inline-flex";
         } else {
           link.removeAttribute("href");
           link.style.display = "none";
@@ -15694,7 +15720,7 @@
       }
       // 공식 홈페이지를 못 받은 TourAPI 항목은 검색 링크를 따로 보여 준다(공식 안내로 오해하지 않게).
       if (searchLink) {
-        if (search) {
+        if (search && !hasDiscountCta) {
           searchLink.href = search;
           searchLink.style.display = "inline-flex";
         } else {
@@ -15702,8 +15728,9 @@
           searchLink.style.display = "none";
         }
       }
+      // 주소 복사 버튼은 화면에 내보내지 않는다(공식 안내 컨트롤 1개 원칙).
       if (copyBtn) {
-        copyBtn.style.display = official ? "inline-flex" : "none";
+        copyBtn.style.display = "none";
         copyBtn.onclick = official ? () => copyUrlToClipboard(official) : null;
       }
 
@@ -16211,12 +16238,26 @@
       // 공식 안내·길찾기·공유 버튼은 항목마다 매번 새로 건다(웹앱은 링크 개수 제한이 없다).
       applySheetActions(item, detailCache[id] || null);
 
+      // v91: 저장·예매 오픈 찜은 시트를 다시 그리지 않고 버튼 상태만 바꾼다(펼쳐 둔 <details> 유지).
+      const syncSheetSaveState = () => {
+        const favNow = isFav(item.id);
+        const fb = document.getElementById("sheetFavBtn");
+        if (fb) {
+          fb.textContent = favNow ? "❤️ 저장됨" : "🤍 저장";
+          fb.setAttribute("aria-pressed", favNow ? "true" : "false");
+        }
+        const bb = document.getElementById("sheetBookmarkBtn");
+        if (bb && hasBookingOpen(item)) {
+          bb.textContent = isBookmarked(item.id) ? "🎟️ 예매 오픈 찜 해제" : "🎟️ 예매 오픈 찜";
+        }
+      };
+
       const favBtn = document.getElementById("sheetFavBtn");
       favBtn.textContent = favOn ? "❤️ 저장됨" : "🤍 저장";
       favBtn.setAttribute("aria-pressed", favOn ? "true" : "false");
       favBtn.onclick = () => {
         toggleFav(item.id);
-        openDetail(item.id);
+        syncSheetSaveState();
       };
 
       // 예매 오픈 일정이 있는 곳만 '예매 오픈 찜' 토글을 보여 준다(찜 탭에서 함께 모아 본다).
@@ -16228,7 +16269,7 @@
           bookBtn.onclick = () => {
             const on = toggleBookmark(item.id);
             showToast(on ? "예매 오픈 찜에 담았어요. 찜 탭에서 모아 볼 수 있어요." : "예매 오픈 찜에서 뺐어요.", 2200);
-            openDetail(item.id);
+            syncSheetSaveState();
           };
         } else {
           bookBtn.style.display = "none";

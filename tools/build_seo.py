@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "90"
+VER = "91"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -568,13 +568,13 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     discount_tips = [plain(t) for t in (item.get("discountTips") or []) if plain(t)]
     discount_html = ""
     d_checked = plain(item.get("discountCheckedAt"))
+    d_cta_url = ""
     if discount_tips:
         d_items = "".join(f"        <li>{html.escape(t)}</li>\n" for t in discount_tips)
         d_src = plain(item.get("discountSource")) or official
-        d_src_html = (
-            f' · <a href="{html.escape(d_src, quote=True)}" target="_blank" rel="noopener">공식 안내</a>'
-            if d_src else ""
-        )
+        # v91: 할인 박스의 '🎫 공식 예매·안내 보기'가 단일 공식 안내 컨트롤이라 출처 줄의 중복 링크는 뺐다.
+        d_cta_url = d_src
+        d_src_html = ""
         d_checked_html = f" · {html.escape(d_checked)} 확인" if d_checked else ""
         d_cta = (
             f'    <a class="book-btn" href="{html.escape(d_src, quote=True)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>\n'
@@ -589,6 +589,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
             f'    <p class="src">공식 홈페이지 안내 기준{d_checked_html}{d_src_html}</p>\n'
             '  </div>\n'
         )
+    # v91: 공식 안내 컨트롤은 장소마다 1개만 — 할인 박스 CTA가 있으면 하단 '공식 안내 보기' 링크를 두지 않는다.
+    official_line = (
+        "" if d_cta_url
+        else f'\n    <a class="official" href="{html.escape(official, quote=True)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>'
+    )
     trust_parts = [f"최종 확인 <b>{html.escape(checked)}</b>"]
     if d_checked and d_checked != checked:
         trust_parts.append(f"할인 {html.escape(d_checked)} 확인")
@@ -715,7 +720,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   .sum-chip.discount {{ background: #fff0e2; border-color: transparent; color: #b34a12; }}
   .trust {{ margin: 12px 0 0; font-size: 11.5px; color: #6b726e; }}
   .trust b {{ color: #4b524e; }}
-  .official {{ display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }}
+  .official {{ display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 10px 0 0; padding: 11px 14px;
+          border: 1px solid #cfe3d8; border-radius: 12px; background: #e7f4ed; color: #1b6b4a; font-size: 13.5px; font-weight: 800;
+          text-decoration: none; box-sizing: border-box; }}
   footer {{ max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }}
   footer nav {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }}
   footer a {{ color: #4b524e; font-weight: 700; text-underline-offset: 2px; }}
@@ -737,8 +744,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <ul>
 {tip_html}  </ul>
 {near_html}{guide_html}  <p>
-    <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>
-    <a class="official" href="{html.escape(official)}" target="_blank" rel="noopener">공식 안내 보기</a>
+    <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>{official_line}
   </p>
 </main>
 <footer>
