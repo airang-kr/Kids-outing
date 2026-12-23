@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "88"
+VER = "90"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -458,6 +458,75 @@ def json_ld(item: dict, detail: dict, url: str, image: str, desc: str) -> dict:
     return data
 
 
+def p_fee_short(item: dict, detail: dict) -> str:
+    """앱의 feeShort 과 같은 규칙 — 한 칸에 들어갈 짧은 요금."""
+    if plain(item.get("feeLabel")):
+        return plain(item.get("feeLabel"))
+    raw = plain((detail or {}).get("fee")) or plain(item.get("fee"))
+    if not raw:
+        return "확인 필요"
+    short = re.sub(r"\([^)]*\)", " ", raw).strip()
+    if re.match(r"^(무료|입장\s*무료|전\s*연령\s*무료)", short):
+        return "무료"
+    m = re.search(r"([\d,]{3,})\s*원", raw)
+    if m:
+        return m.group(1) + "원~"
+    if "무료" in raw:
+        return "일부 무료"
+    return "요금 확인"
+
+
+def p_period_short(item: dict) -> str:
+    label = plain(item.get("statusLabel"))
+    m = re.search(r"~(\d{1,2})\.(\d{1,2})", label)
+    if m:
+        return f"~{int(m.group(1))}.{int(m.group(2))}"
+    if plain(item.get("kind")) == "regular":
+        return "상시"
+    _start, end = period_dates(item.get("period"))
+    if end:
+        _y, mo, da = end.split("-")
+        return f"~{int(mo)}.{int(da)}"
+    if label.startswith("진행 중"):
+        return "진행 중"
+    return ""
+
+
+def p_parking_chip(item: dict) -> str:
+    park = plain(item.get("parkingShort"))
+    if not park:
+        return ""
+    has_free = "무료" in park
+    has_paid = bool(re.search(r"유료|\d[\d,]*\s*원", park))
+    if has_free and has_paid:
+        return "무료·유료"
+    if has_paid:
+        return "유료"
+    if has_free:
+        return "무료"
+    if "공영" in park:
+        return "공영"
+    return "있음"
+
+
+def summary_chips_html(item: dict, detail: dict) -> str:
+    """v90: 3초 요약 칩(기간 · 요금 · 할인 유무 · 주차) 최대 4개."""
+    chips = []
+    period = p_period_short(item)
+    if period:
+        chips.append(f'<span class="sum-chip">📅 {html.escape(period)}</span>')
+    fee = p_fee_short(item, detail)
+    if fee:
+        chips.append(f'<span class="sum-chip fee">🎫 {html.escape(fee)}</span>')
+    if [t for t in (item.get("discountTips") or []) if plain(t)]:
+        chips.append('<span class="sum-chip discount">💡 할인·우대</span>')
+    park = p_parking_chip(item)
+    if park:
+        cls = "sum-chip park free" if park == "무료" else "sum-chip park"
+        chips.append(f'<span class="{cls}">🅿️ 주차 {html.escape(park)}</span>')
+    return "".join(chips[:4])
+
+
 def render_page(item: dict, detail: dict, items: list[dict] | None = None,
                 guide_labels: dict | None = None) -> str:
     pid = plain(item.get("id"))
@@ -475,6 +544,8 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
         "상시" if item.get("kind") == "regular" else "개막 예정"
     )
 
+    # v90: 확인일은 표 맨 아래가 아니라 확인 줄(trust) 한 곳에 모은다. 기본값은 앱과 같은 2026-12-10.
+    checked = plain((detail or {}).get("checkedAt") or item.get("checkedAt") or "2026-12-10")
     rows = [
         ("지역", plain(item.get("regionLabel"))),
         ("기간", plain(item.get("period"))),
@@ -483,7 +554,6 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
         ("주차", plain(item.get("parkingShort"))),
         ("예약", plain(item.get("booking"))),
         ("전화", plain((detail or {}).get("tel"))),
-        ("확인일", plain((detail or {}).get("checkedAt") or item.get("checkedAt") or "2026-12-12")),
     ]
     facts = "".join(
         f'        <div class="row"><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>\n'
@@ -492,26 +562,39 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     )
     tips = [plain(t) for t in (item.get("kidTips") or []) if plain(t)][:4]
     tip_html = "".join(f"        <li>{html.escape(t)}</li>\n" for t in tips)
+    chips_html = summary_chips_html(item, detail)
 
-    # v88: 유료 장소 공식 할인·무료 조건 꿀팁 박스
+    # v88: 유료 장소 공식 할인·무료 조건 꿀팁 박스 — v90: 요금표 위로 올리고 공식 예매·안내 CTA를 붙인다.
     discount_tips = [plain(t) for t in (item.get("discountTips") or []) if plain(t)]
     discount_html = ""
+    d_checked = plain(item.get("discountCheckedAt"))
     if discount_tips:
         d_items = "".join(f"        <li>{html.escape(t)}</li>\n" for t in discount_tips)
-        d_checked = plain(item.get("discountCheckedAt"))
         d_src = plain(item.get("discountSource")) or official
         d_src_html = (
             f' · <a href="{html.escape(d_src, quote=True)}" target="_blank" rel="noopener">공식 안내</a>'
             if d_src else ""
         )
         d_checked_html = f" · {html.escape(d_checked)} 확인" if d_checked else ""
+        d_cta = (
+            f'    <a class="book-btn" href="{html.escape(d_src, quote=True)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>\n'
+            if d_src else ""
+        )
         discount_html = (
             '  <div class="discount-box">\n'
             '    <h2>💡 할인·무료 꿀팁</h2>\n'
             '    <ul>\n' + d_items + '    </ul>\n'
+            + d_cta +
+            '    <p class="note">현장 사정으로 변경될 수 있어요 · 방문 전 공식 안내 확인</p>\n'
             f'    <p class="src">공식 홈페이지 안내 기준{d_checked_html}{d_src_html}</p>\n'
             '  </div>\n'
         )
+    trust_parts = [f"최종 확인 <b>{html.escape(checked)}</b>"]
+    if d_checked and d_checked != checked:
+        trust_parts.append(f"할인 {html.escape(d_checked)} 확인")
+    trust_parts.append("공식 안내")
+    trust_parts.append("TourAPI 상세" if detail else "직접 확인 메모")
+    trust_html = " · ".join(trust_parts)
 
     data = json_ld(item, detail, url, image, desc)
     region_slug = region_guide_slug(item)
@@ -622,6 +705,16 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   .discount-box ul {{ margin: 0; padding-left: 18px; font-size: 13px; }}
   .discount-box .src {{ margin: 6px 0 0; font-size: 11.5px; color: #6b726e; }}
   .discount-box .src a {{ color: #1f639e; }}
+  .discount-box .note {{ margin: 6px 0 0; font-size: 11px; color: #6b726e; }}
+  .discount-box .book-btn {{ display: block; margin: 10px 0 0; padding: 11px 14px; border-radius: 12px; background: #1b6b4a; color: #fff;
+          text-align: center; font-size: 13.5px; font-weight: 800; text-decoration: none; }}
+  .sum-chips {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 0; }}
+  .sum-chip {{ display: inline-block; padding: 4px 9px; border-radius: 999px; border: 1px solid #eceef0; background: #f5f6f8;
+          font-size: 11.5px; font-weight: 800; color: #4b524e; }}
+  .sum-chip.fee, .sum-chip.park.free {{ background: #e7f4ed; border-color: transparent; color: #1b6b4a; }}
+  .sum-chip.discount {{ background: #fff0e2; border-color: transparent; color: #b34a12; }}
+  .trust {{ margin: 12px 0 0; font-size: 11.5px; color: #6b726e; }}
+  .trust b {{ color: #4b524e; }}
   .official {{ display: inline-block; margin: 8px 12px 0 0; font-size: 13px; color: #1f639e; }}
   footer {{ max-width: 620px; margin: 14px auto 0; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }}
   footer nav {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }}
@@ -635,10 +728,12 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <h1>{html.escape(plain(item.get("title")))}</h1>
   <p class="status">{html.escape(status)}</p>
   <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진" />
-{credit_html}  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
-  <dl>
+{credit_html}  <div class="sum-chips">{chips_html}</div>
+  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
+{discount_html}  <dl>
 {facts}  </dl>
-{discount_html}  <h2>아이와 가기 전에</h2>
+  <p class="trust">{trust_html}</p>
+  <h2>아이와 가기 전에</h2>
   <ul>
 {tip_html}  </ul>
 {near_html}{guide_html}  <p>

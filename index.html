@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-qldxwPcFGpbwnV/UuNjbJEhR+53u9NGBuJRN8Eg/BZg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-PMmdj82rRNHZtvnPvVqzB5kcsxSS9jTcP7xPz6fbxRo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=89" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=89" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=89" />
+  <link rel="icon" href="icons/icon.svg?v=90" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=90" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=90" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=89" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=90" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 277곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=89" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=90" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -815,7 +815,7 @@
     .sheet-media img {
       display: block;
       width: 100%;
-      height: 155px;
+      height: 120px;
       object-fit: cover;
     }
     @media (min-width: 720px) {
@@ -1192,13 +1192,13 @@
       gap: 10px;
     }
     .sheet-close {
-      width: 32px;
-      height: 32px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 15px;
+      font-size: 18px;
       cursor: pointer;
       flex-shrink: 0;
       touch-action: manipulation;
@@ -1209,6 +1209,230 @@
       font-weight: 800;
       line-height: 1.3;
     }
+
+    /* ── v90: 상세 시트 1차 UI 개편 — 고정 헤더·하단 바·3초 요약·접기 ── */
+    .detail-sheet .sheet-head.detail-head {
+      flex-shrink: 0;
+      padding: 0 12px 6px 16px;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-head .head-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-head .sheet-title {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-head .head-badges {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+      overflow: hidden;
+      height: 20px;
+    }
+    .detail-head .head-badges .badge {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .detail-sheet { max-height: 90vh; }
+    .detail-sheet > .sheet-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 8px 18px 10px;
+      gap: 7px;
+    }
+    .detail-sheet .sheet-box { padding: 7px 12px; line-height: 1.48; }
+    .detail-sheet .near-box { gap: 0; }
+    .detail-sheet .img-credit { margin: 3px 2px 0; font-size: 10.5px; }
+    .detail-sheet .sheet-box h4 { margin-bottom: 2px; }
+    .sheet-bottom {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .sheet-bottom .route-row { display: flex; gap: 6px; flex: 2 1 0; min-width: 0; }
+    .sheet-bottom .route-row[hidden] { display: none !important; }
+    .sheet-bottom .sb-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 4px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .sheet-bottom .sb-btn:active { transform: translateY(1px); }
+    .sheet-bottom .sb-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .sheet-bottom .sb-btn[aria-pressed="true"] { background: var(--warm-soft); border-color: #f1d5bf; color: var(--warm); }
+
+    /* 3초 요약 카드 */
+    .summary-card {
+      background: var(--surface);
+      border: 1.5px solid var(--accent-soft);
+      border-radius: 16px;
+      padding: 8px 12px 7px;
+      box-shadow: var(--shadow);
+    }
+    .summary-line {
+      margin: 0 0 5px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .summary-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .sum-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .sum-chip.fee, .sum-chip.park.free { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .sum-chip.discount { background: var(--warm-soft); border-color: transparent; color: var(--warm); }
+    .summary-card .route-note {
+      margin: 6px 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .summary-card .route-note:empty { display: none; }
+    .summary-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 4px; }
+    .summary-links .inline-official {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue);
+      text-decoration: none;
+      padding: 1px 0;
+    }
+    .summary-links .inline-official:active { text-decoration: underline; }
+    .summary-links .copy-url-btn { padding: 2px 6px; font-size: 10.5px; }
+
+    /* 접기(<details>) 공통 */
+    details.more-box { margin-top: 4px; }
+    details.more-box > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      padding: 2px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    details.more-box > summary::-webkit-details-marker { display: none; }
+    details.more-box > summary::after { content: "▾"; font-size: 10px; }
+    details.more-box[open] > summary::after { content: "▴"; }
+    details.more-box > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    details.more-box .more-body ul { margin-top: 4px; }
+    .discount-box .discount-preview { margin: 0; padding-left: 17px; }
+    .discount-box .discount-cta {
+      width: 100%;
+      margin-top: 6px;
+      min-height: 44px;
+      font-size: 13.5px;
+      display: flex;
+      border-radius: 12px;
+    }
+    .discount-box .discount-note {
+      margin: 5px 0 0;
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: var(--text-sub);
+    }
+    .fact-fee .fee-main {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .fact-full { margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--text-sub); }
+    details.fact-more > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+      padding: 1px 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    details.fact-more > summary::-webkit-details-marker { display: none; }
+    details.fact-more > summary::after { content: "▾"; font-size: 9px; }
+    details.fact-more[open] > summary::after { content: "▴"; }
+    details.fact-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .sheet-trust { margin: 0; font-size: 11px; line-height: 1.45; color: var(--text-muted); text-align: center; }
+    .sheet-trust b { color: var(--text-sub); font-weight: 800; }
+    .sheet-trust a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+    /* 아이 편의 — 확인된 항목만 위에, 미확인은 접힘 안에 */
+    .kidfit { background: var(--surface-2); border-radius: 14px; padding: 7px 12px; font-size: 12.5px; line-height: 1.45; }
+    .kidfit-top { display: flex; flex-wrap: wrap; gap: 4px; }
+    .kf-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .kf-pill.ok { border-color: var(--accent-soft); color: var(--accent); }
+    .kidfit .more-box { margin-top: 4px; }
+    .kidfit-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.55; color: var(--text-sub); }
+    .kidfit-list li { margin-bottom: 3px; }
+    .kidfit .fac-block { margin-top: 8px; }
     .sheet-facts {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -1216,11 +1440,11 @@
     }
     .fact-row {
       display: grid;
-      grid-template-columns: 84px 1fr;
-      gap: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.45;
+      grid-template-columns: 66px 1fr;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
       border-bottom: 1px solid var(--border);
     }
     .fact-row:last-child { border-bottom: none; }
@@ -2550,9 +2774,9 @@
     .near-row {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       width: 100%;
-      padding: 8px 2px;
+      padding: 3px 2px;
       border: 0;
       border-bottom: 1px solid var(--border);
       background: transparent;
@@ -2562,8 +2786,8 @@
     }
     .near-row:last-child { border-bottom: 0; }
     .near-thumb {
-      width: 46px;
-      height: 46px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
@@ -2573,7 +2797,7 @@
     .near-text { min-width: 0; flex: 1 1 auto; }
     .near-name {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.3;
       color: var(--text);
@@ -2583,8 +2807,8 @@
     }
     .near-meta {
       display: block;
-      margin-top: 2px;
-      font-size: 11px;
+      margin-top: 1px;
+      font-size: 10.5px;
       color: var(--text-sub);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -3372,7 +3596,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=89" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=90" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3714,13 +3938,21 @@
   </section>
 
   <div class="backdrop" id="backdrop"></div>
-  <section class="sheet" id="detailSheet" aria-modal="true" role="dialog">
+  <section class="sheet detail-sheet" id="detailSheet" aria-modal="true" role="dialog">
     <div class="sheet-handle" id="detailHandle"></div>
+    <div class="sheet-head detail-head" id="sheetHead"></div>
     <div class="sheet-body" id="detailBody">
-      <div id="sheetContent" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="sheet-head" id="sheetHead"></div>
-        <div id="sheetDetail" style="display:flex;flex-direction:column;gap:14px;"></div>
+      <div id="sheetContent" style="display:flex;flex-direction:column;gap:7px;">
+        <div id="sheetDetail" style="display:flex;flex-direction:column;gap:7px;"></div>
       </div>
+    </div>
+    <div class="sheet-bottom" id="sheetBottomBar">
+      <div class="route-row" id="routeRow">
+        <a class="sb-btn" id="kakaoRoute" target="_blank" rel="noopener">🧭 카카오맵</a>
+        <a class="sb-btn" id="naverRoute" target="_blank" rel="noopener">🗺️ 네이버지도</a>
+      </div>
+      <button class="sb-btn" id="sheetFavBtn" type="button" aria-pressed="false">🤍 저장</button>
+      <button class="sb-btn sb-primary" id="shareBtn" type="button">🔗 공유</button>
     </div>
   </section>
 
@@ -3896,11 +4128,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=89"></script>
-  <script src="data/tourapi.js?v=89"></script>
-  <script src="data/benefits.js?v=89"></script>
-  <script src="data/facilities.js?v=89"></script>
-  <script src="data/weather.js?v=89"></script>
+  <script src="assets/core.js?v=90"></script>
+  <script src="data/tourapi.js?v=90"></script>
+  <script src="data/benefits.js?v=90"></script>
+  <script src="data/facilities.js?v=90"></script>
+  <script src="data/weather.js?v=90"></script>
   <script>
     const FESTIVALS = [
       {
@@ -13386,37 +13618,40 @@
       return "요금 확인";
     }
 
-    // 상세 시트 맨 위: 대형 앱식 핵심 정보 아이콘 그리드(월령·요금·주차·예약·수유실·기저귀) + 최종 확인일.
+    // v90: 상세 시트 '아이 편의' — 확인된 항목만 위에 칩으로, 미확인·상세 시설은 <details> 안에 정리한다.
     function kidFitHtml(item, detail) {
       const fac = facilitiesOf(item, detail);
-      const checked = itemCheckedAt(item, detail);
-      const srcLabel = isTourApiItem(item)
-        ? (detail ? "TourAPI 상세" : "TourAPI 스냅샷")
-        : "직접 확인 메모";
       const parkText = { "무료": "무료", "유료": "유료", "무료·유료": "무료·유료", "공영": "공영", "있음": "있음", "없음": "없음", "안내": "안내 있음" };
       const bookText = { "없음": "없음", "필수": "필수", "현장": "현장 발권", "있음": "있음" };
-      const cell = (label, value, state) => `<div class="kf-cell ${state || ""}"><span class="kf-k">${label}</span><b class="kf-v" title="${escapeHtml(value)}">${escapeHtml(value)}</b></div>`;
-      // 시설 데이터(data/facilities.js)가 있으면 그 값을, 없으면 본문 낱말로 판정한 값을 쓴다.
-      // 확인 못 한 항목은 '미확인'으로 남기고, 없음으로 확인된 곳만 '없음'이라고 적는다.
       const nursing = facilityValue(item, detail, "nursing");
       const diaper = facilityValue(item, detail, "diaper");
-      const facState = (v) => (v === true ? "확인" : (v === false ? "없음" : "미확인"));
-      const facCls = (v) => (v === true ? "ok" : "off");
-      const unknown = nursing === "unknown" || diaper === "unknown" || fac.parking === "unknown" || fac.booking === "unknown";
+      const stroller = facilityValue(item, detail, "stroller");
+      const info = facilityInfo(item);
+      const month = String(monthText(item, detail)).replace(/\([^)]*\)/g, "").trim() || "연령 안내 확인";
+      const monthShort = shortFreeChild(item) || (month.length > 22 ? month.slice(0, 21).trim() + "…" : month);
+      const facText = (v) => (v === true ? "확인" : (v === false ? "없음" : "미확인"));
+      const pills = [`<span class="kf-pill">👶 월령 ${escapeHtml(monthShort)}</span>`];
+      if (nursing === true) pills.push('<span class="kf-pill ok">🍼 수유실</span>');
+      if (diaper === true) pills.push('<span class="kf-pill ok">🚼 기저귀</span>');
+      if (stroller === true) pills.push('<span class="kf-pill ok">🛒 유모차</span>');
+      const rows = [
+        `👶 월령: ${escapeHtml(month)}`,
+        `🍼 수유실: ${facText(nursing)}`,
+        `🚼 기저귀교환대: ${facText(diaper)}`,
+        `🛒 유모차: ${facText(stroller)}`,
+        `📅 예약: ${bookText[fac.booking] || "확인 필요"}`,
+        `🅿️ 주차: ${parkText[fac.parking] || "확인 필요"}`
+      ];
       return `<div class="kidfit">
-          <div class="kf-grid">
-            ${cell("👶 월령", String(monthText(item, detail)).replace(/\([^)]*\)/g, "").trim())}
-            ${cell("🎫 요금", feeShort(item, detail))}
-            ${cell("🅿️ 주차", parkText[fac.parking] || "확인 필요", fac.parking === "unknown" ? "off" : "ok")}
-            ${cell("📅 예약", bookText[fac.booking] || "확인 필요", fac.booking === "unknown" ? "off" : "ok")}
-            ${cell("🍼 수유실", facState(nursing), facCls(nursing))}
-            ${cell("🚼 기저귀교환대", facState(diaper), facCls(diaper))}
-          </div>
-          <div class="kidfit-foot">
-            <span>최종 확인 <b>${escapeHtml(checked)}</b> · ${srcLabel}</span>
-            ${unknown ? "<span>미확인 = 공식 안내에서 확인 전</span>" : ""}
-          </div>
-        </div>` + facilityStripHtml(item);
+          <div class="kidfit-top">${pills.join("")}</div>
+          <details class="more-box kidfit-more">
+            <summary>아이 편의·시설 더 보기</summary>
+            <div class="more-body">
+              <ul class="kidfit-list">${rows.map((t) => `<li>${t}</li>`).join("")}</ul>
+              ${facilityStripHtml(item)}
+            </div>
+          </details>
+        </div>`;
     }
 
     // 상세 시트 하단: 같은 권역에서 가까운 2~3곳(체류시간을 늘리는 연계 추천).
@@ -14960,6 +15195,7 @@
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
         ${photo ? `<div class="ml-media">${imageTag(photo, item.title, "ml-img")}</div>` : ""}
         ${kidFitHtml(item, detail)}
+        ${discountBoxHtml(item, detail)}
         ${detailFactsHtml(item, detail)}
         <div class="ml-detail-actions">
           ${routes ? `<a class="btn-primary" href="${escapeHtml(routes.kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>` : ""}
@@ -14968,6 +15204,7 @@
           <button class="btn-secondary" type="button" data-inline-close="${escapeHtml(item.id)}">접기</button>
         </div>
         ${detailBoxesHtml(item, detail)}
+        ${trustLineHtml(item, detail)}
         <div class="ml-review-mount" data-review="${escapeHtml(item.id)}"></div>
       </div>`;
     }
@@ -15143,13 +15380,27 @@
       const add = (label, value) => {
         if (value) rows.push(`<div class="fact-row"><div class="fact-k">${label}</div><div class="fact-v">${value}</div></div>`);
       };
-      add("운영 일정", factVal(detail && detail.period ? detail.period : item.period));
+      // v90: 운영 일정·요금은 첫 1~2줄만 보이고 전문은 <details>로 접는다.
+      const periodText = detail && detail.period ? detail.period : item.period;
+      if (periodText) {
+        const p = previewSplit(periodText, 32);
+        const pMore = p[1]
+          ? `<details class="fact-more"><summary>운영 시간·휴관일 더 보기</summary><div class="fact-full">${factVal(p[1])}</div></details>`
+          : "";
+        rows.push(`<div class="fact-row"><div class="fact-k">운영 일정</div><div class="fact-v">${factVal(p[0])}${pMore}</div></div>`);
+      }
       // 요금 + 대상 문구가 같은 말을 두 번 쓰지 않게 KidsCore.feeLine 이 합친다
       //  ("무료 (전 연령) (전 연령 무료)" → "무료 (전 연령)").
       const feeText = (window.KidsCore && KidsCore.feeLine)
         ? KidsCore.feeLine(item.fee, item.freeChild)
         : `${item.fee} (${item.freeChild})`;
-      add("입장 요금", detail && detail.fee ? factVal(detail.fee) : factVal(feeText));
+      const fullFee = String(detail && detail.fee ? detail.fee : feeText || "").trim();
+      const shortFee = feeShort(item, detail);
+      let feeHtml = `<b class="fee-main">${escapeHtml(shortFee)}</b>`;
+      if (fullFee && fullFee !== shortFee && fullFee !== "확인 필요") {
+        feeHtml += `<details class="fact-more"><summary>요금 자세히</summary><div class="fact-full">${factVal(fullFee)}</div></details>`;
+      }
+      rows.push(`<div class="fact-row fact-fee"><div class="fact-k">입장 요금</div><div class="fact-v">${feeHtml}</div></div>`);
       if (detail) {
         const time = detail.playtime || detail.useTime;
         add("관람 시간", factVal(time));
@@ -15161,27 +15412,186 @@
       return `<div class="sheet-facts" data-detail="${detail ? "api" : "base"}">${rows.join("")}</div>`;
     }
 
+    /* ───────── v90: 3초 요약 카드 · 접기 박스 · 확인 줄 ───────── */
+    // 긴 문장을 "첫 1~2줄 미리보기 + <details> 더 보기"로 나눈다.
+    function previewSplit(text, maxLen) {
+      const s = String(text || "").replace(/\s+/g, " ").trim();
+      const limit = maxLen || 70;
+      if (s.length <= limit) return [s, ""];
+      const head = s.slice(0, limit + 14);
+      let cut = -1;
+      const pick = (list) => {
+        list.forEach((sep) => {
+          const at = head.indexOf(sep, 10);
+          if (at > 0 && (cut < 0 || at < cut)) cut = at;
+        });
+      };
+      // 문장·절 경계를 먼저 찾고, 없을 때만 가운뎃점(·) 목록 경계에서 자른다.
+      pick([" · ", ". ", " — ", ", "]);
+      if (cut < 12) pick(["·"]);
+      if (cut < 12) {
+        cut = s.lastIndexOf(" ", limit);
+        if (cut < Math.floor(limit * 0.6)) cut = limit;
+      }
+      let tailAt = cut;
+      const sep = s.slice(cut, cut + 3);
+      if (/^[.。]\s/.test(sep)) tailAt = cut + 2;
+      else if (sep === " · " || sep === " — ") tailAt = cut + 3;
+      else if (sep.indexOf(", ") === 0) tailAt = cut + 2;
+      else if (sep.charAt(0) === "·") tailAt = cut + 1;
+      return [s.slice(0, cut).trim(), s.slice(tailAt).trim()];
+    }
+
+    function shortFreeChild(item) {
+      let s = String((item && item.freeChild) || "").trim();
+      if (!s) return "";
+      s = s.replace(/\([^)]*\)/g, "");
+      s = s.split(/\s*→\s*/)[0].split(/[.;,\n]/)[0].replace(/\s+/g, " ").trim();
+      if (s.length > 24) s = s.slice(0, 23).trim() + "…";
+      return s;
+    }
+
+    function summaryCoreParts(item, detail) {
+      const parts = [];
+      const free = shortFreeChild(item);
+      if (free) parts.push(free);
+      const fee = feeShort(item, detail);
+      if (fee && fee !== "요금 확인" && fee !== "확인 필요") {
+        if (fee === "무료") {
+          if (!free) parts.push("무료");
+        } else if (parts.indexOf(fee) < 0) {
+          parts.push(fee);
+        }
+      }
+      const fac = facilitiesOf(item, detail);
+      if (fac.parking === "무료") parts.push("주차 무료");
+      return parts;
+    }
+
+    function summaryLine(item, detail) {
+      const parts = summaryCoreParts(item, detail);
+      return parts.length ? parts.join(" · ") : "요금·기간은 아래 안내를 확인하세요";
+    }
+
+    function shareSummaryLine(item, detail) {
+      const parts = summaryCoreParts(item, detail);
+      if (item && item.discountTips && item.discountTips.length) parts.push("💡 할인·우대 있음");
+      const fac = facilitiesOf(item, detail);
+      if (fac.parking === "유료") parts.push("주차 유료");
+      return parts.join(" · ");
+    }
+
+    function periodChipText(item) {
+      if (!item) return "";
+      const label = String(item.statusLabel || "");
+      const m = label.match(/~(\d{1,2})\.(\d{1,2})/);
+      if (m) return `~${+m[1]}.${+m[2]}`;
+      if (item.kind === "regular") return "상시";
+      if (window.KidsCore && KidsCore.periodRange) {
+        const range = KidsCore.periodRange(item);
+        const end = range && range[1] ? String(range[1]).match(/^\d{4}-(\d{2})-(\d{2})$/) : null;
+        if (end) return `~${+end[1]}.${+end[2]}`;
+      }
+      if (/^진행 중/.test(label)) return "진행 중";
+      if (label) return label.replace(/^진행 중\s*·?\s*/, "").slice(0, 12);
+      return "";
+    }
+
+    function summaryChipsHtml(item, detail) {
+      const chips = [];
+      const period = periodChipText(item);
+      if (period) chips.push(`<span class="sum-chip period">📅 ${escapeHtml(period)}</span>`);
+      const fee = feeShort(item, detail);
+      if (fee) chips.push(`<span class="sum-chip fee">🎫 ${escapeHtml(fee)}</span>`);
+      if (item.discountTips && item.discountTips.length) chips.push('<span class="sum-chip discount">💡 할인·우대</span>');
+      const fac = facilitiesOf(item, detail);
+      const parkChip = { "무료": "무료", "유료": "유료", "무료·유료": "무료·유료", "공영": "공영", "있음": "있음", "없음": "없음", "안내": "안내 있음" }[fac.parking];
+      if (parkChip) chips.push(`<span class="sum-chip park${fac.parking === "무료" ? " free" : ""}">🅿️ 주차 ${escapeHtml(parkChip)}</span>`);
+      return chips.slice(0, 4).join("");
+    }
+
+    function summaryCardHtml(item, detail) {
+      return `<div class="summary-card" id="summaryCard">
+          <p class="summary-line">${escapeHtml(summaryLine(item, detail))}</p>
+          <div class="summary-chips">${summaryChipsHtml(item, detail)}</div>
+          <p class="route-note" id="routeNote"></p>
+          <div class="summary-links">
+            <a class="inline-official" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
+            <a class="inline-official" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
+            <button class="copy-url-btn" id="officialCopyBtn" type="button" style="display:none">📋 공식 안내 주소 복사</button>
+          </div>
+        </div>`;
+    }
+
+    // 💡 할인·무료 꿀팁: 첫 1~2줄만 보이고 나머지는 접기 + 공식 예매·안내 CTA 한 개
+    function discountBoxHtml(item, detail) {
+      const tips = (item && item.discountTips) || [];
+      if (!tips.length) return "";
+      const head = previewSplit(tips[0], 56);
+      const rest = [];
+      if (head[1]) rest.push(head[1]);
+      tips.slice(1).forEach((t) => rest.push(t));
+      const more = rest.length
+        ? `<details class="more-box discount-more"><summary>할인·우대 더 보기 (${tips.length}개)</summary><div class="more-body"><ul>${rest.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div></details>`
+        : "";
+      const src = item.discountSource ? String(item.discountSource) : "";
+      const cta = src
+        ? `<a class="btn-primary discount-cta" href="${escapeHtml(src)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>`
+        : "";
+      return `<div class="sheet-box discount-box">
+          <h4>💡 할인·무료 꿀팁</h4>
+          <ul class="discount-preview"><li>${escapeHtml(head[0])}</li></ul>
+          ${more}
+          ${cta}
+          <p class="discount-note">현장 사정으로 변경될 수 있어요 · 방문 전 확인</p>
+        </div>`;
+    }
+
+    function trustLineHtml(item, detail) {
+      const checked = itemCheckedAt(item, detail);
+      const srcLabel = isTourApiItem(item)
+        ? (detail ? "TourAPI 상세" : "TourAPI 스냅샷")
+        : "직접 확인 메모";
+      const disc = item && item.discountCheckedAt ? ` · 할인 ${escapeHtml(item.discountCheckedAt)} 확인` : "";
+      return `<p class="sheet-trust">최종 확인 <b>${escapeHtml(checked)}</b>${disc} · 공식 안내 · ${srcLabel}</p>`;
+    }
+
     function detailBoxesHtml(item, detail) {
       let html = "";
-      if (item.discountTips && item.discountTips.length) {
-        const checked = item.discountCheckedAt ? ` · ${escapeHtml(item.discountCheckedAt)} 확인` : "";
-        html += `<div class="sheet-box discount-box">
-          <h4>💡 할인·무료 꿀팁</h4>
-          <ul>${item.discountTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-          <p class="discount-src">공식 홈페이지 안내 기준${checked}</p>
-        </div>`;
-      }
       if (hasBookingOpen(item)) {
         const open = item.bookingOpen;
+        const bookSaved = isBookmarked(item.id);
         html += `<div class="sheet-box ticket-box">
           <h4>🎟️ 예매 오픈</h4>
           <p class="detail-line"><strong>${escapeHtml(bookingBadgeText(item).replace("🎟️ ", ""))}</strong></p>
           ${open.note ? `<p class="detail-line">${escapeHtml(open.note)}</p>` : ""}
           <button class="btn-secondary ics-btn" type="button" data-ics-id="${escapeHtml(item.id)}">📅 캘린더에 알림 넣기</button>
+          <button class="btn-secondary ics-btn" id="sheetBookmarkBtn" type="button">${bookSaved ? "🎟️ 예매 오픈 찜 해제" : "🎟️ 예매 오픈 찜"}</button>
         </div>`;
       }
+      // 🅿️ 주차·동선 / 👶 아이 동반 체크 — 첫 1~2줄만 보이고 나머지는 <details>로 접는다.
+      if (item.parkingTips && item.parkingTips.length) {
+        const p = previewSplit(item.parkingTips[0], 44);
+        const rest = (p[1] ? [p[1]] : []).concat(item.parkingTips.slice(1));
+        html += `<div class="sheet-box parking-box">
+          <h4>🅿️ 주차 · 동선 꿀팁</h4>
+          <ul class="discount-preview"><li>${escapeHtml(p[0])}</li></ul>
+          ${rest.length ? `<details class="more-box"><summary>주차·동선 팁 ${rest.length}개 더 보기</summary><div class="more-body"><ul>${rest.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div></details>` : ""}
+        </div>`;
+      }
+      if (item.kidTips && item.kidTips.length) {
+        const p = previewSplit(item.kidTips[0], 44);
+        const rest = (p[1] ? [p[1]] : []).concat(item.kidTips.slice(1));
+        html += `<div class="sheet-box kid-box">
+          <h4>👶 아이 동반 체크</h4>
+          <ul class="discount-preview"><li>${escapeHtml(p[0])}</li></ul>
+          ${rest.length ? `<details class="more-box"><summary>아이 동반 팁 ${rest.length}개 더 보기</summary><div class="more-body"><ul>${rest.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div></details>` : ""}
+        </div>`;
+      }
+      html += kidFitHtml(item, detail);
       if (detail && detail.overview) {
-        html += `<div class="sheet-box detail-body"><h4>📝 행사 개요</h4>${detailLines(detail.overview)}</div>`;
+        const p = previewSplit(detail.overview, 90);
+        html += `<div class="sheet-box detail-body"><h4>📝 행사 개요</h4>${detailLines(p[0])}${p[1] ? `<details class="more-box"><summary>개요 더 보기</summary><div class="more-body">${detailLines(p[1])}</div></details>` : ""}</div>`;
       }
       if (detail && detail.program) {
         html += `<div class="sheet-box detail-body"><h4>🎭 프로그램</h4>${detailLines(detail.program)}</div>`;
@@ -15189,63 +15599,25 @@
       if (detail && detail.discount) {
         html += `<div class="sheet-box detail-body"><h4>💸 할인 안내</h4>${detailLines(detail.discount)}</div>`;
       }
-      html += `<div class="sheet-box">
-          <h4>🅿️ 주차 · 동선 꿀팁</h4>
-          <ul>${item.parkingTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-        </div>
-
-        <div class="sheet-box">
-          <h4>👶 아이 동반 체크</h4>
-          <ul>${item.kidTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-        </div>`;
       if (detail && detail.homepage) {
         html += homepageBoxHtml(detail.homepage);
       }
-      if (detail) {
-        const partial = detail.partial ? " · 일부 항목은 공식 안내 확인" : "";
-        const enriched = detail.enriched ? " · 요금·주차는 공식 안내에서 확인" : "";
-        const addr = detail.addr ? " · " + escapeHtml(detail.addr) : "";
-        html += `<p class="detail-src">한국관광공사 TourAPI 상세정보${partial}${enriched}${addr}</p>`;
-      }
       return html;
-    }
-
-    // 실제 이용 버튼(길찾기·공식 안내·공유·찜). 예전에는 후기 아래 시트 맨 끝에 붙어 있어서
-    // 스크롤을 한참 내려야 눌렀으므로, 지도 바로 아래에 함께 놓아 한 화면 안에서 닿게 한다.
-    function sheetActionsHtml(item) {
-      const bookOn = hasBookingOpen(item);
-      const favOn = isFav(item.id);
-      const bookSaved = isBookmarked(item.id);
-      return `<div class="sheet-actions" id="sheetActions">
-          <div class="route-row" id="routeRow">
-            <a class="btn-primary route-btn" id="kakaoRoute" target="_blank" rel="noopener">🧭 카카오맵 길찾기</a>
-            <a class="btn-secondary route-btn" id="naverRoute" target="_blank" rel="noopener">🗺️ 네이버지도 길찾기</a>
-          </div>
-          <p class="route-note" id="routeNote">길찾기는 카카오·네이버 지도로 열려요. 출발 지역을 골라 두면 그곳에서 출발하는 경로로 열립니다.</p>
-          <a class="btn-secondary" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
-          <a class="btn-secondary" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
-          <button class="btn-secondary" id="officialCopyBtn" type="button" style="display:none">📋 공식 안내 주소 복사</button>
-          <button class="btn-secondary" id="sheetBookmarkBtn" type="button" style="display:${bookOn ? "inline-flex" : "none"}">${bookSaved ? "🎟️ 예매 오픈 찜 해제" : "🎟️ 예매 오픈 찜"}</button>
-          <button class="btn-secondary" id="sheetFavBtn" type="button" aria-pressed="${favOn ? "true" : "false"}">${favOn ? "❤️ 찜 해제" : "🤍 찜하기"}</button>
-          <button class="btn-secondary" id="shareBtn" type="button">🔗 이 장소 공유</button>
-          <p class="ext-note">예매·공식 안내·지도는 각 사이트로 이동해요. 그곳의 예약·결제·개인정보 처리는 해당 사이트 정책을 따르고, 아이랑폴짝은 그 내용에 책임지지 않아요.</p>
-        </div>`;
     }
 
     function renderDetailSheet(item, detail) {
       // 상세가 도착하기 전에도 번들 상세의 사진을 쓰고, 도착하면 그 사진으로 다시 그린다.
       const photo = itemImage(item, detail);
-      // 방문 동선 순서: 사진·배지 → 핵심 6칸 요약 → 지도 → 길찾기·공식 안내 버튼 → 상세 정보
-      // → 근처 추천 → 한 줄 후기. 후기(스탬프·목록·작성 폼)는 늘 맨 아래에 둔다.
-      // v73: 구글 지도 무키 임베드(output=embed)를 걷어냈다(약관·로딩). 위치는 바로 아래
-      // 카카오맵·네이버지도 길찾기 버튼으로 연다.
+      // v90: 3초 요약 → 사진 → 💡 할인 꿀팁 → 요금·일정 → 주차·아이·편의(접힘) → 근처 → 확인 줄 → 후기.
+      // 길찾기·저장·공유는 시트 하단 고정 바, 닫기·제목은 스티키 헤더에 있다.
       document.getElementById("sheetDetail").innerHTML =
-        (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
-        + kidFitHtml(item, detail)
-        + sheetActionsHtml(item)
+        summaryCardHtml(item, detail)
+        + (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
+        + discountBoxHtml(item, detail)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
+        + trustLineHtml(item, detail)
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
       // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
       renderReviewSection(item);
@@ -15336,7 +15708,7 @@
           if (note) {
             note.textContent = userLoc && userLoc.label
               ? `출발: ${userLoc.label} → ${item.title} · 카카오·네이버 지도에서 열려요.`
-              : "길찾기는 카카오·네이버 지도로 열려요. 출발 지역을 골라 두면 그곳에서 출발하는 경로로 열립니다.";
+              : "";
           }
         } else {
           kakao.removeAttribute("href");
@@ -15345,8 +15717,9 @@
         }
       }
 
+      // v90: 공유 문구에 무료/요금/할인/주차 한 줄 요약을 자동으로 붙인다.
       const shareBtn = document.getElementById("shareBtn");
-      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id));
+      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id), shareSummaryLine(item, detail));
     }
 
     /* ───────── 바텀시트: 배경 스크롤 잠금 + 아래로 밀어 닫기 ───────── */
@@ -15789,23 +16162,25 @@
       visitTracker.placeView(item.id);
 
       const favOn = isFav(item.id);
-      const statusBadge = item.statusLabel
-        ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${item.statusLabel}</span>`
-        : "";
-      const sourceBadge = item.source === "tourapi" ? `<span class="badge tourapi">TourAPI</span>` : "";
+      // v90: 스티키 헤더는 닫기 버튼(44px)·제목 1줄·핵심 배지만 남긴다(배지 경쟁 제거).
+      const statusShort = item.kind === "regular"
+        ? "상시"
+        : (item.status === "live" ? "진행 중" : "개막 예정");
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
-      const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
+      const ticketBadge = hasBookingOpen(item)
+        ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item).replace(/ 예매 오픈$/, ""))}</span>`
+        : "";
       const visitBadge = isVisited(item.id) ? `<span class="badge visited">✅ 다녀옴</span>` : "";
       const ratingLabel = ratingBadgeText(item.id);
       const ratingBadge = `<span class="badge reviews" id="sheetRatingBadge"${ratingLabel ? "" : ' style="display:none"'}>${ratingLabel}</span>`;
-      const dist = itemDistance(item);
 
       document.getElementById("sheetHead").innerHTML = `
-        <div>
-          <div class="badges">${ticketBadge}${benefitBadgeHtml(item)}${statusBadge}${sourceBadge}${envBadge}${visitBadge}${ratingBadge}${item.freeChild ? `<span class="badge free">${item.freeChild}</span>` : ""}</div>
+        <div class="head-text">
           <h3 class="sheet-title">${item.title}</h3>
-          <div class="card-loc">${item.regionLabel}</div>
-          ${dist == null ? "" : `<div class="sheet-dist">📍 내 위치에서 ${fmtDistance(dist)} (직선거리)</div>`}
+          <div class="head-badges">
+            <span class="badge ${item.status === "live" ? "live" : "soon"}">${statusShort}</span>
+            ${envBadge}${ticketBadge}${benefitBadgeHtml(item)}${visitBadge}${ratingBadge}
+          </div>
         </div>
         <button class="sheet-close" id="sheetCloseBtn" type="button" aria-label="닫기">✕</button>
       `;
@@ -15825,7 +16200,7 @@
       applySheetActions(item, detailCache[id] || null);
 
       const favBtn = document.getElementById("sheetFavBtn");
-      favBtn.textContent = favOn ? "❤️ 찜 해제" : "🤍 찜하기";
+      favBtn.textContent = favOn ? "❤️ 저장됨" : "🤍 저장";
       favBtn.setAttribute("aria-pressed", favOn ? "true" : "false");
       favBtn.onclick = () => {
         toggleFav(item.id);
