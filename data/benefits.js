@@ -1,11 +1,11 @@
-/* 아이랑폴짝 — 반값·혜택 데이터 (2026-12-22 확인)
+/* 아이랑폴짝 — 반값·혜택 데이터 (2026-12-23 확인)
  *
  * 지자체 반값여행·디지털 관광주민증·가족 할인을 화면에서 바로 보여 주려고 정적으로 묶어 둔다.
  * 원본: reports/2026-12-12/travel-benefits.json · 공식 안내는 각 지자체·기관 페이지로 연결한다.
  * 카테고리: local_support(반값여행 안내) · halfprice(지자체 반값여행) · tourcard(관광주민증) · family_discount(가족 할인)
  */
 window.KIDS_BENEFITS = {
-  "checked_at": "2026-12-22",
+  "checked_at": "2026-12-23",
   "benefits": [
     {
       "id": "benefit-halfprice-overview",
@@ -14,11 +14,11 @@ window.KIDS_BENEFITS = {
       "region": "전국",
       "region_keywords": [],
       "status": "open",
-      "badge": "25곳 중 3곳 접수중 · 거창 12/23 마감 · 화천 12/31 마감",
-      "summary": "지자체별로 여행경비의 50%(청년 70%·가족 최대 50만 원)를 지역화폐로 돌려주는 사업. 2026-12-22 기준 신청접수중인 곳은 3곳이에요. 강진 4차는 1/3, 거창 3차는 12/23(관광공사 안내 기준), 화천 2차는 12/31까지 접수해요. 거창은 전용 홈페이지에 신청 12/16·여행 12/20으로 적혀 있어 공식 안내가 달라요. 시 자체 사업인 충주 12월분은 12/19 24시에 마감됐어요. 완도 7차와 밀양 8차는 12월 14일 마감됐어요.",
+      "badge": "반값여행 3곳+영암 1+1 접수중 · 거창 12/23 마감 · 화천 12/31 마감",
+      "summary": "지자체별로 여행경비의 50%(청년 70%·가족 최대 50만 원)를 지역화폐로 돌려주는 사업. 2026-12-23 기준 한국관광공사 안내에서 신청접수중인 곳은 강진 4차(1/3까지), 거창 3차(12/23까지), 화천 2차(12/31까지) 3곳이에요. 여기에 영암군이 강진~광주 고속도로 개통(12.24)을 기념해 연 '영암여행 1+1'(신청 12/27 18시까지·여행 12/31까지·선착순 500팀)이 새로 열려 4곳이에요. 거창은 전용 홈페이지에 신청 12/16·여행 12/20으로 적혀 있다가 12/23·12/27로 연장됐어요. 시 자체 사업인 충주 12월분은 12/19 24시에 마감됐고, 완도 7차·밀양 8차는 12월 14일 마감됐어요.",
       "target": "지자체별 상이 (대부분 관외 거주자, 인접 시·군 거주자는 제외)",
       "amount_limit": "1인 최대 10만 원 / 2인 이상 최대 20만 원 / 가족(최대 5인) 최대 50만 원 / 청년 최대 70%·14만 원 (지자체별 상이)",
-      "apply_period": "지자체별 차수별 모집 (2026-12-22 기준 3곳 접수중)",
+      "apply_period": "지자체별 차수별 모집 (2026-12-23 기준 반값여행 3곳 + 영암 1+1 접수중)",
       "travel_period": "지자체별 상이 (2026-12-01 ~ 2027-01-03)",
       "how_to": "한국관광공사 '대한민국 반값여행' 페이지에서 접수중인 지역 확인 → 해당 지자체 반값여행 사이트에서 사전신청 → 여행 후 정산신청",
       "caution": "차수별 선착순이라 예산이 소진되면 조기 마감돼요. 신청 승인·지급 등 행정처리는 평일에만 이뤄집니다.",
@@ -26,7 +26,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "대한민국 반값여행 지역사랑 휴가지원사업",
       "image_credit": "한국관광공사",
       "official_url": "https://korean.visitkorea.or.kr/dgtourcard/tour50.do",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-23"
     },
     {
       "id": "benefit-gangjin-halfprice",
@@ -49,7 +49,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "강진다원 녹차밭과 산 풍경",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.gangjintour.com/",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-23"
     },
     {
       "id": "benefit-wando-halfprice",
@@ -95,7 +95,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "거창 솔향기돌담마을 돌담길",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://geochangtour.kr/",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-23"
     },
     {
       "id": "benefit-miryang-halfprice",
@@ -141,7 +141,7 @@ window.KIDS_BENEFITS = {
       "image_alt": "충주 탄금대",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://www.cjhalfprice.com/",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-23"
     },
     {
       "id": "benefit-hwacheon-halfprice",
@@ -164,7 +164,30 @@ window.KIDS_BENEFITS = {
       "image_alt": "화천 파로호 호수길",
       "image_credit": "한국관광공사 포토코리아",
       "official_url": "https://ihctour.kr/",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "benefit-yeongam-oneplusone",
+      "category": "halfprice",
+      "title": "영암여행 1+1 반값여행 (연말 특별)",
+      "region": "전남 영암군",
+      "region_keywords": [
+        "영암"
+      ],
+      "status": "open",
+      "badge": "50% 환급 · 12/27 마감",
+      "summary": "강진~광주 고속도로 개통(12.24) 기념으로 연말에 연 영암여행 1+1. 영암에서 쓴 여행경비의 50%(청년 70%)를 모바일 영암사랑상품권(월출페이)으로 돌려줘요. 선착순 500팀.",
+      "target": "주민등록상 영암군 및 인접지역(목포·나주·무안·강진·해남·화순·장흥) 외 거주 관광객",
+      "amount_limit": "1인 5만 원 이상 소비 시 50%(최대 10만 원)·청년 70%(최대 14만 원) / 2인 이상 팀 10만 원 이상 소비 시 최대 20만 원(청년 28만 원) / 가족 최대 5인 최대 50만 원",
+      "apply_period": "2026-12-17 10:00 ~ 2026-12-27 18:00 (선착순 500팀, 예산 소진 시 조기 마감)",
+      "travel_period": "2026-12-17 ~ 2026-12-31",
+      "how_to": "영암여행 1+1 홈페이지에서 사전신청(신분증 사본, 가족은 등본) → 승인 문자 확인 → 영암 관광지 1곳 이상 방문 사진 + 영암 숙박·식당·카페·특산품·체험장 영수증 → 여행 종료 후 7일 이내(1.8까지) 정산신청",
+      "caution": "주유소·카센터·금은방·유흥업소·학원 등은 제외. 월 1회 사전·정산신청, 연 2회까지 참여 가능. 세부 조건은 공고 확인.",
+      "image": "https://tong.visitkorea.or.kr/cms/resource/56/3552256_image2_1.jpg",
+      "image_alt": "영암 왕인박사마을",
+      "image_credit": "한국관광공사 포토코리아",
+      "official_url": "https://k-toursupport.com/halfprice/66",
+      "checked_at": "2026-12-23"
     },
     {
       "id": "benefit-digital-tourcard",
