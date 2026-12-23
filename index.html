@@ -7,11 +7,11 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-7+kbX3IxIpFBz+QFr4n4ncOyydPT9piJQ7aR03LZXq4=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-0IukbwIpzIa9puF2pUBQs860GafRNV4v5Si4NZN0rjc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-vJAJv7xabt/4LubPhWwGC7e3yZ3R8GTaq/XMHakTF8c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
-  <!-- 🚫 '내 기기 방문 통계 제외'(?notrack=1 또는 5연타 스위치)면 GA4 수집도 멈춘다.
+  <!-- 🚫 '내 기기 방문 통계 제외'(?notrack=1 · ?nolog=1 또는 5연타 스위치)면 GA4 수집도 멈춘다.
        gtag.js 가 첫 요청을 보내기 전에 window['ga-disable-<측정ID>'] 를 세워야 하므로 head 맨 앞에서 읽는다. -->
   <script>
     (function () {
@@ -19,7 +19,7 @@
       var off = false;
       try { off = localStorage.getItem("kidapp_notrack_v1") === "1"; } catch (err) { off = false; }
       if (!off) {
-        try { off = /[?&]notrack=(?:1|true)(?:&|#|$)/i.test(String((location && location.search) || "")); }
+        try { off = /[?&](?:notrack|nolog)=(?:1|true)(?:&|#|$)/i.test(String((location && location.search) || "")); }
         catch (err) { off = false; }
       }
       window["ga-disable-" + GA_ID] = off;
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=91" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=91" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=91" />
+  <link rel="icon" href="icons/icon.svg?v=92" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=92" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=92" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=91" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=92" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 277곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=91" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=92" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -3609,7 +3609,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=91" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=92" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -4141,11 +4141,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=91"></script>
-  <script src="data/tourapi.js?v=91"></script>
-  <script src="data/benefits.js?v=91"></script>
-  <script src="data/facilities.js?v=91"></script>
-  <script src="data/weather.js?v=91"></script>
+  <script src="assets/core.js?v=92"></script>
+  <script src="data/tourapi.js?v=92"></script>
+  <script src="data/benefits.js?v=92"></script>
+  <script src="data/facilities.js?v=92"></script>
+  <script src="data/weather.js?v=92"></script>
   <script>
     const FESTIVALS = [
       {
@@ -17619,15 +17619,16 @@
     // '내 위치'를 눌러 허용한 적 있는 기기(권한 granted)면 팝업 없이 최신 좌표로 가까운 순을 맞춘다.
     autoNearOnBoot();
 
-    // 🚫 내 폰 방문 통계 제외: ?notrack=1 로 한 번 열면 이 기기는 집계에서 빠진다(createTracker가 저장까지 마쳤다).
-    //    여기서는 적용된 걸 알려 주고, 주소창의 notrack은 지워 남에게 복사해도 따라가지 않게 한다.
-    const NOTRACK_PARAM = String(queryParam.get("notrack") || "").toLowerCase();
+    // 🚫 내 폰 방문 통계 제외: ?notrack=1 · ?nolog=1 로 한 번 열면 이 기기는 집계에서 빠진다(createTracker가 저장까지 마쳤다).
+    //    여기서는 적용된 걸 알려 주고, 주소창의 notrack·nolog는 지워 남에게 복사해도 따라가지 않게 한다.
+    const NOTRACK_PARAM = String(queryParam.get("notrack") || queryParam.get("nolog") || "").toLowerCase();
     function dropNotrackQuery() {
       try {
         if (typeof history === "undefined" || !history || !history.replaceState) return;
         const url = new URL(location.href);
-        if (!url.searchParams.has("notrack")) return;
+        if (!url.searchParams.has("notrack") && !url.searchParams.has("nolog")) return;
         url.searchParams.delete("notrack");
+        url.searchParams.delete("nolog");
         history.replaceState(null, "", url.pathname + (url.search || "") + (url.hash || ""));
       } catch (err) { /* 주소는 그대로 두어도 제외 상태는 남는다 */ }
     }

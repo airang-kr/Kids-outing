@@ -1322,7 +1322,7 @@
   // v80: 공유 링크 정리 — 주소에 남아 있는 추적·점검용 파라미터(notrack=1 · check=1 · v= · utm_*)를 떼고
   // 공유 표시(utm_source=share&utm_medium=social)를 붙인다. 해시(#p=장소ID)는 그대로 둔다.
   // 내 폰에서 복사한 주소에 notrack=1이 따라가 남의 기기까지 집계에서 빠지던 문제를 막는다.
-  var SHARE_DROP_PARAM = /^(notrack|check|v|utm_source|utm_medium|utm_campaign|utm_term|utm_content|fbclid|gclid)$/i;
+  var SHARE_DROP_PARAM = /^(notrack|nolog|check|v|utm_source|utm_medium|utm_campaign|utm_term|utm_content|fbclid|gclid)$/i;
   var SHARE_UTM = "utm_source=share&utm_medium=social";
   function shareUrl(rawUrl) {
     var raw = String(rawUrl == null ? "" : rawUrl).trim();
@@ -2070,6 +2070,8 @@
   var VISITOR_KEY = "kidapp_vid_v1";
   var VISIT_SESSION_KEY = "kidapp_pv_visit_v1";
   var PLACES_SESSION_KEY = "kidapp_pv_places_v1";
+  var RECENT_KEY = "kidapp_pv_recent_v1"; // v92: 같은 기기에서 15초 안 같은 줄 중복 전송 방지(assets/track.js 와 같은 이름)
+  var RECENT_MS = 15000;
   var NOTRACK_KEY = "kidapp_notrack_v1"; // "1"이면 이 기기는 집계에서 뺀다(내 폰)
   var VISITOR_MAX = 40; // supabase/schema.sql 의 visitor_id check 와 같은 값
   var UTM_MAX = 40;
@@ -2079,6 +2081,9 @@
   // 0/o, 1/l처럼 헷갈리는 글자는 뺀다(사람이 읽을 일은 없지만 로그에서 덜 틀린다).
   var VISITOR_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
   var OWN_HOSTS = ["airang-kr.github.io"];
+  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92). assets/track.js 와 같은 식이다.
+  // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
+  var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;
 
   // 한 칸 정리: 제어문자·줄바꿈은 공백으로, 앞뒤 공백 제거, 길이 제한.
   function trackText(value, max) {
@@ -2115,6 +2120,48 @@
   // 공유 링크에 붙여 둔 utm_source만 읽는다(?utm_source=... · 40자). 없으면 "".
   function trackUtm(search) {
     return trackText(trackQuery(search, "utm_source"), UTM_MAX);
+  }
+
+  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92).
+  function trackIsBotOrAutomation(nav) {
+    var navigator_ = nav !== undefined ? nav : (typeof navigator !== "undefined" ? navigator : null);
+    if (!navigator_) return false;
+    try {
+      if (navigator_.webdriver === true) return true;
+      var ua = String(navigator_.userAgent || "");
+      return !!ua && BOT_UA_RE.test(ua);
+    } catch (err) { return false; }
+  }
+
+  function trackNowMs() {
+    try { return typeof Date !== "undefined" && Date.now ? Number(Date.now()) : new Date().getTime(); }
+    catch (err) { return 0; }
+  }
+
+  // 같은 기기에서 같은 줄(visit|장소ID)을 RECENT_MS 안에 또 보내려 하면 true (v92).
+  // 보내기로 정한 순간 시각을 RECENT_KEY 에 남긴다. 저장이 막혀 있으면 막지 않는다.
+  function trackRecentBlocked(store, eventType, placeId) {
+    var key = String(eventType || "visit") + "|" + String(placeId || "");
+    var now = trackNowMs();
+    var map = {};
+    try {
+      var raw = trackRead(store, RECENT_KEY);
+      if (raw) map = JSON.parse(raw) || {};
+    } catch (err) { map = {}; }
+    if (!map || typeof map !== "object") map = {};
+    var last = Number(map[key] || 0);
+    if (now > 0 && isFinite(last) && last > 0 && now >= last && now - last < RECENT_MS) return true;
+    if (now > 0) {
+      var kept = {};
+      for (var k in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+        var at = Number(map[k] || 0);
+        if (isFinite(at) && at > 0 && now - at < RECENT_MS) kept[k] = at;
+      }
+      kept[key] = now;
+      trackWrite(store, RECENT_KEY, JSON.stringify(kept));
+    }
+    return false;
   }
 
   // ?notrack=1|true → 이 기기를 집계에서 뺀다("1"), ?notrack=0|false → 다시 켠다("0"), 그 밖은 "".
@@ -2219,6 +2266,8 @@
     var visitSent = false;
     var places = null;
     var notrackParam = trackNotrackValue(trackQuery(search, "notrack"));
+    // v92: ?nolog=1·?nolog=0 도 ?notrack 과 같은 제외 스위치다.
+    if (!notrackParam) notrackParam = trackNotrackValue(trackQuery(search, "nolog"));
 
     // 주소에 붙은 ?notrack=1/0 을 이 기기에 남긴다. 만든 그 자리에서 바로 적용된다(같은 페이지 로드 포함).
     if (notrackParam === "1") trackWrite(local, NOTRACK_KEY, "1");
@@ -2288,6 +2337,8 @@
       if (visitSent || trackRead(session, VISIT_SESSION_KEY) === "1") {
         return Promise.resolve({ ok: false, reason: "duplicate" });
       }
+      if (trackIsBotOrAutomation()) return Promise.resolve({ ok: false, skipped: "bot" }); // v92
+      if (trackRecentBlocked(local, "visit", "")) return Promise.resolve({ ok: false, reason: "duplicate" }); // v92
       visitSent = true;
       trackWrite(session, VISIT_SESSION_KEY, "1");
       return post(eventRow("visit", ""));
@@ -2300,6 +2351,8 @@
       if (!PLACE_ID_RE.test(id)) return Promise.resolve({ ok: false, reason: "invalid" });
       var seen = rememberedPlaces();
       if (seen[id]) return Promise.resolve({ ok: false, reason: "duplicate" });
+      if (trackIsBotOrAutomation()) return Promise.resolve({ ok: false, skipped: "bot" }); // v92
+      if (trackRecentBlocked(local, "place_view", id)) return Promise.resolve({ ok: false, reason: "duplicate" }); // v92
       seen[id] = true;
       var ids = Object.keys(seen);
       // 오래 머문 탭에서 목록이 끝없이 길어지지 않게 최근 것만 남긴다.
@@ -2319,6 +2372,7 @@
       placeView: placeView,
       row: eventRow,
       notrack: notrackParam,
+      isBot: trackIsBotOrAutomation,
       isExcluded: isExcluded,
       setExcluded: setExcluded
     };
@@ -2439,8 +2493,10 @@
     trackVisitorId: trackVisitorId,
     trackQuery: trackQuery,
     trackNotrackValue: trackNotrackValue,
+    trackIsBotOrAutomation: trackIsBotOrAutomation,
     createTracker: createTracker,
     NOTRACK_KEY: NOTRACK_KEY,
+    RECENT_KEY: RECENT_KEY,
     PICK_MODES: PICK_MODES,
     pickMode: pickMode,
     pickableNow: pickableNow,

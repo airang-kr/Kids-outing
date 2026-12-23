@@ -1,4 +1,4 @@
-/* 아이랑폴짝 — 정적 페이지(p/장소 · guide/가이드 · guide/허브)의 유입 집계 (v79 · v86 place_view 추가)
+/* 아이랑폴짝 — 정적 페이지(p/장소 · guide/가이드 · guide/허브)의 유입 집계 (v79 · v86 place_view · v92 정확도)
  *
  * 왜 필요한가
  *   검색(구글·네이버)이나 카톡·SNS로 장소 페이지(p/<id>/)에 바로 들어온 사람은 앱(index.html)을
@@ -19,10 +19,18 @@
  *   assets/core.js 와 똑같이 맞춰 두어서, 검색으로 장소 페이지에 들어온 뒤 그 탭에서 앱으로 이어져도
  *   방문은 한 번만 센다.
  *
+ * v92 — 유입 계측 정확도 패치(2026-12-24)
+ *   검수·업로드용 자동화 브라우저와 SNS 링크 미리보기 크롤러가 연 페이지가 '직접 접속'으로 섞이던 문제를 막는다.
+ *   ① 자동화·봇 차단 isBotOrAutomation(): navigator.webdriver === true 이거나 봇/크롤러 UA면 보내지 않는다.
+ *      인스타·스레드·카카오톡 인앱 브라우저의 실제 사용자 UA(Instagram·Barcelona·KAKAOTALK)는 막지 않는다.
+ *   ② ?nolog=1 도 ?notrack=1 과 같은 '이 기기 제외' 스위치다(?nolog=0 으로 해제).
+ *   ③ 같은 기기에서 같은 줄(visit|장소ID)을 아주 짧은 사이(15초)에 두 번 보내지 않는다(여러 탭·빠른 연속 열림 대비).
+ *      다른 장소 클릭이나 시간이 지난 뒤의 새 방문은 그대로 센다.
+ *
  * 보내는 것: event_type(visit·place_view) · place_id(장소 페이지일 때만) · utm_source · referrer_host · visitor_id
  *            → 이름·전화·이메일·IP·화면 내용은 보내지 않는다. 쿠키도 쓰지 않는다.
- * 안 보내는 때: ?notrack=1(이 기기 제외) · ?check=1(자동 점검) · 자동화 브라우저(navigator.webdriver)
- *            · 이 기기 제외 스위치가 켜져 있을 때 · ?notrack=0 이면 다시 보낸다.
+ * 안 보내는 때: ?notrack=1·?nolog=1(이 기기 제외) · ?check=1(자동 점검) · 자동화 브라우저·봇 UA·SNS 미리보기 크롤러
+ *            · 이 기기 제외 스위치가 켜져 있을 때 · 15초 안에 같은 줄을 또 보낼 때 · ?notrack=0·?nolog=0 이면 다시 보낸다.
  * 실패는 조용히 넘긴다(표가 없거나·광고 차단·오프라인이어도 페이지는 그대로 읽힌다).
  */
 (function () {
@@ -37,6 +45,8 @@
   var PLACES_SESSION_KEY = "kidapp_pv_places_v1"; // assets/core.js PLACES_SESSION_KEY 와 같은 이름
   var PLACES_KEEP = 60;                      // assets/core.js PLACES_KEEP 과 같은 값
   var VISITOR_KEY = "kidapp_vid_v1";
+  var RECENT_KEY = "kidapp_pv_recent_v1";  // assets/core.js RECENT_KEY 와 같은 이름
+  var RECENT_MS = 15000;                    // 같은 줄을 두 번 세지 않는 짧은 창(15초)
   var VISITOR_MAX = 40;
   var VISITOR_LEN = 20;
   var UTM_MAX = 40;
@@ -45,6 +55,9 @@
   var PLACE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   // 내 주소(깃허브 페이지)에서 넘어온 것은 유입으로 치지 않는다.
   var OWN_HOSTS = ["airang-kr.github.io", "airangpolzzak.kr", "www.airangpolzzak.kr"];
+  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92).
+  // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
+  var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;
 
   var doc = typeof document !== "undefined" ? document : null;
   var loc = typeof location !== "undefined" ? location : null;
@@ -85,6 +98,49 @@
 
   function utmSource() {
     return clip(query("utm_source").trim(), UTM_MAX);
+  }
+
+  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92).
+  function isBotOrAutomation() {
+    var ua = "";
+    try {
+      if (typeof navigator !== "undefined" && navigator) {
+        if (navigator.webdriver === true) return true;
+        ua = String(navigator.userAgent || "");
+      }
+    } catch (err) { return false; }
+    return !!ua && BOT_UA_RE.test(ua);
+  }
+
+  function nowMs() {
+    try { return typeof Date !== "undefined" && Date.now ? Number(Date.now()) : new Date().getTime(); }
+    catch (err) { return 0; }
+  }
+
+  // 같은 기기에서 같은 줄(visit|<장소ID>)을 RECENT_MS 안에 또 보내려 하면 true (v92).
+  // 보내기로 정한 순간 시각을 RECENT_KEY 에 남긴다. 저장이 막혀 있으면 막지 않는다.
+  function recentBlocked(local, eventType, pid) {
+    var key = String(eventType || "visit") + "|" + String(pid || "");
+    var now = nowMs();
+    var map = {};
+    try {
+      var raw = read(local, RECENT_KEY);
+      if (raw) map = JSON.parse(raw) || {};
+    } catch (err) { map = {}; }
+    if (!map || typeof map !== "object") map = {};
+    var last = Number(map[key] || 0);
+    if (now > 0 && isFinite(last) && last > 0 && now >= last && now - last < RECENT_MS) return true;
+    if (now > 0) {
+      var kept = {};
+      for (var k in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+        var at = Number(map[k] || 0);
+        if (isFinite(at) && at > 0 && now - at < RECENT_MS) kept[k] = at;
+      }
+      kept[key] = now;
+      write(local, RECENT_KEY, JSON.stringify(kept));
+    }
+    return false;
   }
 
   // 참조 사이트 host — assets/core.js 의 trackReferrerHost 와 같은 규칙(포트·아이디:비번·내 도메인 제외).
@@ -133,9 +189,12 @@
     return made;
   }
 
-  // ?notrack=1 → 이 기기 영구 제외, ?notrack=0 → 다시 센다(앱과 같은 스위치).
+  // ?notrack=1·?nolog=1 → 이 기기 영구 제외, 0 → 다시 센다(앱과 같은 스위치).
   function notrackParam() {
     var value = query("notrack").trim().toLowerCase();
+    if (value !== "1" && value !== "true" && value !== "0" && value !== "false") {
+      value = query("nolog").trim().toLowerCase(); // v92: ?nolog=1 도 같은 제외 스위치
+    }
     if (value === "1" || value === "true") return "1";
     if (value === "0" || value === "false") return "0";
     return "";
@@ -155,10 +214,11 @@
     try { return !!(typeof navigator !== "undefined" && navigator && navigator.webdriver); } catch (err) { return false; }
   }
 
-  // 제외 스위치·자동 점검·설정·fetch 지원 — visit·place_view 가 같은 규칙을 쓴다.
+  // 제외 스위치·자동 점검·자동화/봇·설정·fetch 지원 — visit·place_view 가 같은 규칙을 쓴다.
   function canSend(local) {
     if (isExcluded(local)) return false;
     if (isCheck()) return false;
+    if (isBotOrAutomation()) return false; // v92: webdriver·봇/크롤러·미리보기 UA
     if (!SUPABASE_URL || !SUPABASE_KEY) return false;
     if (typeof fetch !== "function") return false;
     return true;
@@ -198,6 +258,7 @@
     var session = store("sessionStorage");
     if (!canSend(local)) return false;
     if (read(session, VISIT_SESSION_KEY) === "1") return false; // 이 탭에서 이미 셈
+    if (recentBlocked(local, "visit", "")) return false; // v92: 같은 기기에서 15초 안 연속 visit
     write(session, VISIT_SESSION_KEY, "1");
     sendRow(eventRow("visit"));
     return true;
@@ -215,6 +276,7 @@
     var kept = [];
     for (var i = 0; i < ids.length; i += 1) { if (ids[i]) kept.push(ids[i]); }
     if (kept.indexOf(pid) > -1) return false; // 이 탭에서 이미 이 장소를 셈
+    if (recentBlocked(local, "place_view", pid)) return false; // v92: 같은 기기에서 15초 안 같은 장소
     kept.push(pid);
     if (kept.length > PLACES_KEEP) kept = kept.slice(kept.length - PLACES_KEEP);
     write(session, PLACES_SESSION_KEY, kept.join(","));
@@ -237,8 +299,9 @@
           return eventRow(type);
         },
         isCheck: isCheck,
+        isBotOrAutomation: isBotOrAutomation,
         isExcluded: function () { return isExcluded(store("localStorage")); },
-        KEYS: { NOTRACK: NOTRACK_KEY, VISIT: VISIT_SESSION_KEY, PLACES: PLACES_SESSION_KEY, VISITOR: VISITOR_KEY }
+        KEYS: { NOTRACK: NOTRACK_KEY, VISIT: VISIT_SESSION_KEY, PLACES: PLACES_SESSION_KEY, VISITOR: VISITOR_KEY, RECENT: RECENT_KEY }
       };
     }
   } catch (err) { /* 무시 */ }
