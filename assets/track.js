@@ -1,16 +1,25 @@
-/* 아이랑폴짝 — 정적 페이지(p/장소 · guide/가이드 · guide/허브)의 유입 집계 (v79)
+/* 아이랑폴짝 — 정적 페이지(p/장소 · guide/가이드 · guide/허브)의 유입 집계 (v79 · v86 place_view 추가)
  *
  * 왜 필요한가
  *   검색(구글·네이버)이나 카톡·SNS로 장소 페이지(p/<id>/)에 바로 들어온 사람은 앱(index.html)을
  *   거치지 않아 page_views 에 한 줄도 남지 않았다. 2026-12-18 감사에서 "사이트맵 285 URL로 들어온
- *   검색 유입은 사실상 블라인드"로 잡힔다(P7). 이 스크립트가 정적 페이지를 열 때 visit 한 줄을 남긴다.
+ *   검색 유입은 사실상 블라인드"로 잡힌다(P7). 이 스크립트가 정적 페이지를 열 때 visit 한 줄을 남긴다.
+ *
+ * v86 — 장소 페이지(p/<id>/)는 visit 과 함께 place_view 한 줄도 보낸다
+ *   가이드(guide/*)에서 장소 카드를 눌러 p/<id>/?from=guide 로 오면 같은 탭의 visit 은 이미 가이드에서
+ *   세었으므로(kidapp_pv_visit_v1) p/ 에서는 visit 이 빠지고, 앱의 ?pick= 한 장은 openPickViewer 라
+ *   place_view 를 부르지 않아 '가이드 → 장소'가 0행이었다. 이제 p/ 를 열 때 place_view 를 바로 보낸다.
+ *   같은 탭에서 같은 장소는 앱(core.js)과 같은 열쇠(kidapp_pv_places_v1)로 한 번만 센다 —
+ *   p/ 에서 센 뒤 앱에서 그 장소 상세를 열어도 두 번 세지 않는다. guide·허브에는 kids-place 메타가
+ *   없으므로 visit 한 줄만 간다.
  *
  * 앱과 같은 것을 쓴다
  *   같은 표(page_views) · 같은 기기 ID(kidapp_vid_v1) · 같은 '내 기기 방문 통계 제외' 스위치
- *   (kidapp_notrack_v1) · 같은 탭 중복 방지(kidapp_pv_visit_v1). 키 이름을 assets/core.js 와 똑같이
- *   맞춰 두어서, 검색으로 장소 페이지에 들어온 뒤 그 탭에서 앱으로 이어져도 방문은 한 번만 센다.
+ *   (kidapp_notrack_v1) · 같은 탭 중복 방지(kidapp_pv_visit_v1 · kidapp_pv_places_v1). 키 이름을
+ *   assets/core.js 와 똑같이 맞춰 두어서, 검색으로 장소 페이지에 들어온 뒤 그 탭에서 앱으로 이어져도
+ *   방문은 한 번만 센다.
  *
- * 보내는 것: event_type(visit) · place_id(장소 페이지일 때만) · utm_source · referrer_host · visitor_id
+ * 보내는 것: event_type(visit·place_view) · place_id(장소 페이지일 때만) · utm_source · referrer_host · visitor_id
  *            → 이름·전화·이메일·IP·화면 내용은 보내지 않는다. 쿠키도 쓰지 않는다.
  * 안 보내는 때: ?notrack=1(이 기기 제외) · ?check=1(자동 점검) · 자동화 브라우저(navigator.webdriver)
  *            · 이 기기 제외 스위치가 켜져 있을 때 · ?notrack=0 이면 다시 보낸다.
@@ -25,6 +34,8 @@
 
   var NOTRACK_KEY = "kidapp_notrack_v1";     // assets/core.js NOTRACK_KEY 와 같은 이름
   var VISIT_SESSION_KEY = "kidapp_pv_visit_v1";
+  var PLACES_SESSION_KEY = "kidapp_pv_places_v1"; // assets/core.js PLACES_SESSION_KEY 와 같은 이름
+  var PLACES_KEEP = 60;                      // assets/core.js PLACES_KEEP 과 같은 값
   var VISITOR_KEY = "kidapp_vid_v1";
   var VISITOR_MAX = 40;
   var VISITOR_LEN = 20;
@@ -144,29 +155,32 @@
     try { return !!(typeof navigator !== "undefined" && navigator && navigator.webdriver); } catch (err) { return false; }
   }
 
-  function visit() {
-    var local = store("localStorage");
-    var session = store("sessionStorage");
+  // 제외 스위치·자동 점검·설정·fetch 지원 — visit·place_view 가 같은 규칙을 쓴다.
+  function canSend(local) {
     if (isExcluded(local)) return false;
     if (isCheck()) return false;
     if (!SUPABASE_URL || !SUPABASE_KEY) return false;
     if (typeof fetch !== "function") return false;
-    if (read(session, VISIT_SESSION_KEY) === "1") return false; // 이 탭에서 이미 셈
-    write(session, VISIT_SESSION_KEY, "1");
+    return true;
+  }
 
-    var row = {
-      event_type: "visit",
+  function eventRow(eventType) {
+    var local = store("localStorage");
+    return {
+      event_type: eventType,
       place_id: placeId() || null,
       utm_source: utmSource() || null,
       referrer_host: referrerHost() || null,
       visitor_id: clip(visitorId(local), VISITOR_MAX) || null
     };
+  }
 
+  function sendRow(row) {
     try {
       var request = fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/page_views", {
         method: "POST",
         cache: "no-store",
-        keepalive: true,
+        keepalive: true, // 가이드→장소 페이지처럼 곧바로 다른 주소로 넘어가도 전송이 남는다
         headers: {
           apikey: SUPABASE_KEY,
           Authorization: "Bearer " + SUPABASE_KEY,
@@ -177,28 +191,54 @@
       });
       if (request && request.catch) request.catch(function () { /* 조용히 */ });
     } catch (err) { /* 조용히 */ }
+  }
+
+  function visit() {
+    var local = store("localStorage");
+    var session = store("sessionStorage");
+    if (!canSend(local)) return false;
+    if (read(session, VISIT_SESSION_KEY) === "1") return false; // 이 탭에서 이미 셈
+    write(session, VISIT_SESSION_KEY, "1");
+    sendRow(eventRow("visit"));
+    return true;
+  }
+
+  // 장소 페이지(p/<id>/)를 열면 'place_view' 한 줄. 같은 탭에서 같은 장소는 한 번만(앱과 같은 열쇠).
+  function placeView() {
+    var pid = placeId();
+    if (!pid) return false; // 가이드·허브에는 장소 메타가 없다
+    var local = store("localStorage");
+    var session = store("sessionStorage");
+    if (!canSend(local)) return false;
+    var raw = read(session, PLACES_SESSION_KEY);
+    var ids = raw ? raw.split(",") : [];
+    var kept = [];
+    for (var i = 0; i < ids.length; i += 1) { if (ids[i]) kept.push(ids[i]); }
+    if (kept.indexOf(pid) > -1) return false; // 이 탭에서 이미 이 장소를 셈
+    kept.push(pid);
+    if (kept.length > PLACES_KEEP) kept = kept.slice(kept.length - PLACES_KEEP);
+    write(session, PLACES_SESSION_KEY, kept.join(","));
+    sendRow(eventRow("place_view"));
     return true;
   }
 
   try { visit(); } catch (err) { /* 페이지는 그대로 읽힌다 */ }
+  try { placeView(); } catch (err) { /* 페이지는 그대로 읽힌다 */ }
 
   // 점검용(브라우저 콘솔·tests/verify.py): window.KidsStaticTrack.visit() 로 한 번 더 시도할 수 있다.
   try {
     if (typeof window !== "undefined") {
       window.KidsStaticTrack = {
         visit: visit,
-        row: function () {
-          return {
-            event_type: "visit",
-            place_id: placeId() || null,
-            utm_source: utmSource() || null,
-            referrer_host: referrerHost() || null,
-            visitor_id: clip(visitorId(store("localStorage")), VISITOR_MAX) || null
-          };
+        placeView: placeView,
+        row: function (eventType) {
+          var type = String(eventType || "visit");
+          if (type !== "visit" && type !== "place_view") type = "visit";
+          return eventRow(type);
         },
         isCheck: isCheck,
         isExcluded: function () { return isExcluded(store("localStorage")); },
-        KEYS: { NOTRACK: NOTRACK_KEY, VISIT: VISIT_SESSION_KEY, VISITOR: VISITOR_KEY }
+        KEYS: { NOTRACK: NOTRACK_KEY, VISIT: VISIT_SESSION_KEY, PLACES: PLACES_SESSION_KEY, VISITOR: VISITOR_KEY }
       };
     }
   } catch (err) { /* 무시 */ }

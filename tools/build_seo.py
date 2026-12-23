@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "80"
+VER = "86"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -66,6 +66,15 @@ PICK_REDIRECT_JS = """
   try { ref = String(document.referrer || ""); } catch (err) { ref = ""; }
   var isGuidePage = /\\/guide\\/[^?#]*/.test(ref) || /\\/guide\\/?$/.test(ref);
   var next = "../../?pick=" + encodeURIComponent("__PID__") + "&from=guide";
+  // v86: 가이드에서 넘어온 utm_source(어느 글에서 왔는지)를 앱 주소까지 그대로 넘긴다.
+  try {
+    var utm = /[?&]utm_source=([^&#]+)/.exec(q);
+    if (utm && utm[1]) {
+      var source = decodeURIComponent(utm[1].replace(/\\+/g, " ")).replace(/[\\x00-\\x1f\\x7f]+/g, " ")
+        .replace(/\\s+/g, " ").trim().slice(0, 40);
+      if (source) next += "&utm_source=" + encodeURIComponent(source);
+    }
+  } catch (err) { /* 추적 값이 이상해도 이동은 그대로 */ }
   if (isGuidePage) next += "&back=" + encodeURIComponent(ref);
   location.replace(next);
 })();
@@ -182,22 +191,64 @@ def kid_tip(item: dict) -> str:
     return fallback
 
 
-DATE_FULL = re.compile(r"(20\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})")
+DATE_FULL = re.compile(r"(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})")
+DATE_MD = re.compile(r"(\d{1,2})\s*[.\-\/]\s*(\d{1,2})")
+DATE_BARE = re.compile(r"[~\-–]\s*(\d{1,2})(?![\d.:])(?!\s*시)")
 
 
 def period_dates(period: str) -> tuple[str, str]:
-    """'2026.12.19(토) ~ 2027.8.31' → ('2026-12-19', '2027-08-31'). 못 읽으면 빈 문자열."""
-    found = DATE_FULL.findall(plain(period))
-    if not found:
+    """기간 문자열의 첫 날짜·마지막 날짜 → ('2026-12-18', '2026-12-27'). 못 읽으면 빈 문자열.
+
+    v84: core.js endDate()와 같은 규칙 — "2026.12.18(금) ~ 12.27(일)"처럼 뒤 날짜에 연도가 없거나
+    "~20"처럼 일만 적혀도 버리지 않고, 날짜 토큰을 모두 모아 가장 이른 날과 가장 늦은 날을 고른다.
+    "09:30~17:30" 같은 시각의 숫자는 날짜로 읽지 않는다.
+    """
+    text = plain(period)
+    if not text:
         return "", ""
-    def iso(parts):
-        year, month, day = (int(p) for p in parts)
-        if not (1 <= month <= 12 and 1 <= day <= 31):
-            return ""
-        return f"{year:04d}-{month:02d}-{day:02d}"
-    start = iso(found[0])
-    end = iso(found[1]) if len(found) > 1 else start
-    return start, end
+    tokens: list[dict] = []
+    for m in DATE_FULL.finditer(text):
+        tokens.append({"at": m.start(), "to": m.end(), "year": int(m.group(1)),
+                       "month": int(m.group(2)), "day": int(m.group(3))})
+
+    def taken(at: int) -> bool:
+        return any(t["at"] <= at < t["to"] for t in tokens)
+
+    for m in DATE_MD.finditer(text):
+        if taken(m.start()):
+            continue
+        tokens.append({"at": m.start(), "to": m.end(), "month": int(m.group(1)), "day": int(m.group(2))})
+    for m in DATE_BARE.finditer(text):
+        if taken(m.start()):
+            continue
+        prev = None
+        for t in tokens:
+            if t["at"] < m.start() and (prev is None or t["at"] > prev["at"]):
+                prev = t
+        if prev:
+            tokens.append({"at": m.start(), "to": m.end(), "month": prev["month"], "day": int(m.group(1))})
+    if not tokens:
+        return "", ""
+    tokens.sort(key=lambda t: t["at"])
+    today = datetime.date.today()
+    year = today.year
+    days: list[datetime.date] = []
+    for t in tokens:
+        if t.get("year"):
+            year = t["year"]
+        elif t["month"] < today.month - 6:
+            year += 1
+        month, day = t["month"], t["day"]
+        if not (1 <= month <= 12 and day >= 1):
+            continue
+        try:
+            days.append(datetime.date(year, month, day))
+        except ValueError:
+            continue
+    if not days:
+        return "", ""
+    days.sort()
+    return days[0].isoformat(), days[-1].isoformat()
 
 
 def is_free(item: dict) -> bool:
@@ -574,9 +625,10 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
+<!-- v79·v86: 이 페이지를 연 방문(visit)과 장소 열람(place_view)을 익명 통계(page_views)에 남긴다.
+     가이드에서 온 경우(?from=guide)는 아래 이동 스크립트보다 먼저 보내야 전송이 끊기지 않는다. -->
+<script src="../../assets/track.js?v={VER}"></script>
 <script>{pick_redirect_js}</script>
-<!-- v79: 검색으로 이 페이지에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
-<script src="../../assets/track.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -661,9 +713,14 @@ def sort_items(items: list[dict], mode: str) -> list[dict]:
     return live + soon + regular
 
 
-def guide_cards(items: list[dict], details: dict, heading_count: bool = True) -> str:
-    """장소 카드 목록(순수 HTML). 검색봇이 그대로 읽는 본문이다."""
+def guide_cards(items: list[dict], details: dict, heading_count: bool = True, utm: str = "") -> str:
+    """장소 카드 목록(순수 HTML). 검색봇이 그대로 읽는 본문이다.
+
+    utm — 가이드 기본 유입 표시(guide_<주제>). 카드 링크에 ?from=guide 와 함께 붙고,
+          블로그처럼 utm_source 를 달고 들어온 방문은 assets/guide.js 가 이 값을 들어온 값으로 바꾼다(v86).
+    """
     rows = []
+    utm_q = ("&amp;utm_source=" + html.escape(utm)) if utm else ""
     for item in items:
         pid = plain(item.get("id"))
         detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
@@ -692,10 +749,10 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True) ->
             meta_bits.append(fee)
         rows.append(
             '      <li class="card">\n'
-            f'        <a class="thumb" href="../../p/{html.escape(pid)}/?from=guide" tabindex="-1"><img src="{html.escape(image)}" '
+            f'        <a class="thumb" href="../../p/{html.escape(pid)}/?from=guide{utm_q}" tabindex="-1"><img src="{html.escape(image)}" '
             f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78" /></a>\n'
             '        <div class="body">\n'
-            f'          <a class="name" href="../../p/{html.escape(pid)}/?from=guide">{html.escape(title)}</a>\n'
+            f'          <a class="name" href="../../p/{html.escape(pid)}/?from=guide{utm_q}">{html.escape(title)}</a>\n'
             f'          <p class="meta">{html.escape(" · ".join(b for b in meta_bits if b))}</p>\n'
             + (f'          <p class="tip">{html.escape(tip)}</p>\n' if tip else "")
             + (f'          <p class="badges">{badge_html}</p>\n' if badge_html else "")
@@ -704,7 +761,7 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True) ->
     return "".join(rows)
 
 
-def guide_sections(items: list[dict], details: dict, mode: str) -> tuple[str, int]:
+def guide_sections(items: list[dict], details: dict, mode: str, utm: str = "") -> tuple[str, int]:
     """(섹션 HTML, 카드 수). 섹션 제목은 검색어와 실제 내용을 함께 말한다."""
     groups: list[tuple[str, list[dict]]] = []
     if mode in ("region", "all", "mixed"):
@@ -739,7 +796,7 @@ def guide_sections(items: list[dict], details: dict, mode: str) -> tuple[str, in
         chunks.append(
             f'  <h2>{html.escape(heading)} <span class="count">{len(group)}곳</span></h2>\n'
             '  <ul class="cards">\n'
-            + guide_cards(group, details)
+            + guide_cards(group, details, utm=utm)
             + "  </ul>\n"
         )
     return "".join(chunks), count
@@ -1596,7 +1653,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     title, desc = guide_meta(guide)
     items = guide["items"]
     st = guide["stats"]
-    sections_html, card_count = guide_sections(items, details, guide["mode"])
+    # v86: 가이드 기본 유입 표시 — 블로그·SNS 에서 utm_source 를 달고 들어오면 guide.js 가 이 값을 바꿔 끼운다.
+    guide_utm = "guide_" + slug
+    sections_html, card_count = guide_sections(items, details, guide["mode"], utm=guide_utm)
 
     # v71 — AI 검색(GEO)용 Q&A. 본문 하단 문단과 FAQPage 구조화 데이터가 같은 문장을 쓴다.
     faqs = guide_faq(guide, today)
@@ -1629,13 +1688,13 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
     # 혜택 가이드: 지원금 카드 + 혜택 지역 장소.
     benefit_html = ""
     if slug == "benefits":
-        benefit_html = render_benefits(benefits, items, details)
+        benefit_html = render_benefits(benefits, items, details, utm=guide_utm)
         sections_html = ""
 
     # 가까운 지역 보충(목록이 적은 지역).
     extra_html = ""
     if guide.get("extra"):
-        rows = guide_cards(guide["extra"][:6], details)
+        rows = guide_cards(guide["extra"][:6], details, utm=guide_utm)
         extra_html = (
             f'  <h2>{html.escape(guide["extra_note"])}에서 함께 볼 만한 곳 <span class="count">'
             f'{len(guide["extra"][:6])}곳</span></h2>\n'
@@ -1764,7 +1823,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <p class="lead">{html.escape(guide_lead(guide))}</p>
   <ul class="stats">{stats_html}</ul>
   <div class="cta-row">
-    <a class="cta" href="../../">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
+    <a class="cta" href="../../?utm_source={guide_utm}&amp;utm_medium=guide">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
     <a class="cta ghost" href="../">다른 지역·테마 보기</a>
   </div>
   <ul class="chip-row">{chip_html}</ul>
@@ -1773,9 +1832,9 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <ul class="nav-grid">{region_links}</ul>
   <h2>테마·권역별 가이드</h2>
   <ul class="nav-grid">{theme_links}</ul>
-  <p class="note">{html.escape(note)} {html.escape(checked)} <a href="../../">앱에서 지도로 보기</a></p>
+  <p class="note">{html.escape(note)} {html.escape(checked)} <a href="../../?utm_source={guide_utm}&amp;utm_medium=guide">앱에서 지도로 보기</a></p>
   <div class="cta-row cta-bottom">
-    <a class="cta" href="../../">가까운 곳부터 지도로 보기</a>
+    <a class="cta" href="../../?utm_source={guide_utm}&amp;utm_medium=guide">가까운 곳부터 지도로 보기</a>
   </div>
   <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>
 </div>
@@ -1783,7 +1842,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
-<script src="../../assets/guide.js" defer></script>
+<script src="../../assets/guide.js?v={VER}" defer></script>
 <!-- v79: 검색으로 가이드에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
 <script src="../../assets/track.js?v={VER}" defer></script>
 </body>
@@ -1791,7 +1850,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 """
 
 
-def render_benefits(benefits: list[dict], items: list[dict], details: dict) -> str:
+def render_benefits(benefits: list[dict], items: list[dict], details: dict, utm: str = "") -> str:
     if not benefits:
         return ""
     order = {"open": 0, "closing": 1, "closed": 2}
@@ -1820,7 +1879,7 @@ def render_benefits(benefits: list[dict], items: list[dict], details: dict) -> s
     if places:
         place_html = (
             f'  <h2>혜택 지역에서 아이랑 갈 만한 곳 <span class="count">{len(places)}곳</span></h2>\n'
-            '  <ul class="cards">\n' + guide_cards(places[:40], details) + "  </ul>\n"
+            '  <ul class="cards">\n' + guide_cards(places[:40], details, utm=utm) + "  </ul>\n"
         )
     return (
         f'  <h2>신청할 수 있는 혜택 <span class="count">{len(benefits)}건</span></h2>\n'
@@ -1901,7 +1960,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <h1>전국 아이랑 가이드 — 지역별·테마별로 찾기</h1>
   <p class="lead">아이랑 갈 만한 곳 {total_places}곳을 지역과 테마로 나눠 정리했어요. 비 오는 날 실내, 무료 나들이, 동물원·수족관, 0~2세처럼 조건이 분명할 때 여기서 먼저 찾으면 빨라요.</p>
   <div class="cta-row">
-    <a class="cta" href="../">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
+    <a class="cta" href="../?utm_source=guide_hub&amp;utm_medium=guide">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
   </div>
   <h2>지역별 가이드</h2>
   <ul class="nav-grid">{grid(regions)}</ul>
@@ -1915,7 +1974,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
   <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a> · <a href="../terms/index.html#report">신고·게시중단</a></nav>
   <p>{BRAND} — 전국 아이 축제·특별전과 상시 나들이 {total_places}곳, 주차 꿀팁과 반값·혜택까지</p>
 </footer>
-<script src="../assets/guide.js" defer></script>
+<script src="../assets/guide.js?v={VER}" defer></script>
 <!-- v79: 검색으로 가이드 허브에 바로 들어온 방문도 익명 통계(page_views)에 남긴다 -->
 <script src="../assets/track.js?v={VER}" defer></script>
 </body>
