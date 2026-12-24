@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-w1o7chulQ6G2aQJd2mkrJhuLDNuYDveuwoIVzRGL5I4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-ilnx7/fnn2/2+UsvCJR0HGuSxXjgFbvS3lbHUJmcarA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=94" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=94" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=94" />
+  <link rel="icon" href="icons/icon.svg?v=96" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=96" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=96" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=94" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=96" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 282곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=94" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=96" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -124,7 +124,7 @@
     "price": "0",
     "priceCurrency": "KRW"
    },
-   "dateModified": "2026-12-24",
+   "dateModified": "2026-12-25",
    "publisher": {
     "@id": "https://airang-kr.github.io/Kids-outing/#website"
    }
@@ -154,7 +154,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-24)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 26곳이고 운영 중 19곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-25)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 26곳이고 운영 중 19곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -3641,7 +3641,7 @@
         <li><a href="p/fest-daegu-suseong-light/index.html">제8회 수성빛예술제 &#x27;모두의 빛정원&#x27;</a><span> · 대구 수성구</span></li>
         <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
-        <li><a href="p/fest-jeju-beach/index.html">2026 제주 비치 크리스마스</a><span> · 제주 함덕·서귀포</span></li>
+        <li><a href="p/daejeon-delight-christmas-2026/index.html">2026 딜라잇 크리스마스</a><span> · 대전 유성 (엑스포과학공원 물빛광장)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3650,7 +3650,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=94" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=96" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3914,7 +3914,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2026년 12월 24일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2026년 12월 25일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -4183,11 +4183,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=94"></script>
-  <script src="data/tourapi.js?v=94"></script>
-  <script src="data/benefits.js?v=94"></script>
-  <script src="data/facilities.js?v=94"></script>
-  <script src="data/weather.js?v=94"></script>
+  <script src="assets/core.js?v=96"></script>
+  <script src="data/tourapi.js?v=96"></script>
+  <script src="data/benefits.js?v=96"></script>
+  <script src="data/facilities.js?v=96"></script>
+  <script src="data/weather.js?v=96"></script>
   <script>
     const FESTIVALS = [
       {
@@ -4261,6 +4261,8 @@
       },
             {
             "id": "fest-legoland-xmas",
+            "image": "https://images.pexels.com/photos/18874233/pexels-photo-18874233.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Hayyan Sharbek / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.8847787,
             "lng": 127.6970027,
             "kind": "festival",
@@ -4323,6 +4325,8 @@
       },
       {
             "id": "daegu-sincheon-sled-2026",
+            "image": "https://images.pexels.com/photos/6617709/pexels-photo-6617709.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Yan Krukau / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-15",
             "lat": 35.84944,
             "lng": 128.60739,
@@ -4724,6 +4728,8 @@
       },
       {
             "id": "paju-chorigol-sled-2026",
+            "image": "https://images.pexels.com/photos/35612153/pexels-photo-35612153.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Zsolt Bodnár / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.854764,
             "lng": 126.891768,
             "kind": "festival",
@@ -4758,8 +4764,9 @@
       },
       {
             "id": "siheung-geobukseom-skate-2026",
+            "image": "https://images.pexels.com/photos/10556559/pexels-photo-10556559.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-24",
-            "image": "",
             "lat": 37.320814,
             "lng": 126.678806,
             "kind": "festival",
@@ -5075,6 +5082,8 @@
       },
       {
             "id": "cheonan-sonobel-snow-adventure",
+            "image": "https://images.pexels.com/photos/41531687/pexels-photo-41531687.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Sergei Starostin / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 36.7570364,
             "lng": 127.2235369,
             "kind": "festival",
@@ -5147,8 +5156,9 @@
       },
       {
             "id": "gangneung-christmas-winter-2026",
+            "image": "https://images.pexels.com/photos/19969558/pexels-photo-19969558.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Masood Aslami / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-24",
-            "image": "",
             "lat": 37.755896,
             "lng": 128.897454,
             "kind": "festival",
@@ -5311,7 +5321,8 @@
       },
       {
             "id": "fest-yeosu-laterrace-winter-village",
-            "image": "",
+            "image": "https://images.pexels.com/photos/29666863/pexels-photo-29666863.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Natasha Fernandez / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 34.7087484,
             "lng": 127.7566594,
             "kind": "festival",
@@ -5432,7 +5443,8 @@
       },
       {
             "id": "fest-jeju-christmas-village",
-            "image": "",
+            "image": "https://images.pexels.com/photos/33249099/pexels-photo-33249099.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · meomupmofilm / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 33.481015,
             "lng": 126.542840,
             "kind": "festival",
@@ -5662,6 +5674,8 @@
       },
       {
             "id": "fest-ulsan-seongnam-snow",
+            "image": "https://images.pexels.com/photos/10674022/pexels-photo-10674022.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Egor Komarov / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-24",
             "lat": 35.5563004,
             "lng": 129.3216683,
@@ -5892,6 +5906,8 @@
       },
       {
             "id": "fest-taebaeksan-snow-2027",
+            "image": "https://images.pexels.com/photos/10828625/pexels-photo-10828625.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Павел  Хлыстунов / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.11626520000001,
             "lng": 128.9493199,
             "kind": "festival",
@@ -6464,6 +6480,8 @@
       },
       {
             "id": "phoenix-snow-village-2026",
+            "image": "https://images.pexels.com/photos/11255986/pexels-photo-11255986.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Nikita  Grishin / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-13",
             "lat": 37.5844398,
             "lng": 128.3238866,
@@ -6575,6 +6593,8 @@
       },
             {
                   "id": "seoul-plaza-on-ice-2026",
+                  "image": "https://images.pexels.com/photos/6289797/pexels-photo-6289797.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                  "image_credit": "참고 사진 · cottonbro studio / Pexels (Pexels License) — 실제 장소 사진 아님",
                   "checkedAt": "2026-12-13",
                   "lat": 37.5656412,
                   "lng": 126.9779943,
@@ -6768,6 +6788,8 @@
       },
       {
             "id": "fest-ludensia-christmas",
+            "image": "https://images.pexels.com/photos/8939982/pexels-photo-8939982.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "image_credit": "참고 사진 · Evgeny Bogatov / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.401598,
             "lng": 127.46144,
             "kind": "festival",
@@ -6802,6 +6824,8 @@
       },
       {
               "id": "yuseong-winter-light-street-2026",
+              "image": "https://images.pexels.com/photos/10869350/pexels-photo-10869350.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Artyom Malyukov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 36.3553445,
               "lng": 127.3433765,
               "kind": "festival",
@@ -6835,6 +6859,8 @@
             },
       {
               "id": "changwon-light-street-2026",
+              "image": "https://images.pexels.com/photos/29444508/pexels-photo-29444508.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · YIYANG LIU / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 35.221206,
               "lng": 128.683017,
               "kind": "festival",
@@ -6868,6 +6894,8 @@
             },
       {
               "id": "changdong-snowflower-2026",
+              "image": "https://images.pexels.com/photos/10681761/pexels-photo-10681761.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Max Mishin / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 35.2064219,
               "lng": 128.5744082,
               "kind": "festival",
@@ -6900,6 +6928,8 @@
             },
       {
               "id": "gimhae-world-christmas-2026",
+              "image": "https://images.pexels.com/photos/29704576/pexels-photo-29704576.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · János Csatlós / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 35.236392,
               "lng": 128.8824892,
               "kind": "festival",
@@ -6933,6 +6963,8 @@
             },
       {
               "id": "wonju-mirinae-night-2026",
+              "image": "https://images.pexels.com/photos/6544328/pexels-photo-6544328.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Atlantic Ambience / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 37.32736,
               "lng": 127.986579,
               "kind": "festival",
@@ -6997,6 +7029,8 @@
             },
       {
               "id": "cheongju-seongan-christmas-2026",
+              "image": "https://images.pexels.com/photos/29957517/pexels-photo-29957517.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Sami TÜRK / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 36.633097,
               "lng": 127.4897181,
               "kind": "festival",
@@ -7059,6 +7093,8 @@
             },
             {
               "id": "dalseong-winter-wonder-lake-2026",
+              "image": "https://images.pexels.com/photos/35022782/pexels-photo-35022782.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Sergei  Gussev / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 35.7803864,
               "lng": 128.4806796,
@@ -7091,6 +7127,8 @@
             },
             {
               "id": "apsan-christmas-festival-2026",
+              "image": "https://images.pexels.com/photos/35098877/pexels-photo-35098877.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Vladimir Srajber / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 35.8324009518,
               "lng": 128.5657102224,
@@ -7120,6 +7158,8 @@
             },
             {
               "id": "oakvalley-cookierun-sweetland-2026",
+              "image": "https://images.pexels.com/photos/6617714/pexels-photo-6617714.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Yan Krukau / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 37.406926,
               "lng": 127.801942,
@@ -7155,6 +7195,8 @@
             },
             {
               "id": "morningcalm-light-festival-2026",
+              "image": "https://images.pexels.com/photos/41737419/pexels-photo-41737419.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Klaus Nenning / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 37.7417282,
               "lng": 127.3520162,
@@ -7191,6 +7233,8 @@
             },
             {
               "id": "inspire-aurora-christmas-market-2026",
+              "image": "https://images.pexels.com/photos/186613/pexels-photo-186613.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Negative Space / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 37.4652407,
               "lng": 126.3878862,
@@ -7224,6 +7268,8 @@
             },
             {
               "id": "seosan-winter-theme-park-2026",
+              "image": "https://images.pexels.com/photos/14715779/pexels-photo-14715779.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Doğu Tuncer / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 36.8298802,
               "lng": 126.4552926,
@@ -7256,6 +7302,8 @@
             },
             {
               "id": "bitgoeul-christmas-culture-2026",
+              "image": "https://images.pexels.com/photos/19969574/pexels-photo-19969574.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Masood Aslami / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 35.1474592,
               "lng": 126.9198527,
@@ -7289,6 +7337,8 @@
             },
             {
               "id": "hangang-plple-candycane-2026",
+              "image": "https://images.pexels.com/photos/35030472/pexels-photo-35030472.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Rodolfo Gaion / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 37.5308773153,
               "lng": 127.0659831919,
@@ -7318,6 +7368,8 @@
             },
                                     {
               "id": "countdown-busan-2027",
+              "image": "https://images.pexels.com/photos/33537520/pexels-photo-33537520.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · luis Peralta / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 35.153773,
               "lng": 129.11852,
@@ -7351,6 +7403,8 @@
             },
             {
               "id": "seongnam-winter-skate-sled-2026",
+              "image": "https://images.pexels.com/photos/10556560/pexels-photo-10556560.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 37.4329983,
               "lng": 127.1378466,
@@ -7388,6 +7442,8 @@
             },
                         {
               "id": "gangdong-bread-barbershop-2027",
+              "image": "https://images.pexels.com/photos/8926847/pexels-photo-8926847.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Thirdman / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 37.5511554,
               "lng": 127.1574203,
@@ -7424,6 +7480,8 @@
             },
             {
               "id": "ddp-babyshark-becoming-shark-2026",
+              "image": "https://images.pexels.com/photos/18132641/pexels-photo-18132641.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Chris / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 37.5665256,
               "lng": 127.0092236,
@@ -7460,6 +7518,8 @@
             },
             {
               "id": "ngcm-christmas-growing-forest-2026",
+              "image": "https://images.pexels.com/photos/39505454/pexels-photo-39505454.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Thọ Phan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 37.9447789,
               "lng": 127.0644872,
@@ -7495,6 +7555,8 @@
             },
             {
               "id": "yongin-jajak-xmas-market-2026",
+              "image": "https://images.pexels.com/photos/41660403/pexels-photo-41660403.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Natalia Sevruk / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 37.1113753,
               "lng": 127.3526179,
@@ -7529,6 +7591,8 @@
             },
             {
               "id": "cheonan-world-christmas-2026",
+              "image": "https://images.pexels.com/photos/29928464/pexels-photo-29928464.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Denniz Futalan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 36.7849229,
               "lng": 127.1655592,
@@ -7562,6 +7626,8 @@
             },
             {
               "id": "daejeon-ggumdori-skate-2026",
+              "image": "https://images.pexels.com/photos/10519441/pexels-photo-10519441.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Мария Ельникова / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 36.3682354,
               "lng": 127.3880152,
@@ -7597,6 +7663,8 @@
             },
             {
               "id": "sejong-arboretum-night-2026",
+              "image": "https://images.pexels.com/photos/34469281/pexels-photo-34469281.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Tom Fisk / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.4978379,
               "lng": 127.2854901,
@@ -7627,6 +7695,8 @@
             },
             {
               "id": "danyang-winter-play-2027",
+              "image": "https://images.pexels.com/photos/35486678/pexels-photo-35486678.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Deepraj Thapa / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 36.9192499,
               "lng": 128.3551327,
@@ -7659,6 +7729,8 @@
             },
             {
               "id": "high1-snowworld-2026",
+              "image": "https://images.pexels.com/photos/30206810/pexels-photo-30206810.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Christina & Peter / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.2074566,
               "lng": 128.8253198,
@@ -7695,6 +7767,8 @@
             },
             {
               "id": "chuncheon-cocobau-igloo-2026",
+              "image": "https://images.pexels.com/photos/11163626/pexels-photo-11163626.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Nikita Nikitin / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 37.9215327,
               "lng": 127.7202201,
@@ -7728,6 +7802,8 @@
             },
             {
               "id": "yangyang-naksan-xmas-2026",
+              "image": "https://images.pexels.com/photos/33537516/pexels-photo-33537516.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · luis Peralta / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 38.1158714,
               "lng": 128.6357559,
@@ -7761,6 +7837,8 @@
             },
             {
               "id": "uiryeong-insect-genius-2026",
+              "image": "https://images.pexels.com/photos/1028904/pexels-photo-1028904.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Cátia Matos / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 35.3184675,
               "lng": 128.2828601,
@@ -7793,6 +7871,8 @@
             },
             {
               "id": "jinju-chamlight-2026",
+              "image": "https://images.pexels.com/photos/10674018/pexels-photo-10674018.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Egor Komarov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 35.1906959,
               "lng": 128.084023,
@@ -7825,6 +7905,8 @@
             },
             {
               "id": "gwangju-songjeong-xmas-2026",
+              "image": "https://images.pexels.com/photos/11013282/pexels-photo-11013282.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Сослан / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 35.137743,
               "lng": 126.790981,
@@ -7858,6 +7940,8 @@
             },
             {
               "id": "haenam-ttangkkeut-newyear-2027",
+              "image": "https://images.pexels.com/photos/8698378/pexels-photo-8698378.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Valeria Nikitina / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 34.300253,
               "lng": 126.526986,
@@ -7892,6 +7976,8 @@
             },
             {
               "id": "buan-byeonsan-sunset-2026",
+              "image": "https://images.pexels.com/photos/35880294/pexels-photo-35880294.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Cara Denison / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 35.681333,
               "lng": 126.5315862,
@@ -7924,6 +8010,8 @@
             },
             {
               "id": "jeju-seongsan-sunrise-2027",
+              "image": "https://images.pexels.com/photos/29280265/pexels-photo-29280265.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Martin.que / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 33.458056,
               "lng": 126.9425,
@@ -7959,6 +8047,8 @@
 ,
             {
               "id": "seoul-korea-christmas-tree-2026",
+              "image": "https://images.pexels.com/photos/10583945/pexels-photo-10583945.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Paparazzi Ratzfatzzi / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.5655675,
               "lng": 126.978014,
@@ -7992,6 +8082,8 @@
             },
             {
               "id": "koreanfolk-winter-wonder-2026",
+              "image": "https://images.pexels.com/photos/380707/pexels-photo-380707.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Tranmautritam / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.258939,
               "lng": 127.1181126,
@@ -8027,6 +8119,8 @@
             },
             {
               "id": "ansan-winter-light-land-2026",
+              "image": "https://images.pexels.com/photos/35077784/pexels-photo-35077784.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Sachin Shettigar / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.3120738,
               "lng": 126.8300484,
@@ -8060,6 +8154,8 @@
             },
             {
               "id": "magok-wish-village-2026",
+              "image": "https://images.pexels.com/photos/29730955/pexels-photo-29730955.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Masood Aslami / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.5597279,
               "lng": 126.8365338,
@@ -8092,6 +8188,8 @@
             },
             {
               "id": "lotte-town-christmas-market-2026",
+              "image": "https://images.pexels.com/photos/19535747/pexels-photo-19535747.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Travel Photographer / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 37.5124641,
               "lng": 127.102543,
@@ -8121,6 +8219,8 @@
             },
             {
               "id": "seoul-botanic-night-dec-2026",
+              "image": "https://images.pexels.com/photos/3914753/pexels-photo-3914753.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Soulful Pizza / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.5694132,
               "lng": 126.8350252,
@@ -8150,6 +8250,8 @@
             },
                         {
               "id": "incheon-city-museum-tidalflat-2025",
+              "image": "https://images.pexels.com/photos/40913694/pexels-photo-40913694.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Tuan PM / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.3927772,
               "lng": 126.6362157,
@@ -8181,6 +8283,8 @@
             },
             {
               "id": "taean-light-festival-2026",
+              "image": "https://images.pexels.com/photos/15247928/pexels-photo-15247928.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Magda Ehlers / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 36.6157616,
               "lng": 126.3008238,
@@ -8214,6 +8318,8 @@
             },
             {
               "id": "hwacheon-ice-sculpture-plaza-2026",
+              "image": "https://images.pexels.com/photos/11357120/pexels-photo-11357120.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Arina Dmitrieva / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 38.1062548,
               "lng": 127.7028112,
@@ -8246,6 +8352,8 @@
             },
             {
               "id": "daegu-dongseongro-light-2026",
+              "image": "https://images.pexels.com/photos/36664130/pexels-photo-36664130.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Jaythen Bag-ayan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 35.8655753,
               "lng": 128.59339,
@@ -8279,6 +8387,8 @@
             },
             {
               "id": "goseong-light-culture-2026",
+              "image": "https://images.pexels.com/photos/12739386/pexels-photo-12739386.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Bernard RIBIER / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 34.9736897,
               "lng": 128.3254968,
@@ -8311,6 +8421,8 @@
             },
             {
               "id": "millak-luce-festa-2026",
+              "image": "https://images.pexels.com/photos/37413007/pexels-photo-37413007.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · 高飞雪 / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 35.1597153,
               "lng": 129.1255812,
@@ -8344,6 +8456,8 @@
             },
             {
               "id": "geochang-christmas-tree-2026",
+              "image": "https://images.pexels.com/photos/31402593/pexels-photo-31402593.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Nishino Minase / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 35.6866787,
               "lng": 127.9095168,
@@ -8377,6 +8491,8 @@
             },
             {
               "id": "jeju-sehwa-omong-xmas-2026",
+              "image": "https://images.pexels.com/photos/41407699/pexels-photo-41407699.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Serhii Barkanov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 33.5249646,
               "lng": 126.8598017,
@@ -8410,6 +8526,8 @@
             },
             {
               "id": "jeju-bainacht-xmas-market-2026",
+              "image": "https://images.pexels.com/photos/35369486/pexels-photo-35369486.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Molnár Tamás Photography™ / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 33.2916064,
               "lng": 126.3278711,
@@ -8442,6 +8560,8 @@
             },
             {
               "id": "jeju-bicheollin-winter-flower-2026",
+              "image": "https://images.pexels.com/photos/5505642/pexels-photo-5505642.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Mike van Schoonderwalt / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 33.3493592,
               "lng": 126.21787,
@@ -8467,6 +8587,8 @@
             },
             {
               "id": "yangpyeong-winter-2026",
+              "image": "https://images.pexels.com/photos/10981046/pexels-photo-10981046.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Brett Sayles / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.4899833,
               "lng": 127.4917778,
@@ -8501,6 +8623,8 @@
 ,
             {
               "id": "seoul-battleship-ice-kingdom-2026",
+              "image": "https://images.pexels.com/photos/35352648/pexels-photo-35352648.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · 李聪明ing / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 37.5535635,
               "lng": 126.8974321,
@@ -8534,6 +8658,8 @@
             },
             {
               "id": "gwangju-songjeong-station-winter-2026",
+              "image": "https://images.pexels.com/photos/17095484/pexels-photo-17095484.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Alan Kabeš / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 35.1375973,
               "lng": 126.7909461,
@@ -8566,6 +8692,8 @@
             },
             {
               "id": "daejeon-hanbit-christmas-2026",
+              "image": "https://images.pexels.com/photos/10674024/pexels-photo-10674024.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Egor Komarov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 36.3773616,
               "lng": 127.3843146,
@@ -8599,6 +8727,8 @@
             },
             {
               "id": "chungbuk-aquarium-christmas-2026",
+              "image": "https://images.pexels.com/photos/37826762/pexels-photo-37826762.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Daria Biienko / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 36.8077724,
               "lng": 127.8183414,
@@ -8625,6 +8755,8 @@
             },
             {
               "id": "goyang-childrens-museum-christmas-2026",
+              "image": "https://images.pexels.com/photos/11286018/pexels-photo-11286018.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Anna Shvets / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 37.6294771,
               "lng": 126.8309554,
@@ -8661,6 +8793,8 @@
             },
             {
               "id": "anseong-gift-factory-2026",
+              "image": "https://images.pexels.com/photos/6265334/pexels-photo-6265334.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Kader D. Kahraman / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 37.0026,
               "lng": 127.27055,
@@ -8693,6 +8827,8 @@
             },
             {
               "id": "ansan-sled-2026",
+              "image": "https://images.pexels.com/photos/30180513/pexels-photo-30180513.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.3191288,
               "lng": 126.8045678,
@@ -8729,6 +8865,8 @@
             },
             {
               "id": "gumi-snowpark-2027",
+              "image": "https://images.pexels.com/photos/5643205/pexels-photo-5643205.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Bulat Khamitov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 36.1445123,
               "lng": 128.3731378,
@@ -8765,6 +8903,8 @@
             },
             {
               "id": "dobong-winterpark-2026",
+              "image": "https://images.pexels.com/photos/11176260/pexels-photo-11176260.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Muhammed  Eratilgan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.691013,
               "lng": 127.049164,
@@ -8800,6 +8940,8 @@
             },
             {
               "id": "songpa-hahahoho-sled-2026",
+              "image": "https://images.pexels.com/photos/12932967/pexels-photo-12932967.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Atlantic Ambience / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 37.4776495,
               "lng": 127.1249941,
@@ -8832,6 +8974,8 @@
             },
             {
               "id": "ulsan-jangsaengpo-xmas-2026",
+              "image": "https://images.pexels.com/photos/6149413/pexels-photo-6149413.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Skyler Ewing / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 35.5059156,
               "lng": 129.3830959,
@@ -8869,6 +9013,8 @@
             },
             {
               "id": "gimhae-gaya-sled-2026",
+              "image": "https://images.pexels.com/photos/41597426/pexels-photo-41597426.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Sergei Starostin / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 35.252231,
               "lng": 128.89204,
@@ -8905,6 +9051,8 @@
 ,
             {
               "id": "fest-hangang-christmas-market-2026",
+              "image": "https://images.pexels.com/photos/10563400/pexels-photo-10563400.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Kirill Lazarev / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.5308773153,
               "lng": 127.0659831919,
@@ -8938,6 +9086,8 @@
             },
             {
               "id": "daejeon-delight-christmas-2026",
+              "image": "https://images.pexels.com/photos/31043530/pexels-photo-31043530.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Can Ceylan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.375602,
               "lng": 127.388035,
@@ -8971,6 +9121,8 @@
             },
             {
               "id": "yangcheon-bichenara-2026",
+              "image": "https://images.pexels.com/photos/14693354/pexels-photo-14693354.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Marcelo Chagas / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 37.5219187,
               "lng": 126.8514919,
@@ -9004,6 +9156,8 @@
             },
             {
               "id": "paradise-city-alpine-holiday-2026",
+              "image": "https://images.pexels.com/photos/38930620/pexels-photo-38930620.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Victor Silva / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 37.4374,
               "lng": 126.4556,
@@ -9038,6 +9192,8 @@
             },
             {
               "id": "first-garden-christmas-2026",
+              "image": "https://images.pexels.com/photos/35359984/pexels-photo-35359984.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Cara Denison / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 37.732645,
               "lng": 126.794974,
@@ -9074,6 +9230,8 @@
             },
             {
               "id": "nami-winter-wonder-2026",
+              "image": "https://images.pexels.com/photos/19544857/pexels-photo-19544857.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · James Wheeler / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.7917285,
               "lng": 127.525144,
@@ -9111,6 +9269,8 @@
             },
             {
               "id": "dongdaemun-jangan-sled-2026",
+              "image": "https://images.pexels.com/photos/30180528/pexels-photo-30180528.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.568775,
               "lng": 127.07653,
@@ -9146,6 +9306,8 @@
             },
             {
               "id": "sokcho-sokroro-winter-glow-2026",
+              "image": "https://images.pexels.com/photos/11042543/pexels-photo-11042543.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Alina Kurson / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 38.20219,
               "lng": 128.58717,
@@ -9179,6 +9341,8 @@
             },
             {
               "id": "asan-jihae-xmas-treestop-2026",
+              "image": "https://images.pexels.com/photos/34743242/pexels-photo-34743242.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Nguyễn Tiến Thịnh / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.7965794,
               "lng": 127.0617227,
@@ -9212,6 +9376,8 @@
             },
             {
               "id": "anseong-farmland-merry-winter-farm-2026",
+              "image": "https://images.pexels.com/photos/5887498/pexels-photo-5887498.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · JOHN CALLERY / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.9919657,
               "lng": 127.1934818,
@@ -9872,6 +10038,8 @@
         },
         {
           "id": "suwon-dodream",
+          "image": "https://images.pexels.com/photos/5063392/pexels-photo-5063392.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "image_credit": "참고 사진 · Monstera Production / Pexels (Pexels License) — 실제 장소 사진 아님",
           "lat": 37.258199,
           "lng": 126.969125,
           "kind": "regular",
@@ -11833,6 +12001,8 @@
       },
       {
         "id": "gwangju-acc-children",
+        "image": "https://images.pexels.com/photos/14286943/pexels-photo-14286943.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "image_credit": "참고 사진 · Asia Culture Center / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 35.145368,
         "lng": 126.919786,
         "kind": "regular",
@@ -12032,6 +12202,8 @@
 ,
             {
               "id": "gyeonggi-aquaplanet-gwanggyo",
+              "image": "https://images.pexels.com/photos/3904916/pexels-photo-3904916.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "image_credit": "참고 사진 · Engin Akyurt / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-23",
               "lat": 37.2843253,
               "lng": 127.0584808,
@@ -13084,8 +13256,11 @@
     }
 
     // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·기관 홍보 이미지).
-    function imageCreditHtml(url) {
+    function imageCreditHtml(url, item) {
       if (!normalizeImageUrl(url)) return "";
+      // v96: 민간 시설·축제처럼 공공누리 사진이 없어 Pexels 참고 사진을 쓴 곳은 그 저작자·라이선스를 밝힌다.
+      const custom = item && item.image_credit ? String(item.image_credit).trim() : "";
+      if (custom) return `<p class="img-credit">${escapeHtml(custom)}</p>`;
       return `<p class="img-credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>`;
     }
 
@@ -15862,7 +16037,7 @@
       // 길찾기·저장·공유는 시트 하단 고정 바, 닫기·제목은 스티키 헤더에 있다.
       document.getElementById("sheetDetail").innerHTML =
         summaryCardHtml(item, detail)
-        + (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo) : "")
+        + (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo, item) : "")
         + discountBoxHtml(item, detail)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
