@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-16eBkpkuUf97gth2veFqq7vLzxiyRtFIZxS7C0bEZ8E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-w1o7chulQ6G2aQJd2mkrJhuLDNuYDveuwoIVzRGL5I4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -1787,6 +1787,41 @@
       overflow: hidden;
     }
     #koreaMap { display: block; width: 100%; height: auto; touch-action: manipulation; }
+    /* v95: 폰에서는 지도가 화면을 다 먹지 않게 높이를 제한한다 → 지도 아래 '목록 보기' 버튼과 목록 헤더·첫 카드가
+       첫 화면에 함께 보인다. 남는 가로 폭은 바다(--map-sea) 색 여백으로 자연스럽게 채워진다. */
+    @media (max-width: 640px) {
+      #koreaMap { height: 360px; height: clamp(260px, 46dvh, 420px); }
+      /* 높이를 줄이며 양옆이 바다 여백이 된 만큼, 범례는 세로로 세워 왼쪽 여백에 둔다
+         (가로로 눕히면 제주 묶음 핀을 가린다) */
+      .map-legend { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 12px; padding: 6px 8px; }
+    }
+    /* 아이폰 SE·작은 안드로이드처럼 세로가 짧은 폰: 목록 보기 버튼과 목록 헤더가 하단 탭바 위에 함께 보이게 */
+    @media (max-width: 640px) and (max-height: 660px) {
+      #koreaMap { height: 260px; height: clamp(220px, 42dvh, 300px); }
+    }
+    /* 지도 아래 목록으로 한 번에 내려가는 버튼(확대 상태에서도 늘 보인다 · 터치 44px 이상) */
+    .map-jump {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 360px;
+      min-height: 44px;
+      margin: -4px auto;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .map-jump:active { transform: scale(0.985); }
     .prov {
       fill: var(--map-land);
       stroke: var(--map-line);
@@ -3741,7 +3776,7 @@
     <section class="map-panel" id="mapPanel" hidden>
       <div class="map-stage">
         <button class="map-back" id="mapBack" type="button" hidden>← 전체 지도</button>
-        <div class="map-hint" id="mapHint">핀을 누르면 아래 목록 · 두 손가락으로 확대</div>
+        <div class="map-hint" id="mapHint">숫자 누르면 아래 목록 · 두 손가락으로 확대·이동</div>
         <button class="map-loc-btn" id="mapLocBtn" type="button" aria-label="내 위치 주변 보기" title="내 위치 주변 보기">📍</button>
         <div class="map-legend" aria-label="핀 색 안내">
           <span><i class="lg-live"></i>진행중</span>
@@ -3778,8 +3813,9 @@
           <g id="pinLayer"></g>
         </svg>
       </div>
+      <button class="map-jump" id="mapJump" type="button" aria-controls="mapList">↓ 목록 보기</button>
       <div class="map-preview" id="mapPreview" hidden></div>
-      <div class="section-head" style="margin:2px 0 0">
+      <div class="section-head" id="mapListHead" style="margin:2px 0 0">
         <h3 class="section-title" style="font-size:13.5px" id="mapListTitle">지도에 보이는 곳</h3>
         <span class="section-count" id="mapListCount">0곳</span>
       </div>
@@ -15087,6 +15123,22 @@
       inlineDetailId = null;
     }
 
+    // 지도를 아무리 확대해도 탭 한 번으로 아래 목록으로 내려간다(스티키 앱바 높이만큼 빼고 부드럽게).
+    function scrollToMapList() {
+      const head = document.getElementById("mapListHead");
+      if (!head) return;
+      const rect = head.getBoundingClientRect ? head.getBoundingClientRect() : null;
+      const bar = document.querySelector ? document.querySelector(".appbar") : null;
+      const barH = bar && bar.getBoundingClientRect ? (bar.getBoundingClientRect().height || 0) : 0;
+      const y = Math.max(0, ((rect && rect.top) || 0) + (window.scrollY || window.pageYOffset || 0) - barH - 8);
+      if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+        const smooth = document.documentElement && document.documentElement.style
+          && ("scrollBehavior" in document.documentElement.style);
+        if (smooth) window.scrollTo({ top: y, behavior: "smooth" });
+        else window.scrollTo(0, y);
+      }
+    }
+
     function getCurrentBounds() {
       if (mapView.bounds) return mapView.bounds;
       if (mapView.region) {
@@ -15148,12 +15200,20 @@
       const isZoomed = Boolean(mapView.region || mapView.bounds);
       back.hidden = !isZoomed;
       hint.textContent = mapView.region
-        ? (REGION_NAME[mapView.region] || "지도")
-        : (isZoomed ? "핀이나 숫자를 눌러 확인" : "숫자 누르면 아래 목록 · 두 손가락/+ −로 확대");
+        ? `${REGION_NAME[mapView.region] || "지도"} · 두 손가락으로 이동`
+        : (isZoomed ? "두 손가락으로 이동 · 핀을 눌러 확인" : "숫자 누르면 아래 목록 · 두 손가락으로 확대·이동");
 
       const local = mapView.region ? clusterItems(mapView.region, items) : items;
       // u = 화면 1px에 해당하는 지도 단위. 확대해도 핀·버블 크기가 화면에서 같게 보인다.
-      const u = bounds.w / 340;
+      // 폰처럼 지도 높이를 고정해 맞춘 화면(세로가 먼저 차는 경우)에서는 실제 배율로 계산해
+      // 핀·숫자가 작아지지 않게 한다. (데스크톱은 지금까지와 같은 값 = bounds.w / 340)
+      let u = bounds.w / 340;
+      const mapRect = document.getElementById("koreaMap").getBoundingClientRect
+        ? document.getElementById("koreaMap").getBoundingClientRect() : null;
+      if (mapRect && mapRect.width > 0 && mapRect.height > 0) {
+        const fit = Math.min(mapRect.width / bounds.w, mapRect.height / bounds.h);
+        if (fit < (mapRect.width / bounds.w) - 0.001) u = 1 / fit;
+      }
       const allowCluster = bounds.w > 18;
 
       if (!allowCluster) {
@@ -15281,6 +15341,8 @@
         : "지도에 보이는 곳";
       document.getElementById("mapListCount").textContent =
         `${items.length}곳${hiddenCount > 0 ? ` · 좌표 없음 ${hiddenCount}곳 제외` : ""}`;
+      const jumpBtn = document.getElementById("mapJump");
+      if (jumpBtn) jumpBtn.textContent = items.length ? `↓ 목록 ${items.length}곳 보기` : "↓ 목록 보기";
 
       if (!items.length) {
         box.innerHTML = `<div class="empty">지도에 표시할 곳이 없어요.<br/>권역이나 조건을 조금 넓혀 보세요.</div>`;
@@ -17608,6 +17670,12 @@
       renderMap();
     });
 
+    const mapJumpBtn = document.getElementById("mapJump");
+    if (mapJumpBtn) mapJumpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      scrollToMapList();
+    });
+
     document.getElementById("mapZoomIn").addEventListener("click", (e) => {
       e.stopPropagation();
       zoomMapBy(0.58);
@@ -17617,79 +17685,65 @@
       zoomMapBy(1.7);
     });
 
+    // 지도 터치 — 두 손가락 = 확대·이동(핀치+팬), 한 손가락 = 화면 스크롤.
+    // 예전에는 확대 상태에서 한 손가락 드래그를 전부 지도 이동으로 가로채(preventDefault) 지도가 화면을 채운
+    // 폰에서 아래 목록으로 내려갈 수 없는 스크롤 트랩이 있었다. 이제 한 손가락은 지도에 잡지 않는다.
     (function bindMapTouch() {
       const svg = document.getElementById("koreaMap");
       let mode = null;
       let startBounds = null;
-      let startX = 0, startY = 0;
       let startDist = 0;
+      let anchorX = 0, anchorY = 0; // 두 손가락 시작점(가운데) 아래의 지도 좌표
 
       const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      const touchMid = (t1, t2) => ({ x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 });
 
       svg.addEventListener("touchstart", (e) => {
         if (e.touches.length === 2) {
-          mode = "pinch";
+          const rect = svg.getBoundingClientRect();
           startBounds = getCurrentBounds();
           startDist = touchDist(e.touches[0], e.touches[1]);
-        } else if (e.touches.length === 1) {
-          const b = getCurrentBounds();
-          if (b.w < MAP_HOME.w - 2 || mapView.region) {
-            mode = "pan";
-            startBounds = b;
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-          } else {
-            mode = null;
-          }
+          const mid = touchMid(e.touches[0], e.touches[1]);
+          const rx = rect.width > 0 ? (mid.x - rect.left) / rect.width : 0.5;
+          const ry = rect.height > 0 ? (mid.y - rect.top) / rect.height : 0.5;
+          anchorX = startBounds.x + startBounds.w * rx;
+          anchorY = startBounds.y + startBounds.h * ry;
+          mode = "pinch";
+        } else {
+          mode = null;
         }
       }, { passive: true });
 
       svg.addEventListener("touchmove", (e) => {
-        if (mode === "pinch" && e.touches.length === 2 && startDist > 0) {
-          e.preventDefault();
-          const rect = svg.getBoundingClientRect();
-          const midX = ((e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left) / rect.width;
-          const midY = ((e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top) / rect.height;
-          const d = touchDist(e.touches[0], e.touches[1]);
-          const factor = startDist / Math.max(d, 10);
-          const nw = startBounds.w * factor;
-          const nh = startBounds.h * factor;
-          if (nw >= MAP_HOME.w - 2) {
-            mapView.region = null;
-            mapView.bounds = null;
-          } else {
-            const ax = startBounds.x + startBounds.w * midX;
-            const ay = startBounds.y + startBounds.h * midY;
-            mapView.bounds = clampBounds({
-              x: ax - nw * midX,
-              y: ay - nh * midY,
-              w: nw,
-              h: nh
-            });
-          }
-          renderMap();
-        } else if (mode === "pan" && e.touches.length === 1 && startBounds) {
-          const dxPx = e.touches[0].clientX - startX;
-          const dyPx = e.touches[0].clientY - startY;
-          if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) {
-            e.preventDefault();
-            const rect = svg.getBoundingClientRect();
-            const dx = (dxPx / rect.width) * startBounds.w;
-            const dy = (dyPx / rect.height) * startBounds.h;
-            mapView.bounds = clampBounds({
-              x: startBounds.x - dx,
-              y: startBounds.y - dy,
-              w: startBounds.w,
-              h: startBounds.h
-            });
-            renderMap();
-          }
+        if (mode !== "pinch" || e.touches.length !== 2 || !startBounds || startDist <= 0) return;
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const mid = touchMid(e.touches[0], e.touches[1]);
+        // 지금 두 손가락 가운데가 차지하는 화면 비율 → 이 위치에 처음 잡은 지도 좌표(anchor)가 따라온다(핀치+팬).
+        const rx = rect.width > 0 ? (mid.x - rect.left) / rect.width : 0.5;
+        const ry = rect.height > 0 ? (mid.y - rect.top) / rect.height : 0.5;
+        const d = touchDist(e.touches[0], e.touches[1]);
+        const factor = startDist / Math.max(d, 10);
+        const nw = startBounds.w * factor;
+        const nh = startBounds.h * factor;
+        if (nw >= MAP_HOME.w - 2 || nh >= MAP_HOME.h - 2) {
+          mapView.region = null;
+          mapView.bounds = null;
+        } else {
+          mapView.bounds = clampBounds({
+            x: anchorX - nw * rx,
+            y: anchorY - nh * ry,
+            w: nw,
+            h: nh
+          });
         }
+        renderMap();
       }, { passive: false });
 
-      svg.addEventListener("touchend", () => {
-        mode = null;
+      svg.addEventListener("touchend", (e) => {
+        if (!e || !e.touches || e.touches.length < 2) mode = null;
       }, { passive: true });
+      svg.addEventListener("touchcancel", () => { mode = null; }, { passive: true });
     })();
 
     // ➕ 장소 추천 / 💬 불편·오류 제보 / 💬 기타 문의 시트 열기·닫기·보내기 (같은 시트, 탭으로 전환)
