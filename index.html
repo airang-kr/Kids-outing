@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-vJAJv7xabt/4LubPhWwGC7e3yZ3R8GTaq/XMHakTF8c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-gvgSJzZQd7Q24YBWbljwSwNLRojNMOkhOCaOjnuFDUM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,9 +52,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=92" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=92" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=92" />
+  <link rel="icon" href="icons/icon.svg?v=93" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=93" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=93" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +65,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=92" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=93" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 277곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=92" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=93" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -3609,7 +3609,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=92" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=93" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -4141,11 +4141,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=92"></script>
-  <script src="data/tourapi.js?v=92"></script>
-  <script src="data/benefits.js?v=92"></script>
-  <script src="data/facilities.js?v=92"></script>
-  <script src="data/weather.js?v=92"></script>
+  <script src="assets/core.js?v=93"></script>
+  <script src="data/tourapi.js?v=93"></script>
+  <script src="data/benefits.js?v=93"></script>
+  <script src="data/facilities.js?v=93"></script>
+  <script src="data/weather.js?v=93"></script>
   <script>
     const FESTIVALS = [
       {
@@ -12829,7 +12829,11 @@
       if (e) e.stopPropagation();
       const key = "outing_fav_" + id;
       if (isFav(id)) localStorage.removeItem(key);
-      else localStorage.setItem(key, "1");
+      else {
+        localStorage.setItem(key, "1");
+        // v93: 저장(찜)을 새로 담을 때만 익명 집계(favorite)에 남긴다 — 해제는 세지 않는다.
+        visitTracker.favorite(id);
+      }
       render();
     }
 
@@ -15205,7 +15209,7 @@
       const navLink = discountCtaUrl(item)
         ? ""
         : (official
-          ? `<a class="btn-secondary" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
+          ? `<a class="btn-secondary" data-outbound="${escapeHtml(item.id)}" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
           : (search ? `<a class="btn-secondary" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : ""));
       const photo = itemImage(item, detail);
       return `<div class="ml-detail" data-inline="${escapeHtml(item.id)}">
@@ -15547,7 +15551,7 @@
           <p class="summary-line">${escapeHtml(summaryLine(item, detail))}</p>
           <div class="summary-chips">${summaryChipsHtml(item, detail)}</div>
           <p class="route-note" id="routeNote"></p>
-          <a class="btn-primary official-cta" id="officialLink" target="_blank" rel="noopener" style="display:none">🔗 공식 안내 보기</a>
+          <a class="btn-primary official-cta" id="officialLink" target="_blank" rel="noopener" data-outbound="${escapeHtml(item.id)}" style="display:none">🔗 공식 안내 보기</a>
           <a class="btn-secondary official-cta" id="searchLink" target="_blank" rel="noopener" style="display:none">🔎 공식 홈페이지 없음 · 검색으로 찾기</a>
           <button class="copy-url-btn" id="officialCopyBtn" type="button" tabindex="-1" aria-hidden="true" style="display:none">📋 공식 안내 주소 복사</button>
         </div>`;
@@ -15572,7 +15576,7 @@
         : "";
       const src = discountCtaUrl(item);
       const cta = src
-        ? `<a class="btn-primary discount-cta" href="${escapeHtml(src)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>`
+        ? `<a class="btn-primary discount-cta" data-outbound="${escapeHtml(item.id)}" href="${escapeHtml(src)}" target="_blank" rel="noopener">🎫 공식 예매·안내 보기</a>`
         : "";
       return `<div class="sheet-box discount-box">
           <h4>💡 할인·무료 꿀팁</h4>
@@ -15758,7 +15762,7 @@
 
       // v90: 공유 문구에 무료/요금/할인/주차 한 줄 요약을 자동으로 붙인다.
       const shareBtn = document.getElementById("shareBtn");
-      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id), shareSummaryLine(item, detail));
+      if (shareBtn) shareBtn.onclick = () => shareTarget(item.title + " — 아이랑폴짝", placeLink(item.id), shareSummaryLine(item, detail), item.id);
     }
 
     /* ───────── 바텀시트: 배경 스크롤 잠금 + 아래로 밀어 닫기 ───────── */
@@ -17163,6 +17167,8 @@
       }
 
       if (list.length === 0) {
+        // v93: 검색어를 넣었는데 결과가 0건이면 '헛검색' 사실만 익명 집계로 남긴다(검색어 원문은 보내지 않는다).
+        if (searchQ) visitTracker.searchZero();
         let emptyMsg = themeActive
           ? "이 테마에 맞는 곳이 없어요.<br/>나이·권역을 바꾸거나 검색어를 지워 보세요."
           : "조건에 맞는 곳이 없어요.<br/>권역이나 검색어를 조금 넓혀 보세요.";
@@ -17582,6 +17588,15 @@
         openDetail(card.dataset.open);
       });
     }
+
+    // v93: 전환 행동 — 공식 예매·안내 버튼(a[data-outbound]) 클릭을 한 곳에서 받는다.
+    //      링크 이동은 막지 않는다(새 탭으로 열린다).
+    function handleOutboundClick(e) {
+      const node = e && e.target && typeof e.target.closest === "function" ? e.target.closest("a[data-outbound]") : null;
+      if (!node) return;
+      visitTracker.outboundClick(node.getAttribute("data-outbound"));
+    }
+    document.addEventListener("click", handleOutboundClick, true);
 
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
@@ -18149,7 +18164,7 @@
       ].join("");
 
       const officialLink = official
-        ? `<a class="btn-secondary wide" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
+        ? `<a class="btn-secondary wide" data-outbound="${escapeHtml(item.id)}" href="${escapeHtml(official)}" target="_blank" rel="noopener">🔗 공식 안내 보기</a>`
         : (search ? `<a class="btn-secondary wide" href="${escapeHtml(search)}" target="_blank" rel="noopener">🔎 검색으로 찾기</a>` : "");
       const routeLinks = routes
         ? `<a class="btn-secondary" href="${escapeHtml(routes.kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>`
@@ -18344,7 +18359,7 @@
       const title = (window.KidsCore && KidsCore.pickShareTitle) ? KidsCore.pickShareTitle(item) : item.title;
       const text = (window.KidsCore && KidsCore.pickShareText) ? KidsCore.pickShareText(item) : String(item.title || "");
       trackEvent("pick_one_share", { place_id: item.id, method: canUseShareSheet() ? "share" : "copy" });
-      return shareTarget(title, url, text);
+      return shareTarget(title, url, text, item.id);
     }
 
     // 카드 안 버튼(공유·상세)은 한 번만 건 클릭 위임이 받는다(카드를 다시 그려도 그대로 동작).
@@ -18495,7 +18510,9 @@
 
     // navigator.share가 있는 폰이면 공유 시트를 먼저 띄우고, 없거나 막히면 문구+링크 복사로 내려온다.
     // v80: 어느 공유 버튼이든 주소는 shareableUrl을 거쳐 notrack=1을 떼고 utm_source=share&utm_medium=social을 붙인다.
-    function shareTarget(titleText, url, bodyText) {
+    // v93: 공유 버튼을 누른 순간 익명 집계(share)에 한 줄 남긴다 — 장소 공유면 placeId, 앱·찜목록 전체면 null.
+    function shareTarget(titleText, url, bodyText, placeId) {
+      visitTracker.share(placeId || null);
       const cleanUrl = shareableUrl(url);
       const body = bodyText ? String(bodyText) : "";
       const payload = body ? body + "\n" + cleanUrl : cleanUrl;

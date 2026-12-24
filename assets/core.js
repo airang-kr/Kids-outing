@@ -2172,6 +2172,13 @@
     return "";
   }
 
+  // ?check=1|true → 자동 점검 모드. assets/track.js 의 isCheck() 와 같은 규칙이다(v93).
+  // 점검하면서 앱을 눌러도 page_views 에 한 줄도 남기지 않는다.
+  function trackIsCheck(search) {
+    var flag = String(trackQuery(search, "check") || "").trim().toLowerCase();
+    return flag === "1" || flag === "true";
+  }
+
   // 다른 사이트에서 넘어왔을 때 그 사이트 이름(host)만 남긴다.
   // 경로·검색어·내 도메인은 버린다(같은 앱 안 이동은 '유입'이 아니다).
   function trackReferrerHost(referrer, selfHost) {
@@ -2265,6 +2272,7 @@
     var on = !!(base && anon && send);
     var visitSent = false;
     var places = null;
+    var checkParam = trackIsCheck(search); // v93: ?check=1 제외(assets/track.js 와 통일)
     var notrackParam = trackNotrackValue(trackQuery(search, "notrack"));
     // v92: ?nolog=1·?nolog=0 도 ?notrack 과 같은 제외 스위치다.
     if (!notrackParam) notrackParam = trackNotrackValue(trackQuery(search, "nolog"));
@@ -2334,6 +2342,7 @@
     function visit() {
       if (isExcluded()) return Promise.resolve({ ok: false, skipped: "notrack" });
       if (!on) return Promise.resolve({ ok: false, reason: "off" });
+      if (checkParam) return Promise.resolve({ ok: false, skipped: "check" }); // v93
       if (visitSent || trackRead(session, VISIT_SESSION_KEY) === "1") {
         return Promise.resolve({ ok: false, reason: "duplicate" });
       }
@@ -2348,6 +2357,7 @@
       var id = String(placeId == null ? "" : placeId).trim();
       if (isExcluded()) return Promise.resolve({ ok: false, skipped: "notrack" });
       if (!on) return Promise.resolve({ ok: false, reason: "off" });
+      if (checkParam) return Promise.resolve({ ok: false, skipped: "check" }); // v93
       if (!PLACE_ID_RE.test(id)) return Promise.resolve({ ok: false, reason: "invalid" });
       var seen = rememberedPlaces();
       if (seen[id]) return Promise.resolve({ ok: false, reason: "duplicate" });
@@ -2365,13 +2375,41 @@
       return post(eventRow("place_view", id));
     }
 
+    // v93: 전환 행동 4종 — 공식 예매·안내 클릭(outbound_click) · 저장 추가(favorite) · 공유(share) · 검색 0건(search_zero).
+    //   - 장소와 무관한 이벤트(search_zero · 앱 전체 공유)는 place_id 를 null 로 보낸다.
+    //   - 검색어 원문은 절대 보내지도 저장하지도 않는다 — search_zero 는 '결과가 0건이었다'는 사실만.
+    //   - visit·place_view 와 같은 제외 스위치(?notrack/?nolog)·?check=1·봇 차단·15초 중복 가드를 똑같이 쓴다.
+    function conversion(eventType, placeId) {
+      if (isExcluded()) return Promise.resolve({ ok: false, skipped: "notrack" });
+      if (!on) return Promise.resolve({ ok: false, reason: "off" });
+      if (checkParam) return Promise.resolve({ ok: false, skipped: "check" });
+      if (trackIsBotOrAutomation()) return Promise.resolve({ ok: false, skipped: "bot" });
+      var id = placeId == null ? "" : String(placeId).trim();
+      if (eventType === "search_zero") id = "";               // 검색 0건에는 장소를 붙이지 않는다
+      else if (id && !PLACE_ID_RE.test(id)) return Promise.resolve({ ok: false, reason: "invalid" });
+      if (!id && eventType !== "search_zero" && eventType !== "share") {
+        return Promise.resolve({ ok: false, reason: "invalid" }); // outbound_click·favorite 는 장소 ID 가 있어야 한다
+      }
+      if (trackRecentBlocked(local, eventType, id)) return Promise.resolve({ ok: false, reason: "duplicate" });
+      return post(eventRow(eventType, id));
+    }
+    function outboundClick(placeId) { return conversion("outbound_click", placeId); }
+    function favorite(placeId) { return conversion("favorite", placeId); }
+    function share(placeId) { return conversion("share", placeId); }
+    function searchZero() { return conversion("search_zero", ""); }
+
     return {
       mode: on ? "supabase" : "off",
       table: table,
       visit: visit,
       placeView: placeView,
+      outboundClick: outboundClick,
+      favorite: favorite,
+      share: share,
+      searchZero: searchZero,
       row: eventRow,
       notrack: notrackParam,
+      isCheck: function () { return checkParam; },
       isBot: trackIsBotOrAutomation,
       isExcluded: isExcluded,
       setExcluded: setExcluded
@@ -2494,6 +2532,8 @@
     trackQuery: trackQuery,
     trackNotrackValue: trackNotrackValue,
     trackIsBotOrAutomation: trackIsBotOrAutomation,
+    trackIsCheck: trackIsCheck,
+    CONVERSION_EVENTS: ["outbound_click", "favorite", "share", "search_zero"],
     createTracker: createTracker,
     NOTRACK_KEY: NOTRACK_KEY,
     RECENT_KEY: RECENT_KEY,

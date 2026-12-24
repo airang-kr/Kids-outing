@@ -264,8 +264,11 @@ grant insert (place_name, region, reason, official_url) on table public.place_su
 -- 새 제보 보기(오너): Supabase 대시보드 Table Editor → place_suggestions
 
 -- ─────────────────────────────────────────────────────────────
--- 6. 익명 방문·장소 열람 집계 (page_views)
+-- 6. 익명 방문·장소 열람·행동 집계 (page_views)
 --    앱이 화면을 열 때 'visit', 장소 상세를 열 때 'place_view' 한 줄을 남긴다.
+--    v93부터 행동(전환) 4종도 같은 표에 남긴다:
+--      outbound_click(공식 예매·안내 버튼 클릭) · favorite(장소 저장 추가) · share(공유 버튼) · search_zero(검색 결과 0건)
+--      search_zero 에는 검색어 원문을 담지 않는다(place_id null).
 --    누가 왔는지는 모르고(이름·번호·IP 없음), 이 기기의 짧은 무작위 visitor_id 하나로만 구분한다.
 --    유입은 utm_source(공유 링크 표시)와 referrer_host(넘어온 사이트 이름)만 본다.
 --    앱은 insert만 하고 응답을 받지 않는다(Prefer: return=minimal). 고치기·지우기는 막는다.
@@ -275,7 +278,7 @@ grant insert (place_name, region, reason, official_url) on table public.place_su
 -- ─────────────────────────────────────────────────────────────
 create table if not exists public.page_views (
   id uuid primary key default gen_random_uuid(),
-  event_type text not null default 'visit' check (event_type in ('visit', 'place_view')),
+  event_type text not null default 'visit' check (event_type in ('visit', 'place_view', 'outbound_click', 'favorite', 'share', 'search_zero')),
   place_id text check (place_id is null or place_id ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'),
   utm_source text check (utm_source is null or char_length(utm_source) <= 40),
   referrer_host text check (referrer_host is null or char_length(referrer_host) <= 80),
@@ -283,9 +286,9 @@ create table if not exists public.page_views (
   created_at timestamptz not null default now()
 );
 
-comment on table public.page_views is '아이랑폴짝 — 익명 방문(visit)·장소 열람(place_view) 집계';
-comment on column public.page_views.event_type is 'visit(앱을 엶) / place_view(장소 상세를 엶)';
-comment on column public.page_views.place_id is 'place_view일 때 연 장소 ID (visit이면 null)';
+comment on table public.page_views is '아이랑폴짝 — 익명 방문(visit)·장소 열람(place_view)·행동(전환) 집계';
+comment on column public.page_views.event_type is 'visit(앱을 엶) / place_view(장소 상세) / outbound_click(공식 예매·안내 클릭) / favorite(저장 추가) / share(공유) / search_zero(검색 0건, 검색어 미저장)';
+comment on column public.page_views.place_id is 'place_view·outbound_click·favorite·share 일 때의 장소 ID (visit·search_zero·앱 전체 공유는 null)';
 comment on column public.page_views.utm_source is '공유 링크의 utm_source(최대 40자)';
 comment on column public.page_views.referrer_host is '넘어온 사이트 host(내 도메인·빈 값은 null, 최대 80자)';
 comment on column public.page_views.visitor_id is '이 기기에만 두는 짧은 무작위 ID(최대 40자, 개인 식별 정보 아님)';
@@ -306,7 +309,7 @@ create policy "page_views: anyone can add"
   for insert
   to anon, authenticated
   with check (
-    event_type in ('visit', 'place_view')
+    event_type in ('visit', 'place_view', 'outbound_click', 'favorite', 'share', 'search_zero')
     and (place_id is null or place_id ~ '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
     and (utm_source is null or char_length(utm_source) <= 40)
     and (referrer_host is null or char_length(referrer_host) <= 80)

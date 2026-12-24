@@ -27,7 +27,12 @@
  *   ③ 같은 기기에서 같은 줄(visit|장소ID)을 아주 짧은 사이(15초)에 두 번 보내지 않는다(여러 탭·빠른 연속 열림 대비).
  *      다른 장소 클릭이나 시간이 지난 뒤의 새 방문은 그대로 센다.
  *
- * 보내는 것: event_type(visit·place_view) · place_id(장소 페이지일 때만) · utm_source · referrer_host · visitor_id
+ * v93 — 정적 장소 페이지(p/)의 공식 예매·안내 버튼 클릭(outbound_click)
+ *   검색으로 바로 들어온 사람이 공식 예매·안내 링크를 눌렀는지 센다. event_type='outbound_click' · place_id=이 페이지의 장소.
+ *   페이지가 다른 주소로 넘어가도 전송이 남도록 keepalive: true 로 보낸다(이동은 막지 않는다).
+ *   visit·place_view 와 같은 제외 스위치·?check=1·봇 차단·15초 중복 가드를 그대로 쓴다.
+ *
+ * 보내는 것: event_type(visit·place_view·outbound_click) · place_id(장소 페이지일 때만) · utm_source · referrer_host · visitor_id
  *            → 이름·전화·이메일·IP·화면 내용은 보내지 않는다. 쿠키도 쓰지 않는다.
  * 안 보내는 때: ?notrack=1·?nolog=1(이 기기 제외) · ?check=1(자동 점검) · 자동화 브라우저·봇 UA·SNS 미리보기 크롤러
  *            · 이 기기 제외 스위치가 켜져 있을 때 · 15초 안에 같은 줄을 또 보낼 때 · ?notrack=0·?nolog=0 이면 다시 보낸다.
@@ -224,11 +229,13 @@
     return true;
   }
 
-  function eventRow(eventType) {
+  function eventRow(eventType, pidOverride) {
     var local = store("localStorage");
+    var place = pidOverride !== undefined ? String(pidOverride || "").trim() : placeId();
+    if (place && !PLACE_ID_RE.test(place)) place = "";
     return {
       event_type: eventType,
-      place_id: placeId() || null,
+      place_id: place || null,
       utm_source: utmSource() || null,
       referrer_host: referrerHost() || null,
       visitor_id: clip(visitorId(local), VISITOR_MAX) || null
@@ -284,8 +291,47 @@
     return true;
   }
 
+  // v93: 정적 장소 페이지(p/)의 '🎫 공식 예매·안내 보기' · '🔗 공식 안내 보기' 링크 클릭.
+  //   페이지가 곧바로 다른 주소로 넘어가도 전송이 남도록 keepalive: true(sendRow)로 보낸다.
+  function outboundClick(pid) {
+    var id = pid === undefined ? placeId() : String(pid || "").trim();
+    if (!id || !PLACE_ID_RE.test(id)) return false;
+    var local = store("localStorage");
+    if (!canSend(local)) return false;
+    if (recentBlocked(local, "outbound_click", id)) return false;
+    sendRow(eventRow("outbound_click", id));
+    return true;
+  }
+
+  // 장소 페이지(p/)의 공식 안내·예매 링크에만 클릭을 건다(가이드·허브는 kids-place 메타가 없어 걸리지 않는다).
+  function isOutboundLink(node) {
+    var el = node;
+    for (var depth = 0; el && depth < 8; depth += 1) {
+      if (el.tagName && String(el.tagName).toLowerCase() === "a") {
+        var cls = " " + String(el.className || "") + " ";
+        return cls.indexOf(" book-btn ") > -1 || cls.indexOf(" official ") > -1;
+      }
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  function bindOutboundClicks() {
+    if (!doc || typeof doc.addEventListener !== "function") return;
+    if (!placeId()) return;
+    try {
+      doc.addEventListener("click", function (ev) {
+        try {
+          var target = ev && ev.target;
+          if (target && isOutboundLink(target)) outboundClick(placeId());
+        } catch (err) { /* 조용히 */ }
+      }, true);
+    } catch (err) { /* 조용히 */ }
+  }
+
   try { visit(); } catch (err) { /* 페이지는 그대로 읽힌다 */ }
   try { placeView(); } catch (err) { /* 페이지는 그대로 읽힌다 */ }
+  try { bindOutboundClicks(); } catch (err) { /* 페이지는 그대로 읽힌다 */ }
 
   // 점검용(브라우저 콘솔·tests/verify.py): window.KidsStaticTrack.visit() 로 한 번 더 시도할 수 있다.
   try {
@@ -293,10 +339,11 @@
       window.KidsStaticTrack = {
         visit: visit,
         placeView: placeView,
-        row: function (eventType) {
+        outboundClick: outboundClick,
+        row: function (eventType, pid) {
           var type = String(eventType || "visit");
-          if (type !== "visit" && type !== "place_view") type = "visit";
-          return eventRow(type);
+          if (type !== "visit" && type !== "place_view" && type !== "outbound_click") type = "visit";
+          return eventRow(type, pid);
         },
         isCheck: isCheck,
         isBotOrAutomation: isBotOrAutomation,
