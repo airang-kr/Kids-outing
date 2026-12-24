@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-fQ7zGj3fWQAtiUgDGB1JAr5WYWr2on/lODzQcVdH9AM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-16eBkpkuUf97gth2veFqq7vLzxiyRtFIZxS7C0bEZ8E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -3555,8 +3555,14 @@
     .notrack-switch.on { color: var(--accent); border-color: var(--accent); }
     .notrack-switch.on .notrack-switch-knob { background: var(--accent); }
     .notrack-switch.on .notrack-switch-knob::after { transform: translateX(10px); }
-    /* 안내 제목을 5번 두드릴 때 두 번 탭 확대에 먹히지 않게 */
-    .care-t[data-notrack-tap] { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+    /* 안내 제목을 5번 두드릴 때 두 번 탭 확대·글자 선택·탭 강조에 먹히지 않게 (iOS WebKit·인앱 브라우저 포함) */
+    .care-t[data-notrack-tap] {
+      touch-action: manipulation;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
 
     /* ── 아이폰 자동 확대 방지 ──
        iOS Safari는 글자가 16px보다 작은 입력칸(input·textarea·select)에 포커스가 들어가면
@@ -12067,10 +12073,10 @@
 
     /* ───────── 🚫 내 기기 방문 통계 제외 (운영자만 여는 숨은 스위치) ───────── */
     // 일반 방문자 화면에는 이 스위치가 아예 보이지 않는다. 👣 내 기록 탭의 '기록은 이 휴대폰에만'
-    // 안내 제목을 2초 안에 5번 누르면 그 기기에서만 열리고, 다시 5번 누르면 숨는다.
+    // 안내 제목을 3초 안에 5번 누르면 그 기기에서만 열리고, 다시 5번 누르면 숨는다.
     // 한 번 켜 두면(kidapp_notrack_v1 === "1") 다음 방문에도 계속 보여서 언제든 끌 수 있다.
     const NOTRACK_TAPS = 5;
-    const NOTRACK_TAP_MS = 2000;
+    const NOTRACK_TAP_MS = 3000;
     let notrackRevealed = false; // 이 화면을 연 뒤 5연타로 연 상태(새로고침하면 다시 숨는다)
     let notrackTapAt = [];
 
@@ -12116,7 +12122,7 @@
       return on;
     }
 
-    // 안내 제목 5연타(2초 안) — 다섯 번째에 스위치를 열거나 닫는다.
+    // 안내 제목 5연타(3초 안) — 다섯 번째에 스위치를 열거나 닫는다.
     function notrackTap() {
       const now = Date.now();
       notrackTapAt = notrackTapAt.filter((at) => now - at < NOTRACK_TAP_MS);
@@ -13416,7 +13422,7 @@
 
     // 찜·기록 화면의 안내 카드: 캐시를 지우면 사라진다는 말과 백업·복원 버튼.
     function careCardHtml() {
-      // 제목(.care-t)은 숨은 스위치를 여는 자리다(2초 안에 5번). 평소엔 그냥 안내 문구로 보인다.
+      // 제목(.care-t)은 숨은 스위치를 여는 자리다(3초 안에 5번). 평소엔 그냥 안내 문구로 보인다.
       return `<div class="care-card">
         <div class="care-t" data-notrack-tap>⚠️ 기록은 이 휴대폰에만 저장돼요</div>
         <p class="care-p">로그인이 없는 앱이라 <b>찜과 다녀온 기록이 이 휴대폰·브라우저에만</b> 저장돼요. 브라우저 <b>캐시·웹사이트 데이터를 삭제</b>하거나 기기를 바꾸면 기록이 지워질 수 있어요.</p>
@@ -17105,11 +17111,25 @@
       // 숨은 스위치·5연타는 다시 그려도 한 번만 그리드에 위임해 둔다(카드마다 붙일 필요 없음).
       if (grid.dataset && grid.dataset.notrackBound !== "1") {
         grid.dataset.notrackBound = "1";
+        let notrackTouchAt = 0; // touchend로 이미 센 탭 뒤에 따라오는 click 중복 방지
+        // iOS WebKit·네이버/인스타/스레드 인앱 브라우저는 빠른 5연타에서 click이 빠지거나
+        // 늦게 와 touchend로 바로 센다. touchend 기본 동작(더블탭 확대·글자 선택·지연 click)은 막는다.
+        grid.addEventListener("touchend", (e) => {
+          const el = e && e.target;
+          if (!el || typeof el.closest !== "function") return;
+          if (!el.closest("[data-notrack-tap]")) return;
+          notrackTouchAt = Date.now();
+          if (e.cancelable && typeof e.preventDefault === "function") e.preventDefault();
+          notrackTap();
+        }, { passive: false });
         grid.addEventListener("click", (e) => {
           const el = e && e.target;
           if (!el || typeof el.closest !== "function") return;
           // 스위치 안쪽 글자·손잡이를 눌러도 버튼 전체로 받는다.
-          if (el.closest("[data-notrack-tap]")) notrackTap();
+          if (el.closest("[data-notrack-tap]")) {
+            if (Date.now() - notrackTouchAt < 700) return; // touchend로 이미 셈
+            notrackTap();
+          }
           else if (el.closest("[data-notrack-toggle]")) toggleNotrack();
         });
       }
