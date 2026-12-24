@@ -42,7 +42,7 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "96"
+VER = "98"
 DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -1966,7 +1966,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <div class="cta-row cta-bottom">
     <a class="cta" href="../../?utm_source={guide_utm}&amp;utm_medium=guide">가까운 곳부터 지도로 보기</a>
   </div>
-  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내 · 일부 장소는 Pexels 참고 사진(Pexels License, 실제 장소 사진 아님)</p>
+  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내 · 일부 장소는 Wikimedia Commons(CC0·CC BY·CC BY-SA, 저작자 표기) · 일부 장소는 Pexels 참고 사진(Pexels License, 실제 장소 사진 아님)</p>
 </div>
 <footer>
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
@@ -2590,7 +2590,7 @@ def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict]
         "## 출처·한계",
         "",
         "- 장소 정보는 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI에서 확인한 내용입니다.",
-        "- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다.",
+        "- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 일부 장소는 Wikimedia Commons의 CC0·CC BY·CC BY-SA 사진을 저작자·라이선스 표기와 함께 싣습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다.",
         "- 요금·운영시간·휴관일·개장일은 주최 측 사정과 날씨로 바뀔 수 있습니다. 방문 전 공식 안내를 확인하세요.",
         f"- 문의·정정 요청: onepick_note0@naver.com (또는 앱의 '💬 기타 문의' 탭)",
         "",

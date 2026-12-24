@@ -1123,7 +1123,10 @@
   function pickableNow(item) {
     if (!item || !item.id) return false;
     if (item.kind === "regular") return true; // always — 상시 운영
-    return item.status === "live"; // ongoing — 지금 진행 중
+    if (item.status !== "live") return false; // ongoing — 지금 진행 중 (ended·soon 제외)
+    // v98: 상태가 live여도 기간 종료일이 지났으면(예: endDate를 새로 읽어 12.24 종료로 밝혀진 행사) 뽑지 않는다.
+    var left = endInDays(item);
+    return left === null || left >= 0;
   }
 
   function pickIsFree(item) {
@@ -1564,52 +1567,142 @@
 
   // 기간 문자열에서 마지막 날짜를 읽어 오늘까지 남은 일수를 센다(지난 날짜면 음수). 못 읽으면 null.
   // "2026.12.19(토) ~ 2027.8.31 · 09:30~18:00" / "12.19~1.4" / "2026.12.24~2027.1.31" 모두 읽는다.
-  // 기간 문자열에 나오는 날짜를 모두 모아 가장 늦은 날(마지막 날)을 고른다.
-  // "2026.12.11~13", "2026.12.5~12.26", "12.18~20 · 12.24~1.3"처럼 줄임표기가 섞여도 읽는다.
+  // v98: 설명·괄호 속 다른 행사 날짜를 종료일로 오인하지 않게, 괄호 밖 '·'·','로 나눈 첫 조각과
+  //      날짜로 시작하는 이어지는 조각("12.18~20", "18~20")만 기간으로 본다.
+  //      예) "2026.12.24(목) 하루 · ... 연계 메리 한빛 크리스마스는 12.25 17:30~21:00" → 12.24
+  //          "2026.12.6~연말(...), 공원 10:00~22:00, 윈터마켓·퍼레이드 12.11~13" → 12.31(연말)
+  //      끝을 날짜로 적지 않은 기간("~폐장 시까지", "~동계시즌", "종료일 미정")은 null(마감 없음).
+  //      데이터가 periodEnd("YYYY-MM-DD")를 따로 적어 두면 그것을 우선한다.
   function endDate(item, today) {
-    var text = String(item && item.period ? item.period : "");
+    if (!item) return null;
+    var override = String(item.periodEnd || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(override)) {
+      var oy = +override.slice(0, 4), om = +override.slice(5, 7), od = +override.slice(8, 10);
+      if (om >= 1 && om <= 12 && od >= 1 && od <= daysInMonth(oy, om)) return { year: oy, month: om, day: od };
+    }
+    var text = String(item.period != null ? item.period : "").replace(/\s+/g, " ");
     if (!text) return null;
     var now = today instanceof Date ? today : new Date();
-    var tokens = [], m;
     var fullRe = /(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
-    while ((m = fullRe.exec(text)) !== null) {
-      tokens.push({ at: m.index, to: fullRe.lastIndex, year: +m[1], month: +m[2], day: +m[3] });
-    }
-    var taken = function (at) {
-      for (var i = 0; i < tokens.length; i += 1) {
-        if (at >= tokens[i].at && at < tokens[i].to) return true;
-      }
-      return false;
-    };
     var mdRe = /(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
-    while ((m = mdRe.exec(text)) !== null) {
-      if (taken(m.index)) continue;
-      tokens.push({ at: m.index, to: mdRe.lastIndex, month: +m[1], day: +m[2] });
-    }
     // "2026.12.11~13"처럼 일만 적힌 마지막 날.
     // 뒤에 '시'가 붙은 숫자는 날짜가 아니라 시각이다 — "간식 부스 13~18시"의 18 을 12월 18일로 읽지 않는다.
     var bareRe = /[~\-–]\s*(\d{1,2})(?![\d.:])(?!\s*시)/g;
-    while ((m = bareRe.exec(text)) !== null) {
-      if (taken(m.index)) continue;
-      var prev = null;
-      for (var i = 0; i < tokens.length; i += 1) if (tokens[i].at < m.index) prev = tokens[i];
-      if (prev) tokens.push({ at: m.index, to: bareRe.lastIndex, month: prev.month, day: +m[1] });
+
+    function stripParens(s) {
+      var out = s;
+      for (var k = 0; k < 3; k += 1) out = out.replace(/\([^()]*\)/g, " ");
+      return out;
+    }
+    function tokensOf(s) {
+      var list = [], m;
+      fullRe.lastIndex = 0;
+      while ((m = fullRe.exec(s)) !== null) list.push({ at: m.index, to: fullRe.lastIndex, year: +m[1], month: +m[2], day: +m[3] });
+      var taken = function (at) {
+        for (var i = 0; i < list.length; i += 1) if (at >= list[i].at && at < list[i].to) return true;
+        return false;
+      };
+      mdRe.lastIndex = 0;
+      while ((m = mdRe.exec(s)) !== null) {
+        if (taken(m.index)) continue;
+        list.push({ at: m.index, to: mdRe.lastIndex, month: +m[1], day: +m[2] });
+      }
+      bareRe.lastIndex = 0;
+      while ((m = bareRe.exec(s)) !== null) {
+        if (taken(m.index)) continue;
+        var prev = null;
+        for (var j = 0; j < list.length; j += 1) if (list[j].at < m.index && (!prev || list[j].at > prev.at)) prev = list[j];
+        if (prev) list.push({ at: m.index, to: bareRe.lastIndex, month: prev.month, year: prev.year, day: +m[1] });
+        else list.push({ at: m.index, to: bareRe.lastIndex, month: 0, day: +m[1], carry: true });
+      }
+      list.sort(function (a, b) { return a.at - b.at; });
+      return list;
+    }
+
+    // 괄호 밖 '·'·','로 기간을 조각낸다(괄호 안 구분자는 자르지 않는다).
+    var segs = [], depth = 0, start = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var ch = text.charAt(i);
+      if (ch === "(" || ch === "[") depth += 1;
+      else if ((ch === ")" || ch === "]") && depth > 0) depth -= 1;
+      else if (depth === 0 && (ch === "·" || ch === "," || ch === ";")) {
+        segs.push(text.slice(start, i));
+        start = i + 1;
+      }
+    }
+    segs.push(text.slice(start));
+
+    var tokens = [];
+    var carryMonth = 0, carryYear = 0;
+    for (var s = 0; s < segs.length; s += 1) {
+      var seg = segs[s];
+      var trimmed = seg.replace(/^\s+|\s+$/g, "");
+      if (!trimmed) continue;
+      var main = stripParens(seg);
+      var mainTokens = tokensOf(main);
+      var segTokens = mainTokens;
+      if (s === 0) {
+        var lastTo = mainTokens.length ? mainTokens[mainTokens.length - 1].to : 0;
+        var tail = main.slice(lastTo);
+        if (mainTokens.length <= 1 && /[~\-–]\s*$/.test(main.replace(/\s+$/, ""))) {
+          // "2026.12.7 ~ (12.21~2027.1.31 ...)"처럼 범위가 괄호 안에 이어지는 경우
+          segTokens = tokensOf(seg);
+        } else if (mainTokens.length === 1 && /[~\-–]\s*[^\d\s]/.test(tail) && !/연말/.test(tail)) {
+          // "2026.11.20 ~ 폐장 시까지" / "~ 동계시즌" / "~ 종료일 미정" → 끝 날짜를 모른다.
+          return null;
+        }
+      } else {
+        // 이어지는 조각은 날짜로 시작할 때만 기간의 일부로 본다("12.18~20", "18~20").
+        if (!/^\d/.test(trimmed)) continue;
+      }
+      if (!segTokens.length) continue;
+      // 이어지는 조각의 "18~20"처럼 월 없는 토큰은 앞 조각의 월을 이어받는다.
+      for (var k = 0; k < segTokens.length; k += 1) {
+        if (segTokens[k].carry) {
+          segTokens[k].month = carryMonth;
+          segTokens[k].year = carryYear || 0;
+          delete segTokens[k].carry;
+        }
+      }
+      if (s === 0 && /연말/.test(main)) {
+        var lastT = segTokens[segTokens.length - 1];
+        segTokens.push({ at: 1e9, to: 1e9 + 1, year: lastT.year || 0, month: 12, day: 31 });
+      }
+      for (var q = 0; q < segTokens.length; q += 1) {
+        tokens.push({
+          at: tokens.length, to: tokens.length + 1,
+          year: segTokens[q].year, month: segTokens[q].month, day: segTokens[q].day
+        });
+        if (segTokens[q].month) {
+          carryMonth = segTokens[q].month;
+          if (segTokens[q].year) carryYear = segTokens[q].year;
+        }
+      }
     }
     if (!tokens.length) return null;
-    tokens.sort(function (a, b) { return a.at - b.at; });
-    var year = now.getFullYear();
-    var best = null;
-    for (var i = 0; i < tokens.length; i += 1) {
-      var t = tokens[i];
-      if (t.year) {
-        year = t.year;
-      } else if (t.month < now.getMonth() + 1 - 6) {
-        // 연도가 없는 날짜는 오늘과 가장 가까운 해로(12월의 '1.4'는 내년).
-        year += 1;
+    var best = null, prevDate = null;
+    for (var t2 = 0; t2 < tokens.length; t2 += 1) {
+      var tok = tokens[t2];
+      if (tok.month < 1 || tok.month > 12 || tok.day < 1) continue;
+      var y;
+      if (tok.year) {
+        y = tok.year;
+      } else {
+        // 연도가 없는 날짜는 앞 날짜(없으면 오늘)에 가장 가까운 해로 읽는다(12월의 '1.4'는 내년, 1월 뒤의 '12.20'은 지난해).
+        var ref = prevDate || new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var baseY = ref.getFullYear();
+        y = baseY;
+        var bestDiff = Infinity;
+        for (var dy = -1; dy <= 1; dy += 1) {
+          var cy = baseY + dy;
+          if (tok.day > daysInMonth(cy, tok.month)) continue;
+          var diff = Math.abs(new Date(cy, tok.month - 1, tok.day).getTime() - ref.getTime());
+          if (diff < bestDiff) { bestDiff = diff; y = cy; }
+        }
       }
-      if (t.month < 1 || t.month > 12 || t.day < 1) continue;
-      if (t.day > daysInMonth(year, t.month)) continue;
-      var d = new Date(year, t.month - 1, t.day);
+      if (tok.day > daysInMonth(y, tok.month)) continue;
+      var d = new Date(y, tok.month - 1, tok.day);
+      prevDate = d;
       if (!best || d.getTime() > best.getTime()) best = d;
     }
     if (!best) return null;

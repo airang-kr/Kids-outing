@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-VRUYj2DD2nS5v8ih2aHKxWKSYsgDfZW9tcpTo7RarII=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-MbW8e6dPRTj5SRF0eaGh/EEB6dsCF8kgbDKy3DOIpaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-cNxjOD4mPU5aWqHXVnr+6W3nsF+wWhLprgtlcNpuYuc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -23,9 +23,19 @@
         catch (err) { off = false; }
       }
       window["ga-disable-" + GA_ID] = off;
+      window.__gaOff = off;
     })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0G1LJBPDSL"></script>
+  <script>
+    // v98: '내 기기 방문 통계 제외'(kidapp_notrack_v1=1 · ?notrack=1 · ?nolog=1)면 gtag.js 요청 자체를 내지 않는다.
+    (function () {
+      if (window.__gaOff) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-0G1LJBPDSL";
+      (document.head || document.body || document.documentElement).appendChild(s);
+    })();
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -42,7 +52,7 @@
     });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 282곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 318곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -52,9 +62,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=97" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=97" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=97" />
+  <link rel="icon" href="icons/icon.svg?v=98" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=98" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=98" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -65,13 +75,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=97" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=98" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 282곳 나들이 지도" />
+  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 318곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=97" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=98" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -90,7 +100,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airang-kr.github.io/Kids-outing/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 282곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 318곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -110,7 +120,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 282곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 318곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -138,7 +148,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 133곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 141곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -146,7 +156,7 @@
      "name": "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 114곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
+      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 146곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
      }
     },
     {
@@ -154,7 +164,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-25)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 26곳이고 운영 중 19곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-25)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 26곳이고 운영 중 21곳·개막 예정 5곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -182,8 +192,11 @@
       --text-muted: #6b726e;
       --border: #eceef0;
       --accent: #1b6b4a;
+      /* v98: 흰 글자를 얹는 버튼 배경 (라이트 6.46:1 · 다크 5.29:1) */
+      --accent-bg: #1b6b4a;
       --accent-soft: #e7f4ed;
-      --warm: #d95d24;
+      /* v98: 라이트 배지(11px) 대비 3.41:1 → 4.97:1 */
+      --warm: #b34612;
       --warm-soft: #fff0e8;
       --blue: #1f639e;
       --blue-soft: #e9f3fc;
@@ -208,6 +221,8 @@
         --text-muted: #9aa19d;
         --border: #2c322f;
         --accent: #49b685;
+        /* v98: 다크모드 흰 글자 버튼 배경 — 2.53:1(#49b685) → 5.29:1 */
+        --accent-bg: #1f7a55;
         --accent-soft: #183427;
         --warm: #f2864d;
         --warm-soft: #372319;
@@ -461,7 +476,7 @@
       height: 18px;
       padding: 0 5px;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--accent-bg);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -805,6 +820,7 @@
     .media-badge.live { background: rgba(24, 100, 68, 0.92); }
     .media-badge.soon { background: rgba(84, 58, 158, 0.9); }
     .media-badge.regular { background: rgba(30, 84, 130, 0.9); }
+    .media-badge.ended { background: rgba(82, 88, 84, 0.92); }
 
     .sheet-media {
       position: relative;
@@ -879,6 +895,7 @@
     }
     .badge.live { background: var(--accent-soft); color: var(--accent); }
     .badge.soon { background: var(--purple-soft); color: var(--purple); }
+    .badge.ended { background: var(--surface-2); color: var(--text-sub); }
     .badge.indoor { background: var(--blue-soft); color: var(--blue); }
     .badge.free { background: var(--warm-soft); color: var(--warm); }
     .badge.discount { background: var(--warm-soft); color: var(--warm); }
@@ -998,6 +1015,7 @@
     .media-badge.inline.live { background: var(--accent-soft); color: var(--accent); }
     .media-badge.inline.soon { background: var(--purple-soft); color: var(--purple); }
     .media-badge.inline.regular { background: var(--blue-soft); color: var(--blue); }
+    .media-badge.inline.ended { background: var(--surface-2); color: var(--text-sub); }
     /* 사진이 없는 카드: 제목 위에 상태 한 줄 */
     .card-status {
       font-size: 11.5px;
@@ -1089,7 +1107,7 @@
       height: 15px;
       padding: 0 4px;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--accent-bg);
       color: #fff;
       font-size: 9.5px;
       font-weight: 800;
@@ -1293,7 +1311,7 @@
       touch-action: manipulation;
     }
     .sheet-bottom .sb-btn:active { transform: translateY(1px); }
-    .sheet-bottom .sb-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .sheet-bottom .sb-primary { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
     .sheet-bottom .sb-btn[aria-pressed="true"] { background: var(--warm-soft); border-color: #f1d5bf; color: var(--warm); }
 
     /* 3초 요약 카드 */
@@ -1567,7 +1585,7 @@
       text-align: center;
     }
     .btn-primary {
-      background: var(--accent);
+      background: var(--accent-bg);
       color: #fff;
     }
     .btn-secondary {
@@ -1756,6 +1774,9 @@
     .ben-badge.tourcard { background: var(--blue-soft); color: var(--blue); }
     .ben-badge.family { background: var(--purple-soft); color: var(--purple); }
     .ben-badge.status { background: var(--accent-soft); color: var(--accent); }
+    .ben-badge.closed { background: var(--surface-2); color: var(--text-sub); }
+    .ben-card[data-status="closed"] > summary { opacity: 0.72; }
+    .ben-closed-head { margin: 10px 2px 0; font-size: 12px; font-weight: 800; color: var(--text-sub); }
     .ben-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
     .ben-region { font-size: 12px; color: var(--text-sub); font-weight: 700; }
     .ben-summary { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text); }
@@ -1791,6 +1812,8 @@
        첫 화면에 함께 보인다. 남는 가로 폭은 바다(--map-sea) 색 여백으로 자연스럽게 채워진다. */
     @media (max-width: 640px) {
       #koreaMap { height: 360px; height: clamp(260px, 46dvh, 420px); }
+      /* v98: 힌트 pill이 지도 위 '울릉도' 라벨을 가리지 않게 지도 밖(위)에 둔다 */
+      .map-hint { position: static; display: inline-block; margin: 2px 4px 4px; }
       /* 높이를 줄이며 양옆이 바다 여백이 된 만큼, 범례는 세로로 세워 왼쪽 여백에 둔다
          (가로로 눕히면 제주 묶음 핀을 가린다) */
       .map-legend { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 12px; padding: 6px 8px; }
@@ -1798,6 +1821,11 @@
     /* 아이폰 SE·작은 안드로이드처럼 세로가 짧은 폰: 목록 보기 버튼과 목록 헤더가 하단 탭바 위에 함께 보이게 */
     @media (max-width: 640px) and (max-height: 660px) {
       #koreaMap { height: 260px; height: clamp(220px, 42dvh, 300px); }
+    }
+    /* v98: PC 지도 높이 제한 — 1000px 폭에서 SVG 높이가 1,663px로 폭증해 첫 화면에 북부만 보였다.
+       높이를 화면 안(최대 620px)으로 묶으면 SVG가 가운데 정렬되어 대한민국 전체가 한 화면에 들어온다. */
+    @media (min-width: 641px) {
+      #koreaMap { height: clamp(380px, 60vh, 620px); }
     }
     /* 지도 아래 목록으로 한 번에 내려가는 버튼(확대 상태에서도 늘 보인다 · 터치 44px 이상) */
     .map-jump {
@@ -2719,6 +2747,7 @@
     .cur-badge.live { background: rgba(24, 100, 68, 0.92); }
     .cur-badge.soon { background: rgba(84, 58, 158, 0.9); }
     .cur-badge.regular { background: rgba(30, 84, 130, 0.9); }
+    .cur-badge.ended { background: rgba(82, 88, 84, 0.92); }
     .cur-badge.free { background: rgba(180, 108, 20, 0.92); }
     .cur-body { padding: 8px 10px 10px; }
     .cur-name {
@@ -2934,7 +2963,7 @@
     .rv-count { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--text-muted); }
     .rv-submit {
       border: none;
-      background: var(--accent);
+      background: var(--accent-bg);
       color: #fff;
       border-radius: 10px;
       font-size: 12.5px;
@@ -3404,7 +3433,7 @@
     }
     .vs-meta { margin: 0; align-self: stretch; font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--text-muted); }
     /* 찍은 뒤에는 초록으로 채우고, 날짜·메모 칸은 폭을 꽉 채운다 */
-    .vs-btn.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .vs-btn.on { border-color: var(--accent-bg); background: var(--accent-bg); color: #fff; }
     .vs-btn.on .vs-txt b { color: #fff; }
     .vs-btn.on .vs-mark { border-color: #fff; color: #fff; background: rgba(255, 255, 255, 0.2); }
     .vs-block .ve-box { align-self: stretch; }
@@ -3619,29 +3648,29 @@
   <noscript>
     <div class="noscript-seo">
       <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
-      <p>전국 아이 축제·특별전과 상시 나들이 <b>282곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>318곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
         <li><a href="p/fest-cheonggyecheon-light-2026/index.html">2026 청계천의 빛</a><span> · 서울 중구 (청계광장)</span></li>
         <li><a href="p/everland-christmas-wish-2026/index.html">에버랜드 크리스마스 위시(Christmas Wish)</a><span> · 경기 용인</span></li>
+        <li><a href="p/fest-namwon-winter-fairy-2026/index.html">2026 남원겨울동화축제 &#x27;Four동 포동&#x27;</a><span> · 전북 남원 (광한루원·예촌지구)</span></li>
         <li><a href="p/fest-acc-winter/index.html">ACC 윈터 페스타</a><span> · 광주 동구</span></li>
         <li><a href="p/seoulland-christmas-2026/index.html">서울랜드 겨울축제 &#x27;미리매일 크리스마스&#x27;</a><span> · 경기 과천</span></li>
         <li><a href="p/fest-gwanghwamun-market-2026/index.html">2026 광화문 마켓</a><span> · 서울 종로구 (광화문광장)</span></li>
         <li><a href="p/lotteworld-cookierun-winter-2026/index.html">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a><span> · 서울 송파</span></li>
+        <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
         <li><a href="p/fest-busan-haeundae-light/index.html">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a><span> · 부산 해운대구</span></li>
         <li><a href="p/fest-suncheon-garden-christmas/index.html">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a><span> · 전남 순천</span></li>
         <li><a href="p/fest-seoul-lantern/index.html">서울빛초롱축제</a><span> · 서울 중구·종로구</span></li>
         <li><a href="p/tourapi-2640874/index.html">서울라이트 DDP 겨울</a><span> · 서울 중구</span></li>
-        <li><a href="p/fest-namwon-winter-fairy-2026/index.html">2026 남원겨울동화축제 &#x27;Four동 포동&#x27;</a><span> · 전북 남원 (광한루원·예촌지구)</span></li>
-        <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
-        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/fest-busan-oncheoncheon-light-2026/index.html">제4회 온천천 빛축제</a><span> · 부산 동래</span></li>
         <li><a href="p/cheongyang-chilgapsan-ice-fountain/index.html">제19회 칠갑산 얼음분수축제</a><span> · 충남 청양</span></li>
+        <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
+        <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
         <li><a href="p/fest-daegu-suseong-light/index.html">제8회 수성빛예술제 &#x27;모두의 빛정원&#x27;</a><span> · 대구 수성구</span></li>
-        <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
-        <li><a href="p/daejeon-delight-christmas-2026/index.html">2026 딜라잇 크리스마스</a><span> · 대전 유성 (엑스포과학공원 물빛광장)</span></li>
+        <li><a href="p/daejeon-hanbit-christmas-2026/index.html">2026 메리 한빛 크리스마스</a><span> · 대전 유성 (엑스포과학공원 한빛탑 광장)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3650,7 +3679,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=97" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=98" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3755,7 +3784,7 @@
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
     <div class="section-head" id="sectionHead">
-      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 282곳</h1>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 318곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -3903,7 +3932,7 @@
     <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
 <!-- SEO:HOME_INTRO start -->
       <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
-      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 152건</b>과 <b>상시 나들이 92곳</b>, TourAPI에서 받은 <b>38곳</b>을 합쳐 <b>282곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 153건</b>과 <b>상시 나들이 127곳</b>, TourAPI에서 받은 <b>38곳</b>을 합쳐 <b>318곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
       <nav class="home-intro-links" aria-label="주요 가이드">
         <a href="guide/weekend/index.html">이번 주말 아이랑</a>
         <a href="guide/indoor/index.html">비 오는 날 실내</a>
@@ -4034,11 +4063,13 @@
         <div class="sg-field">
           <label class="sg-label" for="sgName">장소·축제 이름 <span class="req">필수</span></label>
           <input class="sg-input" id="sgName" type="text" maxlength="40" placeholder="예) 서울어린이대공원" autocomplete="off" />
+          <span class="sg-error" id="sgNameWarn" role="alert" hidden></span>
         </div>
 
         <div class="sg-field">
           <label class="sg-label" for="sgRegion">지역 (시·도 / 시·군·구) <span class="req">필수</span></label>
           <input class="sg-input" id="sgRegion" type="text" maxlength="30" placeholder="예) 서울 광진구" autocomplete="off" />
+          <span class="sg-error" id="sgRegionWarn" role="alert" hidden></span>
         </div>
 
         <div class="sg-field">
@@ -4053,6 +4084,7 @@
         <div class="sg-field">
           <label class="sg-label" for="sgUrl">공식 홈페이지 링크 (선택)</label>
           <input class="sg-input" id="sgUrl" type="text" inputmode="url" maxlength="200" placeholder="https://" autocomplete="off" />
+          <span class="sg-error" id="sgUrlWarn" role="alert" hidden></span>
           <p class="sg-hint">주소를 넣을 때는 https:// 로 시작해야 해요.</p>
         </div>
       </div>
@@ -4061,11 +4093,13 @@
         <div class="sg-field">
           <label class="sg-label" id="fbWhereLabel" for="fbWhere">어느 화면/장소가 불편했나요? <span class="req">필수</span></label>
           <input class="sg-input" id="fbWhere" type="text" maxlength="35" placeholder="예) 지도 화면, 포켓몬 화석 박물관 상세" autocomplete="off" />
+          <span class="sg-error" id="fbWhereWarn" role="alert" hidden></span>
         </div>
 
         <div class="sg-field">
           <label class="sg-label" id="fbDeviceLabel" for="fbDevice">사용 기기 또는 지역 <span class="req">필수</span></label>
           <input class="sg-input" id="fbDevice" type="text" maxlength="30" placeholder="예) 아이폰 / 서울 강남" autocomplete="off" />
+          <span class="sg-error" id="fbDeviceWarn" role="alert" hidden></span>
         </div>
 
         <div class="sg-field">
@@ -4083,6 +4117,7 @@
         <div class="sg-field">
           <label class="sg-label" for="rptWhere">어느 장소의 어떤 후기인가요? <span class="req">필수</span></label>
           <input class="sg-input" id="rptWhere" type="text" maxlength="35" placeholder="예) 에버랜드 후기" autocomplete="off" />
+          <span class="sg-error" id="rptWhereWarn" role="alert" hidden></span>
         </div>
 
         <div class="sg-field">
@@ -4116,6 +4151,7 @@
         <div class="sg-field">
           <label class="sg-label" for="iqContact">답변 받으실 연락처 (선택)</label>
           <input class="sg-input" id="iqContact" type="text" maxlength="30" placeholder="이메일 또는 인스타그램 아이디" autocomplete="off" />
+          <span class="sg-error" id="iqContactWarn" role="alert" hidden></span>
           <p class="sg-hint">답을 받으실 이메일이나 인스타그램 아이디를 적어 주세요.</p>
         </div>
       </div>
@@ -4170,7 +4206,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 282곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 318곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -4183,13 +4219,77 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=97"></script>
-  <script src="data/tourapi.js?v=97"></script>
-  <script src="data/benefits.js?v=97"></script>
-  <script src="data/facilities.js?v=97"></script>
-  <script src="data/weather.js?v=97"></script>
+  <script src="assets/core.js?v=98"></script>
+  <script src="data/tourapi.js?v=98"></script>
+  <script src="data/benefits.js?v=98"></script>
+  <script src="data/facilities.js?v=98"></script>
+  <script src="data/weather.js?v=98"></script>
   <script>
     const FESTIVALS = [
+      {
+        "id": "herb-island-light-festival-2026",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Korea-Pocheon-Herb_Island-Sunflower_an_others-01.jpg/1280px-Korea-Pocheon-Herb_Island-Sunflower_an_others-01.jpg",
+        "image_credit": "Jinho Jung / Wikimedia Commons (CC BY-SA 2.0)",
+        "lat": 37.9667205,
+        "lng": 127.131017,
+        "kind": "festival",
+        "region": "capital",
+        "regionLabel": "경기 포천",
+        "title": "허브아일랜드 불빛동화축제",
+        "status": "live",
+        "statusLabel": "진행 중(~2027.4.30) · 10,000~12,000원",
+        "period": "2026.11.1~2027.4.30 불빛동화축제 · 평일·일 10:00~21:00 / 토·공휴일 10:00~22:00, 수요일 휴무(공휴일 제외)",
+        "env": "outdoor",
+        "fee": "평일 10,000원 / 주말·공휴일 12,000원",
+        "freeChild": "36개월 이하 무료",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "주차장 있음 (무료)",
+        "parkingTips": [
+          "야간 불빛동화축제 시간대에는 주차장이 붐벼요."
+        ],
+        "kidTips": [
+          "36개월 이하 무료, 수요일 휴무(공휴일 제외)예요."
+        ],
+        "url": "https://www.herbisland.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "hwangsan-park-light-garden-2026",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/06/2784406_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.2996317,
+        "lng": 128.9905378,
+        "kind": "festival",
+        "region": "yeongnam",
+        "regionLabel": "경남 양산 (황산공원)",
+        "title": "황산공원 불빛정원",
+        "status": "live",
+        "statusLabel": "진행 중(~2027.3.1) · 무료",
+        "period": "2026.12.11~2027.3.1 · 매일 18:00~22:00 (우천 시 미운영)",
+        "env": "outdoor",
+        "fee": "무료 공원 행사",
+        "freeChild": "전 연령 무료",
+        "booking": "무료 공원 행사 (예약 없음)",
+        "parkingShort": "황산공원 주차장 (무료)",
+        "parkingTips": [
+          "우천 시 미운영, 매일 18:00~22:00이에요."
+        ],
+        "kidTips": [
+          "무료 행사, 전 연령 이용 가능해요."
+        ],
+        "url": "https://www.yangsan.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
       {
             "id": "fest-gwangju-pokemon",
             "image": "https://tong.visitkorea.or.kr/cms/resource/78/4106478_image2_1.jpg",
@@ -4493,8 +4593,8 @@
             "region": "honam",
             "regionLabel": "제주 함덕·서귀포",
             "title": "2026 제주 비치 크리스마스",
-            "status": "live",
-            "statusLabel": "진행 중 · 자구리(~12.24)",
+            "status": "ended",
+            "statusLabel": "종료(자구리 12.24)",
             "env": "outdoor",
             "period": "자구리 12.17~24 (18:00~22:00) · 함덕은 12.16 종료",
             "fee": "무료",
@@ -5360,8 +5460,8 @@
             "region": "honam",
             "regionLabel": "전북 남원",
             "title": "제13회 지리산 남원 바래봉 눈썰매장",
-            "status": "soon",
-            "statusLabel": "12.25 개장",
+            "status": "live",
+            "statusLabel": "진행 중(~2027.2.8)",
             "env": "outdoor",
             "period": "2026.12.25~2027.2.8, 매일 09:00~16:00",
             "fee": "일반 11,000원(눈썰매·얼음썰매·눈놀이터 포함)",
@@ -5394,8 +5494,8 @@
             "region": "honam",
             "regionLabel": "전북 임실",
             "title": "2026 임실 산타축제",
-            "status": "soon",
-            "statusLabel": "12.25 개막 · 무료",
+            "status": "live",
+            "statusLabel": "진행 중(~12.27) · 무료",
             "env": "outdoor",
             "period": "2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회",
             "fee": "무료 (체험·먹거리 별도)",
@@ -6971,8 +7071,8 @@
               "region": "chungcheong",
               "regionLabel": "강원 원주 (반곡동 미리내거리)",
               "title": "2026 혁신도시 미리내야행 크리스마스 마켓",
-              "status": "live",
-              "statusLabel": "진행 중(~12.24)",
+              "status": "ended",
+              "statusLabel": "종료(12.24)",
               "env": "outdoor",
               "period": "2026.12.22(화) ~ 12.24(목) · 매일 16:00~22:00, 22일 18:30 개막식·점등, 반곡동 미리내거리 일원",
               "fee": "입장 무료(마켓·먹거리 별도)",
@@ -7167,8 +7267,8 @@
               "region": "chungcheong",
               "regionLabel": "강원 원주시 (오크밸리 리조트)",
               "title": "오크밸리 쿠키런 스위트랜드: 스노우 어드벤처",
-              "status": "soon",
-              "statusLabel": "12.25 개장 · 3.5만원",
+              "status": "live",
+              "statusLabel": "진행 중(~2027.2.21) · 3.5만원",
               "env": "outdoor",
               "period": "2026.12.25(금) ~ 2027.2.21(일) · 10:00~17:00 · 개장이 12.18에서 12.25로 연기(12.12 공지, 기상·제설 상황에 따라 또 바뀔 수 있음)",
               "fee": "입장권 35,000원(네이버 예약 25,500원) · 입장 뒤 식음·굿즈만 빼고 모든 시설 무료 · 제휴카드 30~50%·투숙객 20~40% 할인",
@@ -7277,8 +7377,8 @@
               "region": "chungcheong",
               "regionLabel": "충남 서산시 (성연면 테크노밸리)",
               "title": "2026 서산 겨울 테마파크",
-              "status": "soon",
-              "statusLabel": "12.25 개장 · 입장 무료",
+              "status": "live",
+              "statusLabel": "진행 중(~2027.2.14) · 입장 무료",
               "env": "outdoor",
               "period": "2026.12.25(금) ~ 2027.2.14(일) 52일 · 화~금 10:00~18:30, 토·일·공휴일 10:00~20:00, 매주 월요일 휴장 (1.1 정상, 설 연휴 2.6~9 정상·2.10 대체휴장)",
               "fee": "입장 무료 · 스케이트·아이스튜브 2,000원(피겨 4,000원), 개인 스케이트 1,000원, 펭귄 보행기 2,000·돌고래 3,000원(1회차)",
@@ -7776,8 +7876,8 @@
               "region": "chungcheong",
               "regionLabel": "강원 춘천 (춘천인형극장)",
               "title": "제38회 춘천인형극제 코코바우 이글루",
-              "status": "soon",
-              "statusLabel": "12.25~26 · 25일 무료",
+              "status": "live",
+              "statusLabel": "진행 중(~12.26) · 25일 무료",
               "env": "indoor",
               "period": "2026.12.25(금) ~ 12.26(토) · 25일 인형극 13:00·14:00·15:00·16:00·16:30 / 체험 12:00~17:00 / 26일 특별공연 16:00(80분)",
               "fee": "25일 인형극·체험 무료 · 26일 특별공연 20,000원",
@@ -7846,8 +7946,8 @@
               "region": "yeongnam",
               "regionLabel": "경남 의령 (의령곤충생태학습관)",
               "title": "국립부산과학관 특별기획전 '천재들의 생각 비법'",
-              "status": "soon",
-              "statusLabel": "12.25 개막 · 순회전시",
+              "status": "live",
+              "statusLabel": "진행 중(~2027.1.24) · 순회전시",
               "env": "indoor",
               "period": "2026.12.25(금) ~ 2027.1.24(토) · 동절기 10:00~17:00(입장 마감 16:00) · 매주 월요일·1월 1일·설·추석 당일 휴관",
               "fee": "일반 4,000원 · 청소년·군인·어린이 2,000원 · 단체(20명 이상) 일반 3,000원·청소년·어린이 1,500원",
@@ -7917,11 +8017,11 @@
               "status": "live",
               "statusLabel": "진행 중(~2027.1.3) · 무료",
               "env": "outdoor",
-              "period": "2026.12.1(화) ~ 2027.1.3(일) · 광주송정역 광장 및 송정미술관·옛 창고",
+              "period": "2026.12.1(화) ~ 2027.1.3(일) · 광주송정역 광장 및 송정미술관·옛 창고 · 대형 성탄트리·빛 조형물·포토존(12.5 점화식) · 송정미술관 실감미디어전 12.5~12.31",
               "fee": "무료",
               "freeChild": "무료 — 전 연령",
               "booking": "예약 없음",
-              "parkingShort": "1913송정역시장 주차타워 등 광주송정역 주변 주차장",
+              "parkingShort": "1913송정역시장 주차타워 등 광주송정역 주변 주차장 · 1호선 광주송정역 광장 앞",
               "parkingTips": [
                 "광주송정역 광장이라 기차·지하철로 바로 올 수 있어요.",
                 "맞은편 옛 창고 기차 벽화 포토존, 송정미술관 실감미디어 전시도 함께 봐요."
@@ -8657,40 +8757,6 @@
               ]
             },
             {
-              "id": "gwangju-songjeong-station-winter-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Gwangju_Songjeong_Station_building.JPG/1280px-Gwangju_Songjeong_Station_building.JPG",
-              "image_credit": "Saigen Jiro / Wikimedia Commons (CC0)",
-              "checkedAt": "2026-12-20",
-              "lat": 35.1375973,
-              "lng": 126.7909461,
-              "kind": "festival",
-              "region": "honam",
-              "regionLabel": "광주 광산 (광주송정역 광장)",
-              "title": "광주송정역 '12월 가장 예쁜 역' (광산의 시간을 빛으로 잇다)",
-              "status": "live",
-              "statusLabel": "진행 중(~2027.1.3) · 무료",
-              "env": "outdoor",
-              "period": "2026.12.1(화) ~ 2027.1.3(일) · 대형 성탄트리·빛 조형물·포토존(12.5 점화식) · 송정미술관 실감미디어전 12.5~12.31",
-              "fee": "무료",
-              "freeChild": "전 연령 무료",
-              "booking": "예약 없음 (자유 관람)",
-              "parkingShort": "광주송정역 역 주차장(유료) · 1호선 광주송정역 광장 앞",
-              "parkingTips": [
-                "광주송정역 역 주차장은 유료라 주말엔 1호선 광주송정역을 이용하는 편이 편해요. 역에서 광장으로 바로 이어져요.",
-                "송정미술관 '광산, 빛의 서한'(12.5~12.31, 무료)과 옛 창고 기차 벽화 포토존이 역 광장 주변에 있어요."
-              ],
-              "kidTips": [
-                "광산구 21개 동 주민이 직접 꾸민 집 모양 조명과 미니 트리 21개가 광장을 채워요.",
-                "대형 성탄트리와 빛 조형물 포토존이 있어 저녁에 사진 남기기 좋아요. 송정미술관 2층 '12월의 가장 예쁜 역 크리스마스' 미디어아트전도 12.31까지 열려요."
-              ],
-              "url": "https://www.gwangsan.go.kr/",
-              "ages": [
-                "baby",
-                "toddler",
-                "kid"
-              ]
-            },
-            {
               "id": "daejeon-hanbit-christmas-2026",
               "image": "https://tong.visitkorea.or.kr/cms/resource/62/4171462_image2_1.JPG",
               "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
@@ -8701,8 +8767,8 @@
               "region": "chungcheong",
               "regionLabel": "대전 유성 (엑스포과학공원 한빛탑 광장)",
               "title": "2026 메리 한빛 크리스마스",
-              "status": "soon",
-              "statusLabel": "12.25 17:30~21:00 · 무료",
+              "status": "live",
+              "statusLabel": "진행 중(12.25 17:30~21:00) · 무료",
               "env": "outdoor",
               "period": "2026.12.25(금) 17:30~21:00 · 엑스포과학공원 한빛탑 광장 (하루)",
               "fee": "무료 · 마켓·푸드트럭 구매 별도",
@@ -8895,7 +8961,7 @@
                 "스케이트장, 북극곰 슬라이드, 제기차기·투호·윷놀이·컬링 무료 체험과 난방쉼터가 있어요.",
                 "회차는 45분 운영·15분 휴식이고 13~14시는 정비 시간이에요. 매주 토요일엔 마술쇼·얼음조각 공연이 열려요."
               ],
-              "url": "http://gumiwinter.wlsland.com/",
+              "url": "https://gumiwinter.wlsland.com/",
               "ages": [
                 "toddler",
                 "kid"
@@ -9095,8 +9161,8 @@
               "region": "chungcheong",
               "regionLabel": "대전 유성 (엑스포과학공원 물빛광장)",
               "title": "2026 딜라잇 크리스마스",
-              "status": "live",
-              "statusLabel": "오늘 하루(12.24) · 무료",
+              "status": "ended",
+              "statusLabel": "종료(12.24 하루)",
               "env": "outdoor",
               "period": "2026.12.24(목) 하루 · 엑스포과학공원 물빛광장 일원 (운영 시간 미공지 · 연계 메리 한빛 크리스마스는 12.25 17:30~21:00)",
               "fee": "무료 · 마켓·체험 재료 일부 별도",
@@ -9412,6 +9478,1043 @@
             }];
 
     const REGULARS = [
+      {
+        "id": "kidzania-seoul",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/26/3529026_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.5109369,
+        "lng": 127.0964062,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 송파 (잠실)",
+        "title": "키자니아 서울",
+        "period": "평일 10:00~18:00, 주말·성수기 1·2부 10:00~19:30 (연중)",
+        "env": "indoor",
+        "fee": "어린이(36개월~중3) 평일 5시간 57,000원·3시간 27,000원 / 보호자 20,000원",
+        "freeChild": "36개월 미만 무료 (체험 불가)",
+        "booking": "온라인·현장 예매 (주말·성수기 조기 마감)",
+        "parkingShort": "롯데월드몰 주차장 (유료)",
+        "parkingTips": [
+          "롯데월드몰 주차장 이용 — 주차 요금은 몰 안내 기준이에요."
+        ],
+        "kidTips": [
+          "36개월 미만은 입장은 무료지만 직업 체험은 할 수 없어요.",
+          "평일 10시 오픈 직후가 가장 한산해요."
+        ],
+        "url": "https://www.kidzania.co.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "hmoka-pangyo",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/33/3568933_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.3927998,
+        "lng": 127.1119913,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 성남 (판교, 현대백화점 5F)",
+        "title": "현대어린이책미술관 MOKA",
+        "period": "화~일 10:00~19:00(입장 18:00), 월 휴관 · 《언-프린티드 아이디어》 2026.11.20~2027.2.28",
+        "env": "indoor",
+        "fee": "6,000원 (성인·아동 동일)",
+        "freeChild": "만 3세 미만 무료",
+        "booking": "현장 발권 (단체 사전예약)",
+        "parkingShort": "현대백화점 판교점 주차 2시간 무료",
+        "parkingTips": [
+          "현대백화점 판교점 주차장 2시간 무료(추가 요금은 백화점 안내 기준)."
+        ],
+        "kidTips": [
+          "6,000원 균일 요금, 열린 서재에서 그림책 6천여 권을 자유롭게 볼 수 있어요."
+        ],
+        "url": "https://www.hmoka.org",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "seoul-water-recycling-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/26/3458026_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.5747398,
+        "lng": 126.8328351,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 강서",
+        "title": "서울물재생체험관",
+        "period": "화~일 10:00~17:00 (3회차, 회당 2시간), 월·법정공휴일 휴관",
+        "env": "indoor",
+        "fee": "무료 (예약제, 36개월 미만도 예약)",
+        "freeChild": "전 연령 무료",
+        "booking": "온라인 사전예약제 (회차별 2시간)",
+        "parkingShort": "무료 주차 219대",
+        "parkingTips": [
+          "무료 주차 219대 — 예약제로 운영돼요."
+        ],
+        "kidTips": [
+          "물이 깨끗해지는 과정을 놀이·체험으로 배우는 무료 체험관, 예약제예요.",
+          "36개월 미만도 예약 대상이에요."
+        ],
+        "url": "https://www.swr.or.kr/museum",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "seoul-kids-cafe-tukseom",
+        "checkedAt": "2026-12-25",
+        "image": "https://images.pexels.com/photos/19875334/pexels-photo-19875334.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Nothing Ahead / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 37.530603,
+        "lng": 127.0655891,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 광진 (7호선 자양역)",
+        "title": "서울형 키즈카페 뚝섬자벌레점(꿈틀나루)",
+        "period": "화~일 회차제(평일 3회·주말 5회, 2시간), 월·공휴일 휴관 · 12/25·1/1 휴관",
+        "env": "indoor",
+        "fee": "아동 5,000원 (0~6세, 서울시민·생활권 예약), 보호자 최대 2인",
+        "freeChild": "0~6세 전용 (유료)",
+        "booking": "온라인 사전예약 필수 (매주 화 9시 익주분 오픈 · 서울시민·생활권)",
+        "parkingShort": "뚝섬한강공원 공영주차장 (유료)",
+        "parkingTips": [
+          "뚝섬한강공원 주차장 이용 — 주말은 혼잡해요.",
+          "7호선 자양(뚝섬한강공원)역 3번 출구에서 바로예요."
+        ],
+        "kidTips": [
+          "0~6세 미취학 전용 서울형 키즈카페, 아동 5,000원이고 보호자는 최대 2명까지 들어갈 수 있어요.",
+          "월·공휴일 휴관, 회차 시작 30분 늦으면 노쇼 처리돼요."
+        ],
+        "url": "https://umppa.seoul.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "petite-france-italy-village",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Petit-france-korea351022.jpg/1280px-Petit-france-korea351022.jpg",
+        "image_credit": "kimgon / Wikimedia Commons (CC0)",
+        "lat": 37.7151332,
+        "lng": 127.490449,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 가평",
+        "title": "쁘띠프랑스·이탈리아마을",
+        "period": "연중무휴 09:00~18:00(매표 17:00)",
+        "env": "outdoor",
+        "fee": "어린이(36개월~초등) 10,000원 / 성인 12,000원",
+        "freeChild": "36개월 미만 무료 · 11.7~12.31 13세 미만 가족 동반 무료",
+        "booking": "현장 발권 (온라인 할인권 별도)",
+        "parkingShort": "주차장 있음 (유료)",
+        "parkingTips": [
+          "가평 방향 주차장 이용 — 주말 오전이 한산해요."
+        ],
+        "kidTips": [
+          "36개월 미만 무료, 2026.11.7~12.31은 13세 미만 가족 동반 무료예요."
+        ],
+        "url": "https://www.pfcamp.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "korea-manhwa-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Korea_Manhwa_Museum.JPG/1280px-Korea_Manhwa_Museum.JPG",
+        "image_credit": "hyolee2 / Wikimedia Commons (CC BY-SA 3.0)",
+        "lat": 37.5026714,
+        "lng": 126.7975489,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 부천",
+        "title": "한국만화박물관",
+        "period": "10:00~18:00(입장 17:00), 월·1/1·설·추석 휴관",
+        "env": "indoor",
+        "fee": "5,000원 (전 연령) · 부천시민 19세 이하 무료",
+        "freeChild": "36개월 이하 무료",
+        "booking": "현장 발권 (온라인 예매 가능)",
+        "parkingShort": "주차장 있음 (유료)",
+        "parkingTips": [
+          "부천 영상문화단지 주차장 이용."
+        ],
+        "kidTips": [
+          "36개월 이하 무료, 4D 영상관 등 체험 시설이 있어요."
+        ],
+        "url": "https://www.komacon.kr/comicsmuseum",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "hanseong-baekje-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Baekje_Boat_Model_%2830166417066%29.jpg/1280px-Baekje_Boat_Model_%2830166417066%29.jpg",
+        "image_credit": "Gary Todd / Wikimedia Commons (CC0)",
+        "lat": 37.515451,
+        "lng": 127.120725,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 송파 (올림픽공원)",
+        "title": "한성백제박물관",
+        "period": "09:00~18:00, 월 휴관(월이 공휴일이면 개관)",
+        "env": "indoor",
+        "fee": "무료 (특별전은 유료 가능)",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람 (단체 예약 별도)",
+        "parkingShort": "박물관 주차장 (유료)",
+        "parkingTips": [
+          "올림픽공원 내 박물관 주차장 이용."
+        ],
+        "kidTips": [
+          "무료 관람, 한성백제 유물을 보며 2~5세도 둘러보기 좋아요."
+        ],
+        "url": "https://baekjemuseum.seoul.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "samcheok-children-science-center",
+        "checkedAt": "2026-12-25",
+        "image": "https://images.pexels.com/photos/12381327/pexels-photo-12381327.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Denys Gromov / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 37.438214,
+        "lng": 129.158199,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 삼척",
+        "title": "삼척어린이과학놀이체험관",
+        "period": "화~일 3회차(09:30 / 13:00 / 15:30, 2시간), 월 휴관",
+        "env": "indoor",
+        "fee": "4~19세 2,000원 / 성인 4,000원 (3D 2,000원 별도)",
+        "freeChild": "3세 이하 무료",
+        "booking": "회차별 온라인 예약 (현장 접수 가능)",
+        "parkingShort": "주차장 있음 (무료)",
+        "parkingTips": [
+          "삼척 엑스포타운 부지 내 주차장 이용."
+        ],
+        "kidTips": [
+          "3세 이하 무료, 4세~19세 2,000원이에요. 보호자 동반 필수·미끄럼 방지 양말 챙기세요."
+        ],
+        "url": "https://scsci.or.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "taebaek-365-safetown-kids",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/93/3498193_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.1009188,
+        "lng": 129.0242648,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 태백",
+        "title": "태백 365세이프타운 키즈랜드",
+        "period": "화~일 09:00~18:00(점심 12:00~13:00 미운영), 월 휴관",
+        "env": "indoor",
+        "fee": "키즈랜드 종일 10,000원 / 오전·오후 6,000원 (미취학 전용)",
+        "freeChild": "12개월 미만 무료",
+        "booking": "현장 발권 (단체 사전예약)",
+        "parkingShort": "주차 무료 (입장권 포함)",
+        "parkingTips": [
+          "주차 무료. 체험관은 48개월 이상·키 100cm 이상부터 이용할 수 있어요."
+        ],
+        "kidTips": [
+          "키즈랜드(미취학 전용) 종일 10,000원 / 오전·오후 6,000원이에요."
+        ],
+        "url": "https://www.taebaek.go.kr/365safetown",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "hongcheon-life-science-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/84/3381784_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.682672,
+        "lng": 127.876595,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 홍천",
+        "title": "홍천생명건강과학관",
+        "period": "09:00~18:00(입장 17:00), 월 휴관",
+        "env": "indoor",
+        "fee": "어른 1,500원 / 청소년·어린이 1,000원",
+        "freeChild": "6세 이하 무료",
+        "booking": "현장 발권 (단체 유선 예약)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료, 월요일 휴관이에요."
+        ],
+        "kidTips": [
+          "미취학아동 무료, 어른 1,500원·어린이 1,000원이에요."
+        ],
+        "url": "https://www.hongcheon.go.kr/sciencecenter",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "arte-museum-gangneung",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/28/3085828_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.7916054,
+        "lng": 128.9073854,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 강릉",
+        "title": "아르떼뮤지엄 강릉",
+        "period": "연중무휴 10:00~20:00(입장 19:00)",
+        "env": "indoor",
+        "fee": "어린이(2014~2019년생) 12,000원 / 아동(2020~2022년생) 10,000원",
+        "freeChild": "2023년 이후 출생 무료",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료, 연중무휴 10:00~20:00이에요."
+        ],
+        "kidTips": [
+          "2023년 이후 출생 무료, 어린이 12,000원·아동 10,000원이에요."
+        ],
+        "url": "https://kr.artemuseum.com/gangneung",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "museum-x-sokcho",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/95/3577495_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 38.2189101,
+        "lng": 128.5923717,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 속초",
+        "title": "뮤지엄엑스 속초",
+        "period": "매일 10:00~18:00(입장 17:00)",
+        "env": "indoor",
+        "fee": "대인 23,000원 / 소인 19,000원",
+        "freeChild": "24개월 미만 무료",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "본관 주차장 (만차 시 제1주차장)",
+        "parkingTips": [
+          "본관 주차장이 만차면 속초시 영랑동 147-48 제1주차장을 이용하세요."
+        ],
+        "kidTips": [
+          "24개월 미만 무료, 입장 마감 17:00이에요."
+        ],
+        "url": "https://www.museumx.co.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "haslla-art-world",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/16/2716616_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.706154,
+        "lng": 129.010223,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 강릉",
+        "title": "하슬라아트월드",
+        "period": "연중무휴 09:00~18:00",
+        "env": "indoor",
+        "fee": "어린이 11,000원 / 성인 17,000원 (통합 22,000원)",
+        "freeChild": "36개월 이하 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료, 연중무휴 09:00~18:00이에요."
+        ],
+        "kidTips": [
+          "36개월 미만 무료, 어린이 11,000원이에요."
+        ],
+        "url": "https://www.museumhaslla.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "cheonan-children-dreamnuri",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/75/3570275_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.8065221,
+        "lng": 127.1514382,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 천안",
+        "title": "천안어린이꿈누리터(흥놀이터)",
+        "period": "화~일 3회차(10:00~12:00 / 13:00~15:00 / 15:30~17:30), 월 휴관",
+        "env": "indoor",
+        "fee": "아동(0~13세)·보호자 4,000원, 천안시민 2,000원",
+        "freeChild": "0~13세 관람(유료)",
+        "booking": "홈페이지 사전예약 (회차별)",
+        "parkingShort": "주차장 있음 (인근 공영주차장 확인)",
+        "parkingTips": [
+          "천안시 동남구 옛시청길 39 — 인근 주차장을 확인하세요."
+        ],
+        "kidTips": [
+          "아동(0~13세)과 보호자 모두 4,000원, 천안시민은 2,000원이에요.",
+          "월·법정공휴일 휴관이에요."
+        ],
+        "url": "https://www.cachildren.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "asan-jang-yeong-sil-science-hall",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/55/3567355_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.7976921,
+        "lng": 126.9772547,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 아산",
+        "title": "아산 장영실과학관",
+        "period": "동절기 10:00~17:00(입장 16:00), 월 휴관",
+        "env": "indoor",
+        "fee": "성인 2,500원 / 어린이·청소년 1,500원 (통합권 5,000/3,200원)",
+        "freeChild": "48개월 이하 무료",
+        "booking": "현장 발권 (전화 예약 가능 · 주말·공휴일 예약 불가)",
+        "parkingShort": "주차장 있음 (환경과학공원)",
+        "parkingTips": [
+          "아산 환경과학공원 내 주차장 이용."
+        ],
+        "kidTips": [
+          "동절기(11~2월) 10:00~17:00, 입장 마감 16:00이에요."
+        ],
+        "url": "https://www.jyssm.co.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "cheongju-national-marine-science-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://images.pexels.com/photos/38443941/pexels-photo-38443941.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · FENG HE / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 36.6808393,
+        "lng": 127.4762319,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 청주",
+        "title": "국립청주해양과학관",
+        "period": "화~일 09:30~17:30, 월 휴관 · 어린이해양체험관 6회차 예약제(09:30~17:10)",
+        "env": "indoor",
+        "fee": "무료 (어린이해양체험관 사전예약)",
+        "freeChild": "전 연령 무료",
+        "booking": "자유관람 무료 (어린이해양체험관 사전예약 필수)",
+        "parkingShort": "주차 무료 (별도 안내 시까지)",
+        "parkingTips": [
+          "주차 무료, 월요일 휴관이에요."
+        ],
+        "kidTips": [
+          "관람 무료, 어린이해양체험관은 사전예약 필수예요."
+        ],
+        "url": "https://www.cnosm.or.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "cheongju-land-children-experience",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/29/3071129_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.6513428,
+        "lng": 127.5172974,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 청주",
+        "title": "청주랜드 어린이체험관",
+        "period": "화~일 3회차(10:00~12:00 / 13:00~17:30 구간), 월 휴관",
+        "env": "indoor",
+        "fee": "36개월 이상 4,000원",
+        "freeChild": "36개월 미만 면제 (증빙)",
+        "booking": "현장 접수 (회차별)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "청주랜드 주차장 무료, 월요일 휴관이에요."
+        ],
+        "kidTips": [
+          "어린이회관 36개월 이상 4,000원·36개월 미만 면제예요."
+        ],
+        "url": "https://www.cheongju.go.kr/land",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungju-aquarium",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/80/4060280_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.9919994,
+        "lng": 127.9102154,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 충주",
+        "title": "충주아쿠아리움",
+        "period": "화~일 10:00~18:00(입장 17:00), 월·명절 휴관 · 12/31 임시휴관",
+        "env": "indoor",
+        "fee": "무료 (2026년 말까지 무료 운영)",
+        "freeChild": "전 연령 무료",
+        "booking": "현장 발권 (2026년 말까지 무료)",
+        "parkingShort": "주차장 있음 (탄금공원)",
+        "parkingTips": [
+          "탄금공원 능암늪지생태공원 일원 주차장 이용."
+        ],
+        "kidTips": [
+          "2026년 연말까지 무료 운영, 월·명절 휴관이에요."
+        ],
+        "url": "https://www.chungju.go.kr/aqua",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "danyang-pops-world",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/47/3303747_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.9810137,
+        "lng": 128.3994245,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 단양",
+        "title": "단양 팝스월드",
+        "period": "연중무휴, 평일 13:00~22:00 / 주말 11:00~22:00 (야간 17시~)",
+        "env": "indoor",
+        "fee": "주간 소인(36개월~18세) 9,000원 / 대인 12,000원, 야간 12,000/15,000원",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "단양 팝스월드 주차장 이용."
+        ],
+        "kidTips": [
+          "36개월 미만 무료, 야간 17시 이후에는 야간 요금이에요."
+        ],
+        "url": "https://www.popsworld.net",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jincheon-kkumjaram",
+        "checkedAt": "2026-12-25",
+        "image": "https://images.pexels.com/photos/5488878/pexels-photo-5488878.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Ben Muk / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 36.8972904,
+        "lng": 127.5248952,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 진천",
+        "title": "진천 꿈자람터",
+        "period": "실내놀이터 10:00~18:00 (3타임 예약제), 월·공휴일 휴관",
+        "env": "indoor",
+        "fee": "아동 4,000원, 보호자 무료 (5~10세)",
+        "freeChild": "5~10세 관람(유료)",
+        "booking": "온라인 예약제 (타임별)",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "진천군 덕산읍 여안로 8 — 주차장 이용."
+        ],
+        "kidTips": [
+          "5~10세 아동 4,000원, 보호자 무료예요. 일·공휴일 휴관이에요."
+        ],
+        "url": "https://www.jincheon.go.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "changwon-science-experience-center",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/27/3070127_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.2302255,
+        "lng": 128.6619205,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 창원",
+        "title": "창원과학체험관",
+        "period": "화~일 10:00~18:00(입장 17:00), 월 휴관",
+        "env": "indoor",
+        "fee": "초등 2,000원 / 청소년 2,500원 / 성인 3,000원 (4D·플라네타륨 1,500~2,000원)",
+        "freeChild": "미취학·영유아 전시관 무료",
+        "booking": "현장 발권 (단체 사전예약)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료, 월요일 휴관이에요."
+        ],
+        "kidTips": [
+          "미취학·영유아 전시관 무료, 초등 2,000원이에요."
+        ],
+        "url": "https://www.changwon.go.kr/cwportal/depart/11061/11073/11521.web",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "masan-robot-land",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/3497336_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.0768908,
+        "lng": 128.5866301,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 창원 (마산)",
+        "title": "마산로봇랜드",
+        "period": "12월 화~금·일 10:00~18:00 / 토 10:00~20:00(12/25 20시), 월 휴장 · 겨울 시즌 12.5~2027.1.31",
+        "env": "outdoor",
+        "fee": "종일 어린이(36개월~12세) 30,000원 / 성인 38,000원, 오후권 23,000원~",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "주차 무료 (실내 151대·실외 1,689대)",
+        "parkingTips": [
+          "주차 무료, 월 휴장이에요."
+        ],
+        "kidTips": [
+          "36개월 미만 무료, 종일 어린이 30,000원·성인 38,000원이에요."
+        ],
+        "url": "https://robot-land.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "yangsan-children-museum-aureum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/41/3538641_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.3583503,
+        "lng": 129.0490614,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 양산",
+        "title": "양산시립박물관 어린이박물관 '아우름'",
+        "period": "화~일 09:00~18:00, 어린이박물관 10:00~17:40 6회차(회당 40분), 월 휴관",
+        "env": "indoor",
+        "fee": "무료 (회차 시작 30분 전 현장 접수 30명)",
+        "freeChild": "전 연령 무료",
+        "booking": "무료 (어린이박물관 회차 시작 30분 전 현장 접수 30명)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료, 월요일 휴관이에요."
+        ],
+        "kidTips": [
+          "어린이박물관은 하루 6회차·회당 40분, 회차 시작 30분 전 현장 접수예요."
+        ],
+        "url": "https://yangsan.go.kr/museum",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jinju-pterosaur-footprint-hall",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/%EC%A7%84%EC%A3%BC%EC%9D%B5%EB%A3%A11.jpg/1280px-%EC%A7%84%EC%A3%BC%EC%9D%B5%EB%A3%A11.jpg",
+        "image_credit": "Dittwjfsdgkvkdjg / Wikimedia Commons (CC BY-SA 3.0)",
+        "lat": 35.1686894,
+        "lng": 128.1396438,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 진주",
+        "title": "진주익룡발자국전시관",
+        "period": "10:00~18:00(입장 17:30), 월·1/1 휴관",
+        "env": "indoor",
+        "fee": "어른 2,000원 / 어린이(7~12세) 500원",
+        "freeChild": "6세 이하 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "진주익룡발자국전시관 주차장 이용."
+        ],
+        "kidTips": [
+          "6세 이하 무료, 어린이(7~12세) 500원·어른 2,000원이에요."
+        ],
+        "url": "https://www.jinju.go.kr/ptero",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "geoje-shipbuilding-marine-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/29/3510629_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.8348093,
+        "lng": 128.7016774,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 거제",
+        "title": "거제조선해양문화관",
+        "period": "09:00~18:00(입장·발권 17:00), 월·1/1·설·추석 휴관",
+        "env": "indoor",
+        "fee": "성인 3,000원 / 초등 1,000원 (4D 2,000원)",
+        "freeChild": "미취학 무료 (1층 유아조선소)",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "지세포해안로 41 주차장 이용."
+        ],
+        "kidTips": [
+          "미취학 무료, 1층 유아조선소가 있어요."
+        ],
+        "url": "https://www.gmdc.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "miryang-national-weather-science-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/84/3514984_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.5021349,
+        "lng": 128.7605517,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 밀양",
+        "title": "국립밀양기상과학관",
+        "period": "화~일 10:00~17:30(매표 16:30), 월 휴관",
+        "env": "indoor",
+        "fee": "성인 2,000원 / 학생 1,000원 (날씨놀이터 별도 예약)",
+        "freeChild": "6세 이하 무료",
+        "booking": "현장 발권 (단체 이메일 예약)",
+        "parkingShort": "주차장 있음 (밀양대공원)",
+        "parkingTips": [
+          "밀양대공원 내 주차장 이용."
+        ],
+        "kidTips": [
+          "6세 이하 무료, 성인 2,000원·학생 1,000원이에요."
+        ],
+        "url": "https://science.kma.go.kr/miryang",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongju-donggungwon",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/82/4071882_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.8498532,
+        "lng": 129.2624385,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 경주",
+        "title": "경주 동궁원",
+        "period": "09:30~19:00(입장 18:00), 월 휴관(공휴일이면 다음 평일)",
+        "env": "indoor",
+        "fee": "어린이(초등) 3,000원 / 성인 5,000원",
+        "freeChild": "미취학·24개월 미만 무료",
+        "booking": "현장 발권 (온라인 예매 가능)",
+        "parkingShort": "주차장 있음 (유료)",
+        "parkingTips": [
+          "보문로 74-14 주차장 이용."
+        ],
+        "kidTips": [
+          "식물원 성인 5,000원·어린이(초등) 3,000원, 버드파크는 24개월 미만 무료예요."
+        ],
+        "url": "https://gyeongju.go.kr/epg/portal/page.do?menuId=300",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "naju-children-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/51/3016551_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.9148163,
+        "lng": 126.658967,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 나주",
+        "title": "국립나주박물관 어린이박물관",
+        "period": "10:00~12:00 / 13:00~17:30(입장 30분 전), 월·1/1·설·추석 휴관",
+        "env": "indoor",
+        "fee": "무료 (개인 예약 없이 관람)",
+        "freeChild": "전 연령 무료",
+        "booking": "무료 (개인 예약 없이 관람)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "국립나주박물관 주차장 무료."
+        ],
+        "kidTips": [
+          "어린이박물관 무료, 10:00~12:00 / 13:00~17:30 운영이에요."
+        ],
+        "url": "https://naju.museum.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "muju-bandiland",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Mujugun_County_48_%2816860115975%29.jpg/1280px-Mujugun_County_48_%2816860115975%29.jpg",
+        "image_credit": "Republic of Korea / Wikimedia Commons (CC BY-SA 2.0)",
+        "lat": 36.0137742,
+        "lng": 127.7574383,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 무주",
+        "title": "무주 반디랜드(곤충박물관)",
+        "period": "동절기 09:00~17:00(매표 16:00), 월·1/1·명절 휴관",
+        "env": "indoor",
+        "fee": "어린이(4세~초등) 3,000원 / 성인 5,000원 (VR 1,000원)",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "무주 반디랜드 주차장 이용."
+        ],
+        "kidTips": [
+          "36개월 미만 무료, 어린이(4세~초등) 3,000원·성인 5,000원이에요."
+        ],
+        "url": "https://tour.muju.go.kr/bandiland",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "muju-taekwondowon-yap",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Taekwondowon_Visiting_08_%2828342476812%29.jpg/1280px-Taekwondowon_Visiting_08_%2828342476812%29.jpg",
+        "image_credit": "Republic of Korea / Wikimedia Commons (CC BY-SA 2.0)",
+        "lat": 36.0095801,
+        "lng": 127.7754294,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 무주",
+        "title": "무주 태권도원(체험관 Yap!)",
+        "period": "10:00~18:00(입장 17:00), 월·1/1·설·추석 휴관",
+        "env": "indoor",
+        "fee": "입장 무료 · 체험관 4,000원 / VR·AR 6,000원 / 통합 8,000원",
+        "freeChild": "36개월 이하 무료 (체험은 2021년생부터)",
+        "booking": "현장 발권 (체험관 회차제)",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "태권도원 주차장 이용."
+        ],
+        "kidTips": [
+          "입장 무료, 체험관 4,000원·통합 8,000원이에요."
+        ],
+        "url": "https://www.tpf.or.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gunsan-modern-history-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Gunsanhistorym.jpg/1280px-Gunsanhistorym.jpg",
+        "image_credit": "Kimhs5400 / Wikimedia Commons (CC BY-SA 4.0)",
+        "lat": 35.990814,
+        "lng": 126.712203,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 군산",
+        "title": "군산 근대역사박물관",
+        "period": "동절기 09:00~17:00(입장 16:30), 월·1/1 휴관",
+        "env": "indoor",
+        "fee": "어린이 500원 / 성인 2,000원 (어린이체험관 포함)",
+        "freeChild": "6세 이하 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "군산 근대역사박물관 주차장 이용."
+        ],
+        "kidTips": [
+          "6세 이하 무료, 어린이 500원·성인 2,000원이에요."
+        ],
+        "url": "https://museum.gunsan.go.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "pororo-tayo-theme-park-jeju",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/53/3409753_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.298463,
+        "lng": 126.371643,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 서귀포 (안덕)",
+        "title": "뽀로로앤타요 테마파크 제주",
+        "period": "연중무휴 10:00~18:00 (주말 19시 안내도 있음, 전화 확인)",
+        "env": "indoor",
+        "fee": "종합권 소인(36개월~13세) 40,000원 / 성인 26,000원, 오후 3시권 26,000/14,000원",
+        "freeChild": "36개월 미만(100cm 미만 보호자 동반)",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "주차장 있음 (무료)",
+        "parkingTips": [
+          "뽀로로앤타요 테마파크 주차장 이용."
+        ],
+        "kidTips": [
+          "36개월 미만 무료(100cm 미만 보호자 동반), 종합권 소인 40,000원이에요."
+        ],
+        "url": "https://pororopark.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "arte-museum-jeju",
+        "checkedAt": "2026-12-25",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/59/3489659_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.3966097,
+        "lng": 126.3448899,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시 (애월)",
+        "title": "아르떼뮤지엄 제주",
+        "period": "연중무휴 10:00~20:00(입장 19:00)",
+        "env": "indoor",
+        "fee": "어린이 11,000원 / 유아 8,000원 / 청소년 14,000원 / 성인 18,000원",
+        "freeChild": "2023년 이후 출생 무료",
+        "booking": "현장 발권 · 온라인 예매",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "애월읍 어림비로 478 주차장 이용."
+        ],
+        "kidTips": [
+          "2023년 이후 출생 무료, 어린이 11,000원·유아 8,000원이에요."
+        ],
+        "url": "https://kr.artemuseum.com/JEJU",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-dol-museum-park",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jeju_Stone_Park_11.jpg/1280px-Jeju_Stone_Park_11.jpg",
+        "image_credit": "Bernard Gagnon / Wikimedia Commons (CC0)",
+        "lat": 33.4495978,
+        "lng": 126.6587886,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시 (조천)",
+        "title": "제주돌문화공원(설문대할망전시관 어린이관)",
+        "period": "공원 09:00~18:00(매표 17:00), 어린이관 09:30~17:10(주말 4회차 현장접수), 월 휴관",
+        "env": "outdoor",
+        "fee": "성인 5,000원 / 청소년 3,500원",
+        "freeChild": "12세 이하 무료 (공원 입장권으로 어린이관 포함)",
+        "booking": "현장 발권 (어린이관 주말 현장접수)",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "제주돌문화공원 주차장 이용."
+        ],
+        "kidTips": [
+          "12세 이하 무료(공원 입장권으로 어린이관 포함), 월 휴관이에요."
+        ],
+        "url": "https://www.jeju.go.kr/jejustonepark/index.htm",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-children-museum",
+        "checkedAt": "2026-12-25",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Jeju_Island_20141129_02_%2815742427507%29.jpg/1280px-Jeju_Island_20141129_02_%2815742427507%29.jpg",
+        "image_credit": "Republic of Korea / Wikimedia Commons (CC BY-SA 2.0)",
+        "lat": 33.5135053,
+        "lng": 126.5486899,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "title": "국립제주박물관 어린이박물관",
+        "period": "09:30~18:00(입장 17:30), 월·1/1·설·추석 휴관",
+        "env": "indoor",
+        "fee": "무료 (사전예약 없이 관람)",
+        "freeChild": "전 연령 무료",
+        "booking": "무료 (사전예약 없이 관람)",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "국립제주박물관 주차장 이용."
+        ],
+        "kidTips": [
+          "어린이박물관 무료, 월·1/1·설·추석 휴관이에요."
+        ],
+        "url": "https://jeju.museum.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
       {
         id: "seoul-nat-museum",
         "checkedAt": "2026-12-24",
@@ -12694,6 +13797,13 @@
       }, ms || 2600);
     }
 
+    // v98: 화면을 옮기면 토스트를 바로 거둔다(내 기록 화면을 가리던 문제).
+    function hideToast() {
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      const el = document.getElementById("toast");
+      if (el) el.classList.remove("show");
+    }
+
     /* ───────── 📱 인앱 브라우저(카톡·인스타 등) — 파일 저장·설치가 조용히 실패하는 환경 ─────────
      * 카카오 공식 안내(2025-09)에 따르면 카톡 인앱 브라우저에서 <a download>는 안드로이드만 되고
      * iOS는 되지 않는다. 그런데 앱은 시도만 하고 "받았어요" 토스트를 띄워 왔다(v68까지) —
@@ -15491,7 +16601,7 @@
         return;
       }
       const statusBadge = item.statusLabel
-        ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${item.statusLabel}</span>`
+        ? `<span class="badge ${festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon")}">${item.statusLabel}</span>`
         : `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const dist = itemDistance(item);
       const photo = itemImage(item);
@@ -16593,7 +17703,7 @@
       // v90: 스티키 헤더는 닫기 버튼(44px)·제목 1줄·핵심 배지만 남긴다(배지 경쟁 제거).
       const statusShort = item.kind === "regular"
         ? "상시"
-        : (item.status === "live" ? "진행 중" : "개막 예정");
+        : (festivalEnded(item) ? "종료" : (item.status === "live" ? "진행 중" : "개막 예정"));
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const ticketBadge = hasBookingOpen(item)
         ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item).replace(/ 예매 오픈$/, ""))}</span>`
@@ -16606,7 +17716,7 @@
         <div class="head-text">
           <h3 class="sheet-title">${item.title}</h3>
           <div class="head-badges">
-            <span class="badge ${item.status === "live" ? "live" : "soon"}">${statusShort}</span>
+            <span class="badge ${item.kind === "regular" ? "regular" : (festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon"))}">${statusShort}</span>
             ${envBadge}${ticketBadge}${benefitBadgeHtml(item)}${visitBadge}${ratingBadge}
           </div>
         </div>
@@ -16934,12 +18044,13 @@
       const oneLine = [amountShort, badgeHasWhen ? "" : periodShort]
         .filter(Boolean).join(" · ");
       return `
-        <details class="ben-card" id="benefit-${escapeHtml(b.id)}" data-benefit-card="${escapeHtml(b.id)}">
+        <details class="ben-card" id="benefit-${escapeHtml(b.id)}" data-benefit-card="${escapeHtml(b.id)}"${b.status === "closed" ? ' data-status="closed"' : ""}>
           <summary class="ben-sum">
             ${benefitPhotoHtml(b, catKey)}
             <div class="ben-sum-main">
               <div class="ben-badges">
                 <span class="ben-badge ${catKey}">${catLabel}</span>
+                ${b.status === "closed" ? '<span class="ben-badge closed">⛔ 마감</span>' : ""}
                 ${b.badge ? `<span class="ben-badge status">${escapeHtml(b.badge)}</span>` : ""}
               </div>
               <h3 class="ben-title">${escapeHtml(b.title)}</h3>
@@ -16973,10 +18084,19 @@
       }).join("");
       const conf = BENEFIT_CATS.find((c) => c.key === state.benefitCat) || BENEFIT_CATS[0];
       const list = benefitsForCat(conf.key);
+      // v98: 지금 신청 가능한 혜택을 먼저, 마감된 혜택은 '마감된 혜택' 머리글 아래로 모은다.
+      const openOnes = list.filter((b) => b.status !== "closed");
+      const closedOnes = list.filter((b) => b.status === "closed");
       document.getElementById("benefitChecked").textContent = BENEFIT_BUNDLE.checked_at
         ? `${BENEFIT_BUNDLE.checked_at} 확인` : "";
       document.getElementById("benefitCount").textContent = `${conf.label} ${list.length}건`;
-      document.getElementById("benefitList").innerHTML = list.map(benefitCardHtml).join("")
+      const blocks = [];
+      blocks.push(openOnes.map(benefitCardHtml).join(""));
+      if (closedOnes.length) {
+        blocks.push(`<div class="ben-closed-head" role="heading" aria-level="2">⛔ 마감된 혜택 ${closedOnes.length}건</div>`);
+        blocks.push(closedOnes.map(benefitCardHtml).join(""));
+      }
+      document.getElementById("benefitList").innerHTML = blocks.join("")
         || `<div class="empty">이 종류의 혜택이 아직 없어요.</div>`;
     }
 
@@ -17008,10 +18128,22 @@
     // 카드 상태 배지 1개 — 진행 중 / 상시 / D-N(개막까지 남은 날) 중 하나만.
     function cardStatus(item) {
       if (item.kind === "regular") return { cls: "regular", label: "상시" };
+      // v98: status가 'ended'거나 기간 종료일이 지났으면 '종료' — 데이터 상태만 믿지 않는다.
+      if (festivalEnded(item)) return { cls: "ended", label: "종료" };
       if (item.status === "live") return { cls: "live", label: "진행 중" };
       const days = startInDays(item);
       if (days !== null && days >= 0 && days <= 60) return { cls: "soon", label: days === 0 ? "오늘 개막" : `D-${days}` };
       return { cls: "soon", label: "개막 예정" };
+    }
+
+    // 기간 종료일이 지났는가 — status가 'ended'거나 endInDays가 0보다 작으면 참.
+    function festivalEnded(item) {
+      if (!item || item.kind === "regular") return false;
+      if (item.status === "ended") return true;
+      if (item.status !== "live") return false;
+      if (!window.KidsCore || !KidsCore.endInDays) return false;
+      const left = KidsCore.endInDays(item);
+      return left !== null && left < 0;
     }
 
     // 기간 첫 날짜(2026.12.19 / 12.19 / 1.9)로 개막까지 남은 날을 센다. 못 읽으면 null.
@@ -17310,7 +18442,7 @@
     function diaryHtml() {
       const rows = visitAll();
       if (!rows.length) {
-        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>👣 다녀왔어요</b>를 누르면 날짜와 함ꔀ 여기에 쌓여요.</div>`;
+        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>👣 다녀왔어요</b>를 누르면 날짜와 함께 여기에 쌓여요.</div>`;
       }
       return `<div class="diary-head">
           <div class="diary-count">총 <b>${rows.length}</b>곳 다녀왔어요</div>
@@ -17474,8 +18606,12 @@
       // 퀵 테마 타일은 목록 첫 화면에서만(지도·혜택·찜·오너 화면은 그 화면에 집중).
       const themeActive = !!themeInfo(state.theme);
       const showQuick = !isOwnerTab && !showBenefits && !showMap && state.tab !== "saved";
-      document.getElementById("quickThemes").style.display = showQuick ? "grid" : "none";
-      renderSeasonStrip(showQuick);
+      // v98: 검색어가 있으면 위치 안내·날씨·시즌 칩·퀵 테마 타일을 접어 첫 검색 결과가 화면 위쪽에 바로 보이게 한다.
+      const searchQ = state.query.trim();
+      const searching = !!searchQ && showQuick && state.view === "list";
+      const showTop = showQuick && !searching;
+      document.getElementById("quickThemes").style.display = showTop ? "grid" : "none";
+      renderSeasonStrip(showTop);
       // 테마를 고르면 축제·상시 하위 칩은 의미가 없으니 접는다(권역·나이 칩은 그대로).
       document.getElementById("subChips").style.display = themeActive ? "none" : "flex";
       if (!showQuick) {
@@ -17494,11 +18630,11 @@
 
       // 위치·출발지가 아직 없으면 홈 맨 위에 한 번 터치로 켜는 안내 바를 띄운다.
       const geoBar = document.getElementById("geoBanner");
-      if (geoBar) geoBar.hidden = !(showQuick && !userLoc && !geoDismissed);
+      if (geoBar) geoBar.hidden = !(showTop && !userLoc && !geoDismissed);
 
-      // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만.
-      renderPicksBand(showQuick && state.view === "list");
-      renderWeatherBand(showQuick && !showMap);
+      // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만(검색 중에는 접는다).
+      renderPicksBand(showTop && state.view === "list");
+      renderWeatherBand(showTop && !showMap);
 
       // 가로 큐레이션은 검색·테마·필터·지도·혜택 화면에서 접어 목록을 비운다(v74 B4: 필터를 켜면 띠도 함께 숨김).
       const showCuration = showQuick && !showMap && !state.query.trim() && !themeActive && !hasActiveFilter() && state.view === "list";
@@ -17525,7 +18661,6 @@
         saved: "내 찜 · 다녀온 기록"
       };
       const themeRow = state.tab === "saved" ? null : themeInfo(state.theme);
-      const searchQ = state.query.trim();
       let sectionTitleText = themeRow ? themeRow.title : titles[state.tab];
       if (searchQ && !themeRow && (state.tab === "festival" || state.tab === "regular")) {
         sectionTitleText = `🔎 "${searchQ}" 검색 결과`;
@@ -17618,6 +18753,7 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nav = btn.dataset.nav || "";
+        hideToast();
         // 👣 내 기록: 다녀온 기록이 있으면 그 기록부터 바로 보여 준다.
         if (nav === "saved") {
           openSaved(defaultSavedSub());
@@ -17961,7 +19097,11 @@
     if (rptEmailEl) rptEmailEl.addEventListener("input", refreshReportField);
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
-        if (e && e.key === "Escape" && suggestUi.open) closeSuggestSheet();
+        if (!e || e.key !== "Escape") return;
+        if (suggestUi.open) { closeSuggestSheet(); return; }
+        // v98: PC에서도 ESC로 상세 시트를 닫는다(제보 시트처럼).
+        const detailSheetEl = document.getElementById("detailSheet");
+        if (detailSheetEl && detailSheetEl.classList && detailSheetEl.classList.contains("open")) closeDetail({});
       });
     }
 
@@ -18417,13 +19557,31 @@
         : { ok: false, code: "stale", message: "앱을 새로 고친 뒤 다시 시도해 주세요." };
       if (!checked.ok) {
         suggestUi.lastBlocked = checked.code || "invalid";
-        if (checked.field === "reason") {
-          if (isInquiry) warnBox("iqContentWarn", checked.message);
-          else if (isReport) warnBox("rptDetailWarn", checked.message);
-          else if (isFeedback) feedbackDetailWarn(checked.message);
-          else suggestReasonWarn(checked.message);
-        } else if (checked.field === "contact" && isReport) {
-          warnBox("rptEmailWarn", checked.message);
+        // v98: 오류가 난 칸 옆에 바로 표시하고 그 칸에 포커스를 옮긴다(아래 요약 문구·토스트는 유지).
+        const allWarn = ["sgNameWarn", "sgRegionWarn", "sgUrlWarn", "sgReasonWarn", "fbWhereWarn", "fbDeviceWarn",
+          "fbDetailWarn", "rptWhereWarn", "rptDetailWarn", "rptEmailWarn", "iqContentWarn", "iqContactWarn"];
+        const allFields = ["sgName", "sgRegion", "sgUrl", "sgReason", "fbWhere", "fbDevice", "fbDetail",
+          "rptWhere", "rptDetail", "rptEmail", "iqContent", "iqContact"];
+        allWarn.forEach((id) => warnBox(id, ""));
+        allFields.forEach((id) => {
+          const el = byId(id);
+          if (el && typeof el.removeAttribute === "function") el.removeAttribute("aria-invalid");
+        });
+        const modeKey = isReport ? "report" : (isInquiry ? "inquiry" : (isFeedback ? "feedback" : "place"));
+        const fieldMap = {
+          place: { place_name: ["sgName", "sgNameWarn"], region: ["sgRegion", "sgRegionWarn"], reason: ["sgReason", "sgReasonWarn"], official_url: ["sgUrl", "sgUrlWarn"] },
+          feedback: { place_name: ["fbWhere", "fbWhereWarn"], region: ["fbDevice", "fbDeviceWarn"], reason: ["fbDetail", "fbDetailWarn"] },
+          report: { place_name: ["rptWhere", "rptWhereWarn"], reason: ["rptDetail", "rptDetailWarn"], contact: ["rptEmail", "rptEmailWarn"] },
+          inquiry: { reason: ["iqContent", "iqContentWarn"], contact: ["iqContact", "iqContactWarn"] }
+        };
+        const target = (fieldMap[modeKey] || {})[checked.field || "reason"] || [null, null];
+        if (target[0]) {
+          const fieldEl = byId(target[0]);
+          if (fieldEl) {
+            if (typeof fieldEl.setAttribute === "function") fieldEl.setAttribute("aria-invalid", "true");
+            if (typeof fieldEl.focus === "function") fieldEl.focus();
+          }
+          warnBox(target[1], checked.message);
         }
         suggestFormMsg(checked.message);
         showToast(checked.message, 2600);
@@ -18539,7 +19697,7 @@
       const search = (window.KidsCore && KidsCore.searchUrl) ? KidsCore.searchUrl(item, detail) : "";
       const routes = (window.KidsCore && KidsCore.routeLinks) ? KidsCore.routeLinks(item, pickOrigin()) : null;
       const statusBadge = item.statusLabel
-        ? `<span class="badge ${item.status === "live" ? "live" : "soon"}">${escapeHtml(item.statusLabel)}</span>`
+        ? `<span class="badge ${festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon")}">${escapeHtml(item.statusLabel)}</span>`
         : `<span class="badge live">상시 운영</span>`;
       const reviewBadge = ratingBadgeHtml(item.id);
       const ticketBadge = hasBookingOpen(item) ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item))}</span>` : "";
