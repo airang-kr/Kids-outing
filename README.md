@@ -1,6 +1,6 @@
 # 아이랑폴짝 — 독립 웹앱(PWA)
 
-전국 아이 축제·특별전과 상시 나들이 **318곳**(수기 280곳 + TourAPI 59건 중 중복 21건 제외)과
+전국 아이 축제·특별전과 상시 나들이 **322곳**(수기 283곳 + TourAPI 61건 중 중복 22건 제외)과
 지자체 반값여행·관광주민증·가족 할인 혜택 **20건**을 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
 
@@ -12,10 +12,10 @@
 
 ```
 webapp/kids-outing/
-├── index.html            화면 + 앱 로직 (수기 데이터 280곳 = 축제 153 + 상시 127)
+├── index.html            화면 + 앱 로직 (수기 데이터 283곳 = 축제 156 + 상시 127)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록 · 방문 집계
 ├── assets/guide.js       가이드 목록(guide/*)에서 보던 스크롤 자리를 기억했다가 뒤로 왔을 때 복원
-├── data/tourapi.js       TourAPI 목록 59건 + 상세 59건 + 최종 확인일(2026-12-24) (자동 생성)
+├── data/tourapi.js       TourAPI 목록 61건 + 상세 61건 + 최종 확인일(2026-12-25) (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 20건 + 최종 확인일 (2026-12-24)
 ├── data/facilities.js    주요 50곳 수유실·기저귀교환대·유모차·아기의자·휴관일 (2026-12-17 공식 확인)
 ├── data/weather.js       오늘·이번 주 날씨·미세먼지 (매일 10시 업데이트에서 갱신)
@@ -27,11 +27,11 @@ webapp/kids-outing/
 ├── llms-full.txt         AI 검색용 전체 목록·FAQ 텍스트판 (같은 생성기, 2026-12-17 v71 신설)
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
 ├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
-├── p/<id>/               장소별 정적 페이지 318개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── p/<id>/               장소별 정적 페이지 322개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (허브는 각 가이드에 Q&A 포함) (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
 ├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 282 + 법적 안내 2 = 347 URL (자동 생성)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 322 + 법적 안내 2 = 387 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml · llms.txt · llms-full.txt · 홈 JSON-LD 다시 만들기 (python3 tools/build_seo.py --mirror ../../repos/kids-outing)
 ├── tools/gen_facilities.py  reports/2026-12-17/facilities-50.json → data/facilities.js (휴관일을 요일 규칙으로)
