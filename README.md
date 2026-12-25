@@ -26,7 +26,7 @@ webapp/kids-outing/
 ├── llms.txt              AI 검색용 1장 요약 (build_seo.py가 매번 다시 만든다)
 ├── llms-full.txt         AI 검색용 전체 목록·FAQ 텍스트판 (같은 생성기, 2026-12-17 v71 신설)
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
-├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide 1200×630)
+├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide-v101 1200×630)
 ├── p/<id>/               장소별 정적 페이지 322개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (허브는 각 가이드에 Q&A 포함) (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
@@ -766,6 +766,15 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **혜택·날씨**: 반값여행 신청접수중 3곳(강진·거창·화천) 유지, 충주 12월분 오늘(12/19) 24시 마감 안내, 점검일 12-19 갱신. `update_weather.py`로 서울 날씨(대체로 흐림 -3°) 갱신.
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
+
+## 🎫 공유 카드 보딩패스 리뉴얼(og-wide-v101) · X 소개글 통일 (v101, 2026-12-26)
+
+- **공유 카드(OG)**: `icons/og-wide-v101.png`(1200×630, SNS 1.91:1) 신규. `downloads/blog-banner-v6`·`downloads/blog-brand-boardingpass`·`downloads/business-card-v6`의 네이비·아이보리·골드 보딩패스 아트·로고·글꼴을 재사용(새 AI 이미지 0건). 원본은 `reports/2026-12-26/og-v101-source/`(`og-card.html`·`render_og.py`, 2배 렌더 → LANCZOS 축소).
+  - 카피: `아이랑폴짝` · `이번 주말, 아이랑 어디 갈지 고민 끝!` · `전국 아이 나들이 지도 · 322곳+` · 필드 `FARE 100% 무료` / `LOGIN·APP 가입·설치 X` / `PRIVACY 개인정보 X` · 스텁 `지도 바로 열기 →`.
+  - 옛 주소(`icons/og-wide.png`·`og.png`)도 같은 그림으로 교체. 홈·가이드 61쪽·허브의 `og:image`·`twitter:image` → `icons/og-wide-v101.png?v=101`. 장소 322쪽·가이드·허브에 `twitter:image` 추가(og:image 와 같은 주소).
+  - `tools/build_seo.py`: `VER = "101"`, `DEFAULT_OG = icons/og-wide-v{VER}.png?v={VER}`.
+- **X `@airang_polzzak` 소개글**: `(전국 271곳)` → `(전국 322곳+)`.
+- 캐시 판올 **v101**(sw.js `CACHE_VERSION`·`?v=101`·guide/p 재빌드). `tests/verify.py` **2,437건**(v101 공유 카드 검사 29건 추가) · `tests/kids-outing/run_test.py` **389건** 통과. 장소 322쪽 · 가이드 62쪽 · 사이트맵 387 URL.
 
 ## 🎠 일일 업데이트 — v94 (2026-12-24)
 

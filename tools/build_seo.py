@@ -42,8 +42,9 @@ APP = os.path.dirname(HERE)
 
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
-VER = "100"
-DEFAULT_OG = SITE + "icons/og-wide.png?v=" + VER
+# v101: 보딩패스 톤 새 공유 카드는 파일 이름에도 판올을 붙인다(icons/og-wide-v101.png).
+VER = "101"
+DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".png?v=" + VER
 BRAND = "아이랑폴짝"
 
 # 계절이 안 맞는 사진은 가이드 대표 사진(og:image)으로 쓰지 않는다.
@@ -669,6 +670,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{html.escape(image)}" />
 <link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v={VER}" type="image/svg+xml" />
 <link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v={VER}" />
@@ -1934,6 +1936,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{html.escape(hero)}" />
 <link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
 <link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
@@ -2072,6 +2075,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta property="og:url" content="{SITE}guide/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{DEFAULT_OG}" />
 <link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
 <link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
