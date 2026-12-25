@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-L8/HackvvbFKVWbYlCVN0iXPTwvKiIwwN67zZjiPbAE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-i5Jwk+w+B0N5P/l+/N+ceTcAEVCHwidfYoEd4ylzJ18='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -62,9 +62,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=99" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=99" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=99" />
+  <link rel="icon" href="icons/icon.svg?v=100" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=100" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=100" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -75,13 +75,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=99" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=100" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 322곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=99" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide.png?v=100" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -3635,6 +3635,119 @@
     input, textarea, select { font-size: 16px; }
     /* 입력칸을 눌렀을 때 위아래로 튀는 스크롤을 줄이고, 포커스 때 글자를 키우지 않는다 */
     input, textarea, select { touch-action: manipulation; }
+    /* ── v100: 📲 홈 화면에 추가(PWA 설치) 버튼 · 안내 시트 ──
+       이미 홈 화면 앱(standalone)으로 연 경우에는 두 버튼 모두 숨긴다. */
+    .install-card {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 11px 13px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .install-card:active { background: var(--surface-2); }
+    .install-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .install-card-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--accent); }
+    .install-card-sub { font-size: 11.5px; line-height: 1.4; color: var(--text-sub); }
+    .install-card-go { flex-shrink: 0; font-size: 18px; font-weight: 800; line-height: 1; color: var(--accent); }
+    .app-footer-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      margin: 10px auto 0;
+      padding: 9px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .app-footer-install:active { background: var(--surface-2); }
+    .install-content { display: flex; flex-direction: column; gap: 10px; }
+    .install-lead { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-sub); }
+    .install-lead b { color: var(--text); font-weight: 800; }
+    .install-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-2);
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .install-step b { font-weight: 800; }
+    .install-step-text { min-width: 0; flex: 1; }
+    .install-step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 22px;
+      text-align: center;
+    }
+    .install-share-ico {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -4px;
+      width: 20px;
+      height: 20px;
+      color: var(--blue);
+    }
+    .install-share-ico svg { display: block; width: 100%; height: 100%; }
+    .install-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      border-radius: 12px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+      padding: 10px 12px;
+    }
+    .install-copy-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--accent-bg);
+      border-radius: 12px;
+      background: var(--accent-bg);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .install-copy-btn:active { transform: translateY(1px); }
+    .install-foot-note { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--text-muted); }
+    .install-foot-note b { color: var(--text-sub); font-weight: 800; }
+    @media (display-mode: standalone) {
+      .install-only { display: none !important; }
+    }
+    html.pwa-standalone .install-only, html.pwa-installed .install-only { display: none !important; }
   </style>
 </head>
 <body>
@@ -3679,7 +3792,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=99" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=100" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3961,6 +4074,8 @@
         <span class="app-footer-sep" aria-hidden="true">·</span>
         <a href="guide/index.html">가이드</a>
       </nav>
+      <!-- v100: 홈 화면에 추가(PWA 설치) — 홈 화면 앱(standalone)으로 열면 자동으로 숨는다. -->
+      <button class="app-footer-install install-only" id="footerInstallBtn" type="button" data-install-app aria-haspopup="dialog" aria-controls="installSheet">📲 홈 화면에 추가</button>
       <p class="app-footer-note">아이랑폴짝은 로그인 없이 무료로 쓰는 개인 운영 서비스예요. 운영시간·요금은 참고용이니 방문 전 공식 안내를 확인해 주세요.</p>
       <!-- v77: 날씨 띠에서 빠진 출처 표기를 여기에 남긴다(Apple WeatherKit·AirKorea 이용 조건) -->
       <p class="app-footer-note" id="wxCredit">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a> · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
@@ -4193,6 +4308,21 @@
     </div>
   </section>
 
+  <!-- 📲 v100: 홈 화면에 추가(PWA 설치) 안내 시트 — iOS Safari·인앱·PC는 여기서 순서를 안내한다. -->
+  <div class="backdrop" id="installBackdrop"></div>
+  <section class="sheet install-sheet" id="installSheet" aria-modal="true" role="dialog" aria-labelledby="installTitle" aria-hidden="true">
+    <div class="sheet-handle" id="installHandle"></div>
+    <div class="sheet-body" id="installBody">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="installTitle">📲 홈 화면에 추가하는 법</h3>
+        </div>
+        <button class="sheet-close" id="installClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="install-content" id="installContent"></div>
+    </div>
+  </section>
+
   <!-- 공유 링크(?pick=장소ID)로 들어온 사람에게 먼저 보이는 한 장 -->
   <section class="pick-viewer" id="pickViewer" hidden aria-label="공유받은 이번 주말 한 곳">
     <div class="pick-viewer-inner">
@@ -4219,11 +4349,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=99"></script>
-  <script src="data/tourapi.js?v=99"></script>
-  <script src="data/benefits.js?v=99"></script>
-  <script src="data/facilities.js?v=99"></script>
-  <script src="data/weather.js?v=99"></script>
+  <script src="assets/core.js?v=100"></script>
+  <script src="data/tourapi.js?v=100"></script>
+  <script src="data/benefits.js?v=100"></script>
+  <script src="data/facilities.js?v=100"></script>
+  <script src="data/weather.js?v=100"></script>
   <script>
     const FESTIVALS = [
       {
@@ -14014,6 +14144,228 @@
       return true;
     }
 
+    /* ───────── 📲 홈 화면에 추가(PWA 설치) — v100 ─────────
+     * 버튼은 두 곳: 👣 내 기록 탭 상단 카드 + 하단 푸터 1줄.
+     * - Android/Chromium: beforeinstallprompt 를 잡아 두었다가 버튼을 누르면 바로 설치 창을 띄운다.
+     *   설치가 끝나면(appinstalled) 두 버튼을 숨기고 토스트로 알린다.
+     * - iOS Safari: 설치 창 API가 없으니 공유 버튼 → 홈 화면에 추가 순서를 바텀 시트로 안내한다.
+     * - 인앱 브라우저(카톡·인스타·네이버 등): 바로 추가가 안 되니 Safari/브라우저로 여는 법 + 주소 복사.
+     * - PC 브라우저: 주소창 설치 아이콘 또는 브라우저 메뉴 안내.
+     * 이미 홈 화면 앱(standalone)으로 연 경우에는 두 버튼 모두 숨긴다.
+     */
+    const installUi = { deferred: null, open: false, mode: "", installed: false, standalone: false };
+
+    function isStandalonePwa() {
+      try {
+        if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+          const mq = window.matchMedia("(display-mode: standalone)");
+          if (mq && mq.matches) return true;
+        }
+        if (typeof navigator !== "undefined" && navigator && navigator.standalone === true) return true;
+      } catch (err) { /* 판별이 막혀도 일반 웹으로 보고 계속 */ }
+      return false;
+    }
+
+    function installCardHtml() {
+      if (installUi.standalone || installUi.installed || isStandalonePwa()) return "";
+      return `<button class="install-card install-only" type="button" data-install-app aria-haspopup="dialog" aria-controls="installSheet">
+        <span class="install-card-text">
+          <span class="install-card-title">📲 홈 화면에 추가하기</span>
+          <span class="install-card-sub">앱처럼 바로 열고 오프라인에서도 봐요</span>
+        </span>
+        <span class="install-card-go" aria-hidden="true">›</span>
+      </button>`;
+    }
+
+    function hideInstallButtons() {
+      try {
+        if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("pwa-installed");
+      } catch (err) { /* noop */ }
+      const footerBtn = document.getElementById("footerInstallBtn");
+      if (footerBtn) footerBtn.hidden = true;
+      const cards = typeof document.querySelectorAll === "function" ? document.querySelectorAll("[data-install-app]") : [];
+      for (let i = 0; i < cards.length; i += 1) { if (cards[i]) cards[i].hidden = true; }
+    }
+
+    // 설치 완료(appinstalled 또는 userChoice accepted) — 한 번만 버튼 숨김 + 토스트.
+    function markInstallDone() {
+      if (installUi.installed) return false;
+      installUi.installed = true;
+      installUi.deferred = null;
+      if (installUi.open) closeInstallSheet();
+      hideInstallButtons();
+      showToast("홈 화면에 추가됐어요!", 3000);
+      return true;
+    }
+
+    // 깨끗한 앱 주소(점검·추적 파라미터 제거)
+    function installAppUrl() {
+      const base = String(location.href || "").split("#")[0];
+      try {
+        const url = new URL(base);
+        ["notrack", "nolog", "check", "v", "pick", "picks", "inquiry"].forEach((k) => url.searchParams.delete(k));
+        url.hash = "";
+        return url.toString();
+      } catch (err) {
+        return base.split("?")[0];
+      }
+    }
+
+    function copyInstallAppUrl() {
+      // v73부터 클립보드 복사는 legacyCopyText 하나만 쓴다(비동기 클립보드 API 미사용).
+      const url = installAppUrl();
+      const ok = legacyCopyText(url);
+      showToast(ok ? "주소를 복사했어요. Safari 주소창에 붙여넣어 열어 주세요." : "주소를 길게 눌러 복사해 주세요: " + url, 3200);
+      return ok;
+    }
+
+    const INSTALL_SHARE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>';
+
+    function installStepHtml(n, text) {
+      return `<li class="install-step"><span class="install-step-num" aria-hidden="true">${n}</span><span class="install-step-text">${text}</span></li>`;
+    }
+
+    // 지금 환경에 맞는 안내 모드: inapp(카톡·인스타·네이버 등) → ios(Safari) → android → desktop(PC)
+    function installGuideMode() {
+      if (IN_APP) return "inapp";
+      if (IS_IOS_DEVICE) return "ios";
+      if (/Android/i.test(APP_UA)) return "android";
+      return "desktop";
+    }
+
+    function installSheetHtml(mode) {
+      if (mode === "inapp") {
+        const where = escapeHtml(IN_APP_NAME || "이 앱");
+        const openHow = IN_APP_FILE_BLOCKED
+          ? "오른쪽 아래 <b>⋯</b> → <b>Safari로 열기</b>"
+          : "오른쪽 위 <b>⋯</b> → <b>브라우저로 열기</b>";
+        return `<div class="install-callout"><span aria-hidden="true">⚠️</span><span>${where} 안에서는 바로 추가가 안 돼요</span></div>
+          <ol class="install-steps">
+            ${installStepHtml(1, openHow + " 를 눌러요")}
+            ${installStepHtml(2, "열린 브라우저에서 다시 <b>📲 홈 화면에 추가</b> 버튼을 누르면 돼요")}
+          </ol>
+          <button class="install-copy-btn" type="button" data-install-copy>📋 주소 복사</button>
+          <p class="install-foot-note">복사한 주소를 Safari·브라우저 주소창에 붙여넣어 열어도 돼요.</p>`;
+      }
+      if (mode === "ios") {
+        return `<p class="install-lead"><b>Safari</b>에서 아래 순서대로 누르면 홈 화면에 아이랑폴짝 아이콘이 생겨요.</p>
+          <ol class="install-steps">
+            ${installStepHtml(1, '화면 아래(또는 위)의 <b>공유 버튼</b> <span class="install-share-ico" role="img" aria-label="공유">' + INSTALL_SHARE_SVG + '</span> 을 눌러요')}
+            ${installStepHtml(2, "목록에서 <b>홈 화면에 추가</b>를 고르고, 오른쪽 위 <b>추가</b>를 누르면 끝이에요")}
+          </ol>
+          <p class="install-foot-note">홈 화면 아이콘으로 열면 주소창 없이 앱처럼 바로 열려요.</p>`;
+      }
+      if (mode === "android") {
+        return `<p class="install-lead"><b>브라우저 메뉴(⋮)</b>에서 <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 골라 주세요.</p>
+          <p class="install-foot-note">홈 화면 아이콘으로 열면 주소창 없이 앱처럼 바로 열려요.</p>`;
+      }
+      return `<p class="install-lead"><b>PC 브라우저</b>라면 주소창 오른쪽의 <b>설치 아이콘</b>(모니터 모양)을 누르거나, 브라우저 메뉴에서 <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고르면 돼요.</p>
+        <p class="install-foot-note">Chrome·Edge 메뉴(⋮) → <b>저장 및 공유</b> → <b>앱 설치</b>에서도 찾을 수 있어요.</p>`;
+    }
+
+    function openInstallSheet() {
+      if (installUi.open) return false;
+      installUi.mode = installGuideMode();
+      const content = document.getElementById("installContent");
+      if (content) content.innerHTML = installSheetHtml(installUi.mode);
+      installUi.open = true;
+      const back = document.getElementById("installBackdrop");
+      const sheet = document.getElementById("installSheet");
+      if (back) back.classList.add("open");
+      if (sheet) {
+        sheet.classList.add("open");
+        sheet.setAttribute("aria-hidden", "false");
+      }
+      lockBodyScroll();
+      backLayerOpen("install");
+      const bodyEl = document.getElementById("installBody");
+      if (bodyEl) bodyEl.scrollTop = 0;
+      return true;
+    }
+
+    function closeInstallSheet() {
+      if (!installUi.open) return false;
+      installUi.open = false;
+      const back = document.getElementById("installBackdrop");
+      const sheet = document.getElementById("installSheet");
+      if (sheet) {
+        sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      if (back) back.classList.remove("open");
+      unlockBodyScroll();
+      backLayerClose("install");
+      return true;
+    }
+
+    // 버튼 탭: Chromium이 준 설치 창이 있으면 바로 띄우고, 없으면 환경별 안내 시트를 연다.
+    function requestInstallFromUser() {
+      if (installUi.installed || isStandalonePwa()) return false;
+      const promptEvent = installUi.deferred;
+      if (promptEvent && typeof promptEvent.prompt === "function") {
+        installUi.deferred = null; // 한 번만 쓸 수 있는 이벤트
+        let choice = null;
+        try { choice = promptEvent.userChoice || null; } catch (err) { choice = null; }
+        try {
+          const shown = promptEvent.prompt();
+          Promise.resolve(shown).then(() => {
+            if (choice && typeof choice.then === "function") {
+              return choice.then((res) => {
+                if (res && res.outcome === "accepted") markInstallDone();
+              });
+            }
+            return null;
+          }).catch(() => { /* 설치 창이 막히면 다음 탭부터 안내 시트로 */ });
+          return true;
+        } catch (err) {
+          /* prompt()가 던지면 아래 안내 시트로 내려간다 */
+        }
+      }
+      return openInstallSheet();
+    }
+
+    function initInstallUi() {
+      // 1) 이미 홈 화면 앱(standalone)으로 연 경우: 두 버튼 모두 숨긴다.
+      if (isStandalonePwa()) {
+        installUi.standalone = true;
+        try {
+          if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("pwa-standalone");
+        } catch (err) { /* noop */ }
+        hideInstallButtons();
+        return;
+      }
+      // 2) Android·Chromium: 설치 창을 잡아 둔다. 설치가 끝나면 버튼 숨김 + 토스트.
+      window.addEventListener("beforeinstallprompt", (e) => {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        installUi.deferred = e;
+      });
+      window.addEventListener("appinstalled", () => { markInstallDone(); });
+      // 3) 버튼(내 기록 카드·푸터)과 시트의 주소 복사는 문서 한 곳에서 받는다(다시 그려도 그대로).
+      document.addEventListener("click", (e) => {
+        const node = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+        if (!node) return;
+        const copyBtn = node.closest("[data-install-copy]");
+        if (copyBtn) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          copyInstallAppUrl();
+          return;
+        }
+        const openBtn = node.closest("[data-install-app]");
+        if (openBtn) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          requestInstallFromUser();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!e || e.key !== "Escape") return;
+        if (installUi.open) closeInstallSheet();
+      });
+      const back = document.getElementById("installBackdrop");
+      if (back) back.addEventListener("click", closeInstallSheet);
+      const closeBtn = document.getElementById("installClose");
+      if (closeBtn) closeBtn.addEventListener("click", closeInstallSheet);
+    }
+
     // 두 좌표 사이 직선거리(km) — 하버사인
     function distanceKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
@@ -17588,6 +17940,7 @@
       bindSheetDrag("departSheet", "departBody", "departHandle", "departBackdrop", closeDepartSheet);
       bindSheetDrag("suggestSheet", "suggestBody", "suggestHandle", "suggestBackdrop", closeSuggestSheet);
       bindSheetDrag("pickSheet", "pickBody", "pickHandle", "pickBackdrop", closePickSheet);
+      bindSheetDrag("installSheet", "installBody", "installHandle", "installBackdrop", closeInstallSheet);
     }
 
     /* ───────── 뒤로가기: 앱을 끄지 않고 열린 창부터 닫기 (v64) ─────────
@@ -17623,6 +17976,7 @@
       suggest: () => closeSuggestSheet({ fromBack: true }),
       depart: () => closeDepartSheet({ fromBack: true }),
       pick: () => closePickSheet({ fromBack: true }),
+      install: () => closeInstallSheet(),
       tab: () => closeBackTab()
     };
 
@@ -18582,7 +18936,8 @@
     }
 
     function savedScreenHtml(sub, bookmarked, favs) {
-      const tabs = savedTabsHtml(sub);
+      // v100: 내 기록 탭 상단에 '📲 홈 화면에 추가하기' 카드를 함께 그린다(홈 화면 앱으로 열었으면 자동으로 빠진다).
+      const tabs = savedTabsHtml(sub) + installCardHtml();
       const foot = notrackRowHtml(); // 맨 아래 숨은 스위치(평소 hidden)
       if (sub === "visited") {
         return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>` + foot;
@@ -20275,6 +20630,9 @@
 
     // 카톡·인스타 인앱 브라우저면 위에 1줄 안내 띠를 띄운다(일반 Safari·Chrome은 안 보임).
     initInAppBand();
+
+    // 📲 v100: 홈 화면에 추가(PWA 설치) 버튼·안내 시트를 붙인다(홈 화면 앱으로 열었으면 두 버튼 모두 숨김).
+    initInstallUi();
 
     // 홈 화면에 설치했을 때 오프라인에서도 열리도록 서비스워커를 붙인다(https에서만 동작).
     if ("serviceWorker" in navigator) {
