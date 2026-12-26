@@ -45,7 +45,8 @@ SITE = "https://airangpolzzak.kr/"
 # v101: 보딩패스 톤 새 공유 카드는 파일 이름에도 판올을 붙인다(icons/og-wide-v101.png).
 # v103: 공유 카드에서 장소 수 숫자를 뺀 숫자 없는 보딩패스(icons/og-wide-v103.png)로 새로 그린다.
 # v104: 커스텀 도메인(airangpolzzak.kr)으로 이전 — 절대 주소 전부 SITE 기준, 공유 카드 URL 문구도 새 도메인(og-wide-v104.png).
-VER = "104"
+# v105: 지도 확대 후 드래그 이동 복구 — 캐시 판올만 올린다(공유 카드 그림은 v104와 같음 → og-wide-v105.png).
+VER = "105"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".png?v=" + VER
 BRAND = "아이랑폴짝"
 

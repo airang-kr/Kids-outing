@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-rTMtm7YermhlDGqsljVAxaexiX+uYpnOlv+xifqwxeA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-LSTc/6AGqiCpNGKJv7egQKTfwQPOJRAz03KnGY3T11s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -64,9 +64,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=104" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=104" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=104" />
+  <link rel="icon" href="icons/icon.svg?v=105" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=105" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=105" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -77,13 +77,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v104.png?v=104" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v105.png?v=105" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v104.png?v=104" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v105.png?v=105" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1810,6 +1810,10 @@
       overflow: hidden;
     }
     #koreaMap { display: block; width: 100%; height: auto; touch-action: manipulation; }
+    /* v105: 확대 상태에서만 끌어서 이동 — PC는 마우스 grab/grabbing, 폰은 한 손가락 드래그(touch-action: none).
+       축소(기본 전국 보기)에서는 manipulation 그대로라 한 손가락 화면 스크롤이 지도를 지나쳐 내려간다. */
+    #koreaMap.zoomed { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+    #koreaMap.zoomed.dragging, #koreaMap.zoomed.dragging * { cursor: grabbing; }
     /* v95: 폰에서는 지도가 화면을 다 먹지 않게 높이를 제한한다 → 지도 아래 '목록 보기' 버튼과 목록 헤더·첫 카드가
        첫 화면에 함께 보인다. 남는 가로 폭은 바다(--map-sea) 색 여백으로 자연스럽게 채워진다. */
     @media (max-width: 640px) {
@@ -3794,7 +3798,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=104" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=105" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -4351,11 +4355,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=104"></script>
-  <script src="data/tourapi.js?v=104"></script>
-  <script src="data/benefits.js?v=104"></script>
-  <script src="data/facilities.js?v=104"></script>
-  <script src="data/weather.js?v=104"></script>
+  <script src="assets/core.js?v=105"></script>
+  <script src="data/tourapi.js?v=105"></script>
+  <script src="data/benefits.js?v=105"></script>
+  <script src="data/facilities.js?v=105"></script>
+  <script src="data/weather.js?v=105"></script>
   <script>
     const FESTIVALS = [
       {
@@ -20591,9 +20595,10 @@
 
       const isZoomed = Boolean(mapView.region || mapView.bounds);
       back.hidden = !isZoomed;
+      document.getElementById("koreaMap").classList.toggle("zoomed", isZoomed);
       hint.textContent = mapView.region
-        ? `${REGION_NAME[mapView.region] || "지도"} · 두 손가락으로 이동`
-        : (isZoomed ? "두 손가락으로 이동 · 핀을 눌러 확인" : "숫자 누르면 아래 목록 · 두 손가락으로 확대·이동");
+        ? `${REGION_NAME[mapView.region] || "지도"} · 끌어서 이동`
+        : (isZoomed ? "끌어서 이동 · 핀을 눌러 확인" : "숫자 누르면 아래 목록 · 두 손가락으로 확대·이동");
 
       const local = mapView.region ? clusterItems(mapView.region, items) : items;
       // u = 화면 1px에 해당하는 지도 단위. 확대해도 핀·버블 크기가 화면에서 같게 보인다.
@@ -23106,65 +23111,236 @@
       zoomMapBy(1.7);
     });
 
-    // 지도 터치 — 두 손가락 = 확대·이동(핀치+팬), 한 손가락 = 화면 스크롤.
-    // 예전에는 확대 상태에서 한 손가락 드래그를 전부 지도 이동으로 가로채(preventDefault) 지도가 화면을 채운
-    // 폰에서 아래 목록으로 내려갈 수 없는 스크롤 트랩이 있었다. 이제 한 손가락은 지도에 잡지 않는다.
+    // 지도 이동 — v105: 확대 상태에서 마우스 드래그·한 손가락 드래그로 지도를 움직인다.
+    //  · 확대 상태: 한 손가락 = 끌어서 이동 / 두 손가락 = 핀치+이동 / 마우스 = 끌어서 이동.
+    //  · 축소(기본 전국 보기) 상태: 한 손가락·마우스 드래그를 지도에 잡지 않아 화면 스크롤이 그대로 통과한다(v95 트랩 방지 유지).
+    //  · 6px 넘게 움직였을 때만 이동으로 보고, 그 이하는 핀 클릭으로 남긴다. 드래그 끝에 딸려 오는 click은 한 번 삼킨다.
+    //  · 이동 범위는 clampBounds() 안으로 묶어 지도가 화면 밖으로 도망가지 않는다.
     (function bindMapTouch() {
       const svg = document.getElementById("koreaMap");
-      let mode = null;
+      if (!svg) return;
+      const DRAG_THRESHOLD = 6; // px — 이하 이동은 클릭(핀 선택), 초과는 드래그(지도 이동)
+      const mapIsZoomed = () => Boolean(mapView.region || mapView.bounds);
+      let mode = null;              // null | "pinch" | "pan1" | "mouse"
       let startBounds = null;
       let startDist = 0;
       let anchorX = 0, anchorY = 0; // 두 손가락 시작점(가운데) 아래의 지도 좌표
+      let startX = 0, startY = 0;   // 한 손가락·마우스 시작 좌표(화면 px)
+      let moved = false;            // 6px를 넘겨 실제로 지도를 옮겼는지
+      let suppressClick = false;    // 드래그 직후 우발적으로 생기는 click(핀 선택)을 한 번 삼킨다
+      let suppressTimer = 0;
+      let lastTouchAt = 0;
+      let lastPointerAt = 0;
 
       const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       const touchMid = (t1, t2) => ({ x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 });
 
+      // 화면 1px이 지도(viewBox) 몇 단위인지 — SVG가 meet 방식으로 맞춰지므로 가로·세로 배율 중 작은 쪽.
+      const pxPerUnit = (rect, b) => {
+        const sw = rect && rect.width > 0 ? rect.width / b.w : 0;
+        const sh = rect && rect.height > 0 ? rect.height / b.h : 0;
+        const s = sw > 0 && sh > 0 ? Math.min(sw, sh) : Math.max(sw, sh);
+        return s > 0 ? s : 1;
+      };
+
+      const setDragging = (on) => {
+        if (!svg.classList) return;
+        if (on) svg.classList.add("dragging");
+        else svg.classList.remove("dragging");
+      };
+
+      const armSuppressClick = () => {
+        suppressClick = true;
+        if (typeof setTimeout !== "function") return;
+        if (suppressTimer) clearTimeout(suppressTimer);
+        suppressTimer = setTimeout(() => { suppressClick = false; suppressTimer = 0; }, 400);
+      };
+
+      const rememberView = () => {
+        startBounds = Object.assign({}, getCurrentBounds());
+        // 권역 선택 직후처럼 아직 bounds가 없으면 여기서 붙잡아 둔다(끄는 동안 기준이 흔들리지 않게).
+        if (!mapView.bounds) mapView.bounds = Object.assign({}, startBounds);
+      };
+
+      // 시작점에서 (clientX, clientY)까지 끈 만큼 지도를 같은 방향으로 옮긴다(끌면 내용이 손가락·마우스를 따라온다).
+      const panTo = (clientX, clientY, rect) => {
+        if (!startBounds) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (!moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD) return;
+        moved = true;
+        const scale = pxPerUnit(rect, startBounds);
+        const nb = clampBounds({
+          x: startBounds.x - dx / scale,
+          y: startBounds.y - dy / scale,
+          w: startBounds.w,
+          h: startBounds.h
+        });
+        mapView.bounds = nb;
+        svg.setAttribute("viewBox", `${nb.x} ${nb.y} ${nb.w} ${nb.h}`);
+        setDragging(true);
+      };
+
+      const finishPan = () => {
+        const wasMoved = moved;
+        setDragging(false);
+        mode = null;
+        moved = false;
+        startBounds = null;
+        if (wasMoved) {
+          armSuppressClick();
+          renderMap(); // 옮긴 자리 기준으로 묶음·목록·안내를 다시 그린다
+        }
+      };
+
+      // ── 터치: 두 손가락 핀치+이동(기존) · 확대 상태에서 한 손가락 이동(v105) ──
       svg.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 2) {
+        lastTouchAt = Date.now();
+        suppressClick = false;
+        const touches = e.touches || [];
+        if (touches.length === 2) {
           const rect = svg.getBoundingClientRect();
-          startBounds = getCurrentBounds();
-          startDist = touchDist(e.touches[0], e.touches[1]);
-          const mid = touchMid(e.touches[0], e.touches[1]);
+          startBounds = Object.assign({}, getCurrentBounds());
+          if (!mapView.bounds) mapView.bounds = Object.assign({}, startBounds);
+          startDist = touchDist(touches[0], touches[1]);
+          const mid = touchMid(touches[0], touches[1]);
           const rx = rect.width > 0 ? (mid.x - rect.left) / rect.width : 0.5;
           const ry = rect.height > 0 ? (mid.y - rect.top) / rect.height : 0.5;
           anchorX = startBounds.x + startBounds.w * rx;
           anchorY = startBounds.y + startBounds.h * ry;
           mode = "pinch";
+        } else if (touches.length === 1 && mapIsZoomed()) {
+          // 확대 상태에서만 한 손가락을 잡는다. 축소 상태(mode = null)는 화면 스크롤에 맡긴다.
+          rememberView();
+          mode = "pan1";
+          moved = false;
+          startX = touches[0].clientX;
+          startY = touches[0].clientY;
         } else {
           mode = null;
+          startBounds = null;
         }
       }, { passive: true });
 
       svg.addEventListener("touchmove", (e) => {
-        if (mode !== "pinch" || e.touches.length !== 2 || !startBounds || startDist <= 0) return;
-        e.preventDefault();
-        const rect = svg.getBoundingClientRect();
-        const mid = touchMid(e.touches[0], e.touches[1]);
-        // 지금 두 손가락 가운데가 차지하는 화면 비율 → 이 위치에 처음 잡은 지도 좌표(anchor)가 따라온다(핀치+팬).
-        const rx = rect.width > 0 ? (mid.x - rect.left) / rect.width : 0.5;
-        const ry = rect.height > 0 ? (mid.y - rect.top) / rect.height : 0.5;
-        const d = touchDist(e.touches[0], e.touches[1]);
-        const factor = startDist / Math.max(d, 10);
-        const nw = startBounds.w * factor;
-        const nh = startBounds.h * factor;
-        if (nw >= MAP_HOME.w - 2 || nh >= MAP_HOME.h - 2) {
-          mapView.region = null;
-          mapView.bounds = null;
-        } else {
-          mapView.bounds = clampBounds({
-            x: anchorX - nw * rx,
-            y: anchorY - nh * ry,
-            w: nw,
-            h: nh
-          });
+        const touches = e.touches || [];
+        if (mode === "pinch" && touches.length === 2 && startBounds && startDist > 0) {
+          e.preventDefault();
+          const rect = svg.getBoundingClientRect();
+          const mid = touchMid(touches[0], touches[1]);
+          // 지금 두 손가락 가운데가 차지하는 화면 비율 → 이 위치에 처음 잡은 지도 좌표(anchor)가 따라온다(핀치+팬).
+          const rx = rect.width > 0 ? (mid.x - rect.left) / rect.width : 0.5;
+          const ry = rect.height > 0 ? (mid.y - rect.top) / rect.height : 0.5;
+          const d = touchDist(touches[0], touches[1]);
+          const factor = startDist / Math.max(d, 10);
+          const nw = startBounds.w * factor;
+          const nh = startBounds.h * factor;
+          if (nw >= MAP_HOME.w - 2 || nh >= MAP_HOME.h - 2) {
+            mapView.region = null;
+            mapView.bounds = null;
+          } else {
+            mapView.bounds = clampBounds({
+              x: anchorX - nw * rx,
+              y: anchorY - nh * ry,
+              w: nw,
+              h: nh
+            });
+          }
+          renderMap();
+          return;
         }
-        renderMap();
+        if (mode === "pan1" && touches.length >= 1) {
+          e.preventDefault(); // 확대 상태에서는 페이지가 스크롤되지 않고 지도가 움직인다
+          panTo(touches[0].clientX, touches[0].clientY, svg.getBoundingClientRect());
+        }
       }, { passive: false });
 
       svg.addEventListener("touchend", (e) => {
-        if (!e || !e.touches || e.touches.length < 2) mode = null;
+        lastTouchAt = Date.now();
+        const remaining = e && e.touches ? e.touches.length : 0;
+        if (mode === "pan1") {
+          finishPan();
+          return;
+        }
+        if (remaining < 2) {
+          if (mode === "pinch") setDragging(false);
+          mode = null;
+          startBounds = null;
+        }
       }, { passive: true });
-      svg.addEventListener("touchcancel", () => { mode = null; }, { passive: true });
+      svg.addEventListener("touchcancel", () => {
+        if (mode === "pan1") finishPan();
+        else { setDragging(false); mode = null; startBounds = null; }
+      }, { passive: true });
+
+      // ── 마우스(PC): 확대 상태에서 왼쪽 버튼으로 끌어 이동. pointer 이벤트가 있으면 pointer로, 없으면 mouse로 받는다 ──
+      const mouseDown = (ev) => {
+        if (ev.button !== undefined && ev.button !== 0) return; // 왼쪽 버튼만
+        if (Date.now() - lastTouchAt < 700) return; // 터치 뒤에 따라오는 가짜 마우스 이벤트는 무시
+        suppressClick = false;
+        if (!mapIsZoomed()) return; // 축소 상태에서는 마우스로 끌어도 지도를 옮기지 않는다
+        rememberView();
+        mode = "mouse";
+        moved = false;
+        startX = ev.clientX;
+        startY = ev.clientY;
+      };
+      const mouseMove = (ev) => {
+        if (mode !== "mouse") return;
+        const wasMoved = moved;
+        panTo(ev.clientX, ev.clientY, svg.getBoundingClientRect());
+        // 실제로 끌기 시작한 뒤에만 포인터를 붙잡는다(그냥 클릭할 땐 붙잡지 않아야 핀 click이 핀에 그대로 간다).
+        if (moved && !wasMoved && ev.pointerId != null && svg.setPointerCapture) {
+          try { svg.setPointerCapture(ev.pointerId); } catch (err) { /* 캡처 못 해도 window 리스너가 받는다 */ }
+        }
+        if (moved && typeof ev.preventDefault === "function") ev.preventDefault();
+      };
+      const mouseUp = () => {
+        if (mode !== "mouse") return;
+        finishPan();
+      };
+
+      svg.addEventListener("pointerdown", (ev) => {
+        if (ev.pointerType === "touch") return; // 터치는 위 touch 이벤트가 맡는다
+        lastPointerAt = Date.now();
+        mouseDown(ev);
+      });
+      window.addEventListener("pointermove", (ev) => {
+        if (ev.pointerType === "touch") return;
+        lastPointerAt = Date.now();
+        mouseMove(ev);
+      });
+      window.addEventListener("pointerup", (ev) => {
+        if (ev.pointerType === "touch") return;
+        lastPointerAt = Date.now();
+        mouseUp();
+      });
+      window.addEventListener("pointercancel", (ev) => {
+        if (ev.pointerType === "touch") return;
+        lastPointerAt = Date.now();
+        mouseUp();
+      });
+      // PointerEvent가 없는 환경(구형 브라우저·테스트)용 마우스 이벤트. pointer가 먼저 온 직후면 건너뛴다.
+      svg.addEventListener("mousedown", (ev) => {
+        if (Date.now() - lastPointerAt < 100) return;
+        mouseDown(ev);
+      });
+      window.addEventListener("mousemove", (ev) => {
+        if (Date.now() - lastPointerAt < 100) return;
+        mouseMove(ev);
+      });
+      window.addEventListener("mouseup", () => {
+        if (Date.now() - lastPointerAt < 100) return;
+        mouseUp();
+      });
+
+      // 드래그가 끝난 뒤 같은 자리에서 올라오는 click(핀 선택)은 한 번만 막는다. 6px 이하 클릭은 그대로 통과.
+      svg.addEventListener("click", (e) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        e.stopPropagation();
+        if (e.preventDefault) e.preventDefault();
+      }, true);
     })();
 
     // ➕ 장소 추천 / 💬 불편·오류 제보 / 💬 기타 문의 시트 열기·닫기·보내기 (같은 시트, 탭으로 전환)

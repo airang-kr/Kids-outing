@@ -767,6 +767,17 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
 
+## 🗺️ 지도 확대 후 드래그 이동 복구 — PC 마우스·폰 한 손가락 (v105, 2026-12-26)
+
+- **증상**: PC 웹에서 지도를 `+`로 확대하면 끌어도 다른 쪽을 볼 수 없었다(v95에서 스크롤 트랩을 막느라 한 손가락·마우스 드래그를 통째로 뺐다).
+- **PC(마우스)**: 확대 상태(`isZoomed()`)에서 `pointerdown → window pointermove → pointerup`(PointerEvent 없는 환경은 `mousedown/mousemove/mouseup`)으로 지도를 끌어 이동. `#koreaMap.zoomed`에 `cursor: grab`, 끄는 동안 `.dragging`에 `cursor: grabbing`. 실제로 6px 넘게 움직였을 때만 포인터를 붙잡고(그냥 클릭은 핀에 그대로) 그때부터 `setPointerCapture`.
+- **모바일(터치)**: 확대 상태에서 **한 손가락 = 지도 이동**(`touch-action: none` + `touchmove` preventDefault), 두 손가락 = 핀치+이동 유지. 축소(기본 전국 보기) 상태는 `touch-action: manipulation` 그대로 — 한 손가락 화면 스크롤이 지도를 지나쳐 내려간다(v95 스크롤 트랩 방지 유지). `↓ 목록 보기` · `← 전체 지도` 버튼은 그대로.
+- **핀 클릭/드래그 구분**: 6px(`DRAG_THRESHOLD`) 이하는 핀 클릭, 초과하면 지도 이동. 드래그 직후 딸려 오는 `click`은 캡처 단계에서 한 번만 삼킨다.
+- **범위**: 이동은 `clampBounds()` 안(전국 지도 ±4)으로 제한.
+- **안내 문구**: 확대 상태 힌트 `끌어서 이동 · 핀을 눌러 확인`, 권역 선택 `○○ · 끌어서 이동`.
+- **캐시 판올 v105**: `sw.js` `CACHE_VERSION = "v105"` · `?v=105` · `build_seo.py` `VER="105"` · `icons/og-wide-v105.png`(v104 그림 그대로) · guide/p 재빌드 · CSP 해시 5개 갱신.
+- **검증**: `tests/verify.py` 2,499건(신규 v105 35건 포함) · `tests/kids-outing/run_test.py` 389건 실패 0. 실브라우저(Playwright) PC 1440×900 마우스 드래그 `viewBox` 이동·핀 클릭/드래그 구분, 모바일 390×844 축소 스크롤 통과·확대 한 손가락 이동·핀치·`↓ 목록` 확인.
+
 ## 🌐 커스텀 도메인 이전 — airangpolzzak.kr (v104, 2026-12-26)
 
 - **도메인**: `https://airangpolzzak.kr/` (가비아 등록 `REG20261226-113856274887D` · GitHub Pages + HTTPS). 루트에 `CNAME` 파일(`airangpolzzak.kr`) 추가.
