@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-LSTc/6AGqiCpNGKJv7egQKTfwQPOJRAz03KnGY3T11s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-2aRIQUGecMst3i0n3tH32ajItBIZhQ+VzYpcU6krTaE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -24,6 +24,25 @@
       }
       window["ga-disable-" + GA_ID] = off;
       window.__gaOff = off;
+    })();
+  </script>
+  <!-- v106: 돌아오는 방문자(위치를 이미 골랐거나 안내를 닫은 기기 · 오늘 날씨 안내를 닫은 기기)는
+       위치·날씨 띠가 첫 페인트 전에 접혀 있어 아래 내용이 밀리지 않는다(CLS). -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var geoOff = false;
+        try {
+          geoOff = sessionStorage.getItem("kidapp_geo_banner") === "1" || !!sessionStorage.getItem("kidapp_userloc");
+        } catch (e1) { geoOff = false; }
+        if (geoOff) root.className += " geo-off";
+        var n = new Date();
+        var iso = n.getFullYear() + "-" + (n.getMonth() + 1 < 10 ? "0" : "") + (n.getMonth() + 1) + "-" + (n.getDate() < 10 ? "0" : "") + n.getDate();
+        var wxOff = false;
+        try { wxOff = localStorage.getItem("kidapp_wx_hide") === iso; } catch (e2) { wxOff = false; }
+        if (wxOff) root.className += " wx-off";
+      } catch (err) { /* 표시는 render()가 다시 맞춘다 */ }
     })();
   </script>
   <script>
@@ -64,9 +83,15 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=105" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=105" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=105" />
+  <link rel="icon" href="icons/icon.svg?v=106" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=106" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=106" />
+  <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
+  <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link rel="dns-prefetch" href="https://tong.visitkorea.or.kr" />
+  <link rel="dns-prefetch" href="https://images.pexels.com" />
+  <link rel="dns-prefetch" href="https://gpxcvmvhkkdyeuxyfyxm.supabase.co" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -77,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v105.png?v=105" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v106.jpg?v=106" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v105.png?v=105" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v106.jpg?v=106" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -243,6 +268,10 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     /* hidden 속성이 display 규칙에 묻히지 않게 (오너 탭·지도 패널 숨김) */
     [hidden] { display: none !important; }
+    /* v106: 위치 안내 바·날씨 띠는 초기 HTML에 자리를 잡아 두고(CLS 제거), 안 보여 줄 기기(위치를 이미
+       골랐거나 오늘 안내를 닫은 기기)는 head 스크립트가 첫 페인트 전에 이 클래스로 접는다. */
+    html.geo-off #geoBanner { display: none !important; }
+    html.wx-off #wxBand { display: none !important; }
     html, body {
       margin: 0;
       padding: 0;
@@ -274,7 +303,7 @@
     .appbar-inner {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 8px 16px 6px;
+      padding: 4px 16px 2px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -283,7 +312,7 @@
     .appbar-brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       min-width: 0;
       text-decoration: none;
       color: inherit;
@@ -297,6 +326,12 @@
       object-fit: cover;
       flex-shrink: 0;
     }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
     .brand-title {
       font-family: Jua, Pretendard, sans-serif;
       font-size: 18px;
@@ -305,18 +340,31 @@
       color: var(--text);
       white-space: nowrap;
     }
+    /* v106: 헤더 아래 신뢰 1줄 — 숫자 없는 고정 문구(곳 수는 매일 바뀌므로 넣지 않는다). 로고 아래라 첫 화면 높이를 늘리지 않는다. */
+    .brand-trust {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.045em;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
     .appbar-actions {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
-    /* 현재 위치·지역 선택 알약 — 손가락으로 누르기 좋게 36px */
+    /* 현재 위치·지역 선택 알약 — v106: 36→40px(+::after 2px = 손가락 넓이 44px) */
     .region-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      max-width: 126px;
-      height: 36px;
+      max-width: 118px;
+      height: 40px;
       padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -335,10 +383,17 @@
       border-color: transparent;
       color: var(--accent);
     }
+    .region-pill::after {
+      content: "";
+      position: absolute;
+      inset: -2px -2px;
+      border-radius: inherit;
+    }
+    /* v106: 헤더 아이콘 36→44px(Apple HIG 44pt) */
     .appbar-icon {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -373,7 +428,7 @@
     .appbar-search {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 0 16px 8px;
+      padding: 0 16px 4px;
     }
 
     /* 검색 바 */
@@ -432,8 +487,8 @@
     .main {
       max-width: 1000px;
       margin: 0 auto;
-      /* v80: 첫 화면 위쪽 여백을 2px 줄여 장소 카드를 더 끌어올린다 */
-      padding: 8px 16px calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));
+      /* v106: 첫 화면 위쪽 여백 8→4px */
+      padding: 4px 16px calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));
     }
 
     /* v74 필터 접기 바 — 첫 화면에서 필터 4줄을 접어 두고, 켜진 조건은 요약 칩으로 보여 준다 */
@@ -444,16 +499,17 @@
       /* v79: 버튼 높이는 그대로, 줄 높이만 48px 로 두어 ::after 터치 넓이(44px)가 잘리지 않게 한다
          v80: 버튼 36px + ::after 위아래 5px = 46px 이면 되므로 줄을 46px 로 (꼭 44px 이상 유지) */
       min-height: 46px;
-      margin: 0 0 5px;
+      margin: 0 0 3px;
       min-width: 0;
     }
+    /* v106: 필터 버튼 36→40px(+::after 2px = 44px) */
     .filter-toggle {
       flex: 0 0 auto;
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 36px;
+      height: 40px;
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -488,14 +544,14 @@
       transition: transform 0.15s ease;
     }
     .filter-toggle[aria-expanded="true"] .ft-caret { transform: rotate(180deg); }
-    /* v79 터치 타깃 — 필터 버튼(36px) 46px·전체 해제(34px) 46px 로 손가락 넓이만 넓힌다 */
+    /* v106 터치 타깃 — 필터 버튼 40px + 위아래 2px = 44px */
     .filter-toggle::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      top: -5px;
-      bottom: -5px;
+      top: -2px;
+      bottom: -2px;
       border-radius: inherit;
     }
     .filter-active {
@@ -511,7 +567,7 @@
     .filter-clear {
       flex: 0 0 auto;
       position: relative;
-      height: 34px;
+      height: 38px;
       padding: 0 11px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -528,8 +584,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: -6px;
-      bottom: -6px;
+      top: -3px;
+      bottom: -3px;
       border-radius: inherit;
     }
     /* v80: 줄 높이 46px 에 맞춰 손가락 넓이는 그대로 46px(34 + 6 + 6)을 유지한다 */
@@ -734,7 +790,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .section-title {
       margin: 0;
@@ -744,9 +800,9 @@
     /* 지금은 어떤 순서로 보고 있는지 — 거리순 칩과 짝을 이루는 작은 안내 */
     .sort-note {
       margin-left: auto;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-sub);
       white-space: nowrap;
     }
     .section-count {
@@ -762,6 +818,68 @@
       grid-template-columns: 1fr;
       gap: 10px;
     }
+    /* v106: 첫 페인트 전에는 카드가 아직 없어 아래 안내(가이드 허브·소개·푸터)가 화면에 올라와 있다가
+       카드가 그려지며 밀려 내려간다(데스크톱 CLS 0.23). 첫 렌더 전에만 첫 화면 높이를 잡아 둔다. */
+    #cardGrid:not(.grid-ready) { min-height: 70vh; }
+    /* v106: 점진 렌더 — 처음 30장 뒤 '더 보기' 버튼(그리드 전체 폭) */
+    .grid-more {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 46px;
+      margin: 2px 0 0;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .grid-more:active { background: var(--surface-2); }
+    /* v106: 끝난 단발성 행사 — 진행 중 목록에서 빼고 맨 아래 접기 상자로 모은다 */
+    .ended-wrap { margin: 14px 0 0; }
+    .ended-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .ended-box > summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      list-style: none;
+    }
+    .ended-box > summary::-webkit-details-marker { display: none; }
+    .ended-box > summary::after { content: "▾"; margin-left: auto; color: var(--text-muted); }
+    .ended-box[open] > summary::after { content: "▴"; }
+    .ended-list { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .ended-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .ended-thumb { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 9px; overflow: hidden; background: var(--border); }
+    .ended-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ended-thumb.img-fail { display: none; }
+    .ended-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ended-title { font-size: 13px; font-weight: 800; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ended-meta { font-size: 11.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ended-go { flex: 0 0 auto; color: var(--text-muted); font-size: 16px; padding-right: 4px; }
     @media (min-width: 720px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     }
@@ -872,7 +990,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      padding: 10px 12px 11px;
+      padding: 8px 12px 10px;
     }
     .card-text {
       flex: 1 1 auto;
@@ -1088,7 +1206,7 @@
       justify-content: center;
       gap: 2px;
       padding: 0;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -2165,9 +2283,10 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      /* v80: 아래 여백 8→6px */
-      margin: 0 0 6px;
+      /* v106: 아래 여백 3px · 높이 46px 예약(CLS 제거) */
+      margin: 0 0 3px;
       min-width: 0;
+      min-height: 46px;
     }
     .season-now {
       flex: 0 0 auto;
@@ -2187,10 +2306,9 @@
       gap: 6px;
       min-width: 0;
       margin: 0;
-      /* v79: 칩 34px + 위아래 6px = 터치 46px. 줄은 48px 로 두어 가장자리에서 잘리지 않게 한다
-         v80: 터치 46px 그대로, 줄을 46px(위아래 6px)로 줄여 첫 화면을 2px 더 올린다 */
+      /* v106: 칩 38px + 위아래 ::after 3px = 터치 44px. 줄은 46px(위아래 4px) */
       min-height: 46px;
-      padding: 6px 0;
+      padding: 4px 0;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -2203,7 +2321,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 34px;
+      height: 38px;
       padding: 0 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -2217,14 +2335,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     .season-chip:hover, .season-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
-    /* v79 터치 타깃 44px — 시즌 칩도 보이는 모양 34px 그대로, ::after 로 위아래 5px씩 */
+    /* v106 터치 타깃 44px — 시즌 칩 38px + ::after 위아래 3px씩 = 44px */
     .season-chip::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      top: -6px;
-      bottom: -6px;
+      top: -3px;
+      bottom: -3px;
       border-radius: inherit;
     }
     .season-chip .sc-hot { color: var(--warm); }
@@ -2234,9 +2352,9 @@
     .quick-themes {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      /* v80: 아래 여백 10→8px */
-      margin: 0 0 8px;
+      gap: 5px;
+      /* v106: 아래 여백 4px */
+      margin: 0 0 4px;
     }
     @media (min-width: 720px) {
       .quick-themes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -2249,8 +2367,8 @@
          손가락 넓이 44px 를 넘긴다. 줄어들지 않도록 min-height 로 못 박아 둔다.
          v80: 아이콘 28→24px·한 줄 라벨 높이·여백을 다듬어 타일 높이를 82→약 66px 로 (터치 44px 이상 유지) */
       min-height: 44px;
-      gap: 2px;
-      padding: 5px 3px 4px;
+      gap: 1px;
+      padding: 3px 3px 2px;
       border: 1px solid var(--border);
       background: var(--surface);
       border-radius: 13px;
@@ -2261,13 +2379,13 @@
     }
     .quick-tile:active { transform: scale(0.98); }
     .quick-tile .qt-emoji {
-      width: 24px;
-      height: 24px;
-      border-radius: 9px;
+      width: 20px;
+      height: 20px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 13px;
       line-height: 1;
       background: rgba(27, 107, 74, 0.1);
     }
@@ -2276,7 +2394,7 @@
     .quick-tile[data-theme="park"] .qt-emoji { background: rgba(107, 70, 193, 0.12); }
     .quick-tile[data-theme="free"] .qt-emoji { background: rgba(214, 158, 26, 0.16); }
     .quick-tile .qt-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
@@ -2293,7 +2411,7 @@
       overflow: hidden;
     }
     .quick-tile .qt-hint {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
@@ -2453,9 +2571,10 @@
     }
 
     /* 오늘 날씨·미세먼지 추천 띠 — v77: 78px 두 줄 + 출처 줄 → 45px 한 줄(제목·한 줄 안내·이동·닫기) */
+    /* v106: 자리 예약 48px(로딩 뒤 늦게 나타나며 화면을 밀던 CLS 0.746의 주범) · 아래 여백 4px */
     .wx-band {
-      /* v80: 아래 여백 8→6px */
-      margin: 0 0 6px;
+      min-height: 48px;
+      margin: 0 0 3px;
       padding: 1px 1px 1px 10px;
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -2494,7 +2613,7 @@
     .wx-go {
       position: relative;
       flex: 0 0 auto;
-      height: 34px;
+      height: 38px;
       padding: 0 9px;
       border-radius: 999px;
       border: 1px solid var(--accent);
@@ -2583,6 +2702,7 @@
       line-height: 24px;
       cursor: pointer;
     }
+    /* v106: 자리 예약 48px · 아래 여백 4px · 위아래 패딩 1px */
     .geo-banner {
       position: relative;
       display: flex;
@@ -2590,9 +2710,9 @@
       flex-wrap: nowrap;
       gap: 5px;
       width: 100%;
-      /* v80: 아래 여백 10→6px */
-      margin: 0 0 6px;
-      padding: 2px 4px 2px 10px;
+      min-height: 48px;
+      margin: 0 0 3px;
+      padding: 1px 4px 1px 10px;
       box-sizing: border-box;
       border: 1px solid rgba(31, 99, 158, 0.16);
       border-radius: 12px;
@@ -2614,7 +2734,7 @@
     .geo-btn {
       position: relative;
       flex: 0 0 auto;
-      height: 34px;
+      height: 40px;
       padding: 0 10px;
       border: 1px solid var(--blue);
       border-radius: 999px;
@@ -2646,14 +2766,14 @@
       cursor: pointer;
     }
 
-    /* 가로 큐레이션 */
-    .curation { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
+    /* 가로 큐레이션 — v106: 카드 186→약 140px(폴드 안에 첫 장소 카드 제목까지) · 높이 예약으로 CLS 제거 */
+    .curation { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; min-height: 159px; }
     .cur-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 0 6px;
+      margin: 0 0 2px;
     }
     .cur-title {
       margin: 0;
@@ -2666,11 +2786,12 @@
     }
     /* v75: '딱 한 곳' 뽑기 버튼 — 타일에서 빠지고 큐레이션 제목 오른쪽 작은 버튼으로 */
     .cur-pick-btn {
+      position: relative;
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 30px;
+      height: 36px;
       padding: 0 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -2686,6 +2807,7 @@
     }
     .cur-pick-btn:hover, .cur-pick-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
     .cur-pick-btn:active { transform: scale(0.97); }
+    .cur-pick-btn::after { content: ""; position: absolute; inset: -4px -4px; border-radius: inherit; }
     .cur-sub {
       font-size: 10.5px;
       font-weight: 600;
@@ -2702,7 +2824,7 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity;
-      padding: 1px 1px 4px;
+      padding: 1px 1px 2px;
     }
     .cur-row::-webkit-scrollbar { display: none; }
     .cur-card {
@@ -2722,7 +2844,7 @@
     .cur-card:active { transform: scale(0.99); }
     .cur-media {
       position: relative;
-      height: 96px;
+      height: 46px;
       background: var(--surface-2);
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -2755,7 +2877,7 @@
     .cur-badge.regular { background: rgba(30, 84, 130, 0.9); }
     .cur-badge.ended { background: rgba(82, 88, 84, 0.92); }
     .cur-badge.free { background: rgba(180, 108, 20, 0.92); }
-    .cur-body { padding: 8px 10px 10px; }
+    .cur-body { padding: 4px 10px 5px; }
     .cur-name {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -2763,19 +2885,19 @@
       overflow: hidden;
       font-size: 13.5px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--text);
-      min-height: 2.6em;
+      min-height: 2.4em;
     }
     /* v77: 지역 · 요금/마감을 두 줄로 나눠 …으로 잘리지 않게 */
     .cur-meta {
-      margin-top: 4px;
+      margin-top: 2px;
       display: flex;
       flex-direction: column;
-      gap: 1px;
-      font-size: 11.5px;
-      line-height: 1.3;
+      gap: 0;
+      font-size: 11px;
+      line-height: 1.2;
       color: var(--text-sub);
     }
     .cur-meta-line {
@@ -3798,12 +3920,17 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=105" width="27" height="27" alt="아이랑폴짝" decoding="async" />
-        <span class="brand-title">아이랑폴짝</span>
+        <img class="brand-logo" src="icons/icon-192.png?v=106" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <span class="brand-text">
+          <span class="brand-title">아이랑폴짝</span>
+          <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
+          <span class="brand-trust">공식 출처 확인 · 무료 · 가입 없음</span>
+        </span>
       </a>
       <div class="appbar-actions">
         <button class="region-pill" id="departChip" type="button" aria-haspopup="dialog" aria-controls="departSheet" aria-label="출발 지역 고르기">📍 전국 ▾</button>
-        <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·추천" title="제보·추천">💬</button>
+        <!-- v106: 이 버튼은 '불편·오류 제보' 탭으로 열리므로 라벨을 실제와 맞춘다(제보·추천 → 제보·문의) -->
+        <button class="appbar-icon" id="feedbackOpenBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet" aria-label="제보·문의" title="제보·문의">💬</button>
         <button class="appbar-icon" id="shareAppBtn" type="button" aria-label="앱 링크 공유" title="앱 링크 공유">↗</button>
       </div>
     </div>
@@ -3819,7 +3946,8 @@
   </header>
 
   <main class="main">
-    <div class="geo-banner" id="geoBanner" hidden>
+    <!-- v106: hidden을 빼고 자리를 미리 잡아 둔다(스크립트가 아니면 render()가 알맞게 접는다). -->
+    <div class="geo-banner" id="geoBanner">
       <p class="geo-banner-text" id="geoBannerText">📍 가까운 곳부터 볼까요?</p>
       <div class="geo-banner-acts">
         <button class="geo-btn primary" id="geoAllowBtn" type="button">위치 켜기</button>
@@ -3831,11 +3959,11 @@
     <!-- 공유받은 찜 목록(?picks=id1,id2) — 보낸 사람이 고른 후보를 먼저 모아 보여 준다 -->
     <section class="picks-band" id="picksBand" aria-label="공유받은 나들이 후보" hidden></section>
 
-    <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) -->
-    <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천" hidden></section>
+    <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) — v106: 자리 예약(CLS 제거) -->
+    <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천"></section>
 
     <!-- 지금 시즌 바로가기 — v75: 날짜와 실제 데이터로 자동 생성(기존 고정 8칩·중복 칩 제거) -->
-    <div class="season-row" id="seasonRow" hidden>
+    <div class="season-row" id="seasonRow">
       <span class="season-now" aria-hidden="true">지금</span>
       <nav class="season-strip" id="seasonStrip" aria-label="지금 시즌 바로가기"></nav>
     </div>
@@ -3909,6 +4037,9 @@
     </div>
 
     <div class="grid" id="cardGrid"></div>
+
+    <!-- v106: 끝난 단발성 행사는 진행 중 목록에서 빼고 여기 접기 상자로 모은다(renderEndedBox) -->
+    <div class="ended-wrap" id="endedWrap" hidden></div>
 
     <div class="suggest-cta-row" id="suggestCtaRow">
       <button class="suggest-cta" id="suggestCtaBtn" type="button" aria-haspopup="dialog" aria-controls="suggestSheet">
@@ -4355,12 +4486,83 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=105"></script>
-  <script src="data/tourapi.js?v=105"></script>
-  <script src="data/benefits.js?v=105"></script>
-  <script src="data/facilities.js?v=105"></script>
-  <script src="data/weather.js?v=105"></script>
+  <script src="assets/core.js?v=106"></script>
+  <script src="data/tourapi.js?v=106"></script>
+  <script src="data/benefits.js?v=106"></script>
+  <script src="data/facilities.js?v=106"></script>
+  <script src="data/weather.js?v=106"></script>
   <script>
+    /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
+     * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
+    const OPT_IMG = {
+      "https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/guNyXuLuXjoRJcyaSldIgvpXINbDyJOz.jpg": "img/opt/seoul-gallery-santa-2026.jpg",
+      "https://news.bucheon.go.kr/resource/attach/202612080941335046.jpg": "img/opt/bucheon-iceworld-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg": "img/opt/lotteworld-cookierun-winter-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png": "img/opt/tourapi-3481597.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/02/3565602_image2_1.jpg": "img/opt/daejeon-daejeongonchungsaengtaegwan.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/02/4118502_image2_1.jpg": "img/opt/cheongju-zoo.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/04/3522704_image2_1.jpg": "img/opt/sejong-dotorisupkijeupakeu.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/05/3514705_image2_1.jpg": "img/opt/gwangju-gwangjusiminuisup.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/06/3515106_image2_1.jpg": "img/opt/gwangju-gwangjuhohosusaengtaewon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/07/3510807_image2_1.jpg": "img/opt/ulsan-grandpark-zoo.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/12/2545812_image2_1.jpg": "img/opt/seoul-nat-childrens-science.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/15/3512315_image2_1.jpg": "img/opt/busan-childrens-park.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/16/3422716_image2_1.png": "img/opt/haslla-art-world.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/16/3539216_image2_1.jpg": "img/opt/gyeonggi-suwoneorinigyotonggongwon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/16/3585016_image2_1.jpg": "img/opt/sejong-sejonghabgangkaempingjang.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/16/4185716_image2_1.png": "img/opt/tourapi-2640874.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/17/3562717_image2_1.jpg": "img/opt/jeonnam-segyeohwaseokgwangmulbakmulgwan.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/26/3058026_image2_1.jpg": "img/opt/gyeonggi-childrens-museum.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/28/3347028_image2_1.jpg": "img/opt/daejeon-wood-culture.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/35/3584135_image2_1.jpg": "img/opt/fest-yeosu-laterrace-winter-village.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/36/3072936_image2_1.jpg": "img/opt/ulsan-museum-kids.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/42/3497042_image2_1.jpg": "img/opt/busan-hwamyengsumokwon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/44/4108944_image2_1.jpg": "img/opt/gyeongbuk-gumigwahakgwan.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/45/2384845_image2_1.jpg": "img/opt/seoul-lotteworld-aquarium.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/46/4092746_image2_1.jpg": "img/opt/gyeonggi-alkongdalkongyuasupcheheomwon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/49/4130849_image2_1.png": "img/opt/fest-busan-village.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/50/3350450_image2_1.jpg": "img/opt/seoul-energy-dream.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image2_1.png": "img/opt/tourapi-4271041.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/53/4187853_image2_1.png": "img/opt/tourapi-3073454.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg": "img/opt/tourapi-3439947.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/60/3068960_image2_1.jpg": "img/opt/seoul-city-science.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG": "img/opt/seoul-childrens-grand-park-zoo.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/64/3096364_image2_1.jpg": "img/opt/paradise-city-alpine-holiday-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/66/4139366_image2_1.jpg": "img/opt/jeonbuk-jeonbukteukbyeljachidoanjeoncheheomgwan.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG": "img/opt/gongju-seokjangni-museum.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/70/4082670_image2_1.png": "img/opt/tourapi-4082595.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/73/2721573_image2_1.png": "img/opt/jeju-nexon-museum.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/74/4060474_image2_1.png": "img/opt/tourapi-2720203.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/75/3543175_image2_1.jpg": "img/opt/fest-gyeongju-exwinter.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg": "img/opt/fest-gongju-gunbam-2027.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/78/4153378_image2_1.png": "img/opt/fest-gwanghwamun-market-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/80/3353980_image2_1.jpg": "img/opt/busan-haeundaesumokwon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/81/3524081_image2_1.jpg": "img/opt/incheon-neulsolgilgongwonyangttemokjang.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/82/3053282_image2_1.jpg": "img/opt/gyeonggi-jobworld.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/83/3081283_image2_1.jpg": "img/opt/seoul-coex-aquarium.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/87/2661487_image2_1.JPG": "img/opt/seoul-history-museum.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/90/4108690_image2_1.jpg": "img/opt/fest-daegu-eworld-lightsup.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/90/4184190_image2_1.png": "img/opt/tourapi-2702333.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg": "img/opt/wellihilli-snow-sled-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/95/1985295_image2_1.jpg": "img/opt/hangang-snow-sled-2026.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource/98/4124598_image2_1.jpg": "img/opt/gyeongnam-changwonsieorinigyotonggongwon.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource_photo/18/3581318_image2_1.jpg": "img/opt/incheon-wolmibadayelcha.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource_photo/45/3470745_image2_1.jpg": "img/opt/daejeon-jangtaesanjayenhyuyangrim.jpg",
+      "https://tong.visitkorea.or.kr/cms/resource_photo/82/3343882_image2_1.jpg": "img/opt/ulsan-jangsaengpogoraemunhwamaeul.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/77/Yuseong_Foot_Spa_at_Night.jpg": "img/opt/yuseong-winter-light-street-2026.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Korea_Manhwa_Museum.JPG/1280px-Korea_Manhwa_Museum.JPG": "img/opt/korea-manhwa-museum.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/%ED%83%9C%EB%B0%B1%EC%82%B0_%EB%88%88%EC%B6%95%EC%A0%9C%28AMJ%29.jpg/1280px-%ED%83%9C%EB%B0%B1%EC%82%B0_%EB%88%88%EC%B6%95%EC%A0%9C%28AMJ%29.jpg": "img/opt/fest-taebaeksan-snow-2027.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Bogwang_Phoenix_Park_02.jpg/1280px-Bogwang_Phoenix_Park_02.jpg": "img/opt/phoenix-snow-village-2026.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Petit-france-korea351022.jpg/1280px-Petit-france-korea351022.jpg": "img/opt/petite-france-italy-village.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Damyang_Metasequoia_Road_7.JPG/1280px-Damyang_Metasequoia_Road_7.JPG": "img/opt/damyang-metasequoia-land.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg/1280px-Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg": "img/opt/seoul-plaza-on-ice-2026.jpg",
+      "https://www.acc.go.kr/resources/upload/2392/20261112134918_1503120096.jpg": "img/opt/fest-acc-winter.jpg",
+      "https://www.cheongju.go.kr/DATA/bbs/40/20261209084314421_KhFk.jpg": "img/opt/fest-cheongju-sled.jpg",
+      "https://www.hangeul.go.kr/api/image-download/MAIN_BANNER_T_202609140330311640.jpg": "img/opt/seoul-hangeul-museum.jpg",
+      "https://www.seocho.go.kr/upload/board/57/20261209163620_85gkym20seftogrobggjngf0zmmrfvmg.png": "img/opt/yangjae-winter-snow-playground-2026.jpg",
+      "https://www.yeonsu.go.kr/tour/images/contents/christmas_poster2026_01.png": "img/opt/yeonsu-christmas-tree-2026.jpg"
+    };
+
     const FESTIVALS = [
       {
         "id": "herb-island-light-festival-2026",
@@ -18441,12 +18643,19 @@
       if (img.parentNode) img.parentNode.removeChild(img);
     }, true);
 
+    // v106: 큰 외부 사진은 로컬 경량 사진(OPT_IMG 표)으로 먼저 바꿔 내려받는다.
+    function optimizedImageUrl(url) {
+      return (typeof OPT_IMG === "object" && OPT_IMG && OPT_IMG[url]) ? OPT_IMG[url] : url;
+    }
+
     function normalizeImageUrl(value) {
       let url = String(value == null ? "" : value).trim();
       if (!url) return "";
       if (url.slice(0, 7).toLowerCase() === "http://") url = "https://" + url.slice(7);
-      if (url.slice(0, 8).toLowerCase() !== "https://") return ""; // javascript:·data: 등은 쓰지 않는다
-      return url;
+      if (url.slice(0, 8).toLowerCase() === "https://") return optimizedImageUrl(url);
+      // v106: 우리 사이트 안의 경량 사진(img/opt/…)만 상대 주소로 허용한다. javascript:·data: 등은 그대로 거른다.
+      if (/^img\/opt\/[A-Za-z0-9._-]+\.jpe?g$/.test(url)) return url;
+      return "";
     }
 
     function tourApiImage(item, detail) {
@@ -18463,7 +18672,37 @@
       return normalizeImageUrl(item.image || item.thumb || tourApiImage(item, detail));
     }
 
-    function imageTag(url, alt, cls, failSelf, eager) {
+    /* v106: Pexels 사진은 화면 크기에 맞는 너비로 받는다.
+     * 예전엔 폰(390px)에도 w=1440(107~296KB)을 그대로 내려받았다. 카드(358px×2배=716px)는 srcset 400/600/800/1000w,
+     * 가로 큐레이션(172px)은 240/400/600w, 상세 시트(sheet-img)는 고해상도(800/1200/1440w)를 남긴다. */
+    const PEXELS_SIZES = {
+      "card-img": "(min-width: 1000px) 330px, (min-width: 720px) 48vw, 358px",
+      "ml-img": "(min-width: 720px) 660px, 358px",
+      "sheet-img": "(min-width: 720px) 660px, 100vw",
+      "pick-img": "(min-width: 720px) 420px, 100vw",
+      "cur-img": "172px",
+      "near-thumb": "64px",
+      "mp-thumb": "54px",
+      "diary-img": "56px"
+    };
+    const PEXELS_WIDTHS = {
+      "card-img": [400, 600, 800, 1000],
+      "ml-img": [400, 600, 800],
+      "sheet-img": [800, 1200, 1440],
+      "pick-img": [400, 600, 800, 1200],
+      "cur-img": [240, 400, 600],
+      "near-thumb": [120, 240],
+      "mp-thumb": [120, 240],
+      "diary-img": [120, 240]
+    };
+    const PEXELS_BASE = { "card-img": 600, "ml-img": 600, "sheet-img": 1200, "pick-img": 600, "cur-img": 400, "near-thumb": 240, "mp-thumb": 240, "diary-img": 240 };
+
+    function pexelsWithWidth(url, width) {
+      if (/[?&]w=\d+/.test(url)) return url.replace(/([?&])w=\d+/, "$1w=" + width);
+      return url + (url.indexOf("?") >= 0 ? "&" : "?") + "w=" + width;
+    }
+
+    function imageTag(url, alt, cls, failSelf, eager, priority) {
       const src = normalizeImageUrl(url);
       if (!src) return "";
       // 화면 읽어 주는 프로그램이 "무엇을 찍은 사진인지" 알 수 있게 장소명에 '사진'을 붙인다.
@@ -18471,9 +18710,17 @@
       const altText = !rawAlt ? "" : (/사진$/.test(rawAlt) ? rawAlt : rawAlt + " 사진");
       // v73: 인라인 onerror 대신 전역 error 리스너가 data-img-fail을 보고 칸을 접는다(CSP script-src).
       const failMode = failSelf ? "self" : "box";
-      // eager는 화면의 주인공 한 장(뽑기 결과)에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
+      // eager는 화면의 주인공 한 장(뽑기 결과)·첫 화면 첫 카드에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
       const loading = eager ? "eager" : "lazy";
-      return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="${loading}" decoding="async" referrerpolicy="no-referrer" data-img-fail="${failMode}">`;
+      let srcAttr = src;
+      let srcsetAttr = "";
+      if (src.indexOf("https://images.pexels.com/") === 0 && PEXELS_WIDTHS[cls]) {
+        const widths = PEXELS_WIDTHS[cls];
+        srcAttr = pexelsWithWidth(src, PEXELS_BASE[cls] || widths[widths.length - 1]);
+        srcsetAttr = ` srcset="${widths.map((w) => escapeHtml(pexelsWithWidth(src, w)) + " " + w + "w").join(", ")}" sizes="${PEXELS_SIZES[cls]}"`;
+      }
+      const prio = priority === "high" ? ' fetchpriority="high"' : "";
+      return `<img class="${cls}" src="${escapeHtml(srcAttr)}"${srcsetAttr} alt="${escapeHtml(altText)}" loading="${loading}" decoding="async"${prio} referrerpolicy="no-referrer" data-img-fail="${failMode}">`;
     }
 
     // 사진이 걸린 카드·상세에만 출처를 밝힌다(공공누리·기관 홍보 이미지).
@@ -20052,9 +20299,15 @@
         fresh = !isNaN(at.getTime()) && (now.getTime() - at.getTime()) < 3 * 86400000;
       }
       const todayIso = isoDate(now);
-      if (!show || !fresh || weatherHiddenToday(todayIso)) { box.hidden = true; return; }
+      const syncWxClass = (hidden) => {
+        if (document.documentElement && document.documentElement.classList) {
+          document.documentElement.classList.toggle("wx-off", !!hidden);
+        }
+      };
+      if (!show || !fresh || weatherHiddenToday(todayIso)) { box.hidden = true; syncWxClass(true); return; }
       const adv = weatherAdvice(WEATHER_BUNDLE, now);
-      if (!adv) { box.hidden = true; return; }
+      if (!adv) { box.hidden = true; syncWxClass(true); return; }
+      syncWxClass(false);
       box.className = "wx-band " + adv.tone;
       // v77: 띠는 한 줄(45px)만 쓴다. 출처 표기는 앱 하단(법적 안내 푸터)에 같은 링크로 남긴다.
       box.innerHTML = `<div class="wx-main">
@@ -20230,8 +20483,9 @@
     }
 
     // 가로 큐레이션 카드 한 장(작게). 사진이 없으면 사진 칸만 접힌다.
-    function curCardHtml(item, badgeText, badgeCls) {
+    function curCardHtml(item, badgeText, badgeCls, idx) {
       const photo = itemImage(item);
+      const firstRail = idx === 0 || idx === 1; // v106: 가로 레일 앞 2장은 첫 화면이라 바로 불러온다
       const dist = itemDistance(item);
       const fee = railFeeShort(item);
       const until = railUntilShort(item);
@@ -20239,7 +20493,7 @@
       const line1 = [region, dist != null ? `📍 ${fmtDistance(dist)}` : ""].filter(Boolean).join(" · ");
       const line2 = [fee, until].filter(Boolean).join(" · ");
       const media = photo
-        ? `<div class="cur-media">${imageTag(photo, item.title, "cur-img")}<span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`
+        ? `<div class="cur-media">${imageTag(photo, item.title, "cur-img", false, firstRail)}<span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`
         : `<div class="cur-media noimg"><span class="cur-mark" aria-hidden="true">🎈</span><span class="cur-badge ${badgeCls}">${escapeHtml(badgeText)}</span></div>`;
       return `
         <article class="cur-card" data-cur-open="${escapeHtml(item.id)}" role="button" tabindex="0">
@@ -20273,11 +20527,11 @@
       const rows = curationData();
       box.innerHTML = rows.map((row) => {
         if (!row.items.length) return "";
-        const cards = row.items.map((item) => {
+        const cards = row.items.map((item, idx) => {
           const status = cardStatus(item);
           const freeLabel = row.free ? (benefitsForItem(item).length ? "혜택" : "무료") : status.label;
           const cls = row.free ? (benefitsForItem(item).length ? "free" : "free") : status.cls;
-          return curCardHtml(item, freeLabel, cls);
+          return curCardHtml(item, freeLabel, cls, idx);
         }).join("");
         return `<div class="cur-block" data-cur="${row.key}">
           <div class="cur-head"><h3 class="cur-title">${row.title}</h3>${row.pick ? `<button class="cur-pick-btn" type="button" data-cur-pick aria-haspopup="dialog" aria-controls="pickSheet">🎲 딱 한 곳</button>` : ""}</div>
@@ -20430,6 +20684,8 @@
       return ALL_ITEMS.filter((item) => {
         if (!crossTheme && state.tab === "festival" && item.kind !== "festival") return false;
         if (!crossTheme && state.tab === "regular" && item.kind !== "regular") return false;
+        // v106: 단발성으로 끝난 행사는 진행 중 목록·개수에서 뺀다(목록 아래 '지난 행사' 접기 상자·상세에만 남긴다).
+        if (!crossTheme && state.tab === "festival" && festivalEnded(item)) return false;
         if (state.tab === "saved" && !isFav(item.id)) return false;
 
         if (state.tab !== "saved" && state.region !== "all" && item.region !== state.region) return false;
@@ -22452,9 +22708,11 @@
 
     // 카드 한 장: 사진(16:10) 위 상태 배지 1개 → 제목 → 지역·기간·별점 → 핵심 배지 3개까지.
     // 주차 팁·후기·요금 같은 자세한 내용은 카드를 눌러 상세 시트에서 본다.
-    function cardHtml(item) {
+    function cardHtml(item, idx) {
       const favOn = isFav(item.id);
       const photo = itemImage(item);
+      // v106: 첫 화면 LCP 후보(그리드 첫 2장)는 loading=eager + fetchpriority=high, 나머지는 지연 로딩.
+      const firstCard = idx === 0 || idx === 1;
       const dist = itemDistance(item);
       const status = cardStatus(item);
       const freeLabel = cardFreeLabel(item.freeChild);
@@ -22510,7 +22768,7 @@
       return `
             <article class="card" data-open="${item.id}" tabindex="0" role="button">
               ${photo
-                ? `<div class="card-media">${imageTag(photo, item.title, "card-img")}<span class="media-badge ${status.cls}">${escapeHtml(status.label)}</span></div>`
+                ? `<div class="card-media">${imageTag(photo, item.title, "card-img", false, firstCard, firstCard ? "high" : "")}<span class="media-badge ${status.cls}">${escapeHtml(status.label)}</span></div>`
                 : `<div class="card-badge-row"><span class="media-badge inline ${status.cls}">${escapeHtml(status.label)}</span></div>`}
               <div class="card-main">
                 <div class="card-text">
@@ -22692,6 +22950,81 @@
       }
     }
 
+    /* ───────── v106: 목록 점진 렌더(30장 + 더 보기 · 1,000곳 대비) ───────── */
+    const GRID_PAGE_SIZE = 30;
+    let visibleLimit = GRID_PAGE_SIZE;
+    let lastListSig = "";
+    let gridListCache = [];
+
+    function bindCardEvents(scope) {
+      if (!scope || !scope.querySelectorAll) return;
+      scope.querySelectorAll("[data-open]").forEach((card) => {
+        card.addEventListener("click", () => openDetail(card.dataset.open));
+      });
+      scope.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", (e) => toggleFav(btn.dataset.fav, e));
+      });
+      // 카드 안의 💸·🪪 배지는 카드 열기 대신 혜택으로 보낸다.
+      scope.querySelectorAll("[data-benefit]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openBenefitView(btn.dataset.benefit);
+        });
+      });
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById("cardGrid");
+      if (!grid) return;
+      gridListCache = list;
+      const shown = list.slice(0, visibleLimit);
+      let html = shown.map(cardHtml).join("");
+      if (list.length > shown.length) {
+        html += `<button class="grid-more" id="gridMoreBtn" type="button">더 보기 — 남은 ${list.length - shown.length}곳</button>`;
+      }
+      grid.innerHTML = html;
+      grid.classList.add("grid-ready");
+      bindCardEvents(grid);
+      const more = document.getElementById("gridMoreBtn");
+      if (more && more.addEventListener) {
+        more.addEventListener("click", () => {
+          visibleLimit += GRID_PAGE_SIZE;
+          renderGrid(gridListCache);
+        });
+      }
+    }
+
+    // v106: 끝난 단발성 행사 — 목록·개수에서 빠진 7곳을 접기 상자에 모은다(p/ 정적 페이지는 그대로 남는다).
+    function endedItems() {
+      return ALL_ITEMS.filter((x) => x.kind === "festival" && festivalEnded(x));
+    }
+
+    function endedRowHtml(item) {
+      const photo = itemImage(item);
+      const region = compactRegion(item);
+      return `<button class="ended-row" type="button" data-open="${escapeHtml(item.id)}">
+          ${photo ? `<span class="ended-thumb">${imageTag(photo, item.title, "ended-img", true)}</span>` : ""}
+          <span class="ended-main"><span class="ended-title">${escapeHtml(item.title)}</span><span class="ended-meta">${escapeHtml(region)}${item.statusLabel ? " · " + escapeHtml(item.statusLabel) : ""} · 지난 행사</span></span>
+          <span class="ended-go" aria-hidden="true">›</span>
+        </button>`;
+    }
+
+    function renderEndedBox(items) {
+      const wrap = document.getElementById("endedWrap");
+      if (!wrap) return;
+      if (!items || !items.length) {
+        wrap.hidden = true;
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.hidden = false;
+      wrap.innerHTML = `<details class="ended-box" id="endedBox">
+          <summary>지난 행사(종료) <b>${items.length}곳</b> — 끝난 축제 기록 보기</summary>
+          <div class="ended-list">${items.map(endedRowHtml).join("")}</div>
+        </details>`;
+      bindCardEvents(wrap);
+    }
+
     function render() {
       if (state.tab === "owner" && !ownerMode) {
         state.tab = "festival";
@@ -22746,6 +23079,10 @@
       // 위치·출발지가 아직 없으면 홈 맨 위에 한 번 터치로 켜는 안내 바를 띄운다.
       const geoBar = document.getElementById("geoBanner");
       if (geoBar) geoBar.hidden = !(showTop && !userLoc && !geoDismissed);
+      // v106: head 스크립트가 붙인 첫 페인트용 클래스도 같은 상태로 맞춘다.
+      if (document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.toggle("geo-off", !!(geoBar && geoBar.hidden));
+      }
 
       // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만(검색 중에는 접는다).
       renderPicksBand(showTop && state.view === "list");
@@ -22834,6 +23171,7 @@
           }
         }
         grid.innerHTML = `<div class="empty">${emptyMsg}${switchBtn ? `<br/>${switchBtn}` : ""}</div>`;
+        grid.classList.add("grid-ready");
         const sw = grid.querySelector ? grid.querySelector("[data-switch-tab]") : null;
         if (sw && sw.addEventListener) {
           sw.addEventListener("click", () => {
@@ -22849,20 +23187,19 @@
         return;
       }
 
-      grid.innerHTML = list.map(cardHtml).join("");
+      // v106: 한 번에 30장씩만 그린다 — 축제 190·상시 241장을 통째로 그리던 것(중저가폰 탭 전환 736ms·검색 1,195ms).
+      // 필터·검색·탭이 바뀌면 처음 30장으로 되돌리고, 같은 목록이면(별점 갱신 등) 펼쳐 둔 만큼 유지한다.
+      const listSig = [state.tab, searchQ, state.region, state.sub, state.theme, state.age, state.fac,
+        state.todayOnly ? "1" : "0", nearSort && userLoc ? "near" : "far"].join("|");
+      if (listSig !== lastListSig) {
+        lastListSig = listSig;
+        visibleLimit = GRID_PAGE_SIZE;
+      }
+      renderGrid(list);
 
-      grid.querySelectorAll("[data-open]").forEach((card) => {
-        card.addEventListener("click", () => openDetail(card.dataset.open));
-      });      grid.querySelectorAll("[data-fav]").forEach((btn) => {
-        btn.addEventListener("click", (e) => toggleFav(btn.dataset.fav, e));
-      });
-      // 카드 안의 💸·🪪 배지는 카드 열기 대신 혜택으로 보낸다.
-      grid.querySelectorAll("[data-benefit]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openBenefitView(btn.dataset.benefit);
-        });
-      });
+      // v106: 끝난 단발성 행사(7곳)는 진행 중 목록·개수에서 빼고, 목록 아래 접기 상자로만 보여 준다.
+      const showEnded = state.tab === "festival" && !searchQ && !themeActive && !hasActiveFilter();
+      renderEndedBox(showEnded ? endedItems() : []);
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {

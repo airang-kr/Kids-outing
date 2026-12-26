@@ -46,8 +46,19 @@ SITE = "https://airangpolzzak.kr/"
 # v103: 공유 카드에서 장소 수 숫자를 뺀 숫자 없는 보딩패스(icons/og-wide-v103.png)로 새로 그린다.
 # v104: 커스텀 도메인(airangpolzzak.kr)으로 이전 — 절대 주소 전부 SITE 기준, 공유 카드 URL 문구도 새 도메인(og-wide-v104.png).
 # v105: 지도 확대 후 드래그 이동 복구 — 캐시 판올만 올린다(공유 카드 그림은 v104와 같음 → og-wide-v105.png).
-VER = "105"
-DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".png?v=" + VER
+# v106: 이미지 경량화·점진 렌더·CLS 제거 — 공유 카드는 814KB PNG → 경량 JPG(og-wide-v106.jpg, 그림은 v105와 같음).
+VER = "106"
+DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
+
+# v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
+OPT_IMAGES = {}
+_opt_path = os.path.join(APP, "data", "opt-images.json")
+if os.path.isfile(_opt_path):
+    try:
+        with open(_opt_path, encoding="utf-8") as _opt_fh:
+            OPT_IMAGES = json.load(_opt_fh)
+    except (ValueError, OSError):
+        OPT_IMAGES = {}
 BRAND = "아이랑폴짝"
 
 # 계절이 안 맞는 사진은 가이드 대표 사진(og:image)으로 쓰지 않는다.
@@ -141,6 +152,27 @@ def clamp(text: str, limit: int) -> str:
     return cut + "…"
 
 
+def short_clause(text, limit: int) -> str:
+    """'…' 없이 절 경계(가운뎃점·쉼표·괄호)에서만 자른다(v106 — '….' 중간 잘림 제거)."""
+    text = plain(text)
+    if not text or len(text) <= limit:
+        return text
+    for seps in ((" · ", " / ", "; ", " ("), (" · ", " / ", "; "), (" · ", " / "), (" · ",), (", ",)):
+        parts = re.split("|".join(re.escape(s) for s in seps), text)
+        out = parts[0].strip()
+        if not out:
+            continue
+        for part in parts[1:]:
+            cand = out + " · " + part.strip()
+            if len(cand) <= limit:
+                out = cand
+            else:
+                break
+        if out:
+            return out.rstrip(" ,·/-")
+    return text[:limit].rsplit(" ", 1)[0].rstrip(" ,·/-")
+
+
 def https_url(value: str) -> str:
     url = plain(value)
     if not url:
@@ -160,6 +192,10 @@ def item_image(item: dict, detail: dict) -> str:
             # 계절이 안 맞는 사진(봄 벚꽃 등)은 카드·공유에 쓰지 않는다(2026-12-15).
             if url in SEASON_BLOCKED_IMAGES:
                 continue
+            # v106: 큰 외부 사진은 로컬 경량 JPG로(절대 주소 — OG·JSON-LD는 https 절대 주소만 받는다).
+            local = OPT_IMAGES.get(url)
+            if local:
+                return SITE + local.lstrip("/")
             return url
     return DEFAULT_OG
 
@@ -344,15 +380,39 @@ def page_title(item: dict) -> str:
 
 
 def page_description(item: dict) -> str:
+    """검색 결과에 보이는 150자 이내 설명 — '….'로 문장 중간이 잘리지 않게 문장 경계에서 닫는다(v106)."""
     bits = [
         plain(item.get("regionLabel")),
-        clamp(plain(item.get("period")), 60),
-        clamp(plain(item.get("fee")), 40),
+        short_clause(item.get("period"), 55),
+        short_clause(item.get("fee"), 36),
     ]
     head = " · ".join([b for b in bits if b])
-    tip = kid_tip(item)
-    text = f"{head}. {tip}" if head else tip
-    return clamp(text, 150)
+    tip = short_clause(kid_tip(item), 85) if kid_tip(item) else ""
+    text = f"{head}. {tip}" if (head and tip) else (head or tip)
+    text = plain(text).replace("..", ".")
+    if len(text) <= 150:
+        return text
+    # 1) 문장 경계에서 150자 안에 들어오는 문장까지
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        cand = (out + " " + sent).strip()
+        if len(cand) <= 150:
+            out = cand
+        else:
+            break
+    if len(out) >= 60:
+        return out
+    # 2) 한 문장이 150자를 넘으면 절 경계(가운뎃점·쉼표)에서 자르고 마침표로 닫는다
+    out = ""
+    for part in re.split(r"\s*(?: · |,\s| / )\s*", text):
+        cand = (out + (" · " if out else "") + plain(part)).strip()
+        if len(cand) + 1 > 150:
+            break
+        out = cand
+    if not out:
+        out = text[:149].rsplit(" ", 1)[0]
+    out = out.rstrip(" ,·/—-.")
+    return (out + ".") if out else text[:150]
 
 
 # ────────────────────────── 장소 페이지 한 장 ──────────────────────────
@@ -745,7 +805,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <p class="status">{html.escape(status)}</p>
   <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진" />
 {credit_html}  <div class="sum-chips">{chips_html}</div>
-  <p class="app-open"><a class="cta" href="{SITE}?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
+  <p class="app-open"><a class="cta" href="{SITE}?pick={html.escape(pid)}&amp;utm_source=seo_place">앱에서 지도·후기 보기</a></p>
 {discount_html}  <dl>
 {facts}  </dl>
   <p class="trust">{trust_html}</p>
@@ -753,7 +813,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <ul>
 {tip_html}  </ul>
 {near_html}{guide_html}  <p>
-    <a class="cta" href="{SITE}?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>{official_line}
+    <a class="cta" href="{SITE}?pick={html.escape(pid)}&amp;utm_source=seo_place">지도·후기까지 한 번에 보기</a>{official_line}
   </p>
 </main>
 <footer>
