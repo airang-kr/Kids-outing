@@ -1310,12 +1310,12 @@
     return url;
   }
 
-  // 공유 링크: https://airang-kr.github.io/Kids-outing/p/장소ID/ (로그인 없이 열린다).
+  // 공유 링크: https://airangpolzzak.kr/p/장소ID/ (로그인 없이 열린다).
   // 장소마다 정적 페이지가 있어 카톡·SNS 미리보기에 그 장소 사진과 제목이 뜨고,
   // 사람이 열면 그 페이지가 곧바로 메인 앱의 ?pick= 한 장 뷰로 넘긴다(tools/build_seo.py).
   function pickUrl(baseUrl, id) {
     var base = String(baseUrl == null ? "" : baseUrl).split("#")[0].split("?")[0];
-    if (!/^https?:\/\//i.test(base)) base = "https://airang-kr.github.io/Kids-outing/";
+    if (!/^https?:\/\//i.test(base)) base = "https://airangpolzzak.kr/";
     if (base.charAt(base.length - 1) !== "/") base += "/";
     var placeId = String(id == null ? "" : id).trim();
     if (!placeId) return base;
@@ -2173,7 +2173,8 @@
   var PLACES_KEEP = 60; // 한 탭에서 기억할 장소 수(중복 기록만 막는다. 서버로는 안 보낸다)
   // 0/o, 1/l처럼 헷갈리는 글자는 뺀다(사람이 읽을 일은 없지만 로그에서 덜 틀린다).
   var VISITOR_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
-  var OWN_HOSTS = ["airang-kr.github.io"];
+  // v104: 커스텀 도메인으로 이전. 옛 깃허브 페이지 주소에서 넘어온 유입도 내 주소로 친다.
+  var OWN_HOSTS = ["airangpolzzak.kr", "www.airangpolzzak.kr", "airang-kr.github.io"];
   // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92). assets/track.js 와 같은 식이다.
   // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
   var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;

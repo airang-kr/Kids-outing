@@ -1,6 +1,6 @@
-# 아이랑폴짝 — 전국 아이 나들이·축제·수유실 (https://airang-kr.github.io/Kids-outing/)
-# AI 검색용 안내판: https://airang-kr.github.io/Kids-outing/llms.txt
-# 전체 데이터·FAQ 텍스트: https://airang-kr.github.io/Kids-outing/llms-full.txt
+# 아이랑폴짝 — 전국 아이 나들이·축제·수유실 (https://airangpolzzak.kr/)
+# AI 검색용 안내판: https://airangpolzzak.kr/llms.txt
+# 전체 데이터·FAQ 텍스트: https://airangpolzzak.kr/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -43,4 +43,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://airang-kr.github.io/Kids-outing/sitemap.xml
+Sitemap: https://airangpolzzak.kr/sitemap.xml

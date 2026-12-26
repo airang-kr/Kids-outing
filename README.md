@@ -226,7 +226,7 @@ Supabase `public.reviews`에 쌓여 방문자끼리 공유됩니다. 설정이 �
 오너가 자기 폰으로 앱을 열어 보는 것까지 `visit`·`place_view`로 세면 통계가 부풀어 오릅니다.
 그 기기만 빼두는 스위치를 주소에 붙여 둡니다.
 
-- **켜기**: `https://airang-kr.github.io/Kids-outing/?notrack=1` (또는 `?notrack=true`)
+- **켜기**: `https://airangpolzzak.kr/?notrack=1` (또는 `?notrack=true`)
   → `localStorage`의 `kidapp_notrack_v1`에 `"1"`을 남기고 **그 로드부터** `visit`·`place_view`를
   한 건도 보내지 않습니다(`{ok:false, skipped:"notrack"}`). 주소에서 빠져도 새로고침·다음 방문은 계속 제외입니다.
 - **끄기**: `?notrack=0`(또는 `?notrack=false`) → 저장 키를 지우고 그 로드부터 다시 셉니다.
@@ -344,7 +344,7 @@ npx cap sync
 결과 카드의 `📤 가족·지인에게 보내기`는 **폰·태블릿**(터치 기기)에서는 `navigator.share` 공유 시트를,
 **데스크톱**이거나 공유 시트가 없거나 막힌 환경에서는 **문구+링크를 클립보드로 복사**하고 토스트로 알려 줍니다.
 (복사도 안 되면 주소를 직접 복사하도록 안내하고, 공유 시트를 사용자가 그냥 닫았을 때는 복사하지 않습니다.)
-링크는 `https://airang-kr.github.io/Kids-outing/?pick=<장소ID>` 형태이고 **로그인이 필요 없습니다.**
+링크는 `https://airangpolzzak.kr/?pick=<장소ID>` 형태이고 **로그인이 필요 없습니다.**
 
 받은 사람이 그 주소로 들어오면 로그인·설치 없이 **"이번 주말 여기 어때요?"** 한 장 뷰(`#pickViewer`)가 먼저 뜨고,
 같은 카드에서 공식 안내·길찾기·공유를 그대로 쓸 수 있습니다. 아래 `📋 전체 목록 보기`를 누르면
@@ -766,6 +766,15 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **혜택·날씨**: 반값여행 신청접수중 3곳(강진·거창·화천) 유지, 충주 12월분 오늘(12/19) 24시 마감 안내, 점검일 12-19 갱신. `update_weather.py`로 서울 날씨(대체로 흐림 -3°) 갱신.
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
+
+## 🌐 커스텀 도메인 이전 — airangpolzzak.kr (v104, 2026-12-26)
+
+- **도메인**: `https://airangpolzzak.kr/` (가비아 등록 `REG20261226-113856274887D` · GitHub Pages + HTTPS). 루트에 `CNAME` 파일(`airangpolzzak.kr`) 추가.
+- **절대 주소 일괄 전환**: `tools/build_seo.py` `SITE = "https://airangpolzzak.kr/"`(하드코딩 5곳도 `{SITE}`로 통일), `index.html` canonical·og:url·og:image·twitter:image·JSON-LD(`@id`·`url`·FAQ 본문), `404.html`, `privacy/`, `terms/`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, 장소 431쪽·가이드 61쪽·허브 재생성.
+- **앱 코드**: `assets/core.js` `pickUrl` 기본 주소 → `https://airangpolzzak.kr/`, `OWN_HOSTS`에 `airangpolzzak.kr`·`www.airangpolzzak.kr` 추가(옛 `airang-kr.github.io`는 유입 제외용으로 유지). `assets/track.js` `OWN_HOSTS` 순서만 정리.
+- **공유 카드**: `og-v104-source/og-card.html` 스텁 URL 문구를 `airangpolzzak.kr`로 바꿔 `icons/og-wide-v104.png`(1200×630) 렌더, `og-wide.png`·`og.png`도 같은 그림.
+- **manifest.json**: `id`·`start_url`·`scope` 모두 상대경로(`./`) 그대로 — 도메인 루트 배포에 그대로 맞음.
+- 캐시 판올 **v104**(sw.js `CACHE_VERSION`·`?v=104`·guide/p 재빌드). `tests/verify.py` 전부 통과.
 
 ## 🎠 일일 업데이트 — 12.25 종료 정리·상시 전환 4곳·화천 개장 (v102, 2026-12-26)
 

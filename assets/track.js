@@ -58,8 +58,8 @@
   var REFERRER_MAX = 80;
   var VISITOR_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"; // 0/o, 1/l 처럼 헷갈리는 글자는 뺀다
   var PLACE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
-  // 내 주소(깃허브 페이지)에서 넘어온 것은 유입으로 치지 않는다.
-  var OWN_HOSTS = ["airang-kr.github.io", "airangpolzzak.kr", "www.airangpolzzak.kr"];
+  // 내 주소(커스텀 도메인 airangpolzzak.kr · 옛 깃허브 페이지)에서 넘어온 것은 유입으로 치지 않는다.
+  var OWN_HOSTS = ["airangpolzzak.kr", "www.airangpolzzak.kr", "airang-kr.github.io"];
   // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92).
   // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
   var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;

@@ -40,11 +40,12 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
-SITE = "https://airang-kr.github.io/Kids-outing/"
+SITE = "https://airangpolzzak.kr/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
 # v101: 보딩패스 톤 새 공유 카드는 파일 이름에도 판올을 붙인다(icons/og-wide-v101.png).
 # v103: 공유 카드에서 장소 수 숫자를 뺀 숫자 없는 보딩패스(icons/og-wide-v103.png)로 새로 그린다.
-VER = "103"
+# v104: 커스텀 도메인(airangpolzzak.kr)으로 이전 — 절대 주소 전부 SITE 기준, 공유 카드 URL 문구도 새 도메인(og-wide-v104.png).
+VER = "104"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".png?v=" + VER
 BRAND = "아이랑폴짝"
 
@@ -672,9 +673,9 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="{html.escape(image)}" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/icon.svg?v={VER}" type="image/svg+xml" />
-<link rel="icon" href="https://airang-kr.github.io/Kids-outing/icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" sizes="180x180" href="https://airang-kr.github.io/Kids-outing/icons/apple-touch-icon.png?v={VER}" />
+<link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
+<link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=2)}
 </script>
@@ -738,12 +739,12 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="https://airang-kr.github.io/Kids-outing/">{BRAND}</a> · 전국 아이 축제·나들이</p>
+  <p class="crumb"><a href="{SITE}">{BRAND}</a> · 전국 아이 축제·나들이</p>
   <h1>{html.escape(plain(item.get("title")))}</h1>
   <p class="status">{html.escape(status)}</p>
   <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진" />
 {credit_html}  <div class="sum-chips">{chips_html}</div>
-  <p class="app-open"><a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
+  <p class="app-open"><a class="cta" href="{SITE}?pick={html.escape(pid)}">앱에서 지도·후기 보기</a></p>
 {discount_html}  <dl>
 {facts}  </dl>
   <p class="trust">{trust_html}</p>
@@ -751,7 +752,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <ul>
 {tip_html}  </ul>
 {near_html}{guide_html}  <p>
-    <a class="cta" href="https://airang-kr.github.io/Kids-outing/?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>{official_line}
+    <a class="cta" href="{SITE}?pick={html.escape(pid)}">지도·후기까지 한 번에 보기</a>{official_line}
   </p>
 </main>
 <footer>
