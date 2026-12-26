@@ -48,7 +48,8 @@ SITE = "https://airangpolzzak.kr/"
 # v105: 지도 확대 후 드래그 이동 복구 — 캐시 판올만 올린다(공유 카드 그림은 v104와 같음 → og-wide-v105.png).
 # v106: 이미지 경량화·점진 렌더·CLS 제거 — 공유 카드는 814KB PNG → 경량 JPG(og-wide-v106.jpg, 그림은 v105와 같음).
 # v107: 아이폰 키보드·하단 탭바 버그 수정 — 캐시 판올만 올린다(공유 카드 그림은 v106 JPG와 같음 → og-wide-v107.jpg).
-VER = "107"
+# v108: 지역명 검색 오탐 수정 — 캐시 판올만 올린다(공유 카드 그림은 v107 JPG와 같음 → og-wide-v108.jpg).
+VER = "108"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.

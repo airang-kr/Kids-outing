@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-dUH0C06bH0sdVf0wHrFqm2egFlDjUkhzLZhzx0DCnfU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-hmg6cpzVyDoCySGhJq73jlpv5QC0ttXc64wYDclZrQ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=107" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=107" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=107" />
+  <link rel="icon" href="icons/icon.svg?v=108" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=108" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=108" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v107.jpg?v=107" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v108.jpg?v=108" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v107.jpg?v=107" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v108.jpg?v=108" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -3924,7 +3924,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=107" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=108" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4490,11 +4490,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=107"></script>
-  <script src="data/tourapi.js?v=107"></script>
-  <script src="data/benefits.js?v=107"></script>
-  <script src="data/facilities.js?v=107"></script>
-  <script src="data/weather.js?v=107"></script>
+  <script src="assets/core.js?v=108"></script>
+  <script src="data/tourapi.js?v=108"></script>
+  <script src="data/benefits.js?v=108"></script>
+  <script src="data/facilities.js?v=108"></script>
+  <script src="data/weather.js?v=108"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -20578,6 +20578,68 @@
       return String(query == null ? "" : query).trim().toLowerCase().split(/\s+/).filter(Boolean);
     }
 
+    /* ───────── v108: 지역 이름 검색은 장소 이름·지역 표기에서만 ─────────
+     * '할인 꿀팁'·'무료 대상'·'주차' 안내에는 다른 지역 주민 할인 문구가 흔히 들어간다
+     * (예: 폐광지역 7개 시·군 … 화순, 동해시 주민 무료). 그 문구 때문에 v107까지는 "화순"을
+     * 찾으면 강원 정선(하이원)·태백 같은 엉뚱한 곳이 걸렸다(검색 오탐).
+     * 그래서 검색어의 한 낱말이 지역 이름이면 장소의 이름(title)과 지역 표기(regionLabel)에서만 찾는다.
+     * '무료·주차장·수유실·눈썰매·태백산·하이원' 같은 일반 낱말은 지금처럼 안내 문구·편의시설까지 전부 본다. */
+    const REGION_SIDO_WORDS = "서울 부산 대구 인천 광주 대전 울산 세종 경기 강원 충북 충남 전북 전남 경북 경남 제주";
+    // 정식 이름 → 화면에 쓰는 짧은 이름. "경기도"처럼 정식 이름으로 찾아도 '경기' 장소가 걸리게 한다.
+    const REGION_SIDO_FULL = {
+      "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천", "광주광역시": "광주",
+      "대전광역시": "대전", "울산광역시": "울산", "세종특별자치시": "세종", "경기도": "경기",
+      "강원도": "강원", "강원특별자치도": "강원", "충청북도": "충북", "충청남도": "충남",
+      "전라북도": "전북", "전북특별자치도": "전북", "전라남도": "전남", "경상북도": "경북",
+      "경상남도": "경남", "제주도": "제주", "제주특별자치도": "제주"
+    };
+    // 전국 시·군·자치구 (2026.7 행정구역: 전남광주통합특별시, 인천 제물포·영종·서해·검단구 반영).
+    // 데이터에 아직 장소가 없는 지역(화순·문경·동해 등)도 지역 이름으로 알아보려고 전국 목록을 둔다.
+    const REGION_SI_WORDS = "수원시 성남시 의정부시 안양시 부천시 광명시 평택시 동두천시 안산시 고양시 과천시 구리시 남양주시 오산시 시흥시 군포시 의왕시 하남시 용인시 파주시 이천시 안성시 김포시 화성시 광주시 양주시 포천시 여주시 춘천시 원주시 강릉시 동해시 태백시 속초시 삼척시 청주시 충주시 제천시 천안시 공주시 보령시 아산시 서산시 논산시 계룡시 당진시 전주시 군산시 익산시 정읍시 남원시 김제시 목포시 여수시 순천시 나주시 광양시 포항시 경주시 김천시 안동시 구미시 영주시 영천시 상주시 문경시 경산시 창원시 진주시 통영시 사천시 김해시 밀양시 거제시 양산시 제주시 서귀포시";
+    const REGION_GUN_WORDS = "연천군 가평군 양평군 홍천군 횡성군 영월군 평창군 정선군 철원군 화천군 양구군 인제군 고성군 양양군 보은군 옥천군 영동군 증평군 진천군 괴산군 음성군 단양군 금산군 부여군 서천군 청양군 홍성군 예산군 태안군 완주군 진안군 무주군 장수군 임실군 순창군 고창군 부안군 담양군 곡성군 구례군 고흥군 보성군 화순군 장흥군 강진군 해남군 영암군 무안군 함평군 영광군 장성군 완도군 진도군 신안군 의성군 청송군 영양군 영덕군 청도군 고령군 성주군 칠곡군 예천군 봉화군 울진군 울릉군 의령군 함안군 창녕군 남해군 하동군 산청군 함양군 거창군 합천군 기장군 달성군 군위군 울주군 강화군 옹진군";
+    const REGION_GU_WORDS = "종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구 영도구 부산진구 동래구 해운대구 사하구 금정구 연제구 수영구 사상구 수성구 달서구 미추홀구 연수구 남동구 부평구 계양구 서해구 영종구 제물포구 검단구 유성구 대덕구 광산구";
+    // 일반 낱말로도 쓰여서 지역 이름으로만 좁히면 안 되는 말(예: '수영'은 수영장으로 찾는 경우가 많다).
+    const REGION_AMBIGUOUS_WORDS = "수영";
+
+    let REGION_WORD_MAP = null;
+    // 낱말이 지역 이름이면 장소 이름·지역 표기에서 찾을 말(짧은 지역 이름)을, 아니면 ""를 돌려준다.
+    function regionCoreWord(token) {
+      if (!REGION_WORD_MAP) {
+        const map = {};
+        const add = (word, core) => { if (word && word.length >= 2) map[word] = core || word; };
+        REGION_SIDO_WORDS.split(" ").forEach((w) => add(w));
+        Object.keys(REGION_SIDO_FULL).forEach((w) => add(w, REGION_SIDO_FULL[w]));
+        // '화순군'과 '화순' 둘 다 지역 이름으로 본다('시·군·구'를 붙여도 찾아지게 — 찾을 말은 짧은 이름 '화순').
+        // 단 '중구'처럼 짧은 이름이 한 글자면 줄이지 않고 '중구' 그대로 둔다.
+        const addAdmin = (w) => {
+          const base = w.replace(/(시|군|구)$/, "");
+          const core = (base !== w && base.length >= 2) ? base : w;
+          add(w, core);
+          if (core !== w) add(core, core);
+        };
+        REGION_SI_WORDS.split(" ").forEach(addAdmin);
+        REGION_GUN_WORDS.split(" ").forEach(addAdmin);
+        REGION_GU_WORDS.split(" ").forEach(addAdmin);
+        // 새 자치구·행정구가 생겨도 사전을 손대지 않게, 실제 장소 데이터의 regionLabel 앞부분(괄호 속 장소명은 빼고)에
+        // 나오는 '…시/…군/…구' 낱말을 자동으로 보탠다.
+        ALL_ITEMS.forEach((item) => {
+          const admin = String(item.regionLabel || "").replace(/\s*\(.*$/, "");
+          admin.split(/[\s·]+/).forEach((tok) => {
+            if (tok.length < 2) return;
+            if (map[tok]) return;
+            if (/(시|군|구)$/.test(tok)) {
+              const base = tok.replace(/(시|군|구)$/, "");
+              add(tok, base.length >= 2 ? base : tok);
+              if (base.length >= 2) add(base, base);
+            }
+          });
+        });
+        REGION_AMBIGUOUS_WORDS.split(" ").forEach((w) => { delete map[w]; });
+        REGION_WORD_MAP = map;
+      }
+      return REGION_WORD_MAP[token] || "";
+    }
+
     // 한 장소에서 검색어를 찾아볼 글자들 — 기본 칸에 더해 확인된 편의시설·휴관 정보도 넣는다.
     function searchHaystack(item) {
       let hay = (item.title + " " + item.regionLabel + " " + item.parkingShort + " " + item.freeChild + " " + (item.discountTips || []).join(" ")).toLowerCase();
@@ -20592,11 +20654,21 @@
       return hay;
     }
 
+    // v108: 지역 이름 검색에서 보는 글자 — 장소 이름과 지역 표기뿐(안내 문구는 보지 않는다).
+    function searchPlaceHaystack(item) {
+      return (item.title + " " + item.regionLabel).toLowerCase();
+    }
+
     function itemMatchesQuery(item, query) {
       const tokens = queryTokens(query);
       if (!tokens.length) return true;
       const hay = searchHaystack(item);
-      return tokens.every((t) => hay.indexOf(t) >= 0);
+      const placeHay = searchPlaceHaystack(item);
+      return tokens.every((t) => {
+        const regionCore = regionCoreWord(t);
+        if (regionCore) return placeHay.indexOf(regionCore) >= 0;
+        return hay.indexOf(t) >= 0;
+      });
     }
 
     // 검색어만으로 한 탭의 장소가 몇 곳 맞는지 — 필터 때문에 0곳일 때 다른 탭 안내에 쓴다.
