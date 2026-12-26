@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-2aRIQUGecMst3i0n3tH32ajItBIZhQ+VzYpcU6krTaE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-dUH0C06bH0sdVf0wHrFqm2egFlDjUkhzLZhzx0DCnfU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=106" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=106" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=106" />
+  <link rel="icon" href="icons/icon.svg?v=107" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=107" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=107" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v106.jpg?v=106" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v107.jpg?v=107" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v106.jpg?v=106" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v107.jpg?v=107" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1181,6 +1181,10 @@
     @media (prefers-color-scheme: dark) {
       .tabbar { background: rgba(27, 31, 29, 0.92); }
     }
+    /* v107: 아이폰 Safari에서 가상 키보드가 올라와 있는 동안(html.kb-open)에는 하단 탭바를 숨긴다.
+       키보드가 올라온 채 스크롤하면 fixed; bottom: 0 인 탭바가 화면 가운데로 떠오르는 버그 방지.
+       탭바는 fixed라 display: none 이어도 문서 높이·레이아웃 변화가 0(CLS 영향 없음). */
+    html.kb-open .tabbar { display: none !important; }
     .tabbar-inner {
       max-width: 1000px;
       margin: 0 auto;
@@ -3920,7 +3924,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=106" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=107" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -3939,7 +3943,7 @@
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="축제명, 지역, 주차장, 무료 키워드 검색" />
+        <input class="search-input" id="searchInput" type="search" enterkeyhint="search" placeholder="축제명, 지역, 주차장, 무료 키워드 검색" />
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
     </div>
@@ -4486,11 +4490,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=106"></script>
-  <script src="data/tourapi.js?v=106"></script>
-  <script src="data/benefits.js?v=106"></script>
-  <script src="data/facilities.js?v=106"></script>
-  <script src="data/weather.js?v=106"></script>
+  <script src="assets/core.js?v=107"></script>
+  <script src="data/tourapi.js?v=107"></script>
+  <script src="data/benefits.js?v=107"></script>
+  <script src="data/facilities.js?v=107"></script>
+  <script src="data/weather.js?v=107"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -23765,6 +23769,94 @@
       searchClear.classList.remove("show");
       render();
     });
+
+    // v107: 아이폰 Safari에서 검색 키보드가 올라온 채 결과를 스크롤하면 하단 고정 탭바(.tabbar)가
+    //       화면 가운데로 떠오르는 버그를 막는다.
+    //       ① 검색을 마치면(Enter·검색 키) 키보드를 내린다. ② 본문을 스크롤하기 시작하면 키보드를 내린다.
+    //       ③ 글자를 입력하는 칸이 포커스된 동안(터치 기기에서) 탭바를 숨긴다(html.kb-open).
+    const TEXT_INPUT_TYPES = ["text", "search", "email", "tel", "url", "password", "number"];
+    function isTextEntry(el) {
+      if (!el || !el.tagName) return false;
+      const tag = String(el.tagName).toUpperCase();
+      if (tag === "TEXTAREA") return true;
+      if (tag !== "INPUT") return false;
+      const type = String((typeof el.getAttribute === "function" && el.getAttribute("type")) || el.type || "text").toLowerCase();
+      return TEXT_INPUT_TYPES.indexOf(type) >= 0;
+    }
+    // 터치 기기(pointer: coarse)이거나 가상 키보드가 올라와 화면 높이(visualViewport)가 줄어든 경우에만
+    // 키보드가 올라온 것으로 본다 — 데스크톱에서 검색창을 클릭했다고 탭바가 사라지지 않게.
+    function softKeyboardDevice() {
+      try {
+        if (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches) return true;
+      } catch (err) { /* matchMedia가 없어도 아래를 본다 */ }
+      const vv = window.visualViewport;
+      const innerH = Number(window.innerHeight) || 0;
+      return !!(vv && innerH > 0 && Number(vv.height) > 0 && Number(vv.height) < innerH * 0.85);
+    }
+    function focusedTextEntry() {
+      const el = document.activeElement;
+      return isTextEntry(el) ? el : null;
+    }
+    function inSheetOrModal(el) {
+      return !!(el && typeof el.closest === "function" && el.closest(".sheet, dialog, [role=\"dialog\"]"));
+    }
+    let kbCloseTimer = 0;
+    function syncKbOpen() {
+      if (kbCloseTimer) { clearTimeout(kbCloseTimer); kbCloseTimer = 0; }
+      const open = !!focusedTextEntry() && softKeyboardDevice();
+      document.documentElement.classList.toggle("kb-open", open);
+    }
+    function scheduleKbClose() {
+      if (kbCloseTimer) clearTimeout(kbCloseTimer);
+      kbCloseTimer = setTimeout(() => {
+        kbCloseTimer = 0;
+        document.documentElement.classList.toggle("kb-open", !!focusedTextEntry() && softKeyboardDevice());
+      }, 100);
+    }
+    let scrollAnchorY = 0;
+    function currentScrollY() {
+      return Number(window.scrollY || window.pageYOffset || 0) || 0;
+    }
+    // 본문을 스크롤하기 시작하면(시트·모달 안 입력창은 빼고) 키보드를 내린다.
+    function dismissKeyboardOnScroll() {
+      const active = focusedTextEntry();
+      if (!active || inSheetOrModal(active)) return;
+      if (typeof active.blur === "function") active.blur();
+    }
+    document.addEventListener("focusin", () => {
+      scrollAnchorY = currentScrollY();
+      syncKbOpen();
+    });
+    document.addEventListener("focusout", scheduleKbClose);
+    if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
+      window.visualViewport.addEventListener("resize", () => {
+        scrollAnchorY = currentScrollY();
+        syncKbOpen();
+      });
+    }
+    // 검색창: 키보드 우하단에 '검색'을 띄우고(enterkeyhint), 검색을 마치면 키보드를 내린다.
+    searchInput.setAttribute("enterkeyhint", "search");
+    searchInput.addEventListener("keydown", (e) => {
+      if (e && (e.key === "Enter" || e.key === "Search")) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        searchInput.blur();
+      }
+    });
+    searchInput.addEventListener("search", () => { searchInput.blur(); });
+    // 검색창에 커서가 있는 채로 결과 목록을 스크롤하기 시작하면 키보드를 내린다.
+    // (입력창 자체를 만지거나 선택하는 동작, 시트·모달 안의 입력창은 건드리지 않는다.)
+    document.addEventListener("touchmove", (e) => {
+      const target = e && e.target;
+      if (target && typeof target.closest === "function"
+          && target.closest(".appbar-search, .sheet, dialog, input, textarea, select")) return;
+      dismissKeyboardOnScroll();
+    }, { passive: true });
+    window.addEventListener("scroll", () => {
+      const y = currentScrollY();
+      if (Math.abs(y - scrollAnchorY) < 24) return;
+      scrollAnchorY = y;
+      dismissKeyboardOnScroll();
+    }, { passive: true });
 
     document.getElementById("backdrop").addEventListener("click", closeDetail);
 

@@ -767,6 +767,17 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
 
+## ⌨️ 아이폰 키보드·하단 탭바 버그 수정 (v107, 2026-12-26)
+
+**증상**: 아이폰 Safari에서 검색창에 입력한 뒤 결과를 스크롤하면, 가상 키보드가 열린 채 하단 고정 탭바(`.tabbar`)가 키보드 위(화면 가운데)로 떠올라 목록을 가렸다(박님 제보 `IMG_7344`).
+
+- **검색창 UX**: `#searchInput`에 `enterkeyhint="search"`(키보드 우하단 '검색') · `Enter`/`search` 이벤트 → `searchInput.blur()`(검색을 마치면 키보드가 내려간다).
+- **스크롤 시작 시 키보드 내림**: 검색창에 커서가 있는 채 본문을 스크롤하면(`window` scroll 24px 이상 변화 또는 `.appbar-search`·시트·입력창 밖 `touchmove`) 포커스를 해제한다(시트·모달 안 입력창은 제외).
+- **탭바 키보드 회피**: 글자 입력칸(`input[type=text|search|email|tel|url|password|number]`·`textarea`)이 포커스된 동안(터치 기기 `pointer: coarse` 또는 `visualViewport.height < innerHeight × 0.85`) `html.kb-open`을 붙여 `html.kb-open .tabbar { display: none !important; }`로 숨긴다. focusout 뒤 100ms 타이머로 복귀(키보드 내려가는 동안 탭바가 튀지 않게). 데스크톱에서 검색창을 클릭해도(소프트 키보드 아님) 탭바는 그대로 보인다.
+- **CLS 영향 0**: 탭바는 `position: fixed`라 `display: none`이어도 문서 높이·여백(`.main` padding-bottom `--tab-h`)은 그대로 — v106 CLS 0 유지.
+- **판올**: `sw.js CACHE_VERSION=v107` · `?v=107` 일괄 · `build_seo.py VER="107"` · `og-wide-v107.jpg`(v106 JPG와 같은 그림·숫자 없음) · CSP 해시 자동 갱신 · p/ 431 · guide/ 62 · 사이트맵 496 URL 유지.
+- **검증**: `tests/verify.py` **2,632건**(v107 신규 44건: enterkeyhint·kb-open CSS·탭바 숨김/복귀 100ms·Enter/search blur·스크롤 24px·touchmove·시트 입력창 예외·데스크톱 유지·visualViewport) · `tests/kids-outing/run_test.py` **389건** 실패 0. 실브라우저(Playwright 390×844·1440×900) 모바일 포커스 시 탭바 숨김 → Enter blur 후 복귀, 스와이프 시 blur+복귀, 데스크톱 클릭 시 탭바 유지, CLS 0. 캡처 `reports/2026-12-26/v107-mobile-search-kb-open.png` · `v107-mobile-search-after-blur.png`.
+
 ## 🚀 웹 최적화 TOP 1~5 — 이미지 경량화·CLS 제거·첫 화면 슬림화·30장 점진 렌더·운영 정리 (v106, 2026-12-26)
 
 7개 팀 점검(`reports/2026-12-26/7team-web-optimization-audit.md`)의 TOP 1~5를 모두 반영했다(Cloudflare 네임서버 이전은 별도 승인 전이라 제외).
