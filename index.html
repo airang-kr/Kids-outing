@@ -428,7 +428,7 @@
     .appbar-search {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 0 16px 4px;
+      padding: 0 16px 2px;
     }
 
     /* 검색 바 */
@@ -487,8 +487,8 @@
     .main {
       max-width: 1000px;
       margin: 0 auto;
-      /* v106: 첫 화면 위쪽 여백 8→4px */
-      padding: 4px 16px calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));
+      /* v106: 첫 화면 위쪽 여백 8→2px */
+      padding: 2px 16px calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));
     }
 
     /* v74 필터 접기 바 — 첫 화면에서 필터 4줄을 접어 두고, 켜진 조건은 요약 칩으로 보여 준다 */
@@ -499,7 +499,7 @@
       /* v79: 버튼 높이는 그대로, 줄 높이만 48px 로 두어 ::after 터치 넓이(44px)가 잘리지 않게 한다
          v80: 버튼 36px + ::after 위아래 5px = 46px 이면 되므로 줄을 46px 로 (꼭 44px 이상 유지) */
       min-height: 46px;
-      margin: 0 0 3px;
+      margin: 0 0 2px;
       min-width: 0;
     }
     /* v106: 필터 버튼 36→40px(+::after 2px = 44px) */
@@ -790,7 +790,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .section-title {
       margin: 0;
@@ -2283,8 +2283,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      /* v106: 아래 여백 3px · 높이 46px 예약(CLS 제거) */
-      margin: 0 0 3px;
+      /* v106: 아래 여백 2px · 높이 46px 예약(CLS 제거) */
+      margin: 0 0 2px;
       min-width: 0;
       min-height: 46px;
     }
@@ -2353,8 +2353,8 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 5px;
-      /* v106: 아래 여백 4px */
-      margin: 0 0 4px;
+      /* v106: 아래 여백 2px */
+      margin: 0 0 2px;
     }
     @media (min-width: 720px) {
       .quick-themes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -2574,7 +2574,7 @@
     /* v106: 자리 예약 48px(로딩 뒤 늦게 나타나며 화면을 밀던 CLS 0.746의 주범) · 아래 여백 4px */
     .wx-band {
       min-height: 48px;
-      margin: 0 0 3px;
+      margin: 0 0 2px;
       padding: 1px 1px 1px 10px;
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -2711,7 +2711,7 @@
       gap: 5px;
       width: 100%;
       min-height: 48px;
-      margin: 0 0 3px;
+      margin: 0 0 2px;
       padding: 1px 4px 1px 10px;
       box-sizing: border-box;
       border: 1px solid rgba(31, 99, 158, 0.16);
@@ -2767,13 +2767,13 @@
     }
 
     /* 가로 큐레이션 — v106: 카드 186→약 140px(폴드 안에 첫 장소 카드 제목까지) · 높이 예약으로 CLS 제거 */
-    .curation { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; min-height: 159px; }
+    .curation { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px; min-height: 149px; }
     .cur-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 0 2px;
+      margin: 0;
     }
     .cur-title {
       margin: 0;
@@ -2844,7 +2844,7 @@
     .cur-card:active { transform: scale(0.99); }
     .cur-media {
       position: relative;
-      height: 46px;
+      height: 42px;
       background: var(--surface-2);
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -2877,7 +2877,7 @@
     .cur-badge.regular { background: rgba(30, 84, 130, 0.9); }
     .cur-badge.ended { background: rgba(82, 88, 84, 0.92); }
     .cur-badge.free { background: rgba(180, 108, 20, 0.92); }
-    .cur-body { padding: 4px 10px 5px; }
+    .cur-body { padding: 3px 10px 4px; }
     .cur-name {
       display: -webkit-box;
       -webkit-line-clamp: 2;
