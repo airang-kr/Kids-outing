@@ -1,6 +1,6 @@
 # 아이랑폴짝 — 독립 웹앱(PWA)
 
-전국 아이 축제·특별전과 상시 나들이 **322곳**(수기 283곳 + TourAPI 61건 중 중복 22건 제외)과
+전국 아이 축제·특별전과 상시 나들이 **321곳**(수기 283곳 + TourAPI 58건 중 중복 20건 제외)과
 지자체 반값여행·관광주민증·가족 할인 혜택 **20건**을 목록·지도·주차 꿀팁·월령 배지로 보는 앱입니다. 서버 없이 정적 호스팅에 그대로 올려도
 목록·상세·길찾기·후기가 모두 동작하고, 홈 화면에 설치하면 앱처럼 열립니다.
 
@@ -12,10 +12,10 @@
 
 ```
 webapp/kids-outing/
-├── index.html            화면 + 앱 로직 (수기 데이터 283곳 = 축제 156 + 상시 127)
+├── index.html            화면 + 앱 로직 (수기 데이터 283곳 = 축제 152 + 상시 131)
 ├── assets/core.js        DOM을 모르는 계산: 중복 제거 · 길찾기 주소 · 공식 링크 · 캘린더(.ics) · 후기 저장소 · 장소 추천 등록 · 방문 집계
 ├── assets/guide.js       가이드 목록(guide/*)에서 보던 스크롤 자리를 기억했다가 뒤로 왔을 때 복원
-├── data/tourapi.js       TourAPI 목록 61건 + 상세 61건 + 최종 확인일(2026-12-25) (자동 생성)
+├── data/tourapi.js       TourAPI 목록 58건 + 상세 58건 + 최종 확인일(2026-12-26) (자동 생성)
 ├── data/benefits.js      반값여행·관광주민증·가족 할인 20건 + 최종 확인일 (2026-12-24)
 ├── data/facilities.js    주요 50곳 수유실·기저귀교환대·유모차·아기의자·휴관일 (2026-12-17 공식 확인)
 ├── data/weather.js       오늘·이번 주 날씨·미세먼지 (매일 10시 업데이트에서 갱신)
@@ -26,12 +26,12 @@ webapp/kids-outing/
 ├── llms.txt              AI 검색용 1장 요약 (build_seo.py가 매번 다시 만든다)
 ├── llms-full.txt         AI 검색용 전체 목록·FAQ 텍스트판 (같은 생성기, 2026-12-17 v71 신설)
 ├── sw.js                 서비스워커(정적 자산 캐시 · 오프라인)
-├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide-v101 1200×630)
-├── p/<id>/               장소별 정적 페이지 322개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
+├── icons/                앱 아이콘 (192 · 512 · maskable · apple-touch 180 · favicon) + 기준 로고(logo-1024) + 가로형 카톡 공유 카드(og-wide-v102 1200×630)
+├── p/<id>/               장소별 정적 페이지 321개 (검색·카톡 미리보기용, tools/build_seo.py가 생성)
 ├── guide/                지역·테마 검색 가이드 61개 + 허브 (허브는 각 가이드에 Q&A 포함) (같은 생성기가 만든 정적 페이지)
 ├── privacy/              개인정보처리방침 (수집 항목·위치 미전송·익명 통계·아동·삭제 요청)
 ├── terms/                이용약관 · 출처 · 면책 (TourAPI·공공누리, 후기 규칙, 환불·사업자 정보)
-├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 322 + 법적 안내 2 = 387 URL (자동 생성)
+├── sitemap.xml           메인 + 가이드 허브 + 가이드 61 + 장소 321 + 법적 안내 2 = 386 URL (자동 생성)
 ├── tools/export_data.py  TourAPI 데이터를 data/tourapi.js로 다시 굽기
 ├── tools/build_seo.py    p/ · guide/ · sitemap.xml · llms.txt · llms-full.txt · 홈 JSON-LD 다시 만들기 (python3 tools/build_seo.py --mirror ../../repos/kids-outing)
 ├── tools/gen_facilities.py  reports/2026-12-17/facilities-50.json → data/facilities.js (휴관일을 요일 규칙으로)
@@ -766,6 +766,24 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **혜택·날씨**: 반값여행 신청접수중 3곳(강진·거창·화천) 유지, 충주 12월분 오늘(12/19) 24시 마감 안내, 점검일 12-19 갱신. `update_weather.py`로 서울 날씨(대체로 흐림 -3°) 갱신.
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
+
+## 🎠 일일 업데이트 — 12.25 종료 정리·상시 전환 4곳·화천 개장 (v102, 2026-12-26)
+
+- **12.25 종료 행사 정리**: 단발성 야외 행사 4곳 `live → ended` — 크리스마스 빌리지 부산 · 2026 제주 크리스마스 빌리지 · 2026 청주 성안길·철당간 크리스마스 페스타(조명 ~1.26) · 제14회 거창 크리스마스트리문화축제(조명 ~1.25).
+- **종료 뒤에도 갈 만한 상시 장소 4곳은 `축제 → 상시(regular)`로 전환 + 상시 장소 사진으로 교체**(12-26 박님 지시):
+  - `damyang-metasequoia-land` 담양 메타세쿼이아랜드 (전남 담양, 옛 `fest-damyang-santa-2026`) — 사진 hyolee2 / Wikimedia Commons (CC BY-SA 3.0)
+  - `cheonan-samgeori-park` 천안삼거리공원 (충남 천안, 옛 `cheonan-world-christmas-2026`) — 사진 한국관광공사 포토코리아 (공공누리 제1유형)
+  - `daejeon-expo-science-park` 대전 엑스포과학공원 (한빛탑) (대전 유성, 옛 `daejeon-hanbit-christmas-2026`) — 사진 한국관광공사 포토코리아 (공공누리 제1유형)
+  - `iksan-modern-history-museum` 익산근대역사관 (전북 익산, 옛 `iksan-christmas-market-2026`) — 사진 Jjw / Wikimedia Commons (CC BY 4.0)
+- **12.26 개장 1곳 `soon → live`**: 화천 실내 얼음조각광장·선등거리(2026.12.26~2027.2.9).
+- **TourAPI 대조(1회 호출)**: `searchFestival2` 58건(스냅샷 61 → 58). NEW 0 / CHANGED 0 / **GONE 3** — 「거제, 크리스마스의 기적」메러디스 빅토리호 입항식(12.25 하루) · 크리스마스 빌리지 부산 · 제3회 익산 크리스마스 마켓 → `tourapi_data.py`·`tourapi_details.py`·`tourapi_enrich.py`에서 정리, `p/tourapi-2640223/` 삭제. `CHECKED_AT = 2026-12-26`.
+- **장소 수**: 322 → **321곳**(수기 283 = 축제 152 + 상시 131, TourAPI 38). 장소 321쪽 · 가이드 62쪽 · 사이트맵 386 URL.
+- **사진 전수 HTTP 검수**: 321곳(고유 URL 314개) 전부 200 + `image/*` → 누락 0·깨짐 0(Wikimedia 429는 순차 재시도로 확인).
+- **날씨**: `update_weather.py` 2026-12-26 10:10 서울 대체로 맑음 -12°.
+- **혜택**: 20건 변동 없음(강진 4차 ~1/3 · 화천 2차 ~12/31 · 영암 1+1 12/27 18시 마감).
+- **신고·제보**: `place_suggestions` pending 0건 · 전체 0건, `suggestions.json` 갱신.
+- **공유 카드(OG)**: `og-wide-v101` 그림을 321곳+로 다시 렌더(`og-wide-v102.png`, `og-wide.png`·`og.png`도 같은 그림).
+- 캐시 판올 **v102**(sw.js `CACHE_VERSION`·`?v=102`·guide/p 재빌드). `tests/verify.py` **2,440건** · `tests/kids-outing/run_test.py` **389건** 통과.
 
 ## 🎫 공유 카드 보딩패스 리뉴얼(og-wide-v101) · X 소개글 통일 (v101, 2026-12-26)
 

@@ -1,11 +1,11 @@
-# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 322곳
+# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 321곳
 
 > 2026-12-26 기준입니다. 사이트는 https://airang-kr.github.io/Kids-outing/ , 1장짜리 요약은 https://airang-kr.github.io/Kids-outing/llms.txt 입니다. 이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.
 
 ## 요약
 
-- 전국 아이 축제·특별전과 상시 나들이 322곳 (진행 중 157곳 · 개막 예정 35곳 · 상시 130곳)
-- 입장 무료 141곳 · 실내 146곳 · 지역 17개 시·도
+- 전국 아이 축제·특별전과 상시 나들이 321곳 (진행 중 149곳 · 개막 예정 34곳 · 상시 138곳)
+- 입장 무료 140곳 · 실내 147곳 · 지역 17개 시·도
 - 지자체 반값여행·관광주민증·가족 할인 혜택 20건
 - 주요 50곳 공식 확인 시설: 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳 (2026-12-17 기준)
 - 매일 오전 10시 갱신 · 로그인 없이 무료 · 광고 없음
@@ -44,12 +44,12 @@
 
 ### 부산 (15곳 · 실내 7 · 무료 10)
 
-- [크리스마스 빌리지 부산](https://airang-kr.github.io/Kids-outing/p/fest-busan-village/) — 부산 해운대구 · 2026.11.26(목) ~ 12.25(금) · 평시 목~일(평일 16:00~22:00 / 주말 11:00~22:00) · 12.21~25는 매일 운영(12.21~23 16:00~22:00, 12.24~25 11:00~22:00) · 진행 중
 - [부산국제매직페스티벌](https://airang-kr.github.io/Kids-outing/p/tourapi-1032770/) — 부산 해운대구 · 2026.06.28 ~ 2026.12.26 · 진행 중, 실내
 - [광안리 M(Marvelous) 드론 × 레이저쇼](https://airang-kr.github.io/Kids-outing/p/tourapi-2786391/) — 부산 수영구 · 2026.01.01 ~ 2026.12.31 · 진행 중, 무료
 - [제13회 해운대 빛축제 '딥 다이브 해운대'](https://airang-kr.github.io/Kids-outing/p/fest-busan-haeundae-light/) — 부산 해운대구 · 2026.11.28~2027.1.10, 매일 18:00~23:00, 주말 체험 18:00~21:00 · 진행 중, 무료
 - [제3회 밀락 루체 페스타 동백 개화전](https://airang-kr.github.io/Kids-outing/p/millak-luce-festa-2026/) — 부산 수영 (민락수변공원) · 2026.11.14(토) ~ 2027.1.10(일) · 점등 17:00~23:30 (안내에 따라 18:00~23:30) · 민락수변공원 · 진행 중, 무료
 - [2026 광복로 겨울빛 트리축제](https://airang-kr.github.io/Kids-outing/p/fest-busan-gwangbokro-tree/) — 부산 중구 · 2026.12.4~2027.1.31, 매일 17:30~22:30 · 진행 중, 무료
+- [국립부산과학관 특별기획전 '빌드업 프로젝트'](https://airang-kr.github.io/Kids-outing/p/fest-busan-sciport-buildup/) — 부산 기장군 · 2026.10.1~2027.3.1, 09:30~17:20(12:30~13:30 정비), 월요일 휴관 · 진행 중, 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/busan/
 
 ### 대구 (8곳 · 실내 2 · 무료 4)
@@ -74,12 +74,12 @@
 
 ### 대전 (11곳 · 실내 4 · 무료 6)
 
-- [2026 메리 한빛 크리스마스](https://airang-kr.github.io/Kids-outing/p/daejeon-hanbit-christmas-2026/) — 대전 유성 (엑스포과학공원 한빛탑 광장) · 2026.12.25(금) 17:30~21:00 · 엑스포과학공원 한빛탑 광장 (하루) · 진행 중, 무료
 - [대전오월드 겨울축제 '오월드 레드매직(RED MAGIC)'](https://airang-kr.github.io/Kids-outing/p/daejeon-oworld-redmagic/) — 대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영. 공연·미션 이벤트 12.31까지 · 진행 중
 - [꿈돌이 야외스케이트장 (엑스포시민광장)](https://airang-kr.github.io/Kids-outing/p/daejeon-ggumdori-skate-2026/) — 대전 서구 (엑스포시민광장) · 2026.12.18(금) ~ 2027.1.31(일) · 화~목 10:00~18:30, 금~일·공휴일 10:00~20:30, 매주 월요일 휴장(공휴일이면 정상 운영) · 진행 중
 - [국립중앙과학관 '양에 대한 심화 탐구, 양심 특별전'](https://airang-kr.github.io/Kids-outing/p/natl-science-museum-yangsim/) — 대전 유성 · 2026.12.22~2027.2.14, 09:30~17:30, 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - [2026 유성온천 겨울 빛의 거리](https://airang-kr.github.io/Kids-outing/p/yuseong-winter-light-street-2026/) — 대전 유성구 (온천로·대학로 일원) · 2026.11.30(월) ~ 2027.1.31(일) · 해 진 뒤 점등. 대형 트리·체험형 포토존은 12.31까지 · 진행 중, 무료
 - [2026 딜라잇 크리스마스](https://airang-kr.github.io/Kids-outing/p/daejeon-delight-christmas-2026/) — 대전 유성 (엑스포과학공원 물빛광장) · 2026.12.24(목) 하루 · 엑스포과학공원 물빛광장 일원 (운영 시간 미공지 · 연계 메리 한빛 크리스마스는 12.25 17:30~21:00) · 무료
+- [국립중앙과학관 꿈아띠체험관](https://airang-kr.github.io/Kids-outing/p/daejeon-science/) — 대전 유성구 · 상시 운영 (09:30~17:30, 매표 마감 17:00) · 매주 월요일·1월 1일·설·추석 당일 휴관 · 12.25~27 크리스마스 행사 '위대한 만남' · 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/daejeon/
 
 ### 울산 (8곳 · 실내 2 · 무료 4)
@@ -112,42 +112,42 @@
 
 ### 충북 (17곳 · 실내 8 · 무료 10)
 
-- [2026 청주 성안길·철당간 크리스마스 페스타](https://airang-kr.github.io/Kids-outing/p/cheongju-seongan-christmas-2026/) — 충북 청주 (성안길·용두사지 철당간) · 2026.12.24(목) ~ 12.25(금) · 24일 1부 16:00~17:00 충북도청 다목적관, 2부 18:30~19:30 철당간 · 24~25일 성안길 크리스마스 페스타(캐럴 DJ·플래시몹·댄스) · 트리·조명은 2027.1.26까지 · 진행 중, 무료
 - [2026 제천 겨울왕국 페스티벌 시즌2](https://airang-kr.github.io/Kids-outing/p/fest-jecheon-winter-kingdom-2026/) — 충북 제천 · 2026.12.23(수)~2027.1.30(토) 39일. 제천예술의전당 광장·원도심·의림지. 의림지 얼음놀이터 10:00~16:00, '약속된 눈'은 16·17·18·19시 정각 · 진행 중, 무료
 - [제천빨간오뎅축제](https://airang-kr.github.io/Kids-outing/p/tourapi-3482014/) — 충북 · 2026.12.23 ~ 2027.01.30 · 진행 중, 무료
 - [낭추골 겨울 눈썰매장](https://airang-kr.github.io/Kids-outing/p/cheongju-nangchugol-sled-2026/) — 충북 청주 상당구 · 2026.12.19~2027.2.21, 10:00~17:00(기상에 따라 변경) · 진행 중
 - [충북아쿠아리움 '메리 충북아쿠아리스마스' 크리스마스 테마전시](https://airang-kr.github.io/Kids-outing/p/chungbuk-aquarium-christmas-2026/) — 충북 괴산 (충북아쿠아리움) · 2027.1.31(일)까지 · 관람 10:00~17:00, 매주 월요일·1월 1일·명절 당일 휴관 · 크리스마스 테마전시·포토존 · 12.20·25·26 무료 체험(사전 신청), 12.24~27 수조 이벤트, 12.25 마술·수중공연 · 진행 중, 실내
 - [청주 무심천 어린이 썰매장](https://airang-kr.github.io/Kids-outing/p/fest-cheongju-sled/) — 충북 청주시 · 2026.12.24(목) ~ 2027.2.12(금) · 10:00~17:15 (1일 3회차, 월·1.1·설연휴 2.6~7 휴장) · 진행 중, 무료
+- [생명누리공원 눈썰매장](https://airang-kr.github.io/Kids-outing/p/cheongju-saengmyeongnuri-sled-2026/) — 충북 청주 청원구 · 2027.1.5(화)~2027.1.31(일). 1회차 10:00~13:00 / 2회차 14:00~17:00, 매주 월요일 휴무 · 개막 예정, 무료
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/chungbuk/
 
 ### 충남 (16곳 · 실내 7 · 무료 5)
 
-- [제11회 천안세계크리스마스축제](https://airang-kr.github.io/Kids-outing/p/cheonan-world-christmas-2026/) — 충남 천안 (천안삼거리공원 선큰광장) · 2026.12.18(금) ~ 12.25(금) · 점등·개막식 12.18 19:00, 공연 매일 19:00(25일 18:00) · 진행 중, 무료
 - [2026 대천겨울바다사랑축제](https://airang-kr.github.io/Kids-outing/p/fest-boryeong-winter-sea-2026/) — 충남 보령 · 2026.12.24(목)~12.27(일), 13:00~20:00(27일 10:00~15:00). 야간경관 '빛의로맨스'는 2027.1.10까지 18:00~05:00 점등 · 진행 중
 - [소노벨 천안 스노우어드벤처](https://airang-kr.github.io/Kids-outing/p/cheonan-sonobel-snow-adventure/) — 충남 천안 · 2026.12.19~2027.2.14, 매일 10:00~17:00 · 진행 중
 - [2026 지중해마을 크리스마스 트리숲 & 포토존](https://airang-kr.github.io/Kids-outing/p/asan-jihae-xmas-treestop-2026/) — 충남 아산 (탕정면 지중해마을) · 2026.12.12(토) ~ 2027.1.31(일) · 트리숲·포토존 상시 운영(12.12 저녁 6시 전후 점등 확인) · 본행사 '산타 와썹'은 12.19 하루 11:00~16:00에 열렸어요 · 진행 중, 무료
 - [제19회 칠갑산 얼음분수축제](https://airang-kr.github.io/Kids-outing/p/cheongyang-chilgapsan-ice-fountain/) — 충남 청양 · 2026.12.24~12.31 임시개장, 2027.1.1~2.14 정식 운영(45일). 평일 09:30~19:00, 금·토·일·공휴일 09:00~20:00(매표 마감 18:00/19:00) · 진행 중
 - [2026 서산 겨울 테마파크](https://airang-kr.github.io/Kids-outing/p/seosan-winter-theme-park-2026/) — 충남 서산시 (성연면 테크노밸리) · 2026.12.25(금) ~ 2027.2.14(일) 52일 · 화~금 10:00~18:30, 토·일·공휴일 10:00~20:00, 매주 월요일 휴장 (1.1 정상, 설 연휴 2.6~9 정상·2.10 대체휴장) · 진행 중, 무료
+- [태안 빛축제 (네이처월드)](https://airang-kr.github.io/Kids-outing/p/taean-light-festival-2026/) — 충남 태안 (네이처월드) · 연중무휴 · 11~1월 입장 17:30~21:00 (폐장 22:00), 2월 18:00~21:30 · 진행 중
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/chungnam/
 
-### 전북 (14곳 · 실내 6 · 무료 8)
+### 전북 (14곳 · 실내 7 · 무료 8)
 
-- [제3회 익산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/iksan-christmas-market-2026/) — 전북 익산 (익산근대역사관·원도심) · 2026.12.18(금) ~ 12.25(금) · 트리 점등 17:00~22:00, 플리마켓 12.18~20·24~25 14:00~20:00, 체험 12.19~20·24~25 15:00~19:00 · 진행 중, 무료
 - [2026 임실 산타축제](https://airang-kr.github.io/Kids-outing/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 진행 중, 무료
 - [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airang-kr.github.io/Kids-outing/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
 - [2026 남원겨울동화축제 'Four동 포동'](https://airang-kr.github.io/Kids-outing/p/fest-namwon-winter-fairy-2026/) — 전북 남원 (광한루원·예촌지구) · 2026.12.24(목) ~ 12.27(일) · 10:00~20:00 (겨울동화 퍼레이드 매일 17:00, 겨울 경관·포토존 12.4~2027.1.3) · 진행 중, 무료
 - [2026 변산 해넘이 축제](https://airang-kr.github.io/Kids-outing/p/buan-byeonsan-sunset-2026/) — 전북 부안 (변산해수욕장) · 2026.12.31(목) 13:00~21:00 · 개막식 18:00 · 변산해수욕장 일원 · 개막 예정, 무료
 - [전주제야축제](https://airang-kr.github.io/Kids-outing/p/tourapi-2642299/) — 전북 전주시 · 2026.12.31 ~ 2027.01.01 · 개막 예정, 무료
+- [제13회 지리산 남원 바래봉 눈썰매장](https://airang-kr.github.io/Kids-outing/p/fest-namwon-baraebong-sled/) — 전북 남원 · 2027.1.1(금)~2027.2.8(일) 39일, 매일 09:00~16:00 (12.25→1.1 개장 연기) · 개막 예정
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/jeonbuk/
 
 ### 전남 (15곳 · 실내 7 · 무료 6)
 
-- [제8회 담양 산타축제](https://airang-kr.github.io/Kids-outing/p/fest-damyang-santa-2026/) — 전남 담양 · 2026.12.24(목)~12.25(금) 2일, 개막식 24일 18:00. 메타세쿼이아랜드 일원(09:00~18:00, 야간 점등은 18시부터) · 진행 중
 - [함평 겨울빛축제](https://airang-kr.github.io/Kids-outing/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
 - [순천만국가정원 '세계의 정원이 크리스마스를 만나다'](https://airang-kr.github.io/Kids-outing/p/fest-suncheon-garden-christmas/) — 전남 순천 · 2026.12.4~2027.1.24, 관람 09:00~20:00(매표 마감 19:00), 야간권 17시부터 · 진행 중
 - [라테라스 윈터빌리지 '리치산타의 취미생활'](https://airang-kr.github.io/Kids-outing/p/fest-yeosu-laterrace-winter-village/) — 전남 여수 · 2026.11.6~2027.2.28, 주간 무료개방 09:00~15:00, 유료 16:00~22:00(금~일·12.19~1.2은 23:00), 인공눈 18·19·20시 · 진행 중
 - [땅끝 해넘이·해맞이 축제](https://airang-kr.github.io/Kids-outing/p/haenam-ttangkkeut-newyear-2027/) — 전남 해남 (땅끝마을) · 2026.12.31(목) ~ 2027.1.1(금) · 땅끝마을 일원(일출 1.1 07:40 전후, 일몰 12.31 17:34 전후) · 개막 예정, 무료
 - [여수향일암일출제](https://airang-kr.github.io/Kids-outing/p/tourapi-661446/) — 전남 여수시 · 2026.12.31 ~ 2027.01.01 · 개막 예정
+- [스마일 완도 희망 해맞이 행사](https://airang-kr.github.io/Kids-outing/p/tourapi-3444186/) — 전남 완도군 · 2027.01.01 ~ 2027.01.01 · 개막 예정
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/jeonnam/
 
 ### 경북 (14곳 · 실내 6 · 무료 5)
@@ -160,24 +160,24 @@
 - [구미 낙동강 야외 스노우파크](https://airang-kr.github.io/Kids-outing/p/gumi-snowpark-2027/) — 경북 구미 (낙동강체육공원) · 2027.1.1(금) ~ 1.31(일) · 10:00~17:00(회차 45분 운영·15분 휴식, 13:00~14:00 정비) · 매주 월요일 휴장 · 개막 예정
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/gyeongbuk/
 
-### 경남 (23곳 · 실내 9 · 무료 12)
+### 경남 (22곳 · 실내 9 · 무료 11)
 
 - [거창 수승대 눈썰매장](https://airang-kr.github.io/Kids-outing/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌 종료일 미정 · 10:00~17:00 (13:00~14:00 준비시간) · 진행 중
 - [김해 가야테마파크 눈썰매장](https://airang-kr.github.io/Kids-outing/p/gimhae-gaya-sled-2026/) — 경남 김해 (가야테마파크) · 2026.12.24(목) 개장 ~ 폐장일 공식 공지 확인 · 10:00~17:00(매표 16:00, 정비 12:30~13:30) · 진행 중
-- [「거제, 크리스마스의 기적」메러디스 빅토리호 입항식 행사](https://airang-kr.github.io/Kids-outing/p/tourapi-2640223/) — 경남 거제시 · 2026.12.25 ~ 2026.12.25 · 진행 중, 무료
 - [제13회 세계 크리스마스 문화축제](https://airang-kr.github.io/Kids-outing/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
 - [거제 K-푸드로드 92데이 - 삶겹로드](https://airang-kr.github.io/Kids-outing/p/tourapi-4179229/) — 경남 거제시 · 2026.12.23 ~ 2026.12.28 · 진행 중, 무료
 - [제7회 창동눈꽃축제 (눈 내리는 창동거리)](https://airang-kr.github.io/Kids-outing/p/changdong-snowflower-2026/) — 경남 창원 마산합포구 (창동사거리 일원) · 2026.10.30(금) ~ 12.31(목) · 매주 금·토·일·성탄전야 18:00~21:00, 매시 정각 15분 인공눈 · 진행 중, 무료
+- [제11회 진주 크리스마스트리 참빛문화축제](https://airang-kr.github.io/Kids-outing/p/jinju-chamlight-2026/) — 경남 진주 (진주대첩역사공원·로데오거리) · 2026.11.29(일) ~ 12.31(목) · 주말 문화행사 17:00~19:00, 12.25 성탄축하예배 · 진행 중, 무료
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/gyeongnam/
 
 ### 제주 (18곳 · 실내 12 · 무료 5)
 
-- [2026 제주 크리스마스 빌리지](https://airang-kr.github.io/Kids-outing/p/fest-jeju-christmas-village/) — 제주 제주시 · 2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음) · 진행 중, 무료, 실내
 - [제1회 세화 오몽 크리스마스 마을](https://airang-kr.github.io/Kids-outing/p/jeju-sehwa-omong-xmas-2026/) — 제주 구좌 (세화리 골목) · 2026.12.1(화) ~ 12.31(목) · 세화리 골목 30곳 일대 · 진행 중, 무료
 - [비체올린 겨울꽃 & 나비꽃축제](https://airang-kr.github.io/Kids-outing/p/jeju-bicheollin-winter-flower-2026/) — 제주 한경 (비체올린) · 2026.9.30 ~ 12.31 · 축제 안내 08:45~18:00(입장 17:20) · 동절기(11~2월) 관광지 안내는 08:45~17:30(입장 16:50)이라 오후엔 16:50 기준으로 · 진행 중, 실내
 - [휴애리 동백축제](https://airang-kr.github.io/Kids-outing/p/fest-jeju-hueree-camellia/) — 제주 서귀포 · 2026.11.15~2027.1.31, 09:00~18:00(동절기 입장 마감 16:30), 개화 절정 12월 중순 · 진행 중
 - [바이나흐튼 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/jeju-bainacht-xmas-market-2026/) — 제주 서귀포 (바이나흐튼 박물관) · 2026.11.21(토) ~ 2027.1.3(일) · 12.25까지 16:00~20:00, 12.26부터 14:00~18:00 · 야외 마켓 무료(박물관 1,000원) · 진행 중
 - [제34회 성산일출축제](https://airang-kr.github.io/Kids-outing/p/jeju-seongsan-sunrise-2027/) — 제주 서귀포 (성산일출봉 일원) · 2026.12.31(목) ~ 2027.1.1(금) · 전야제 13:00~, 자정 불꽃·레이저쇼, 1.1 일출 07:36·등반 06:10~ · 개막 예정, 무료
+- [2026 제주 비치 크리스마스](https://airang-kr.github.io/Kids-outing/p/fest-jeju-beach/) — 제주 함덕·서귀포 · 자구리 12.17~24 (18:00~22:00) · 함덕은 12.16 종료 · 무료
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/jeju/
 
 ## 테마별 대표 장소
@@ -191,31 +191,31 @@
 - [화랑대 철도공원 썰매장(노원기차마을)](https://airang-kr.github.io/Kids-outing/p/nowon-hwarangdae-sled-2026/) — 서울 노원 · 2026.12.23~2027.1.31, 10:00~17:00(45분 운영·15분 휴식), 매주 월요일 휴장 · 진행 중
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/sled/
 
-### 크리스마스 (53곳)
+### 크리스마스 (48곳)
 
-- [크리스마스 빌리지 부산](https://airang-kr.github.io/Kids-outing/p/fest-busan-village/) — 부산 해운대구 · 2026.11.26(목) ~ 12.25(금) · 평시 목~일(평일 16:00~22:00 / 주말 11:00~22:00) · 12.21~25는 매일 운영(12.21~23 16:00~22:00, 12.24~25 11:00~22:00) · 진행 중
-- [2026 제주 크리스마스 빌리지](https://airang-kr.github.io/Kids-outing/p/fest-jeju-christmas-village/) — 제주 제주시 · 2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음) · 진행 중, 무료, 실내
-- [제8회 담양 산타축제](https://airang-kr.github.io/Kids-outing/p/fest-damyang-santa-2026/) — 전남 담양 · 2026.12.24(목)~12.25(금) 2일, 개막식 24일 18:00. 메타세쿼이아랜드 일원(09:00~18:00, 야간 점등은 18시부터) · 진행 중
-- [제3회 익산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/iksan-christmas-market-2026/) — 전북 익산 (익산근대역사관·원도심) · 2026.12.18(금) ~ 12.25(금) · 트리 점등 17:00~22:00, 플리마켓 12.18~20·24~25 14:00~20:00, 체험 12.19~20·24~25 15:00~19:00 · 진행 중, 무료
-- [제11회 천안세계크리스마스축제](https://airang-kr.github.io/Kids-outing/p/cheonan-world-christmas-2026/) — 충남 천안 (천안삼거리공원 선큰광장) · 2026.12.18(금) ~ 12.25(금) · 점등·개막식 12.18 19:00, 공연 매일 19:00(25일 18:00) · 진행 중, 무료
+- [2026 울산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
+- [제13회 세계 크리스마스 문화축제](https://airang-kr.github.io/Kids-outing/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
+- [횡성 트윙클 크리스마스가든 축제](https://airang-kr.github.io/Kids-outing/p/hoengseong-twinkle-christmas-garden/) — 강원 횡성 · 2026.12.18~12.27, 매일 17:00~21:00 · 진행 중, 무료
+- [2026 임실 산타축제](https://airang-kr.github.io/Kids-outing/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 진행 중, 무료
+- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airang-kr.github.io/Kids-outing/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/christmas/
 
-### 실내 나들이 (146곳)
+### 실내 나들이 (147곳)
 
-- [2026 제주 크리스마스 빌리지](https://airang-kr.github.io/Kids-outing/p/fest-jeju-christmas-village/) — 제주 제주시 · 2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음) · 진행 중, 무료, 실내
 - [선비세상 눈꽃 이야기 극장](https://airang-kr.github.io/Kids-outing/p/fest-yeongju-sunbee/) — 경북 영주시 · 2026.12.5~12.26 (토·일, 12.25~26 · 공연 14:00/16:00) · 진행 중, 실내
 - [제38회 춘천인형극제 코코바우 이글루](https://airang-kr.github.io/Kids-outing/p/chuncheon-cocobau-igloo-2026/) — 강원 춘천 (춘천인형극장) · 2026.12.25(금) ~ 12.26(토) · 25일 인형극 13:00·14:00·15:00·16:00·16:30 / 체험 12:00~17:00 / 26일 특별공연 16:00(80분) · 진행 중, 실내
 - [부산국제매직페스티벌](https://airang-kr.github.io/Kids-outing/p/tourapi-1032770/) — 부산 해운대구 · 2026.06.28 ~ 2026.12.26 · 진행 중, 실내
 - [2026 국립극장 쏙쏙들이페스티벌](https://airang-kr.github.io/Kids-outing/p/tourapi-3488421/) — 경기 파주시 · 2026.03.14 ~ 2026.12.26 · 진행 중, 무료, 실내
+- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airang-kr.github.io/Kids-outing/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/indoor/
 
-### 무료 나들이 (141곳)
+### 무료 나들이 (140곳)
 
-- [2026 제주 크리스마스 빌리지](https://airang-kr.github.io/Kids-outing/p/fest-jeju-christmas-village/) — 제주 제주시 · 2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음) · 진행 중, 무료, 실내
-- [제3회 익산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/iksan-christmas-market-2026/) — 전북 익산 (익산근대역사관·원도심) · 2026.12.18(금) ~ 12.25(금) · 트리 점등 17:00~22:00, 플리마켓 12.18~20·24~25 14:00~20:00, 체험 12.19~20·24~25 15:00~19:00 · 진행 중, 무료
-- [제11회 천안세계크리스마스축제](https://airang-kr.github.io/Kids-outing/p/cheonan-world-christmas-2026/) — 충남 천안 (천안삼거리공원 선큰광장) · 2026.12.18(금) ~ 12.25(금) · 점등·개막식 12.18 19:00, 공연 매일 19:00(25일 18:00) · 진행 중, 무료
-- [2026 메리 한빛 크리스마스](https://airang-kr.github.io/Kids-outing/p/daejeon-hanbit-christmas-2026/) — 대전 유성 (엑스포과학공원 한빛탑 광장) · 2026.12.25(금) 17:30~21:00 · 엑스포과학공원 한빛탑 광장 (하루) · 진행 중, 무료
-- [「거제, 크리스마스의 기적」메러디스 빅토리호 입항식 행사](https://airang-kr.github.io/Kids-outing/p/tourapi-2640223/) — 경남 거제시 · 2026.12.25 ~ 2026.12.25 · 진행 중, 무료
+- [2026 울산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
+- [제13회 세계 크리스마스 문화축제](https://airang-kr.github.io/Kids-outing/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
+- [2026 국립극장 쏙쏙들이페스티벌](https://airang-kr.github.io/Kids-outing/p/tourapi-3488421/) — 경기 파주시 · 2026.03.14 ~ 2026.12.26 · 진행 중, 무료, 실내
+- [ACC 윈터 페스타](https://airang-kr.github.io/Kids-outing/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 진행 중, 무료
+- [횡성 트윙클 크리스마스가든 축제](https://airang-kr.github.io/Kids-outing/p/hoengseong-twinkle-christmas-garden/) — 강원 횡성 · 2026.12.18~12.27, 매일 17:00~21:00 · 진행 중, 무료
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/free/
 
 ### 수유실 (57곳)
@@ -245,16 +245,16 @@
 - [국립중앙과학관 '양에 대한 심화 탐구, 양심 특별전'](https://airang-kr.github.io/Kids-outing/p/natl-science-museum-yangsim/) — 대전 유성 · 2026.12.22~2027.2.14, 09:30~17:30, 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/science/
 
-### 0~2세 아기 (192곳)
+### 0~2세 아기 (191곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airang-kr.github.io/Kids-outing/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airang-kr.github.io/Kids-outing/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
-- [크리스마스 빌리지 부산](https://airang-kr.github.io/Kids-outing/p/fest-busan-village/) — 부산 해운대구 · 2026.11.26(목) ~ 12.25(금) · 평시 목~일(평일 16:00~22:00 / 주말 11:00~22:00) · 12.21~25는 매일 운영(12.21~23 16:00~22:00, 12.24~25 11:00~22:00) · 진행 중
-- [2026 제주 크리스마스 빌리지](https://airang-kr.github.io/Kids-outing/p/fest-jeju-christmas-village/) — 제주 제주시 · 2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음) · 진행 중, 무료, 실내
-- [제8회 담양 산타축제](https://airang-kr.github.io/Kids-outing/p/fest-damyang-santa-2026/) — 전남 담양 · 2026.12.24(목)~12.25(금) 2일, 개막식 24일 18:00. 메타세쿼이아랜드 일원(09:00~18:00, 야간 점등은 18시부터) · 진행 중
+- [2026 울산 크리스마스 마켓](https://airang-kr.github.io/Kids-outing/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
+- [제13회 세계 크리스마스 문화축제](https://airang-kr.github.io/Kids-outing/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
+- [부산국제매직페스티벌](https://airang-kr.github.io/Kids-outing/p/tourapi-1032770/) — 부산 해운대구 · 2026.06.28 ~ 2026.12.26 · 진행 중, 실내
 - 전체 목록: https://airang-kr.github.io/Kids-outing/guide/baby/
 
-### 이번 주말 (157곳)
+### 이번 주말 (149곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airang-kr.github.io/Kids-outing/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airang-kr.github.io/Kids-outing/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
@@ -267,11 +267,11 @@
 
 ### Q. 아이랑 무료로 갈 만한 곳 어디 있나요?
 
-A. 전국에서 입장 자체가 무료인 아이 나들이 141곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
+A. 전국에서 입장 자체가 무료인 아이 나들이 140곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
 
 ### Q. 수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?
 
-A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 146곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요.
+A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 147곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요.
 
 ### Q. 눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?
 
@@ -298,35 +298,35 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [전북 — 14곳](https://airang-kr.github.io/Kids-outing/guide/jeonbuk/)
 - [전남 — 15곳](https://airang-kr.github.io/Kids-outing/guide/jeonnam/)
 - [경북 — 14곳](https://airang-kr.github.io/Kids-outing/guide/gyeongbuk/)
-- [경남 — 23곳](https://airang-kr.github.io/Kids-outing/guide/gyeongnam/)
+- [경남 — 22곳](https://airang-kr.github.io/Kids-outing/guide/gyeongnam/)
 - [제주 — 18곳](https://airang-kr.github.io/Kids-outing/guide/jeju/)
-- [실내 나들이 — 146곳](https://airang-kr.github.io/Kids-outing/guide/indoor/)
-- [야외 나들이 — 176곳](https://airang-kr.github.io/Kids-outing/guide/outdoor/)
-- [무료 나들이 — 141곳](https://airang-kr.github.io/Kids-outing/guide/free/)
+- [실내 나들이 — 147곳](https://airang-kr.github.io/Kids-outing/guide/indoor/)
+- [야외 나들이 — 174곳](https://airang-kr.github.io/Kids-outing/guide/outdoor/)
+- [무료 나들이 — 140곳](https://airang-kr.github.io/Kids-outing/guide/free/)
 - [동물원·수족관 — 34곳](https://airang-kr.github.io/Kids-outing/guide/zoo/)
 - [과학관·박물관 — 81곳](https://airang-kr.github.io/Kids-outing/guide/science/)
-- [0~2세 아기 — 192곳](https://airang-kr.github.io/Kids-outing/guide/baby/)
-- [3~5세 유아 — 314곳](https://airang-kr.github.io/Kids-outing/guide/toddler/)
-- [6세 이상 — 322곳](https://airang-kr.github.io/Kids-outing/guide/kid/)
-- [이번 주말 — 157곳](https://airang-kr.github.io/Kids-outing/guide/weekend/)
-- [개막 예정 — 35곳](https://airang-kr.github.io/Kids-outing/guide/upcoming/)
+- [0~2세 아기 — 191곳](https://airang-kr.github.io/Kids-outing/guide/baby/)
+- [3~5세 유아 — 313곳](https://airang-kr.github.io/Kids-outing/guide/toddler/)
+- [6세 이상 — 321곳](https://airang-kr.github.io/Kids-outing/guide/kid/)
+- [이번 주말 — 149곳](https://airang-kr.github.io/Kids-outing/guide/weekend/)
+- [개막 예정 — 34곳](https://airang-kr.github.io/Kids-outing/guide/upcoming/)
 - [반값·지원금 — 20건](https://airang-kr.github.io/Kids-outing/guide/benefits/)
-- [크리스마스 — 53곳](https://airang-kr.github.io/Kids-outing/guide/christmas/)
+- [크리스마스 — 48곳](https://airang-kr.github.io/Kids-outing/guide/christmas/)
 - [겨울 나들이 — 54곳](https://airang-kr.github.io/Kids-outing/guide/winter/)
 - [눈썰매장 — 29곳](https://airang-kr.github.io/Kids-outing/guide/sled/)
 - [눈축제·빙어 — 30곳](https://airang-kr.github.io/Kids-outing/guide/snow-festival/)
-- [산타마을 — 11곳](https://airang-kr.github.io/Kids-outing/guide/santa/)
-- [12월 축제 — 183곳](https://airang-kr.github.io/Kids-outing/guide/december/)
-- [1월·겨울방학 — 142곳](https://airang-kr.github.io/Kids-outing/guide/january/)
-- [무료 실내 — 51곳](https://airang-kr.github.io/Kids-outing/guide/indoor-free/)
-- [영아 실내 — 77곳](https://airang-kr.github.io/Kids-outing/guide/baby-indoor/)
+- [산타마을 — 10곳](https://airang-kr.github.io/Kids-outing/guide/santa/)
+- [12월 축제 — 178곳](https://airang-kr.github.io/Kids-outing/guide/december/)
+- [1월·겨울방학 — 143곳](https://airang-kr.github.io/Kids-outing/guide/january/)
+- [무료 실내 — 52곳](https://airang-kr.github.io/Kids-outing/guide/indoor-free/)
+- [영아 실내 — 78곳](https://airang-kr.github.io/Kids-outing/guide/baby-indoor/)
 - [3~5세 체험 — 97곳](https://airang-kr.github.io/Kids-outing/guide/toddler-experience/)
 - [주차 무료 — 116곳](https://airang-kr.github.io/Kids-outing/guide/parking-free/)
 - [수유실 — 57곳](https://airang-kr.github.io/Kids-outing/guide/nursing/)
-- [겨울 야간·빛 — 41곳](https://airang-kr.github.io/Kids-outing/guide/night-light/)
-- [놀이공원 — 35곳](https://airang-kr.github.io/Kids-outing/guide/amusement/)
+- [겨울 야간·빛 — 40곳](https://airang-kr.github.io/Kids-outing/guide/night-light/)
+- [놀이공원 — 36곳](https://airang-kr.github.io/Kids-outing/guide/amusement/)
 - [무료 박물관 — 28곳](https://airang-kr.github.io/Kids-outing/guide/free-museum/)
-- [전국 전체 — 322곳](https://airang-kr.github.io/Kids-outing/guide/all/)
+- [전국 전체 — 321곳](https://airang-kr.github.io/Kids-outing/guide/all/)
 - [서울 실내 나들이 — 30곳](https://airang-kr.github.io/Kids-outing/guide/seoul-indoor/)
 - [서울 무료 나들이 — 33곳](https://airang-kr.github.io/Kids-outing/guide/seoul-free/)
 - [경기 실내 나들이 — 18곳](https://airang-kr.github.io/Kids-outing/guide/gyeonggi-indoor/)
@@ -340,9 +340,9 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [수도권 눈썰매장 — 14곳](https://airang-kr.github.io/Kids-outing/guide/capital-sled/)
 - [수도권 겨울 나들이 — 91곳](https://airang-kr.github.io/Kids-outing/guide/capital-winter/)
 - [강원 겨울 여행 — 29곳](https://airang-kr.github.io/Kids-outing/guide/gangwon-winter/)
-- [전라·광주 겨울 나들이 — 31곳](https://airang-kr.github.io/Kids-outing/guide/honam-winter/)
-- [경상·부산 겨울 나들이 — 54곳](https://airang-kr.github.io/Kids-outing/guide/yeongnam-winter/)
-- [충청·대전 겨울 나들이 — 41곳](https://airang-kr.github.io/Kids-outing/guide/chungcheong-winter/)
+- [전라·광주 겨울 나들이 — 30곳](https://airang-kr.github.io/Kids-outing/guide/honam-winter/)
+- [경상·부산 겨울 나들이 — 53곳](https://airang-kr.github.io/Kids-outing/guide/yeongnam-winter/)
+- [충청·대전 겨울 나들이 — 40곳](https://airang-kr.github.io/Kids-outing/guide/chungcheong-winter/)
 - [제주 겨울 나들이 — 15곳](https://airang-kr.github.io/Kids-outing/guide/jeju-winter/)
 
 ## 출처·한계

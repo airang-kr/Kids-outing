@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-i5Jwk+w+B0N5P/l+/N+ceTcAEVCHwidfYoEd4ylzJ18='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-8YNxFlBYj6hGG7wbMEUQRUhmycx4xe8nTOKHk2SUaH4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,7 +52,7 @@
     });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 322곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 321곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -62,9 +62,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=101" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=101" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=101" />
+  <link rel="icon" href="icons/icon.svg?v=102" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=102" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=102" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -75,13 +75,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v101.png?v=101" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v102.png?v=102" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 322곳 나들이 지도" />
+  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 321곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v101.png?v=101" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v102.png?v=102" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -100,7 +100,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airang-kr.github.io/Kids-outing/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 322곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 321곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -120,7 +120,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 322곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 321곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -148,7 +148,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 141곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 140곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -156,7 +156,7 @@
      "name": "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 146곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
+      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 147곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
      }
     },
     {
@@ -3761,7 +3761,7 @@
   <noscript>
     <div class="noscript-seo">
       <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
-      <p>전국 아이 축제·특별전과 상시 나들이 <b>322곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>321곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
@@ -3792,7 +3792,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=101" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=102" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3897,7 +3897,7 @@
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
     <div class="section-head" id="sectionHead">
-      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 322곳</h1>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 321곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -4045,7 +4045,7 @@
     <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
 <!-- SEO:HOME_INTRO start -->
       <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
-      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 156건</b>과 <b>상시 나들이 127곳</b>, TourAPI에서 받은 <b>39곳</b>을 합쳐 <b>322곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 152건</b>과 <b>상시 나들이 131곳</b>, TourAPI에서 받은 <b>38곳</b>을 합쳐 <b>321곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
       <nav class="home-intro-links" aria-label="주요 가이드">
         <a href="guide/weekend/index.html">이번 주말 아이랑</a>
         <a href="guide/indoor/index.html">비 오는 날 실내</a>
@@ -4336,7 +4336,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 322곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 321곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -4349,11 +4349,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=101"></script>
-  <script src="data/tourapi.js?v=101"></script>
-  <script src="data/benefits.js?v=101"></script>
-  <script src="data/facilities.js?v=101"></script>
-  <script src="data/weather.js?v=101"></script>
+  <script src="assets/core.js?v=102"></script>
+  <script src="data/tourapi.js?v=102"></script>
+  <script src="data/benefits.js?v=102"></script>
+  <script src="data/facilities.js?v=102"></script>
+  <script src="data/weather.js?v=102"></script>
   <script>
     const FESTIVALS = [
       {
@@ -4694,8 +4694,8 @@
             "region": "yeongnam",
             "regionLabel": "부산 해운대구",
             "title": "크리스마스 빌리지 부산",
-            "status": "live",
-            "statusLabel": "진행 중(~12.25) · 12.21~25 매일",
+            "status": "ended",
+            "statusLabel": "종료(12.25)",
             "env": "outdoor",
             "period": "2026.11.26(목) ~ 12.25(금) · 평시 목~일(평일 16:00~22:00 / 주말 11:00~22:00) · 12.21~25는 매일 운영(12.21~23 16:00~22:00, 12.24~25 11:00~22:00)",
             "fee": "주간 5,900원 / 주말야간 7,900원 · 12.24~25 14,900원(현장 16,900원)",
@@ -4708,6 +4708,7 @@
             ],
             "kidTips": ["36개월 미만 무료 입장을 위해 건강보험증이나 등본 사진 등을 미리 챙기세요.", "12.21~25는 매일 열어요. 12.21~23은 16시에 문을 열고 12.24~25는 11시부터예요. 주말 낮(11시~)이 야간보다 덜 붐비고 요금도 저렴합니다.", "부산시 보도자료(11시)와 예매처 안내(16시)가 달라 12.21~23 운영 시작 시간은 방문 전 예매처에서 확인하세요."],
             "url": "https://www.busan.go.kr/",
+            "checkedAt": "2026-12-26",
             "ages": [
                   "baby",
                   "toddler",
@@ -5681,8 +5682,8 @@
             "region": "honam",
             "regionLabel": "제주 제주시",
             "title": "2026 제주 크리스마스 빌리지",
-            "status": "live",
-            "statusLabel": "진행 중(~12.25)",
+            "status": "ended",
+            "statusLabel": "종료(12.25)",
             "env": "indoor",
             "period": "2026.11.28~12.25, 매일 10:00~21:00(주말 13시 개장 안내도 있음)",
             "fee": "무료",
@@ -5698,6 +5699,7 @@
                   "남은 공연은 12.12 재즈, 12.19 크리스마스 콘서트, 12.24 19:30 성탄전야 공연이고 모두 무료입니다."
             ],
             "url": "https://jejuchristmasvillage.co.kr/",
+            "checkedAt": "2026-12-26",
             "ages": [
                   "baby",
                   "toddler",
@@ -6398,40 +6400,6 @@
             ]
       },
       {
-            "id": "fest-damyang-santa-2026",
-            "checkedAt": "2026-12-24",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/36/4017136_image2_1.jpg",
-            "lat": 35.323413,
-            "lng": 127.003178,
-            "kind": "festival",
-            "region": "honam",
-            "regionLabel": "전남 담양",
-            "title": "제8회 담양 산타축제",
-            "status": "live",
-            "statusLabel": "진행 중(~12.25) · 무료",
-            "env": "outdoor",
-            "period": "2026.12.24(목)~12.25(금) 2일, 개막식 24일 18:00. 메타세쿼이아랜드 일원(09:00~18:00, 야간 점등은 18시부터)",
-            "fee": "메타랜드 입장료 일반 2,000원·청소년·어린이 1,000원, 담양사랑상품권으로 전액 환급",
-            "freeChild": "만 6세 이하 무료(지난 안내 기준). 어른만 2,000원",
-            "booking": "예약 없음. 프러포즈 이벤트만 사연 접수(12.11 마감)",
-            "parkingShort": "주차장 6곳 1,470면 + 무료 셔틀 3대 30분 간격",
-            "parkingTips": [
-                  "메타랜드 안으로 차가 들어갈 수 없습니다. 연화촌·어린이프로방스·담빛예술창고 주차장에 대고 셔틀을 이용하세요.",
-                  "셔틀 첫차·막차 시각은 아직 공지 전입니다. 밤 불꽃·레이저 공연 뒤 막차를 먼저 확인하세요."
-            ],
-            "kidTips": [
-                  "24일 밤 콘서트·불꽃은 소리에 예민한 아이에게 부담입니다. 25일 낮 산타 퍼레이드·체험 위주가 낫습니다.",
-                  "축제장 곳곳에 방한 쉼터와 난방시설이 설치됩니다.",
-                  "산타 사진, 크리스마스 소품 만들기, 화로 체험이 가족 프로그램입니다."
-            ],
-            "url": "https://www.damyang.go.kr/",
-            "ages": [
-                  "baby",
-                  "toddler",
-                  "kid"
-            ]
-      },
-      {
             "id": "fest-busan-oncheoncheon-light-2026",
             "image": "https://tong.visitkorea.or.kr/cms/resource/35/4130035_image2_1.jpg",
             "lat": 35.205788,
@@ -6987,36 +6955,6 @@
             "ages": ["baby", "toddler", "kid"]
       },
       {
-            "id": "iksan-christmas-market-2026",
-            "checkedAt": "2026-12-14",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/50/3369950_image2_1.JPG",
-            "lat": 35.93811,
-            "lng": 126.9480105,
-            "kind": "festival",
-            "region": "honam",
-            "regionLabel": "전북 익산 (익산근대역사관·원도심)",
-            "title": "제3회 익산 크리스마스 마켓",
-            "status": "live",
-            "statusLabel": "진행 중(~12.25) · 무료",
-            "env": "outdoor",
-            "period": "2026.12.18(금) ~ 12.25(금) · 트리 점등 17:00~22:00, 플리마켓 12.18~20·24~25 14:00~20:00, 체험 12.19~20·24~25 15:00~19:00",
-            "fee": "무료 (체험 재료비는 현장 확인)",
-            "freeChild": "전 연령 무료",
-            "booking": "예약 없음 — 현장 참여",
-            "parkingShort": "익산근대역사관 주변 공영주차장 (축제 전용 주차·셔틀 공지 없음)",
-            "parkingTips": [
-                  "축제 전용 주차장과 셔틀 안내는 아직 없어요. 익산근대역사관 주변 공영주차장을 이용하세요.",
-                  "원도심 행사라 골목 통행이 많아요. 아이와 갈 때는 차보다 도보 동선이 편합니다."
-            ],
-            "kidTips": [
-                  "12.18 19:00 '눈 내리는 점등식'으로 시작해 트리 조명이 행사 기간 매일 17:00~22:00 켜져요.",
-                  "플리마켓과 크리스마스 만들기 체험은 12.19·20·24·25일 오후에만 열려요(체험 15:00~19:00).",
-                  "12.21~23일은 안내된 프로그램이 없는 날이에요. 실외 행사라 방한 준비를 챙기세요."
-            ],
-            "url": "https://www.iksan.go.kr/tour/",
-            "ages": ["baby", "toddler", "kid"]
-      },
-      {
             "id": "fest-ludensia-christmas",
             "image": "https://images.pexels.com/photos/8939982/pexels-photo-8939982.jpeg?auto=compress&cs=tinysrgb&w=1200",
             "image_credit": "참고 사진 · Evgeny Bogatov / Pexels (Pexels License) — 실제 장소 사진 아님",
@@ -7267,8 +7205,8 @@
               "region": "chungcheong",
               "regionLabel": "충북 청주 (성안길·용두사지 철당간)",
               "title": "2026 청주 성안길·철당간 크리스마스 페스타",
-              "status": "live",
-              "statusLabel": "진행 중(~12.25) · 조명 ~1.26",
+              "status": "ended",
+              "statusLabel": "종료(12.25) · 조명 ~1.26",
               "env": "outdoor",
               "period": "2026.12.24(목) ~ 12.25(금) · 24일 1부 16:00~17:00 충북도청 다목적관, 2부 18:30~19:30 철당간 · 24~25일 성안길 크리스마스 페스타(캐럴 DJ·플래시몹·댄스) · 트리·조명은 2027.1.26까지",
               "fee": "무료",
@@ -7281,7 +7219,7 @@
               ],
               "kidTips": ["철당간 광장 7m 트리와 아치 게이트 조명이 1.26까지 켜져서 크리스마스가 지나도 볼 수 있어요.", "24일 16시 충북도청 다목적관 1부(가족 250명·12.23 15시까지 사전접수)와 18:30 철당간 2부가 열리고, 24~25일 성안길에서 캐럴 DJ·플래시몹·댄스 공연이 이어져요.", "성안길은 보행 거리라 유모차로 다니기 편해요. 근처 청주고인쇄박물관과 묶기 좋습니다."],
               "url": "https://www.cheongju.go.kr/",
-              "checkedAt": "2026-12-24",
+              "checkedAt": "2026-12-26",
               "ages": [
                 "toddler",
                 "kid"
@@ -7813,41 +7751,6 @@
                 "12.19·20·26·27 14시 온실화원 작은 음악회, 윷놀이 등 전통민속놀이 체험 공간도 있어요."
               ],
               "url": "https://www.yijajak.com/",
-              "ages": [
-                "baby",
-                "toddler",
-                "kid"
-              ]
-            },
-            {
-              "id": "cheonan-world-christmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/75/4111575_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-              "checkedAt": "2026-12-18",
-              "lat": 36.7849229,
-              "lng": 127.1655592,
-              "kind": "festival",
-              "region": "chungcheong",
-              "regionLabel": "충남 천안 (천안삼거리공원 선큰광장)",
-              "title": "제11회 천안세계크리스마스축제",
-              "status": "live",
-              "statusLabel": "진행 중(~12.25) · 무료",
-              "env": "outdoor",
-              "period": "2026.12.18(금) ~ 12.25(금) · 점등·개막식 12.18 19:00, 공연 매일 19:00(25일 18:00)",
-              "fee": "무료",
-              "freeChild": "무료 — 전 연령",
-              "booking": "예약 없음",
-              "parkingShort": "천안삼거리공원 주변 주차 · 대중교통 권장",
-              "parkingTips": [
-                "공원 안 주차공간이 넓지 않아 주말 저녁엔 대중교통이 편해요.",
-                "점등식·개막식은 12.18 18:30 식전공연, 19:00 점등으로 시작해요."
-              ],
-              "kidTips": [
-                "12m 대형 트리와 5m 캐릭터 공기조형물 포토존이 있어요.",
-                "12.20 18:00에는 매직벌룬&버블 공연이 함께 열려요.",
-                "체험 부스와 푸드트럭 8대가 운영돼요."
-              ],
-              "url": "https://cicf.kr",
               "ages": [
                 "baby",
                 "toddler",
@@ -8550,15 +8453,15 @@
               "id": "hwacheon-ice-sculpture-plaza-2026",
               "image": "https://images.pexels.com/photos/11357120/pexels-photo-11357120.jpeg?auto=compress&cs=tinysrgb&w=1200",
               "image_credit": "참고 사진 · Arina Dmitrieva / Pexels (Pexels License) — 실제 장소 사진 아님",
-              "checkedAt": "2026-12-19",
+              "checkedAt": "2026-12-26",
               "lat": 38.1062548,
               "lng": 127.7028112,
               "kind": "festival",
               "region": "chungcheong",
               "regionLabel": "강원 화천 (서화산 다목적광장)",
               "title": "화천 실내 얼음조각광장·선등거리",
-              "status": "soon",
-              "statusLabel": "12.26 개장 · 미취학 무료",
+              "status": "live",
+              "statusLabel": "진행 중(~2027.2.9) · 미취학 무료",
               "env": "indoor",
               "period": "2026.12.26(토) ~ 2027.2.9(화) · 얼음조각광장 09:00~21:00(개장일 17:30 타빙식·무료, 2.1~9 10:00~20:00) · 선등거리 18:00~23:00 점등",
               "fee": "얼음조각광장 중학생 이상 5,000원(화천사랑상품권 3,000원 지급) · 우대 3,000원 · 미취학 무료 · 선등거리 무료",
@@ -8688,15 +8591,15 @@
               "id": "geochang-christmas-tree-2026",
               "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Panoramic_view_of_Geochang-eup.jpg/1280px-Panoramic_view_of_Geochang-eup.jpg",
               "image_credit": "Academy of Korean Studies / Wikimedia Commons (KOGL Type 1 · 공공누리 제1유형)",
-              "checkedAt": "2026-12-19",
+              "checkedAt": "2026-12-26",
               "lat": 35.6866787,
               "lng": 127.9095168,
               "kind": "festival",
               "region": "yeongnam",
               "regionLabel": "경남 거창 (거창군청 앞 광장·중앙로)",
               "title": "제14회 거창 크리스마스트리문화축제",
-              "status": "live",
-              "statusLabel": "진행 중(~12.25) · 조명 ~1.25",
+              "status": "ended",
+              "statusLabel": "종료(12.25) · 조명 ~1.25",
               "env": "outdoor",
               "period": "2026.12.13(일) ~ 12.25(금) · 점등 17:00~다음날 02:00 (경관조명은 2027.1.25까지) · 문화공연 매일 18:30~20:30",
               "fee": "무료",
@@ -8880,41 +8783,6 @@
                 "겨울 한강페스티벌(12.19~27) 기간에 뚝섬 한강플플 '크리스마스 캔디케인'과 묶어 보기 좋아요."
               ],
               "url": "https://www.seoulbattleshippark.com/notice/215",
-              "ages": [
-                "baby",
-                "toddler",
-                "kid"
-              ]
-            },
-            {
-              "id": "daejeon-hanbit-christmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/62/4171462_image2_1.JPG",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-              "checkedAt": "2026-12-20",
-              "lat": 36.3773616,
-              "lng": 127.3843146,
-              "kind": "festival",
-              "region": "chungcheong",
-              "regionLabel": "대전 유성 (엑스포과학공원 한빛탑 광장)",
-              "title": "2026 메리 한빛 크리스마스",
-              "status": "live",
-              "statusLabel": "진행 중(12.25 17:30~21:00) · 무료",
-              "env": "outdoor",
-              "period": "2026.12.25(금) 17:30~21:00 · 엑스포과학공원 한빛탑 광장 (하루)",
-              "fee": "무료 · 마켓·푸드트럭 구매 별도",
-              "freeChild": "전 연령 무료",
-              "booking": "예약 없음 (자유 참여)",
-              "parkingShort": "엑스포과학공원 주차장(유료) · 한빛탑 광장",
-              "parkingTips": [
-                "행사 당일 저녁엔 한빛탑 광장 주변이 혼잡할 수 있어요. 엑스포과학공원 주차장은 유료예요.",
-                "야외 저녁 행사라 방한 준비를 하세요. 한빛탑 미디어파사드는 장비 고장으로 중단 중이에요."
-              ],
-              "kidTips": [
-                "캐럴 콘서트와 레크리에이션, 꿈돌이·꿈순이 조형물 포토존이 열려요.",
-                "리스·비즈공예·실링왁스 만들기 체험과 한빛 크리스마스 마켓(핸드메이드 오너먼트·향초), 푸드트럭존이 함께 운영돼요.",
-                "체험 재료는 한정될 수 있어요. 세부 운영 시간은 현장 안내를 확인하세요."
-              ],
-              "url": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999",
               "ages": [
                 "baby",
                 "toddler",
@@ -13598,7 +13466,143 @@
                 "toddler",
                 "kid"
               ]
-            }];
+            },
+            {
+                "id": "damyang-metasequoia-land",
+                "checkedAt": "2026-12-26",
+                "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Damyang_Metasequoia_Road_7.JPG/1280px-Damyang_Metasequoia_Road_7.JPG",
+                "image_credit": "hyolee2 / Wikimedia Commons (CC BY-SA 3.0)",
+                "lat": 35.323413,
+                "lng": 127.003178,
+                "kind": "regular",
+                "region": "honam",
+                "regionLabel": "전남 담양 (담양읍 메타세쿼이아로)",
+                "title": "담양 메타세쿼이아랜드 (메타세쿼이아길)",
+                "env": "outdoor",
+                "period": "상시 운영(연중무휴) · 동절기(9~4월) 09:00~18:00 / 하절기(5~8월) 09:00~19:00",
+                "fee": "일반 2,000원 · 청소년·군인 1,000원 · 어린이 요금은 안내마다 달라(700~1,000원) · 만 6세 이하·담양군민·만 65세 이상 무료 · 담양사랑상품권으로 전액 환급(상생페이백)",
+                "freeChild": "만 6세 이하(미취학 아동) 무료 · 증빙 지참",
+                "booking": "예약 없음 (현장 매표)",
+                "parkingShort": "메타세쿼이아랜드 주차장(담양88로 428)·메타프로방스 주차장 · 길 안에는 차량 진입 불가",
+                "parkingTips": [
+                  "차는 메타세쿼이아랜드 주차장이나 옆 메타프로방스 주차장에 세우고 걸어 들어가요. 가로수길 안에는 차가 못 들어가요.",
+                  "문의 061-380-3149(담양군 관광과 061-380-3151)."
+                ],
+                "kidTips": [
+                  "1972년 국도 24호선 가로수로 심은 메타세쿼이아가 두 줄로 늘어선 흙길이에요. 연중무휴, 동절기에는 18시까지 열어요.",
+                  "만 6세 이하(미취학)는 무료예요. 길 옆에 수련이 뜬 생태습지, 규화목 전시, 공룡 모형과 풍차가 있는 어린이공원이 있어요.",
+                  "바로 옆 담양에코센터에는 개구리생태공원과 호남기후변화체험관이 있어 함께 들르기 좋아요(에코센터는 월요일 휴관).",
+                  "입장료는 담양사랑상품권으로 전액 환급해요(상생페이백)."
+                ],
+                "url": "https://www.damyang.go.kr/",
+                "ages": [
+                  "baby",
+                  "toddler",
+                  "kid"
+                ]
+              },
+            {
+                "id": "cheonan-samgeori-park",
+                "checkedAt": "2026-12-26",
+                "image": "https://tong.visitkorea.or.kr/cms/resource/75/4111575_image2_1.jpg",
+                "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+                "lat": 36.7849229,
+                "lng": 127.1655592,
+                "kind": "regular",
+                "region": "chungcheong",
+                "regionLabel": "충남 천안 (동남구 삼룡동·천안삼거리공원)",
+                "title": "천안삼거리공원",
+                "env": "outdoor",
+                "period": "상시 개방(연중무휴) · 음악분수 5~10월 19:00~21:30(30분 가동·30분 정지) · 물놀이터 7~8월 10:00~17:00 · 입장·주차 무료",
+                "fee": "무료",
+                "freeChild": "전 연령 무료",
+                "booking": "예약 없음",
+                "parkingShort": "제1주차장(지하)·제2·제3주차장 무료 · 지하 제1주차장은 엘리베이터로 광장·놀이터와 연결",
+                "parkingTips": [
+                  "지하 제1주차장은 엘리베이터로 광장·놀이터와 바로 이어지고, 놀이터 가까이에는 야외 주차장도 있어요.",
+                  "입장료·주차비 모두 무료예요. 주소는 충남 천안시 동남구 충절로 410(삼룡동)."
+                ],
+                "kidTips": [
+                  "2025년 9월 새로 단장해 숲속빌리지 놀이터(미끄럼틀 4개·41m 하늘길), 자연 놀이터(모래·짚라인), 씽씽이 놀이터(킥보드 전용)가 있어요.",
+                  "여름(7~8월)에는 물놀이터, 5~10월 저녁에는 음악분수(19:00~21:30, 30분 가동·30분 정지)가 열려요. 겨울에는 연못·수로를 산책로에서 봐요.",
+                  "2.5km 순환산책로가 있고, 도보 거리에 천안박물관·흥타령관이 있어 함께 들르기 좋아요.",
+                  "공원 안 소하천 정비사업으로 일부 산책로가 통제될 수 있어 현장 안내를 따르세요."
+                ],
+                "url": "https://www.cheonan.go.kr/",
+                "ages": [
+                  "baby",
+                  "toddler",
+                  "kid"
+                ]
+              },
+            {
+                "id": "daejeon-expo-science-park",
+                "checkedAt": "2026-12-26",
+                "image": "https://tong.visitkorea.or.kr/cms/resource/62/4171462_image2_1.JPG",
+                "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+                "lat": 36.3773616,
+                "lng": 127.3843146,
+                "kind": "regular",
+                "region": "chungcheong",
+                "regionLabel": "대전 유성 (엑스포과학공원 한빛탑)",
+                "title": "대전 엑스포과학공원 (한빛탑)",
+                "env": "outdoor",
+                "period": "상시 운영 · 한빛탑 09:30~17:40(매주 월요일·1.1·설·추석 당일 휴관) · 음악분수 15:00~21:00(1시간 간격, 월·공휴일 휴관) · 무료",
+                "fee": "무료 (한빛탑 전망대 무료)",
+                "freeChild": "전 연령 무료",
+                "booking": "예약 없음",
+                "parkingShort": "엑스포과학공원 주차장(유료) · 대전역에서 707번 버스",
+                "parkingTips": [
+                  "엑스포과학공원 주차장을 이용해요. 대전역에서는 707번 버스를 타고 스마트시티2단지에서 내려 도보 4분이에요.",
+                  "문의 엑스포과학공원 042-250-1115(안내 09:30~17:30)."
+                ],
+                "kidTips": [
+                  "93m 한빛탑 전망대에 무료로 올라 엘리베이터(1회 20명)로 대전 전경을 볼 수 있어요. 09:30~17:40, 매주 월요일·1.1·설·추석 당일 휴관.",
+                  "한빛탑 앞 물빛광장에는 음악분수가 15:00~21:00 1시간 간격으로 열려요(매주 월·공휴일 휴관).",
+                  "출입구에 턱이 없고 경사로·엘리베이터가 있어 유모차로 다니기 편해요. 유모차는 안내데스크에서 3대 대여(1,000원·신분증).",
+                  "반려동물·자전거·전동킥보드 출입은 안 돼요."
+                ],
+                "url": "https://www.djto.kr/",
+                "ages": [
+                  "baby",
+                  "toddler",
+                  "kid"
+                ]
+              },
+            {
+                "id": "iksan-modern-history-museum",
+                "checkedAt": "2026-12-26",
+                "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/20240728_Iksan_Modern_History_Museum_001.jpg/1280px-20240728_Iksan_Modern_History_Museum_001.jpg",
+                "image_credit": "Jjw / Wikimedia Commons (CC BY 4.0)",
+                "lat": 35.93811,
+                "lng": 126.9480105,
+                "kind": "regular",
+                "region": "honam",
+                "regionLabel": "전북 익산 (중앙로·익산근대역사관)",
+                "title": "익산근대역사관",
+                "env": "indoor",
+                "period": "상시 운영 (화~일 10:00~18:00) · 매주 월요일·1월 1일·설·추석 휴관 · 무료",
+                "fee": "무료",
+                "freeChild": "전 연령 무료",
+                "booking": "예약 없음 (자유 관람 · 해설 요청 가능)",
+                "parkingShort": "역사관 앞 야외주차장 · 문화공영주차장(중앙동2가 14-14) 30분 무료 후 30분당 500원(하루 최대 6,000원)",
+                "parkingTips": [
+                  "역사관 앞에 야외주차장이 있어요. 문화공영주차장(중앙동2가 14-14)은 처음 30분 무료, 이후 30분당 500원(하루 최대 6,000원)이에요.",
+                  "익산역 동쪽 광장에서 문화예술의거리 방향으로 걸어갈 수 있어요."
+                ],
+                "kidTips": [
+                  "옛 삼산의원 건물을 옮겨 복원한 무료 근대역사관이에요. 1층 상설전시실(옛 이리의 성장과 청년·독립운동 이야기)과 2층 기획전시실이 있어요.",
+                  "매주 월요일·1월 1일·설·추석에는 쉬고, 관람 시간은 10:00~18:00이에요.",
+                  "수유실·유모차 대여는 없다고 안내돼 있어요(문의 063-837-3545)."
+                ],
+                "url": "https://www.iksan.go.kr/tour/",
+                "ages": [
+                  "baby",
+                  "toddler",
+                  "kid"
+                ]
+              }
+    ];
 
     /* ───────── 정적 호스팅 설정 ─────────
      * 이 앱은 서버 없이(GitHub Pages·Vercel·Cloudflare Pages) 그대로 돌아간다.
