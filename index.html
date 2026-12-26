@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-8YNxFlBYj6hGG7wbMEUQRUhmycx4xe8nTOKHk2SUaH4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-rTMtm7YermhlDGqsljVAxaexiX+uYpnOlv+xifqwxeA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -52,7 +52,7 @@
     });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 321곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 431곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -62,9 +62,9 @@
   <meta name="google-site-verification" content="gINH3ihiyukLPOZlbq9Tv_aFcP8_hzalPCgywJO3mB8" />
   <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=102" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=102" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=102" />
+  <link rel="icon" href="icons/icon.svg?v=103" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=103" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=103" />
   <!-- iOS 홈 화면에 추가했을 때 앱처럼(주소창 없이) 열리게 하는 메타 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -75,13 +75,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v102.png?v=102" />
+  <meta property="og:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v103.png?v=103" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 321곳 나들이 지도" />
+  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v102.png?v=102" />
+  <meta name="twitter:image" content="https://airang-kr.github.io/Kids-outing/icons/og-wide-v103.png?v=103" />
   <meta property="og:url" content="https://airang-kr.github.io/Kids-outing/" />
   <!-- 배포 주소: https://airang-kr.github.io/Kids-outing/ (GitHub Pages). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -100,7 +100,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airang-kr.github.io/Kids-outing/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 321곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 431곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -120,7 +120,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 321곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 431곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -148,7 +148,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 140곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 164곳을 모았어요. 무료 가이드(https://airang-kr.github.io/Kids-outing/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -156,7 +156,7 @@
      "name": "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 147곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
+      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 220곳이고, 수유실 가이드는 https://airang-kr.github.io/Kids-outing/guide/nursing/ 에 있어요."
      }
     },
     {
@@ -3761,7 +3761,7 @@
   <noscript>
     <div class="noscript-seo">
       <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
-      <p>전국 아이 축제·특별전과 상시 나들이 <b>321곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>431곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
@@ -3792,7 +3792,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=102" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=103" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-title">아이랑폴짝</span>
       </a>
       <div class="appbar-actions">
@@ -3897,7 +3897,7 @@
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
     <div class="section-head" id="sectionHead">
-      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 321곳</h1>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 431곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -4045,7 +4045,7 @@
     <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
 <!-- SEO:HOME_INTRO start -->
       <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
-      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 152건</b>과 <b>상시 나들이 131곳</b>, TourAPI에서 받은 <b>38곳</b>을 합쳐 <b>321곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 152건</b>과 <b>상시 나들이 241곳</b>, TourAPI에서 받은 <b>38곳</b>을 합쳐 <b>431곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
       <nav class="home-intro-links" aria-label="주요 가이드">
         <a href="guide/weekend/index.html">이번 주말 아이랑</a>
         <a href="guide/indoor/index.html">비 오는 날 실내</a>
@@ -4336,7 +4336,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 321곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 431곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -4349,18 +4349,18 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=102"></script>
-  <script src="data/tourapi.js?v=102"></script>
-  <script src="data/benefits.js?v=102"></script>
-  <script src="data/facilities.js?v=102"></script>
-  <script src="data/weather.js?v=102"></script>
+  <script src="assets/core.js?v=103"></script>
+  <script src="data/tourapi.js?v=103"></script>
+  <script src="data/benefits.js?v=103"></script>
+  <script src="data/facilities.js?v=103"></script>
+  <script src="data/weather.js?v=103"></script>
   <script>
     const FESTIVALS = [
       {
         "id": "herb-island-light-festival-2026",
         "checkedAt": "2026-12-25",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Korea-Pocheon-Herb_Island-Sunflower_an_others-01.jpg/1280px-Korea-Pocheon-Herb_Island-Sunflower_an_others-01.jpg",
-        "image_credit": "Jinho Jung / Wikimedia Commons (CC BY-SA 2.0)",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/20/4274920_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
         "lat": 37.9667205,
         "lng": 127.131017,
         "kind": "festival",
@@ -4491,8 +4491,8 @@
       },
             {
             "id": "fest-legoland-xmas",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Panoramic_view_of_Legoland_Korea_Resort_in_Chuncheon.jpg/1280px-Panoramic_view_of_Legoland_Korea_Resort_in_Chuncheon.jpg",
-            "image_credit": "열린공감TV / Wikimedia Commons (CC BY 3.0)",
+            "image": "https://images.pexels.com/photos/771502/pexels-photo-771502.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Magda Ehlers / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.8847787,
             "lng": 127.6970027,
             "kind": "festival",
@@ -4656,7 +4656,8 @@
       },
       {
             "id": "fest-yeongju-sunbee",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/51/3588851_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/5523175/pexels-photo-5523175.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Gustavo Fring / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 36.9311404,
             "lng": 128.5850569,
             "kind": "festival",
@@ -4717,7 +4718,8 @@
       },
       {
             "id": "fest-jeju-beach",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/40/4096640_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/15822276/pexels-photo-15822276.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Vitali Adutskevich / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 33.5434231,
             "lng": 126.6697752,
             "kind": "festival",
@@ -4818,7 +4820,8 @@
       {
             "id": "nowon-hwarangdae-sled-2026",
             "checkedAt": "2026-12-23",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/16/3573216_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/27642770/pexels-photo-27642770.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Polesie Toys / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.624622,
             "lng": 127.0933843,
             "kind": "festival",
@@ -4886,7 +4889,8 @@
       },
       {
             "id": "seoulland-christmas-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/43/3345743_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/41789928/pexels-photo-41789928.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Daniel Bădița / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.4341563,
             "lng": 127.0201267,
             "kind": "festival",
@@ -4995,8 +4999,8 @@
       },
       {
             "id": "siheung-geobukseom-skate-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/72/4057172_image2_1.jpg",
-            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+            "image": "https://images.pexels.com/photos/10556555/pexels-photo-10556555.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
             "checkedAt": "2026-12-24",
             "lat": 37.320814,
             "lng": 126.678806,
@@ -5138,7 +5142,8 @@
       },
       {
             "id": "seoul-botanic-winter-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/23/4078223_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/35793502/pexels-photo-35793502.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Thierry coulon / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.5694132,
             "lng": 126.8350252,
             "kind": "festival",
@@ -5243,7 +5248,8 @@
       },
       {
             "id": "cheongju-nangchugol-sled-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/19/1597019_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/5643205/pexels-photo-5643205.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Bulat Khamitov / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 36.5982415,
             "lng": 127.6173879,
             "kind": "festival",
@@ -5279,7 +5285,8 @@
       },
       {
             "id": "cheongju-saengmyeongnuri-sled-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/57/3503857_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/41597426/pexels-photo-41597426.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Sergei Starostin / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 36.6810168,
             "lng": 127.4803107,
             "kind": "festival",
@@ -5351,7 +5358,8 @@
       {
             "id": "cheongyang-chilgapsan-ice-fountain",
             "checkedAt": "2026-12-24",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/67/3027467_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/35352648/pexels-photo-35352648.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · 李聪明ing / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 36.409711,
             "lng": 126.914269,
             "kind": "festival",
@@ -5456,7 +5464,8 @@
       },
       {
             "id": "fest-gwangju-yangnim-christmas",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/54/4118454_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/29957517/pexels-photo-29957517.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Sami TÜRK / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 35.1403006,
             "lng": 126.9156193,
             "kind": "festival",
@@ -5488,7 +5497,8 @@
       },
       {
             "id": "fest-gwangju-bitgoeul-winter",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/35/3515235_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/15822277/pexels-photo-15822277.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Vitali Adutskevich / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 35.146958,
             "lng": 126.910614,
             "kind": "festival",
@@ -5517,7 +5527,8 @@
       },
       {
             "id": "fest-suncheon-garden-christmas",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/72/3479272_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/39155943/pexels-photo-39155943.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · 明哲 葉 / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 34.929218,
             "lng": 127.498902,
             "kind": "festival",
@@ -5584,7 +5595,8 @@
       },
       {
             "id": "fest-namwon-baraebong-sled",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/89/3516989_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/6791574/pexels-photo-6791574.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Omar Ramadan / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 35.433858,
             "lng": 127.5486393,
             "kind": "festival",
@@ -5708,7 +5720,8 @@
       },
       {
             "id": "fest-jeju-hueree-camellia",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/87/4066987_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/21032936/pexels-photo-21032936.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Huu Huynh / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 33.309245,
             "lng": 126.636776,
             "kind": "festival",
@@ -5969,7 +5982,8 @@
       },
       {
             "id": "fest-gyeongju-exwinter",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/75/3543175_image2_1.jpg",
+            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
             "lat": 35.8312589,
             "lng": 129.2893624,
             "kind": "festival",
@@ -6036,7 +6050,8 @@
       },
       {
             "id": "fest-pyeongchang-trout-2027",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/08/4234408_image2_1.JPG",
+            "image": "https://images.pexels.com/photos/6831093/pexels-photo-6831093.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Tima Miroshnichenko / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.6331225,
             "lng": 128.5569903,
             "kind": "festival",
@@ -6076,7 +6091,8 @@
       },
       {
             "id": "fest-hongcheon-kkongkkong-2027",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/12/3580712_image2_1.JPG",
+            "image": "https://images.pexels.com/photos/6830979/pexels-photo-6830979.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Tima Miroshnichenko / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.687401,
             "lng": 127.884277,
             "kind": "festival",
@@ -6305,7 +6321,8 @@
       {
             "id": "fest-jecheon-winter-kingdom-2026",
             "checkedAt": "2026-12-23",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/09/3309809_image2_1.JPG",
+            "image": "https://images.pexels.com/photos/14853523/pexels-photo-14853523.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Ilo Frey / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.135741,
             "lng": 128.208475,
             "kind": "festival",
@@ -6401,7 +6418,8 @@
       },
       {
             "id": "fest-busan-oncheoncheon-light-2026",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/35/4130035_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/14808051/pexels-photo-14808051.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Andreas Ebner / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 35.205788,
             "lng": 129.078600,
             "kind": "festival",
@@ -6465,7 +6483,8 @@
       {
             "id": "fest-childrens-park-santa-2026",
             "checkedAt": "2026-12-13",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/61/3355161_image2_1.JPG",
+            "image": "https://images.pexels.com/photos/41783421/pexels-photo-41783421.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Bruce Squiers / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.550909,
             "lng": 127.090501,
             "kind": "festival",
@@ -6606,7 +6625,8 @@
       {
             "id": "yongin-youth-sled-2026",
             "checkedAt": "2026-12-13",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/91/3501591_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/35612156/pexels-photo-35612156.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Zsolt Bodnár / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 37.2156401,
             "lng": 127.3112164,
             "kind": "festival",
@@ -6927,7 +6947,8 @@
       {
             "id": "fest-namwon-winter-fairy-2026",
             "checkedAt": "2026-12-24",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/15/4060015_image2_1.jpg",
+            "image": "https://images.pexels.com/photos/6387915/pexels-photo-6387915.jpeg?auto=compress&cs=tinysrgb&w=1440",
+            "image_credit": "참고 사진 · Sathyaprabha Rakkimuthu / Pexels (Pexels License) — 실제 장소 사진 아님",
             "lat": 35.403321,
             "lng": 127.379445,
             "kind": "festival",
@@ -7161,7 +7182,8 @@
             },
       {
               "id": "beartreepark-christmas-fantasy-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/08/3499108_image2_1.jpg",
+              "image": "https://images.pexels.com/photos/10674024/pexels-photo-10674024.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Egor Komarov / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 36.672182,
               "lng": 127.2085893,
               "kind": "festival",
@@ -7197,8 +7219,8 @@
             },
       {
               "id": "cheongju-seongan-christmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/69/3503669_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/10951256/pexels-photo-10951256.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · HAKAN KIYMAZ / Pexels (Pexels License) — 실제 장소 사진 아님",
               "lat": 36.633097,
               "lng": 127.4897181,
               "kind": "festival",
@@ -7261,8 +7283,8 @@
             },
             {
               "id": "dalseong-winter-wonder-lake-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource_photo/00/2951800_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/36688912/pexels-photo-36688912.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Lam N / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 35.7803864,
               "lng": 128.4806796,
@@ -7295,8 +7317,8 @@
             },
             {
               "id": "apsan-christmas-festival-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/70/3569970_image2_1.JPG",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/35423953/pexels-photo-35423953.png?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Filip Buczma / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 35.8324009518,
               "lng": 128.5657102224,
@@ -7363,8 +7385,8 @@
             },
             {
               "id": "morningcalm-light-festival-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/38/4079238_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/11042547/pexels-photo-11042547.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Alina Kurson / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 37.7417282,
               "lng": 127.3520162,
@@ -7470,8 +7492,8 @@
             },
             {
               "id": "bitgoeul-christmas-culture-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Former_Provincial_government_main_building_of_Jeollanam-do_20190521_083242.jpg/1280px-Former_Provincial_government_main_building_of_Jeollanam-do_20190521_083242.jpg",
-              "image_credit": "LERK / Wikimedia Commons (CC BY-SA 4.0)",
+              "image": "https://images.pexels.com/photos/10583945/pexels-photo-10583945.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Paparazzi Ratzfatzzi / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-17",
               "lat": 35.1474592,
               "lng": 126.9198527,
@@ -7505,8 +7527,8 @@
             },
             {
               "id": "hangang-plple-candycane-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/65/3539865_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/35426251/pexels-photo-35426251.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Noval Gani / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 37.5308773153,
               "lng": 127.0659831919,
@@ -7723,8 +7745,8 @@
             },
             {
               "id": "yongin-jajak-xmas-market-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/33/4114833_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/14689341/pexels-photo-14689341.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Wendy Wei / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 37.1113753,
               "lng": 127.3526179,
@@ -7759,8 +7781,8 @@
             },
             {
               "id": "daejeon-ggumdori-skate-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/52/4108452_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/10519441/pexels-photo-10519441.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Мария Ельникова / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 36.3682354,
               "lng": 127.3880152,
@@ -7796,8 +7818,8 @@
             },
             {
               "id": "sejong-arboretum-night-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%EA%B5%AD%EB%A6%BD%EC%84%B8%EC%A2%85%EC%88%98%EB%AA%A9%EC%9B%902.jpg/1280px-%EA%B5%AD%EB%A6%BD%EC%84%B8%EC%A2%85%EC%88%98%EB%AA%A9%EC%9B%902.jpg",
-              "image_credit": "파란색 하늘 / Wikimedia Commons (CC BY-SA 3.0)",
+              "image": "https://images.pexels.com/photos/18166628/pexels-photo-18166628.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Kunio Hori / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.4978379,
               "lng": 127.2854901,
@@ -7862,8 +7884,8 @@
             },
             {
               "id": "high1-snowworld-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/61/4132961_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/26110240/pexels-photo-26110240.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Amjed  wani / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.2074566,
               "lng": 128.8253198,
@@ -7935,8 +7957,8 @@
             },
             {
               "id": "yangyang-naksan-xmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/85/4120385_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/35331880/pexels-photo-35331880.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Jannis Christmann / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 38.1158714,
               "lng": 128.6357559,
@@ -8038,8 +8060,8 @@
             },
             {
               "id": "gwangju-songjeong-xmas-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Korail-Gwangju-songjeong-station-building-20190521-125416.jpg/1280px-Korail-Gwangju-songjeong-station-building-20190521-125416.jpg",
-              "image_credit": "LERK / Wikimedia Commons (CC BY-SA 4.0)",
+              "image": "https://images.pexels.com/photos/41542960/pexels-photo-41542960.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Marcin Malinowski / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-18",
               "lat": 35.137743,
               "lng": 126.790981,
@@ -8180,8 +8202,8 @@
 ,
             {
               "id": "seoul-korea-christmas-tree-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/13/3510513_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/29928464/pexels-photo-29928464.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Denniz Futalan / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.5655675,
               "lng": 126.978014,
@@ -8215,8 +8237,8 @@
             },
             {
               "id": "koreanfolk-winter-wonder-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/87/3563987_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/23833464/pexels-photo-23833464.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Rim Sunny / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.258939,
               "lng": 127.1181126,
@@ -8252,8 +8274,8 @@
             },
             {
               "id": "ansan-winter-light-land-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/230909_%EC%95%88%EC%82%B0%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%9D%98%EC%A0%84%EB%8B%B9_%EA%B4%91%EC%9E%A5.jpg/1280px-230909_%EC%95%88%EC%82%B0%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%9D%98%EC%A0%84%EB%8B%B9_%EA%B4%91%EC%9E%A5.jpg",
-              "image_credit": "Aspere / Wikimedia Commons (CC0)",
+              "image": "https://images.pexels.com/photos/35367299/pexels-photo-35367299.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Alexander Zvir / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 37.3120738,
               "lng": 126.8300484,
@@ -8321,8 +8343,8 @@
             },
             {
               "id": "lotte-town-christmas-market-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/66/3092766_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/38930620/pexels-photo-38930620.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Victor Silva / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 37.5124641,
               "lng": 127.102543,
@@ -8352,8 +8374,8 @@
             },
             {
               "id": "seoul-botanic-night-dec-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC.jpg/1280px-%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC.jpg",
-              "image_credit": "Tjwlgns / Wikimedia Commons (CC BY 4.0)",
+              "image": "https://images.pexels.com/photos/18816027/pexels-photo-18816027.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Josh Hild / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.5694132,
               "lng": 126.8350252,
@@ -8485,8 +8507,8 @@
             },
             {
               "id": "daegu-dongseongro-light-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Dongseongro_Rodeo_Street_on_February_20th%2C_2016.jpg/1280px-Dongseongro_Rodeo_Street_on_February_20th%2C_2016.jpg",
-              "image_credit": "Choi2451 / Wikimedia Commons (CC BY-SA 4.0)",
+              "image": "https://images.pexels.com/photos/14075176/pexels-photo-14075176.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · 周赛 王 / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 35.8655753,
               "lng": 128.59339,
@@ -8554,8 +8576,8 @@
             },
             {
               "id": "millak-luce-festa-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/66/3498366_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/34396460/pexels-photo-34396460.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Magda Ehlers / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 35.1597153,
               "lng": 129.1255812,
@@ -8589,8 +8611,8 @@
             },
             {
               "id": "geochang-christmas-tree-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Panoramic_view_of_Geochang-eup.jpg/1280px-Panoramic_view_of_Geochang-eup.jpg",
-              "image_credit": "Academy of Korean Studies / Wikimedia Commons (KOGL Type 1 · 공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/19771046/pexels-photo-19771046.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Max Kladitin / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-26",
               "lat": 35.6866787,
               "lng": 127.9095168,
@@ -8624,8 +8646,8 @@
             },
             {
               "id": "jeju-sehwa-omong-xmas-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Sehwa_jeju_korea.jpg/1280px-Sehwa_jeju_korea.jpg",
-              "image_credit": "Sgroey / Wikimedia Commons (CC BY-SA 4.0)",
+              "image": "https://images.pexels.com/photos/29534045/pexels-photo-29534045.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Clement Lepetit / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-19",
               "lat": 33.5249646,
               "lng": 126.8598017,
@@ -8693,8 +8715,8 @@
             },
             {
               "id": "jeju-bicheollin-winter-flower-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/26/3554826_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/36732803/pexels-photo-36732803.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Alex Bian / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-22",
               "lat": 33.3493592,
               "lng": 126.21787,
@@ -8819,8 +8841,8 @@
             },
             {
               "id": "goyang-childrens-museum-christmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/41/4070841_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/40895024/pexels-photo-40895024.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Vitaly Gariev / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-20",
               "lat": 37.6294771,
               "lng": 126.8309554,
@@ -8929,8 +8951,8 @@
             },
             {
               "id": "gumi-snowpark-2027",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/71/4067671_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/30206810/pexels-photo-30206810.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Christina & Peter / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 36.1445123,
               "lng": 128.3731378,
@@ -9038,8 +9060,8 @@
             },
             {
               "id": "ulsan-jangsaengpo-xmas-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource_photo/22/3343922_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/30301008/pexels-photo-30301008.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · doctor on travel / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-21",
               "lat": 35.5059156,
               "lng": 129.3830959,
@@ -9077,8 +9099,8 @@
             },
             {
               "id": "gimhae-gaya-sled-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/37/3534537_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/5997592/pexels-photo-5997592.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Polesie Toys / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 35.252231,
               "lng": 128.89204,
@@ -9115,8 +9137,8 @@
 ,
             {
               "id": "fest-hangang-christmas-market-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/61/3534561_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/19352132/pexels-photo-19352132.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Sebastian Luna / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 37.5308773153,
               "lng": 127.0659831919,
@@ -9150,8 +9172,8 @@
             },
             {
               "id": "daejeon-delight-christmas-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/%EB%8C%80%EC%A0%84%EC%97%91%EC%8A%A4%ED%8F%AC_%EB%85%B8%EC%9D%84.jpg/1280px-%EB%8C%80%EC%A0%84%EC%97%91%EC%8A%A4%ED%8F%AC_%EB%85%B8%EC%9D%84.jpg",
-              "image_credit": "Uconhe / Wikimedia Commons (CC BY-SA 3.0)",
+              "image": "https://images.pexels.com/photos/10505688/pexels-photo-10505688.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Aleksandr Unikovskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.375602,
               "lng": 127.388035,
@@ -9405,8 +9427,8 @@
             },
             {
               "id": "asan-jihae-xmas-treestop-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/90/3568490_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+              "image": "https://images.pexels.com/photos/39922164/pexels-photo-39922164.jpeg?auto=compress&cs=tinysrgb&w=1440",
+              "image_credit": "참고 사진 · Dawid Zawiła / Pexels (Pexels License) — 실제 장소 사진 아님",
               "checkedAt": "2026-12-24",
               "lat": 36.7965794,
               "lng": 127.0617227,
@@ -13601,7 +13623,3604 @@
                   "toddler",
                   "kid"
                 ]
-              }
+              },
+      {
+        "id": "sejong-dotorisupkijeupakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/04/3522704_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.475911,
+        "lng": 127.236031,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 장군면",
+        "title": "도토리숲키즈파크",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~18:00 · 휴무: 매주 월요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 044-868-1103."
+        ],
+        "kidTips": [
+          "도토리숲 키즈파크는 아이들이 자연 속에서 안전하고 즐겁게 놀 수 있도록 다양한 체험형 놀이시설을 갖춘 공간이다.",
+          "10:00~18:00 · 휴무 매주 월요일."
+        ],
+        "url": "http://dotorisoopkidspark.com/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-sejongsiribminsokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/4070342_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.608572,
+        "lng": 127.170396,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 전의면",
+        "title": "세종시립민속박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 044-300-8831~2, 8851."
+        ],
+        "kidTips": [
+          "세종시립민속박물관은 폐교된 금사초등학교를 활용해 2012년에 개관한 민속 전문 박물관이다.",
+          "09:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.sejong.go.kr/museum.do",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-sejongjeontongjangryubakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/07/3559107_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.6748,
+        "lng": 127.2594,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 전동면",
+        "title": "세종전통장류박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:30~16:30 · 휴무: 매주 화요일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 044-868-7007."
+        ],
+        "kidTips": [
+          "지난 2013년 처음 문을 연 세종전통장류박물관은 우리나라 장류 문화를 한자리에서 살펴볼 수 있는 전문 박물관이다.",
+          "10:30~16:30 · 휴무 매주 화요일.",
+          "입장 무료예요."
+        ],
+        "url": "http://www.dweeungbark.co.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-yengihyangtobakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/44/3522344_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.595516,
+        "lng": 127.207771,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 연서면",
+        "title": "연기향토박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 · 연중무휴",
+        "fee": "개인: 성인 3,000원 / 어린이, 청소년 2,000원 · 단체: 성인 2,500원 / 어린이, 청소년 1,500원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 044-862-7449."
+        ],
+        "kidTips": [
+          "연기향토박물관은 세종특별자치 시내 출토유물, 전래유물을 모아 만든 박물관으로 1996년 8월 14일 개관했다.",
+          "09:00~18:00."
+        ],
+        "url": "https://cafe.daum.net/yghmuseum",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-jochiwonmunhwajeongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/39/4094939_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.607114,
+        "lng": 127.300569,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 조치원읍",
+        "title": "조치원문화정원",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~22:00 (휴게 시간 12:00~13:00 / 18:00~19:00) · 휴무: 매주 월요일 / 공휴일 ※ 기억공간 터는 월요일만 휴무",
+        "fee": "행사별 요금 다름 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 070-4470-1935."
+        ],
+        "kidTips": [
+          "조치원 문화정원은 조치원 정수장이었던 공간을 리모델링해 조성된 예술문화공간이다. 1935년 설립되어 78년간 공공 정수시설로 기능했던 이곳은 근대문화유산으로서의 가치도 지닌다.",
+          "09:00~22:00 (휴게 시간 12:00~13:00 / 18:00~19:00) · 휴무 매주 월요일 / 공휴일 ※ 기억공간 터는 월요일만 휴무.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://jochiwonlandmark.imweb.me/HOME",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-sejongjunganggongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/90/3522490_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.491412,
+        "lng": 127.271821,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 세종동",
+        "title": "세종중앙공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 05:00~23:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 044-850-4370."
+        ],
+        "kidTips": [
+          "세종중앙공원은 약 138만㎡ 규모로 조성된 대형 공원으로, 다양한 식물과 테마형 정원을 감상할 수 있는 휴식 및 여가 공간이다.",
+          "05:00~23:00."
+        ],
+        "url": "https://www.sjfmc.or.kr/sjpark/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-geumgangsubyengongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/54/3522454_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.483,
+        "lng": 127.292,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 보람동",
+        "title": "금강수변공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 상시 개방 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 세종 시설관리사업소 녹지관리과 044-301-3623."
+        ],
+        "kidTips": [
+          "금강수변공원은 세종시 보람동에 자리 잡고 있다. 금강변을 조망할 수 있어 연중 많은 사람이 찾는다. 공원 바로 옆에 넓은 주차장이 마련되어 있어 편하게 주차할 수 있다.",
+          "상시 개방."
+        ],
+        "url": "https://www.sejong.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "sejong-sejonghabgangkaempingjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/16/3585016_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.517447,
+        "lng": 127.337088,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "세종 연기면",
+        "title": "세종합강캠핑장",
+        "env": "outdoor",
+        "period": "상시 운영 · 입실 14:00 · 퇴실 12:00 · 휴무: 매주 화요일 / 설·추석 연휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 044-850-1117."
+        ],
+        "kidTips": [
+          "세종합강캠핑장은 금강과 미호천이 만나는 금강살리기 세종지구의 합강공원에 위치하고 있다.",
+          "입실 14:00 · 퇴실 12:00 · 휴무 매주 화요일 / 설·추석 연휴."
+        ],
+        "url": "https://www.sjfmc.or.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-dalseonghwaseokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/71/3456771_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.684387,
+        "lng": 128.464571,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 달성군",
+        "title": "달성화석박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 화~금 9:30 · 17:30 (입장 마감 17:00) · 휴무: 매주 월요일, 1월1일, 설날 및 추석당일",
+        "fee": "일반 성인 3000/일반 어린이, 청소년 2000/달성군민 성인 1500/달성군민 어린이, 청소년 1000",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 053-659-4900."
+        ],
+        "kidTips": [
+          "대구 달성화석박물관은 국내 최초의 공립 화석 전문 박물관으로, 2023년에 개관하여 화석에 대한 대중의 관심을 높이고 있다.",
+          "화~금 9:30 · 17:30 (입장 마감 17:00) · 휴무 매주 월요일, 1월1일, 설날 및 추석당일.",
+          "유모차 대여 가능."
+        ],
+        "url": "https://fossilmuseum.dssiseol.or.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-daegusiminanjeontemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/40/4139340_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.989194,
+        "lng": 128.69194,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 동구",
+        "title": "대구시민안전테마파크",
+        "env": "indoor",
+        "period": "상시 운영 · 개관시간 · 09:00~18:00체험운영 · 10:00~17:00 · 휴무: 매주 월요일 / 1월 1일 / 설날·추석 당일※ 단, 월요일이 공휴일인 경우",
+        "fee": "무료 (예약제)",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 053-980-7777."
+        ],
+        "kidTips": [
+          "대구시민안전테마파크는 생동감 넘치는 체험교육을 통해 시민들이 안전에 대한 소중함을 느낄 수 있는 시민안전교육 및 시민안전 문화정착을 위해 설립되었다.",
+          "체험: 지하철안전체험 / 교통안전체험 / 위기대응체험 등.",
+          "개관시간 · 09:00~18:00체험운영 · 10:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설날·추석 당일※ 단, 월요일이 공휴일인 경우.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.daegu.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-daeguakuarium",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/58/4167958_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.878022,
+        "lng": 128.629433,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 동구",
+        "title": "대구 아쿠아리움",
+        "env": "indoor",
+        "period": "상시 운영 · 월요일~목요일 10:30~20:00 · 금요일~일요일 및 공휴일 10:30~20:30※ 입장 마감 19:00 · 휴무: 신세계 백화점 대구점 휴관일과 동일하므로 홈페이지 참조",
+        "fee": "성인(만19세 이상) 29,000원 / 청소년(만13세~만18세) 27,000원 / 어린이(36개월~만12세) 25,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 2시간 무료",
+        "parkingTips": [
+          "주차 요금: 2시간 무료.",
+          "문의 053-247-8899."
+        ],
+        "kidTips": [
+          "대구아쿠아리움은 대구광역시 동구 동부로에 위치한 수족관으로, 매일 색다른 즐거움을 선사하며 새로움을 창조하는 공간이다.",
+          "월요일~목요일 10:30~20:00 · 금요일~일요일 및 공휴일 10:30~20:30※ 입장 마감 19:00 · 휴무 신세계 백화점 대구점 휴관일과 동일하므로 홈페이지 참조."
+        ],
+        "url": "https://daeguaqua.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-daegusumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/95/4062395_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.802646,
+        "lng": 128.52063,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 달서구",
+        "title": "대구수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 1월~4월/9월~12월09:00~18:005월~8월08:00~19:00 · 휴무: 매주 월요일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 053-803-7270."
+        ],
+        "kidTips": [
+          "대구수목원은 대구 시민의 생활 쓰레기 410만 톤이 매립되었던 장소를 자연 생태 공간으로 탈바꿈시킨 대표적인 환경 복원 사례이다.",
+          "1월~4월/9월~12월09:00~18:005월~8월08:00~19:00 · 휴무 매주 월요일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.daegu.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-dalseongseubjisaengtaehakseubgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/34/3541634_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.816683,
+        "lng": 128.487054,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 달성군",
+        "title": "달성습지생태학습관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~17:30 (입장마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설날ㆍ추석 당일 / 시장이 정하는 휴관일※ 월",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 053-631-0105."
+        ],
+        "kidTips": [
+          "달성습지생태학습관은 달성습지의 소중한 가치를 알리고 시민 교육 체험과 함께 습지 보전과 생태관광 문화 확산을 위한 공간이다.",
+          "체험: 자연물놀이 교실 / 주말체험프로그램 / 단체습지해설 등.",
+          "09:30~17:30 (입장마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설날ㆍ추석 당일 / 시장이 정하는 휴관일※ 월."
+        ],
+        "url": "https://dswetland.daegu.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-daegunoksaekeneojicheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/3567377_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.834602,
+        "lng": 128.488174,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 달서구",
+        "title": "대구 녹색에너지체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 · 휴무: 주말 / 공휴일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 053-580-7939."
+        ],
+        "kidTips": [
+          "녹색에너지체험관은 대구광역시 달서구 대천동에 위치한 환경 친화적인 교육 공간이다. 이 체험관은 지속 가능한 에너지와 친환경 기술을 주제로 다양한 전시와 체험을 제공한다.",
+          "이용 연령: 6세 이상.",
+          "09:00~18:00 · 휴무 주말 / 공휴일."
+        ],
+        "url": "https://dco.energy.or.kr/green_tk",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-gunwisamgukyusatemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/61/3495961_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.164293,
+        "lng": 128.695916,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 군위군",
+        "title": "군위 삼국유사 테마파크",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~18:00 (매표 마감 17:00) · 휴무: 매주 월요일 / 1월 1일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 054-380-3964."
+        ],
+        "kidTips": [
+          "군위 삼국유사 테마파크는 삼국유사를 테마로 일연대사가 삼국유사를 집필한 인각사(麟角寺)의 지붕과 일연대사를 형상화하고, 삼국유사를 고서로 형상화하였다.",
+          "체험: 해룡열차 / 해룡 슬라이드 / 국궁체험장 등.",
+          "10:00~18:00 (매표 마감 17:00) · 휴무 매주 월요일 / 1월 1일."
+        ],
+        "url": "https://gunwi3964.co.kr/gunwi/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-areuttesuseongraendeuaiseuringkeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/12/4177612_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.826682,
+        "lng": 128.613321,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 수성구",
+        "title": "아르떼수성랜드 아이스링크",
+        "env": "indoor",
+        "period": "상시 운영 · 평일 09:30~17:50 (입장 마감 17:00) · 주말 11:00~16:00 (입장 마감 15:15) · 휴무: 매주 월요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 053-765-1300."
+        ],
+        "kidTips": [
+          "대구 수성구 수성못 인근 아르떼수성랜드에 위치한 아르떼수성랜드 아이스링크는 이 놀이 동산에 자리한 실내아이스링크장으로 무더운 한여름에도 이용할 수 있다.",
+          "평일 09:30~17:50 (입장 마감 17:00) · 주말 11:00~16:00 (입장 마감 15:15) · 휴무 매주 월요일."
+        ],
+        "url": "https://suseongland.co.kr/ice_rink",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-iwoldeutawoaiseuringkeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/65/4167565_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.854854,
+        "lng": 128.56482,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 달서구",
+        "title": "이월드 83타워 아이스링크",
+        "env": "indoor",
+        "period": "상시 운영 · 평일, 일요일 11:00~18:30 (입장 마감 18:00) · 토요일, 공휴일 11:00~19:30 (입장 마감 19:00) · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 3,000원",
+        "parkingTips": [
+          "주차 요금: 3,000원.",
+          "문의 053-620-0494."
+        ],
+        "kidTips": [
+          "대구광역시의 랜드마크인 83타워 2층에 위치한 이 실내 아이스링크장은 사계절 내내 날씨에 상관없이 스케이팅을 즐길 수 있는 공간이다.",
+          "평일, 일요일 11:00~18:30 (입장 마감 18:00) · 토요일, 공휴일 11:00~19:30 (입장 마감 19:00)."
+        ],
+        "url": "https://eworld.kr/tower",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daegu-gukribdaegubakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/30/4178030_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.845535,
+        "lng": 128.638322,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "대구 수성구",
+        "title": "국립대구박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (※ 관람 종료 30분 전 입장 마감) · 휴무: 매주 월요일 / 1월 1일 / 설날·추석 당일",
+        "fee": "무료 (특별·기획전시는 유료)",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 053-768-6051~2."
+        ],
+        "kidTips": [
+          "국립대구박물관은 대구와 경상북도의 문화유산을 보존·연구·전시·교육하는 문화시설로, 1994년 12월 7일 문을 열었다.",
+          "09:00~18:00 (※ 관람 종료 30분 전 입장 마감) · 휴무 매주 월요일 / 1월 1일 / 설날·추석 당일.",
+          "입장 무료예요.",
+          "유모차 대여 가능."
+        ],
+        "url": "https://daegu.museum.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-ulsananjeoncheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/07/3534607_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.617696,
+        "lng": 129.440317,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 북구",
+        "title": "울산안전체험관",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:30~17:00※ 체험 희망일 전일 18시까지 인터넷 홈페이지를 통해 예약 필수 · 휴무: 매주 월요일 / 공휴일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 052-279-6588~9."
+        ],
+        "kidTips": [
+          "울산안전체험관은 재난의 위기상황에서 스스로 극복해 내는 안전지킴이를 양성하는 전문체험기관이다.",
+          "체험: 기초안전 / 교통안전 / 화재안전 / 응급처치 / 지진안전 등 ※ 자세한 사항은 홈페이지 확인.",
+          "09:30~17:00※ 체험 희망일 전일 18시까지 인터넷 홈페이지를 통해 예약 필수 · 휴무 매주 월요일 / 공휴일.",
+          "입장 무료예요."
+        ],
+        "url": "https://fire.ulsan.go.kr/safety",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-beongaemaencheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/75/3581375_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.5562,
+        "lng": 129.0681,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 울주군",
+        "title": "번개맨 체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:30 · 11:30~12:30 휴게시간 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "번개우주선: 소인 9,000원 / 대인 3,000원 · 번개미로: 소인 9,000원 / 대인 3,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 052-254-0272."
+        ],
+        "kidTips": [
+          "울산 자연과 문화를 결합한 열린 공간의 장으로서 알프스 시네마, 번개맨 체험관, 국제 클라이밍 장, 산악 문화관 등 다양한 시설을 갖추고 있는 영남알프스 복합웰컴센터 내 번개맨 체험관은 국내 최초 실감 체험 다면영상 콘텐츠 번개우주선과 스포테인먼트 번개미로를 직접 체험할 수 있는 곳으로, 우리나라 어린이들의 영웅인 번개맨을 주제로 만들어진 어린이 테마시설이다.",
+          "10:00~17:30 · 11:30~12:30 휴게시간 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "http://ulsan.kr/space",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-ulsanyangttemokjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/35/3537235_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.565256,
+        "lng": 129.415496,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 북구",
+        "title": "울산양떼목장",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~18:00 · 휴무: 매주 월요일~수요일 / 우천 시 / 설·추석 당일 / 임시 휴업일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 052-286-5100."
+        ],
+        "kidTips": [
+          "마골산의 정상 부근에 위치한 양떼목장으로 초원에 방목되어 있는 양들과 사육장의 토끼들에게 먹이 주기 체험을 할 수 있는 곳이다.",
+          "체험: 먹이 체험 (양, 토끼).",
+          "10:00~18:00 · 휴무 매주 월요일~수요일 / 우천 시 / 설·추석 당일 / 임시 휴업일."
+        ],
+        "url": "https://www.bukgu.ulsan.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-ulsantemasikmulsumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/60/4275360_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.553509,
+        "lng": 129.427148,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 동구",
+        "title": "울산테마식물수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기(3~10월) 09:00~18:00 (입장 마감 17:00) 동절기(11~2월) 09:00~17:00 (입장 마감 16:00) 동물생태관 10:00~18:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 052-235-8585."
+        ],
+        "kidTips": [
+          "울산테마식물수목원은 동해 남부지방의 산림휴양 문화공간으로 다양한 수목과 자생식물을 식재한 자연학습과 학술연구를 위한 공간이다.",
+          "체험: 숲해설 프로그램 / 진로체험 프로그램 / 환경교육 프로그램 / 말타기 / 말먹이주기 등 ※ 자세한 사항은 홈페이지 참조 요망.",
+          "하절기(3~10월) 09:00~18:00 (입장 마감 17:00) 동절기(11~2월) 09:00~17:00 (입장 마감 16:."
+        ],
+        "url": "http://www.usarboretum.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-jangsaengpogoraesaengtaecheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/30/4210530_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.502773,
+        "lng": 129.380823,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 남구",
+        "title": "장생포 고래생태체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) 주말 야간 연장 · 3월, 11월, 12월 09:00~19:00 · 4월~10월 09:00~20:00 · 휴무: 매주 월요일 / 설·추석 당일",
+        "fee": "개인: 어른 5,000원 / 청소년·군인 4,000원 / 어린이 3,000원 · 단체(20인 이상): 어른 4,000원 / 청소년·군인 3,000원 / 어린이 2,000원 ※ 주말 야간 연장 운영 무료 입장",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 매표시 3시간 무료주차권 지급",
+        "parkingTips": [
+          "주차 요금: 매표시 3시간 무료주차권 지급.",
+          "문의 052-256-6301~2."
+        ],
+        "kidTips": [
+          "장생포 고래생태체험관은 2009년 11월 장생포 고래로에 지상 3층의 규모로 고래 관련 전통문화의 보존과 해양생태 문화체험의 기반 조성을 위하여, 울산광역시 남구 장생포 해양공원 내에 건립되었다.",
+          "09:00~18:00 (입장 마감 17:30) 주말 야간 연장 · 3월, 11월, 12월 09:00~19:00 · 휴무 매주 월요일 / 설·추석 당일."
+        ],
+        "url": "https://www.whalecity.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-jangsaengpogoraemunhwamaeul",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/82/3343882_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.505916,
+        "lng": 129.383096,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 남구",
+        "title": "장생포 고래문화마을",
+        "env": "outdoor",
+        "period": "상시 운영 · 평일 09:00~18:00 · 주말 09:00~20:00※ 시설별 이용시간 상이하므로 홈페이지 참조 · 휴무: 매주 월요일 / 설·추석 당일※ 월요일이 공휴일인 경우 공지사항이나 휴무일 ",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 052-226-0980."
+        ],
+        "kidTips": [
+          "2015년 조성된 고래문화마을에서는 예전 장생포 고래잡이 어촌의 모습을 그대로 재현하였으며, 고래광장, 장생포 옛 마을, 선사시대 고래마당, 고래조각 정원, 수생 식물원 등 다양한 테마와 이야기를 담은 공원을 둘러볼 수 있다.",
+          "평일 09:00~18:00 · 주말 09:00~20:00※ 시설별 이용시간 상이하므로 홈페이지 참조 · 휴무 매주 월요일 / 설·추석 당일※ 월요일이 공휴일인 경우 공지사항이나 휴무일 ."
+        ],
+        "url": "https://www.whalecity.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-ulsanonggibakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/37/3538037_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.435018,
+        "lng": 129.279487,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 울주군",
+        "title": "울산 옹기박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 052-237-7894."
+        ],
+        "kidTips": [
+          "울산옹기박물관은 옹기집산지인 외고산 옹기마을에 위치한 장인들의 발자취와 옹기의 역사, 문화 그리고 미래를 전시하는 공간이다.",
+          "09:00~18:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.ulju.ulsan.kr/onggi/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-ulsandaegokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/73/4128473_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.619105,
+        "lng": 129.169112,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 울주군",
+        "title": "울산대곡박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 052-229-4787."
+        ],
+        "kidTips": [
+          "울산대곡박물관은 울산광역시 울주군 두동면 천전리의 대곡댐 아래에 위치한 박물관이다.",
+          "09:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월 1일.",
+          "입장 무료예요.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.ulsan.go.kr/s/dgmuseum/main.ulsan",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-gukribincheonhaeyangbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/38/4144738_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.470189,
+        "lng": 126.595979,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 제물포구",
+        "title": "국립인천해양박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 최초 30분 600원 이후 15분당 300원 씩 추가 요금 발",
+        "parkingTips": [
+          "주차 요금: 최초 30분 600원 이후 15분당 300원 씩 추가 요금 발.",
+          "문의 032-620-1095."
+        ],
+        "kidTips": [
+          "인천광역시 월미도에 위치한 국립인천해양박물관은 해양문화시설로 2024년 12월 11일에 개관했다.",
+          "10:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.inmm.or.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-incheonhaksaenggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/74/3533574_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.490891,
+        "lng": 126.50804,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 영종구",
+        "title": "인천학생과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 매주 월요일 / 법정 공휴일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 032-880-0792."
+        ],
+        "kidTips": [
+          "인천 영종도에 위치한 인천학생과학관은 직접 보고 느끼는 체험형 과학관이다.",
+          "10:00~17:00 · 휴무 매주 월요일 / 법정 공휴일.",
+          "입장 무료예요."
+        ],
+        "url": "https://science.ice.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-ganghwajayensabakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/39/4056139_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.774595,
+        "lng": 126.434721,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 강화군",
+        "title": "강화자연사박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월1일 / 설날·추석 당일",
+        "fee": "개인: 어른 3,000원 / 청소년, 어린이, 군인 2,000원 · 단체(20인 이상): 어른 2,500원 / 청소년, 어린이, 군인 1,500원 ※ 무료 : 6세 이하, 65세 이상, 강화군민, 국가유공자 및 그 가족, 장애인수첩을 소지한 자 및 동반 보호자 1명, 기증·기탁자 등…",
+        "freeChild": "6세 이하 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 032-930-7090."
+        ],
+        "kidTips": [
+          "강화자연사박물관은 산업화 도시화로 오염되어 가는 환경에 대한 소중함을 일깨우고 자연과 생명에 대한 올바른 인식을 세우는데 도움이 되고자 2015년에 개관하였다.",
+          "09:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월1일 / 설날·추석 당일.",
+          "6세 이하 무료.",
+          "유모차 대여 가능."
+        ],
+        "url": "http://www.ganghwa.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-soricheheombakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/4056177_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.598982,
+        "lng": 126.508247,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 강화군",
+        "title": "소리체험박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 · 휴무: 매주 월요일",
+        "fee": "개인: 일반(18세 이상) 7,000원 / 청소년(만 18세 미만) 6,000원 / 소인(만 12세 미만) 5,000원 / 경로(만 65세 이상) 6,000원 · 단체: 일반(18세 이상) 6,000원 / 청소년(만 18세 미만) 5,000원 / 소인(만 12세 미만) 4,000원…",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 032-937-7154."
+        ],
+        "kidTips": [
+          "소리체험박물관은 악기의 발달사를 전문으로 보여주는 곳으로 악기, 음향기기를 과학교육의 도구로 활용하는 체험을 제공한다.",
+          "10:00~18:00 · 휴무 매주 월요일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "http://www.soundmuseum.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-bupyenggulponurigihubyenhwacheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/91/3456091_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.509478,
+        "lng": 126.730963,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 부평구",
+        "title": "부평 굴포누리 기후변화체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 휴무: 매주 월요일 정기휴무",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 032-509-3900."
+        ],
+        "kidTips": [
+          "부평 굴포누리 기후변화체험관은 생태문화공간으로, 기후변화의 심각성을 알리고 환경 보호의 중요성을 일깨우는 곳이다.",
+          "휴무 매주 월요일 정기휴무."
+        ],
+        "url": "https://portal.icbp.go.kr/bpgncce/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-sochangcheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/43/3537443_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.7456,
+        "lng": 126.4851,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 강화군",
+        "title": "소창체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 (시설정비 12:00~13:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "스탬프 체험 사전예약 가능 · 차 시음회·문화해설 현장 신청",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 032-934-2500."
+        ],
+        "kidTips": [
+          "소창 체험관은 1938년에 건축된 한옥과 염색공장이었던 옛 평화 직물 터를 2016년에 리모델링하며 꾸며졌다.",
+          "10:00~18:00 (시설정비 12:00~13:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://www.ganghwa.go.kr/tour/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-neulsolgilgongwonyangttemokjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/81/3524081_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.394518,
+        "lng": 126.719778,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 남동구",
+        "title": "늘솔길공원양떼목장",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~16:30※ 우천 시 관람 불가 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 032-453-2857."
+        ],
+        "kidTips": [
+          "늘솔길 공원은 친환경 공원 잔디를 관리할 목적으로 2014년 7마리의 면양을 들여오면서 시작되었다.",
+          "10:00~16:30※ 우천 시 관람 불가."
+        ],
+        "url": "https://www.namdong.go.kr/main/area/physical/farm.jsp",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-oktokkiujusenteo",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/43/4057143_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.6742,
+        "lng": 126.487155,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 강화군",
+        "title": "옥토끼우주센터",
+        "env": "indoor",
+        "period": "상시 운영 · 평일 10:00~17:30 · 주말 09:30~19:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차장 있음 (약 450대)",
+        "parkingTips": [
+          "주차장이 있어요 (약 450대).",
+          "문의 032-937-6917~9."
+        ],
+        "kidTips": [
+          "옥토끼우주센터는 국내 최초의 항공우주과학 테마파크이다. 항공우주 관련 자료를 수집, 보존하여 일반 대중들의 항공우주과학에 대한 이해를 돕기 위한 전시 및 교육을 실시하고 있다.",
+          "이용 연령: 24개월 이상.",
+          "평일 10:00~17:30 · 주말 09:30~19:00."
+        ],
+        "url": "https://www.oktokki.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-wolmibadayelcha",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/18/3581318_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.475414,
+        "lng": 126.616545,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 제물포구",
+        "title": "월미바다열차",
+        "env": "outdoor",
+        "period": "상시 운영 · 성수기(4월~10월) · 주중(화/수/목) 10:00~18:00 · 주말(금/토/일/공휴일) 10:00~19:00비수기(11월~3월) · 10:00~18:00 · 휴무: 매주 월요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 032-450-7600."
+        ],
+        "kidTips": [
+          "월미바다열차는 2019 한국관광공사가 제시한 한국인이 가봐야 할 곳 한국관광 100선에 선정된 인천 월미도를 순환하는 국내 최장 도심형 관광모노레일이다.",
+          "성수기(4월~10월) · 주중(화/수/목) 10:00~18:00 · 휴무 매주 월요일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.ictr.or.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "incheon-incheonnabigongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/02/4116602_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.5202,
+        "lng": 126.692684,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "인천 부평구",
+        "title": "인천나비공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기(3~10월) · 09:00~18:00 · 입장 마감 17:00동절기(11~2월) · 10:00~17:00 · 입장 마감 16:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 032-509-8820."
+        ],
+        "kidTips": [
+          "인천나비공원은 나비를 주제로 조성된 자연공원이다. 도심 가까이에서 자연을 직접 느끼고 체험할 수 있는 자연 학습 공간으로, 나비의 생태와 숲 속 생태계를 배울 수 있는 다양한 시설을 갖추고 있다.",
+          "하절기(3~10월) · 09:00~18:00 · 입장 마감 17:00동절기(11~2월) · 10:00~17:00.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://portal.icbp.go.kr/butterflypark/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gwangju-gwangjuyeksaminsokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/64/4066464_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.183976,
+        "lng": 126.888356,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "광주 북구",
+        "title": "광주 역사민속박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 법정공휴일 다음날",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 062-613-5378."
+        ],
+        "kidTips": [
+          "광주역사민속박물관은 생활문화의 변화로 사라져 가는 민속자료의 수집, 민속문화 원형의 발굴과 보존, 민속문화의 전승을 위한 전시장의 필요성 등이 증대됨에 따라 설립한 박물관이다.",
+          "09:00~18:00 (입장마감 17:30) · 휴무 매주 월요일 / 1월 1일 / 법정공휴일 다음날.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.gwangju.go.kr/gjhfm",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gwangju-gwangjugimchibakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/16/4140416_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.109668,
+        "lng": 126.866653,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "광주 남구",
+        "title": "광주김치박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 062-613-8223."
+        ],
+        "kidTips": [
+          "배추와 고추 조형물이 관람객을 반갑게 반기는 야외 공간에는 빨간 김치버스가 함께 있다. 김치버스는 청년 요리사들이 세계 34개국 212개 도시를 누비며 우리 김치 문화를 알린 생생한 발자취를 전한다.",
+          "09:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.gwangju.go.kr/kimchitown",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gwangju-gwangjuhohosusaengtaewon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/06/3515106_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.1843,
+        "lng": 127.0012,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "광주 북구",
+        "title": "광주호 호수생태원",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~18:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 062-613-7891."
+        ],
+        "kidTips": [
+          "광주호[光州湖]의 호숫가 인근 184,948m²의 부지에 자연관찰원, 자연학습장, 잔디 휴식광장, 수변 습지 등 테마별 단지로 조성된 생태공원이다.",
+          "09:00~18:00."
+        ],
+        "url": "https://bukgu.gwangju.kr/culture/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gwangju-gwangjusiminuisup",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/05/3514705_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.231,
+        "lng": 126.8657,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "광주 북구",
+        "title": "광주시민의숲",
+        "env": "outdoor",
+        "period": "상시 운영 · 상시 개방 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 전남광주통합특별시 북구 행정복지센터 062-410-8000."
+        ],
+        "kidTips": [
+          "광주시민의 숲은 영산강을 따라 오룡동에서 월출동에 걸쳐 있다.",
+          "상시 개방."
+        ],
+        "url": "https://www.gwangju.go.kr/envi/contentsView.do?pageId=envi42",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-goheungujucheonmungwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/68/3552768_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.552594,
+        "lng": 127.125038,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 고흥군",
+        "title": "고흥우주천문과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 14:00~22:00 · 휴게시간 17:40~18:40 · 입장 마감 21:00 · 휴무: 매주 월요일 / 법정공휴일 다음날",
+        "fee": "개인: 성인(19세 이상) 3,000원 / 청소년(13세 이상~18세 이하)/군인 1,500원 / 어린이(12세 이하) 1,000원 · 단체(30인 이상): 성인(19세 이상) 2,000원 / 청소년(13세 이상~18세 이하)/군인 1,000원 / 어린이(12세 이하) 700원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 061-830-6691."
+        ],
+        "kidTips": [
+          "한국 우주개발의 상징인 나로우주센터가 있는 고흥에서 아름다운 밤하늘을 즐길 수 있는 고흥우주천문과학관은 우주천문시대를 이끌어 나가는데 중추적 역할을 하고 있는 곳이다.",
+          "14:00~22:00 · 휴게시간 17:40~18:40 · 입장 마감 21:00 · 휴무 매주 월요일 / 법정공휴일 다음날.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://star.goheung.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-naroujusenteoujugwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/15/3552715_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.453525,
+        "lng": 127.517777,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 고흥군",
+        "title": "나로우주센터 우주과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:30 (입장마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "개인: 어른(20~64세) 3,000원 / 청소년/어린이(8~19세) 1,500원 · 단체: 어른(20~64세) 1,000원 / 청소년/어린이(8~19세) 1,000원 · 3D 영상관: 어른/청소년/어린이/경로우대자 1,000원 ※ 무료 : 미취학 어린이 / 경로우대자 / 장애인 /…",
+        "freeChild": "미취학 어린이 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 061-830-8700."
+        ],
+        "kidTips": [
+          "나로우주센터 우주과학관은 전남광주통합특별시 고흥군 외나로도에 위치한 우주과학 체험·교육 시설이다.",
+          "10:00~17:30 (입장마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "미취학 어린이 무료."
+        ],
+        "url": "http://www.narospacecenter.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-ttangkkeuthaeyangjayensabakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/84/3564384_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.301291,
+        "lng": 126.529652,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 해남군",
+        "title": "땅끝해양자연사박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~10월) 10:30~18:00 · 동절기(11월~2월) 10:30~17:00 · 여름(7월 마지막 주~8월 마지막 주) 09:00~19:00※ 종료시간은 입장마감 기준 · 휴무: 매주 월요일※ 단, 월요일이 공휴일일 경우 익일 휴무",
+        "fee": "개인: 일반 5,000원 / 청소년 4,000원 / 어린이 3,000원 · 단체(20인 이상): 일반 4,000원 / 청소년 3,000원 / 어린이 2,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 061-535-2110."
+        ],
+        "kidTips": [
+          "세계적인 패류와 산호류, 어류, 포유류, 갑각류, 화석류, 파충류, 육지 곤충에 이르기까지 약 25,000여 종류를 4만여 점을 한 곳에 전시해 명실공히 남도 최고의 종류를 갖춘 곳이다.",
+          "하절기(3월~10월) 10:30~18:00 · 동절기(11월~2월) 10:30~17:00 · 휴무 매주 월요일※ 단, 월요일이 공휴일일 경우 익일 휴무."
+        ],
+        "url": "http://www.tmnhm.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-segyeohwaseokgwangmulbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/17/3562717_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.716248,
+        "lng": 126.169138,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 신안군",
+        "title": "세계화석광물박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기 09:00~18:00 · 동절기 09:00~17:00 · 휴무: 매주 월요일",
+        "fee": "개인: 일반 5,000원 / 청소년/군인 3,000원 / 어린이(만 7세~만 12세) 1,000원 · 단체(20인 이상): 일반 4,000원 / 청소년/군인 2,000원 / 어린이(만 7세~만 12세) 500원 ※ 무료 : 국가유공자 / 신안군민 / 장애인 및 미취학 어린이 ※ 무료…",
+        "freeChild": "미취학 어린이 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 061-262-0230."
+        ],
+        "kidTips": [
+          "세계화석광물박물관은 폐교가 된 안좌도의 안창 초등학교를 개조하여 만든 예술 복합공간이다.",
+          "하절기 09:00~18:00 · 동절기 09:00~17:00 · 휴무 매주 월요일.",
+          "미취학 어린이 무료."
+        ],
+        "url": "https://www.shinan.go.kr/home/museum/museum03/museum05_21",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-suncheonmanseubjicheonmundae",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/40/4066440_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.885517,
+        "lng": 127.509629,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 순천시",
+        "title": "순천만습지천문대",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~22:00※ 야간 천문대 이용은 계절별 탄력 운영 · 휴무: 매주 월요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "야간 별자리 관측은 홈페이지 예약",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 061-749-6056."
+        ],
+        "kidTips": [
+          "순천만천문대는 국내 최초의 평지천문대로서 철새 탐조와 천체 관찰을 할 수 있는 복합형 체험관이다.",
+          "체험: 천문대 별빛 체험 / 밤 새워 내 별 찾기 / 꼴딱 새워 내별 찾기 등.",
+          "09:30~22:00※ 야간 천문대 이용은 계절별 탄력 운영 · 휴무 매주 월요일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://scbay.suncheon.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-honggildongtemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/83/4077583_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.318619,
+        "lng": 126.726556,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 장성군",
+        "title": "홍길동 테마파크",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기 (3월~10월) · 09:00~18:00동절기 (11월~2월) · 09:00~17:00 · 휴무: 1월 1일 / 설·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 061-394-7242."
+        ],
+        "kidTips": [
+          "소설 속의 주인공으로 알려졌지만, 조선왕조 실록의 충분한 고증을 거쳐 실존 인물로 거듭난 홍길동의 일대기를 기록해 놓은 테마파크이다.",
+          "체험: 민속놀이마당 / 4D영상관 등.",
+          "하절기 (3월~10월) · 09:00~18:00동절기 (11월~2월) · 09:00~17:00 · 휴무 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://www.jangseong.go.kr/home/honggildong",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-gukribyesuhaeyanggisanggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/3581377_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.747358,
+        "lng": 127.747311,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 여수시",
+        "title": "국립여수해양기상과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:30 (매표 마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "개인: 성인 3,000원 / 어린이·청소년 1,500원 · 단체: 성인 2,000원 / 어린이·청소년 1,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 061-987-3520."
+        ],
+        "kidTips": [
+          "국립여수해양기상과학관은 국내 최초의 해양·기상 전문 과학관으로 해양과 기상의 대한 과학적 원리와 정보를 체험형 전시를 통해 제공한다.",
+          "10:00~17:30 (매표 마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://science.kma.go.kr/yeosu/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-gangjingoryecheongjabakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/29/4101929_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.508691,
+        "lng": 126.800889,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 강진군",
+        "title": "강진 고려청자박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 고려청자박물관 · 09:00~18:00 · 입장 마감 17:30디지털박물관 · 10:00~17:00 · 준비시간 12:00~13:00 · 입장 마감 11:30 / 16:30청자빚기체험장 · 09:00~18:00 · 준비시간 12:00~13:00 · 입…",
+        "fee": "개인: 어른(19세~64세) 2,000원 / 청소년(13세~18세)/군인(하사 이하의 군인, 전투경찰) 1,500원 / 어린이(7세~12세) 1,000원 · 단체(20인 이상): 어른(19세~64세) 1,500원 / 청소년(13세~18세)/군인(하사 이하의 군인, 전투경찰) 1,00…",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 061-430-3755."
+        ],
+        "kidTips": [
+          "천하제일의 비색, 고려청자에 담긴 장인의 혼을 통해 꿈을 향한 아이들의 열정을 키워주기에 좋은 곳이다.",
+          "고려청자박물관 · 09:00~18:00 · 입장 마감 17:30디지털박물관 · 10:00~17:00.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "http://www.celadon.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-hwapyeobakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/39/3459539_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.377437,
+        "lng": 127.370539,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 유성구",
+        "title": "화폐박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 매주 월요일 / 1월 1일 / 설날·추석 연휴 / 정부지정 임시공휴일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 042-870-1200."
+        ],
+        "kidTips": [
+          "화폐박물관은 국내외의 각종 화폐 문화 사료를 체계적으로 전시하고, 이에 대한 연구 및 교육 기능을 갖춘 한국조폐공사 부설 박물관이다.",
+          "10:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설날·추석 연휴 / 정부지정 임시공휴일.",
+          "입장 무료예요.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://museum.komsco.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-daejeonekseupoakuarium",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/90/4120590_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.37511,
+        "lng": 127.38203,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 유성구",
+        "title": "대전 엑스포 아쿠아리움",
+        "env": "indoor",
+        "period": "상시 운영 · 10:30~19:00 (입장 마감 18:00) · 연중무휴",
+        "fee": "대인(19세 이상 65세 미만): 32,000원 · 소인(36개월 이상 19세 미만 / 65세 이상): 27,000원 · 영유아(36개월 미만): 증빙 자료 및 부모와 동반 입장 시 무료",
+        "freeChild": "36개월 미만 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 최초 30분 무료 (아쿠아리움 이용 시 2시간 추가 무료 / 이후 10분 당 1,000원)",
+        "parkingTips": [
+          "주차 요금: 최초 30분 무료 (아쿠아리움 이용 시 2시간 추가 무료 / 이후 10분 당 1,000원).",
+          "문의 042-607-8852."
+        ],
+        "kidTips": [
+          "대전엑스포 아쿠아리움은 2021년, 대전신세계 Art&Science점에 오픈한 아쿠아리움으로, 국내 최초로 살아있는 생물과 디지털 미디어의 컬래버레이션을 활용한 전시 공간이다.",
+          "10:30~19:00 (입장 마감 18:00).",
+          "36개월 미만 무료."
+        ],
+        "url": "https://www.djexpoaqua.com/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-daejeonsiribbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/76/4169776_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.336859,
+        "lng": 127.33534,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 유성구",
+        "title": "대전시립박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 동절기 (11월~2월)10:00~18:00하절기 (3월~10월)10:00~19:00※ 관람종료시간 30분전까지 입장가능 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일 / 기타 박물관장이 지정한 날",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 042-270-8600."
+        ],
+        "kidTips": [
+          "대전시립박물관은 대전 서남부에 위치한 박물관이다. 대전 도안 신도시 개발에 따라 시민들의 문화공간으로 2012년 10월 16일 개관하였다.",
+          "동절기 (11월~2월)10:00~18:00하절기 (3월~10월)10:00~19:00※ 관람종료시간 30분전까지 입장가능 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일 / 기타 박물관장이 지정한 날.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.daejeon.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-daejeongonchungsaengtaegwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/02/3565602_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.36695,
+        "lng": 127.389657,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 서구",
+        "title": "대전곤충생태관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 042-270-5274."
+        ],
+        "kidTips": [
+          "대전곤충생태관은 과학과 문화, 자연이 어우러진 한밭수목원 내에 자리 잡고 있는 생태관이다. 시민들에게 곤충에 대한 지식 및 인식을 새롭게 심어주기 위해 2016년 10월에 개관하였다.",
+          "10:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴."
+        ],
+        "url": "https://www.daejeon.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-gukribdaejeonsupchewon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/43/4099843_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.3235,
+        "lng": 127.290989,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 유성구",
+        "title": "국립대전숲체원",
+        "env": "outdoor",
+        "period": "상시 운영 · 숲체원 · 09:00~18:00 · 휴게시간 12:00~13:00 · 숙박 · 입실 15:00 · 퇴실 11:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 042-718-1501."
+        ],
+        "kidTips": [
+          "중부권 대표 산림복지시설 국립대전숲체원은 생태 1 급지 빈계산 자락에 위치해 있다.",
+          "체험: 통나무명상 / 소도구운동 / 카프라 등.",
+          "숲체원 · 09:00~18:00 · 휴게시간 12:00~13:00 · 숙박 · 입실 15:00 · 퇴실 11:00."
+        ],
+        "url": "https://www.sooperang.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-kkumdolihauseu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/45/4093345_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.330985,
+        "lng": 127.431496,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 동구",
+        "title": "꿈돌이 하우스",
+        "env": "indoor",
+        "period": "상시 운영 · 11:00~19:00 · 휴무: 매주 월요일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 042-252-9925."
+        ],
+        "kidTips": [
+          "대전역 근처에 위치한 꿈돌이 하우스는 대전의 매력을 알리고, 꿈씨 캐릭터 기념품을 판매하는 특별한 공간이다.",
+          "11:00~19:00 · 휴무 매주 월요일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.instagram.com/kum_dol/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "daejeon-jangtaesanjayenhyuyangrim",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/45/3470745_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.215911,
+        "lng": 127.341257,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "대전 서구",
+        "title": "장태산자연휴양림",
+        "env": "outdoor",
+        "period": "상시 운영 · 숲속어드벤처/출렁다리 · 3월~6월/9월~10월 09:00~18:00 · 7월~8월 09:00~19:00 · 11월~2월 09:00~17:00숙박시설 · 입실 15:00 · 퇴실 11:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 시설문의 042-270-7885 숲속의집 안내센터 042-583-0094."
+        ],
+        "kidTips": [
+          "장태산 자연휴양림은 국내 유일의 메타세쿼이아 숲이 울창하게 형성되어 있어 이국적인 경관과 더불어 가족 단위 산림욕을 즐기기에 적합한 곳이다.",
+          "체험: 숲체험.",
+          "숲속어드벤처/출렁다리 · 3월~6월/9월~10월 09:00~18:00 · 7월~8월 09:00~19:00."
+        ],
+        "url": "https://www.jangtaesan.or.kr:454/index.asphttps://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID02030106",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-jeonbukteukbyeljachidoanjeoncheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/66/4139366_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.602056,
+        "lng": 127.283754,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 임실군",
+        "title": "전북특별자치도 119안전체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 운영·문의 · 09:00~18:00안전체험 · 09:50~16:40※ 휴게시간 11:30~12:30 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 063-290-5675."
+        ],
+        "kidTips": [
+          "전북특별자치도 119안전체험관은 교육+체험+놀이를 결합한 신개념 에듀테인먼트 시설이다.",
+          "체험: 4D재난영상체험 / 소화기·옥내소화전 체험 / 화재·연기 탈출 체험 / 지진 체험 등.",
+          "운영·문의 · 09:00~18:00안전체험 · 09:50~16:40※ 휴게시간 11:30~12:30 · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴."
+        ],
+        "url": "https://www.sobang.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-saemangeumeoriniraendeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/20/3556420_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.948518,
+        "lng": 126.593469,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 군산시",
+        "title": "새만금어린이랜드",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~18:00 · 휴무: 매년 12월~2월 / 우천시",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 063-454-4163 063-454-4166."
+        ],
+        "kidTips": [
+          "규모 56,000㎡의 새만금어린이랜드는 새만금을 200분의 1로 축소해 만든 생태연못과 새만금 방조제를 형상화한 170m의 데크 로드로 조성되어 있다.",
+          "체험: RC카 체험.",
+          "09:00~18:00 · 휴무 매년 12월~2월 / 우천시."
+        ],
+        "url": "https://www.gunsan.go.kr/child/m1986/view/5210363",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-gukribiksanbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/51/4078151_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.01145,
+        "lng": 127.028593,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 익산시",
+        "title": "국립익산박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 설날 및 추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 063-830-0900."
+        ],
+        "kidTips": [
+          "국립익산박물관은 백제 사찰인 익산 미륵사지(사적 제150호) 내에 위치한 현장 중심 박물관으로, 1980년부터 1996년까지 이루어진 장기 발굴조사 결과를 기반으로 설립되었다.",
+          "09:00~18:00 (입장 마감 17:30) · 휴무 매주 월요일 / 1월 1일 / 설날 및 추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://iksan.museum.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-gukribsaemangeumgancheokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/08/4096508_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.69636,
+        "lng": 126.555964,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 부안군",
+        "title": "국립새만금간척박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:30 (입장 마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 1551-5060."
+        ],
+        "kidTips": [
+          "끝없이 펼쳐진 바다와 땅이 교차하며 빚어낸 영토 확장과 간척의 역사를 한눈에 담아낼 수 있다.",
+          "10:00~17:30 (입장 마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.nsrm.or.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-sunchangbalhyotemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/18/4110618_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.368866,
+        "lng": 127.112548,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 순창군",
+        "title": "순창발효테마파크",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~10월) · 10:00~18:00 (입장 마감 17:00)동절기(11월~2월) · 10:00~17:00 (입장 마감 16:30)※ 놀이시설은 회차별 운영 (수용인원 초과 시 입장 제한) · 휴무: 매주 월요일 / 신정, 설날 전일 및 당일…",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 063-652-6511."
+        ],
+        "kidTips": [
+          "순창발효테마파크는 세계 문화유산으로서 발효문화의 가치를 발굴하고 지역의 발효문화 인재 육성과 발효문화 확산에 기여하고자 건립된 테마파크이다.",
+          "하절기(3월~10월) · 10:00~18:00 (입장 마감 17:00)동절기(11월~2월) · 휴무 매주 월요일 / 신정, 설날 전일 및 당일, 추석 전일 및 당일 / 현충일,."
+        ],
+        "url": "https://sftp.or.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-sinjaesaengeneojitemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/14/3376314_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.710414,
+        "lng": 126.597736,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 부안군",
+        "title": "신재생에너지 테마파크",
+        "env": "indoor",
+        "period": "상시 운영 · 동절기(11월~2월) 09:00~17:00 · 하절기(3월~10월) 09:00~18:00 ※ 관람시간 · 10:00, 11:00, 13:30, 14:30, 15:30, 16:30(하절기) · 휴무: 매주 월요일 / 추석·설날 당일 / 1월 1일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 063-580-1400."
+        ],
+        "kidTips": [
+          "신재생에너지테마파크는 지역산업육성 거점 기관으로서 전북특별자치도의 산업기술 혁신과 전략을 수립하고 사업추진, 기업지원 및 기업유치 등 전북특별자치도 성장동력의 허브 역할을 수행하기 위해 개원하였다.",
+          "체험: 영상관 2,000원 | 이용 연령: 전 연령 가능.",
+          "동절기(11월~2월) 09:00~17:00 · 하절기(3월~10월) 09:00~18:00 ※ 관람시간 · 휴무 매주 월요일 / 추석·설날 당일 / 1월 1일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://nrev.or.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-hangukdorogongsajeonjusumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/82/4065082_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.871078,
+        "lng": 127.053783,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 전주시",
+        "title": "한국도로공사 전주수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~18:00 (입장 마감 17:00) · 휴무: 매주 월요일 / 설날 및 추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 063-714-7200."
+        ],
+        "kidTips": [
+          "한국도로공사수목원은 호남고속도로 순천 기점 170㎞ 지점에 있다. 규모는 34만㎡이고 3,410종의 수목유전자원을 보유하고 있다.",
+          "체험: 여름생태학교 / 정원박람회 등.",
+          "09:00~18:00 (입장 마감 17:00) · 휴무 매주 월요일 / 설날 및 추석 당일."
+        ],
+        "url": "http://www.ex.co.kr/arboretum/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonbuk-imsilchijeumaeul",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/30/3557430_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.636296,
+        "lng": 127.294888,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전북 임실군",
+        "title": "임실 치즈마을",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~18:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "체험 사전예약제 (방문 전 전화예약 필수)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 063-643-3700."
+        ],
+        "kidTips": [
+          "임실 치즈마을은 지정환 신부와 주민들의 노력으로 임실치즈의 역사가 시작된 곳이다.",
+          "체험: 임실 모짜렐라 치즈 체험 / 머그컵 꾸미기 / 산양 먹이주기 체험 등 (방문 전 전화예약 필수) | 이용 연령: 전 연령.",
+          "09:00~18:00."
+        ],
+        "url": "https://imsilcheesemaeul.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-yengcheonbohyensancheonmungwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/02/4060202_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.140259,
+        "lng": 128.996469,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 영천시",
+        "title": "영천보현산천문과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 14:00~22:00 (매표 마감 20:40) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 전날·당일",
+        "fee": "개인: 어린이·청소년 2,000원 / 성인 4,000원 · 단체: 어린이·청소년 1,500원 / 성인 3,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "홈페이지 예약 · 잔여표에 한해 현장 발권",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 054-330-6446~7."
+        ],
+        "kidTips": [
+          "전국에서 별이 가장 잘 보이는 보현산 정상(1,124m)에는 우리나라 천문 연구의 산실로 동양 최대의 구경을 자랑하는 1.8m 광학망원경 등 첨단 천체관측시설을 보유한 연구시설인 한국천문연구원 보현산 천문대가 위치하고 있다.",
+          "14:00~22:00 (매표 마감 20:40) · 휴무 매주 월요일 / 1월 1일 / 설·추석 전날·당일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.yc.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-pohanghamcheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/61/3586461_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.041423,
+        "lng": 129.372638,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 포항시",
+        "title": "포항함체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 · 휴무: 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 054-231-3882."
+        ],
+        "kidTips": [
+          "포항함체험관은 2010년 6월 12일 포항 시민의 날에 개관하였다.",
+          "09:00~18:00 · 휴무 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://blog.naver.com/2313882",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-gumigwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/44/4108944_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.102272,
+        "lng": 128.400474,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 구미시",
+        "title": "구미과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 (매표마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석",
+        "fee": "어른 3,000원 / 청소년·군인 2,000원 / 초등학생 1,000원 ※ 단체(20인이상)는 각 요금의 50%",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 054-476-6508."
+        ],
+        "kidTips": [
+          "기초과학의 원리와 첨단기술을 보고 만지며 이해할 수 있도록 구성한 공립과학관이다.",
+          "10:00~18:00 (매표마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://science.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-gukribuljinhaeyanggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/72/4074472_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.072692,
+        "lng": 129.409899,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 울진군",
+        "title": "국립울진해양과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 과학관 · 09:30~17:00 (입장 마감 16:30)바닷속전망대 · 하절기(3월~10월) 09:30~17:30 (입장 마감 17:00) · 동절기(11월~2월) 09:30~17:00 (입장 마감 16:30) · 휴무: 매주 월요일 / 1월 1일 /…",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 054-780-5008."
+        ],
+        "kidTips": [
+          "국립울진해양과학관은 2020년 7월 31일 개관한 곳으로 미지의 세계로 남은 바다의 신비를 흥미로운 전시물을 통해 만나는 공간이다. 국내 유일한 해양과학 전문 교육·전시·체험 기관이다.",
+          "과학관 · 09:30~17:00 (입장 마감 16:30)바닷속전망대 · 휴무 매주 월요일 / 1월 1일 / 설날·추석 당일.",
+          "입장 무료예요.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.kosm.or.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-uiseongjeorigongryongbaljagukhwaseoksanji",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/50/3542350_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.2851,
+        "lng": 128.6967,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 의성군",
+        "title": "의성 제오리 공룡발자국 화석산지",
+        "env": "outdoor",
+        "period": "상시 운영 · 상시 개방 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 불가 (대중교통 이용)",
+        "parkingTips": [
+          "전용 주차장이 없어요. 대중교통이나 근처 공영주차장을 이용하세요.",
+          "문의 의성군청 관광문화과 054-830-6548."
+        ],
+        "kidTips": [
+          "의성 제오리 공룡발자국 화석산지는 1989년 의성군 관내 지방도로 확장공사 중 산허리 부분의 흙을 깎아내면서 발견되었다.",
+          "상시 개방."
+        ],
+        "url": "https://www.usc.go.kr/tour",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-gimcheonnoksaekmiraegwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/86/4177986_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.124621,
+        "lng": 128.184502,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 김천시",
+        "title": "김천 녹색미래과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~18:00 (입장 마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 054-429-1600."
+        ],
+        "kidTips": [
+          "김천에 위치한 김천 녹색미래과학관은 어린이부터 어른까지 누구나 쉽고 재미있게 과학을 체험하고 배울 수 있는 공간이다.",
+          "09:30~18:00 (입장 마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://www.gc.go.kr/gcsm/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-bohyensanjayenhyuyangrimsanrimbokhabcheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/66/3578266_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.141642,
+        "lng": 128.978628,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 영천시",
+        "title": "보현산자연휴양림 산림복합체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00※ 각 회차별 예약 후 이용가능 · 휴무: 매주 화요일~수요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 산림레포츠체험관 054-336-6606 산림치유체험관 054-336-6607."
+        ],
+        "kidTips": [
+          "보현산자연휴양림 산림복합체험관은 산림치유체험관과 산림레포츠체험관으로 구분된다. 산림치유체험관에서는 VR체험 및 명상치유체험을 할 수 있다.",
+          "체험: VR체험 / 명상치유프로그램 등.",
+          "09:00~18:00※ 각 회차별 예약 후 이용가능 · 휴무 매주 화요일~수요일."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "busan-haeundaesumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/80/3353980_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.2304,
+        "lng": 129.132596,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "부산 해운대구",
+        "title": "해운대수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기 09:00~18:00 (입장마감 17:30) · 동절기 09:00~17:00 (입장마감 16:30) · 휴무: 매주 화요일 / 1월1일 / 설날·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 051-888-7131."
+        ],
+        "kidTips": [
+          "1987년부터 1993년까지 석대 쓰레기 매립장으로 이용되던 시설을 수목원으로 재개발한 곳이다.",
+          "하절기 09:00~18:00 (입장마감 17:30) · 동절기 09:00~17:00 (입장마감 16:30) · 휴무 매주 화요일 / 1월1일 / 설날·추석 당일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.busan.go.kr/green/gcintro0401/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "busan-hwamyengsumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/3497042_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.251013,
+        "lng": 129.042648,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "부산 북구",
+        "title": "화명수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기(3월~10월) 09:00~18:00 (입장 마감 17:00) · 동절기(11월~2월) 09:00~17:00 (입장 마감 16:00) · 휴무: 매주 월요일 / 설·추석 연휴 / 1월 1일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료 (약 180대)",
+        "parkingTips": [
+          "주차장이 있어요 (약 180대).",
+          "문의 051-362-0261."
+        ],
+        "kidTips": [
+          "화명수목원은 금정산 자락에 위치한 부산 최초 공립수목원으로, 수목유전자원의 보존과 증식 및 전시를 통해 지역 생태계를 보전하고 있다.",
+          "체험: 숲해설 프로그램 | 이용 연령: 전 연령.",
+          "하절기(3월~10월) 09:00~18:00 (입장 마감 17:00) · 휴무 매주 월요일 / 설·추석 연휴 / 1월 1일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.busan.go.kr/green/index",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "busan-ilgwangyagucheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/76/4167576_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.296334,
+        "lng": 129.24233,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "부산 기장군",
+        "title": "일광야구체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 (휴게시간 11:40~12:40) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "온라인 예약 (이용일 14일 전부터 선착순)",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 051-792-4942."
+        ],
+        "kidTips": [
+          "부산 기장군 일광읍에 야구의 모든 것을 직접 체험할 수 있는 이색 공간이 있다.",
+          "10:00~18:00 (휴게시간 11:40~12:40) · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴."
+        ],
+        "url": "https://www.gijangcmc.or.kr/ibec",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "busan-taejongdaeosyenpeulraingtemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/41/4017041_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.060835,
+        "lng": 129.078544,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "부산 영도구",
+        "title": "태종대 오션플라잉 테마파크",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:30~17:20 (휴게시간 11:30~12:30)※ 기상 여건 등에 따라 탑승 기간 조정됨으로 자세한 사항은 홈페이지 참조 및 전화 문의 요망 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 051-404-0219."
+        ],
+        "kidTips": [
+          "태종대 오션플라잉 테마파크는 스릴만점 집라인부터 인터랙티브 미디어아트, 오션뷰 전망카페까지 아우르는 부산 관광의 새로운 랜드마크이다.",
+          "09:30~17:20 (휴게시간 11:30~12:30)※ 기상 여건 등에 따라 탑승 기간 조정됨으로 자세한 사항은 홈페이지 참."
+        ],
+        "url": "https://topark.co.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "busan-busansiribmisulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/73/4275173_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.166658,
+        "lng": 129.137017,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "부산 해운대구",
+        "title": "부산시립미술관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 (입장 마감 17:00) · 휴무: 매주 월요일 / 1월 1일",
+        "fee": "성인(만 20세 이상) 5,000원 / 청소년(만 7세~19세) 3,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 051-744-2602."
+        ],
+        "kidTips": [
+          "미술인구의 저변 확산과 미술창작의 활성화를 목적으로 하여 개관한 최첨단 감각의 현대적 미술관이다.",
+          "10:00~18:00 (입장 마감 17:00) · 휴무 매주 월요일 / 1월 1일.",
+          "유모차 대여 가능."
+        ],
+        "url": "https://art.busan.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungbuk-chungjugoguryecheonmungwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/32/4131832_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.040266,
+        "lng": 127.848386,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 충주시",
+        "title": "충주고구려천문과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 14:00~22:00※ 계절 및 과학관 사정에 따라 변동될 수 있으므로 전화 문의 요망 · 휴무: 매주 월요일 / 공휴일 다음 날 / 1월 1일 / 설·추석 당일",
+        "fee": "개인: 성인 3,000원 / 청소년 2,000원 / 어린이 1,000원 · 단체(30인 이상): 성인 2,000원 / 청소년 1,500원 / 어린이 500원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 043-842-3247."
+        ],
+        "kidTips": [
+          "충주고구려천문과학관은 2008년에 문을 연 곳으로, 근처에 충주 고구려비가 있어서 고구려의 기상을 이어받자는 의미로 충주 고구려 천문과학관이 되었다.",
+          "14:00~22:00※ 계절 및 과학관 사정에 따라 변동될 수 있으므로 전화 문의 요망 · 휴무 매주 월요일 / 공휴일 다음 날 / 1월 1일 / 설·추석 당일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.gogostar.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungbuk-gukribchungjugisanggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/40/4060340_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.985686,
+        "lng": 127.948768,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 충주시",
+        "title": "국립충주기상과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:30 (입장 마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "개인: 어른 2,000원 / 청소년 / 어린이 1,000원 · 단체(20인 이상): 어른 1,000원 / 청소년 / 어린이 500원 ※ 6세 이하 / 65세 이상 / 국가유공자 등 무료",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 043-901-7060."
+        ],
+        "kidTips": [
+          "기상청은 창의적 기상인재 육성을 위해 전국 여섯 개 지역에 기상과학관을 운영하고 있다.",
+          "10:00~17:30 (입장 마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://science.kma.go.kr/chungju/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungbuk-chungjujayensaengtaecheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/24/3560724_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.025255,
+        "lng": 127.951704,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 충주시",
+        "title": "충주자연생태체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~11월) 10:00~17:30 · 동절기(12월~2월) 10:00~17:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일 / 공휴일 다음날",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 043-856-3620."
+        ],
+        "kidTips": [
+          "충주자연생태체험관은 전시관과 다양한 프로그램을 통해 아이들이 자연 속에서 놀며 생태감수성을 키울 수 있도록 돕는 체험 공간이다.",
+          "하절기(3월~11월) 10:00~17:30 · 동절기(12월~2월) 10:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일 / 공휴일 다음날."
+        ],
+        "url": "https://www.cjecology.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungbuk-jincheonjongbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/58/4083158_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.870675,
+        "lng": 127.413827,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 진천군",
+        "title": "진천종박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~18:00 · 입장 마감 17:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "일반 2,000원 / 청소년/어린이 1,000원 ※ 그린카드 결제 시 50% 할인",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 043-539-3847."
+        ],
+        "kidTips": [
+          "진천종박물관은 전통문화유산인 범종의 예술적 가치와 우수성을 널리 알리고, 종에 대한 이해를 돕기 위해 건립된 문화예술체험 공간이다.",
+          "10:00~18:00 · 입장 마감 17:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "https://www.jincheon.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungbuk-sokrisantemapakeumonoreil",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/4271936_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.499208,
+        "lng": 127.802705,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충북 보은군",
+        "title": "속리산테마파크모노레일",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~18:00※ 현지 사정에 의해 사전 고지없이 변동될 수 있으므로 전화 문의 요망 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 043-542-7998."
+        ],
+        "kidTips": [
+          "속리산테마파크모노레일은 속리산 풍경을 즐기며 할 수 있는 레포츠 중 하나다. 솔향공원 주차장 이용이 가능하고 스카이바이크, 집라인, 스카이 트레이 등과 함께 즐길 수 있다.",
+          "09:00~18:00※ 현지 사정에 의해 사전 고지없이 변동될 수 있으므로 전화 문의 요망."
+        ],
+        "url": "http://속리산테마파크.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-chungnamanjeoncheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/96/3381196_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.821716,
+        "lng": 127.191875,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 천안시",
+        "title": "충남안전체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~17:00 · 휴무: 매주 월요일, 신정, 명절 휴무",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 041-559-9700."
+        ],
+        "kidTips": [
+          "충남안전체험관은 재해의 예방과 그 위험으로부터 도민을 보호하기 위해 설립된 체험중심 교육 기능의 종합안전체험관이다.",
+          "09:30~17:00 · 휴무 매주 월요일, 신정, 명절 휴무."
+        ],
+        "url": "https://safe.cn119.go.kr/kor/index.do",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-mokjaemunhwajayensacheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/19/4114519_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.438873,
+        "lng": 126.850443,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 청양군",
+        "title": "목재문화·자연사체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~10월) · 09:00~18:00 · 입장 마감 17:00동절기(11월~2월) · 09:00~17:00 · 입장 마감 16:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "개인: 어른 3,000원 / 청소년/군인 2,000원 / 어린이 1,000원 · 단체 (20명 이상): 어른 1,500원 / 청소년/군인 1,000원 / 어린이 500원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 041-940-2845."
+        ],
+        "kidTips": [
+          "목재문화·자연사체험관은 목재 및 산림에 대한 이해와 체험 활동을 제공하는 곳이다.",
+          "하절기(3월~10월) · 09:00~18:00 · 입장 마감 17:00동절기(11월~2월) · 09:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://chilgap.cheongyang.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-ryubangtaekcheonmungisanggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/26/3566926_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.727372,
+        "lng": 126.413169,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 서산시",
+        "title": "류방택천문기상과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~22:00 ※ 정규프로그램은 14:00 이후부터 이용가능 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 041-669-8496~7."
+        ],
+        "kidTips": [
+          "충남 서산에 위치한 류방택천문기상과학관의 명칭은 국보 천상열차분야지도를 만든 금헌 류방택의 이름을 따서 지었다. 전시관 로비에는 천상열차분야지도 복제품이 전시되어 있다.",
+          "10:00~22:00 ※ 정규프로그램은 14:00 이후부터 이용가능 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.instagram.com/ryubangtaek/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-ageuroraendeutaesinmokjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/13/4137913_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.801915,
+        "lng": 126.704275,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 예산군",
+        "title": "아그로랜드 태신목장",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기(3월~10월) 09:00~18:30 (입장 마감 17:30)동절기(11월~2월) 09:00~17:30 (입장 마감 16:30) · 휴무: 설·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 041-356-3154."
+        ],
+        "kidTips": [
+          "아그로랜드 태신목장은 한국 낙농업의 태동기라 할 수 있는 1968년에 설립되었으며 1978년 지금의 위치로 이전해 왔다.",
+          "체험: 낙농체험 / 승마체험 / 아이스크림 만들기 등.",
+          "하절기(3월~10월) 09:00~18:30 (입장 마감 17:30)동절기(11월~2월) 09:00~17:30 (입장 마감 16 · 휴무 설·추석 당일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.agroland.co.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-anmyendojyuragibakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/4060377_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.609288,
+        "lng": 126.31071,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 태안군",
+        "title": "안면도 쥬라기박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~17:30 (입장 마감 16:30) · 휴무: 매주 월요일 / 설·추석 당일 ※ 여름 성수기 기간 무휴",
+        "fee": "성인 13,000원 / 청소년 11,000원 / 어린이 10,000원 / 경로 9,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 041-674-5660."
+        ],
+        "kidTips": [
+          "충남 태안군 남면에 위치한 안면도 쥬라기박물관은 공룡 화석 진품을 보유한 자연사박물관이다. 2011년 7월 5일 개관하여 연평균 20만명의 관람객이 방문하는 서해안의 공룡박물관이다.",
+          "09:30~17:30 (입장 마감 16:30) · 휴무 매주 월요일 / 설·추석 당일 ※ 여름 성수기 기간 무휴."
+        ],
+        "url": "https://www.anmyondojurassic.com/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gangwon-yengwolhwaseokbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/53/4142653_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.293067,
+        "lng": 128.340839,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 영월군",
+        "title": "영월화석박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 동절기 11 월~2월 · 10:00~17:00하절기 3월~10월 · 09:00~18:00 · 휴무: [동절기]- 11 월~2월 월요일, 화요일[여름성수기]- 7월~8월 무휴",
+        "fee": "개인: 일반 5,000원 / 초중고 4,000원 / 유치원 3,000원 · 단체: 일반 4,000원 / 초중고 3,000원 / 유치원 2,000원 ※ 2급 이상 장애인 및 5세 이하, 65세 이상 무료",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 033-375-0088."
+        ],
+        "kidTips": [
+          "영월화석박물관에는 46억 년 지구의 신비함이 고스란히 전시되어 있다. 선캄브리아누대부터 현생누대까지, 원생대부터 고생대, 중생대, 신새대의 곤충화석까지 각 기별로 다양하게 전시되어 있다.",
+          "동절기 11 월~2월 · 10:00~17:00하절기 3월~10월 · 09:00~18:00 · 휴무 [동절기]- 11 월~2월 월요일, 화요일[여름성수기]- 7월~8월 무휴.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "http://www.ywmuseum.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gangwon-taebaekgosaengdaejayensabakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/11/4128211_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.094875,
+        "lng": 129.039574,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 태백시",
+        "title": "태백 고생대 자연사박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 · 입장 마감 17:00 · 휴무: 매주 월요일",
+        "fee": "개인: 어른 2,000원 / 청소년·군인 1,500원 / 어린이 1,000원 · 단체: 어른 1,500원 / 청소년·군인 1,000원 / 어린이 700원 ※ 무료 : 7세 이하인 자와 65세 이상인 노인 / 국가유공자와 그 유족 또는 가족 / 공무수행을 위하여 출입하는 자 등",
+        "freeChild": "7세 이하인 자 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 033-581-8181033-581-3003."
+        ],
+        "kidTips": [
+          "구문소 지역 일대는 천연기념물로 지정된 전기고생대 지층 및 하식지형으로 고생대의 따뜻한 바다 환경에서 퇴적된 지층이 널리 분포된 지역이다.",
+          "09:00~18:00 · 입장 마감 17:00 · 휴무 매주 월요일.",
+          "7세 이하인 자 무료."
+        ],
+        "url": "https://tour.taebaek.go.kr/tpmuseum",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gangwon-gangreungsaengtaecheheombakmulgwanjayenanolja",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/67/3527867_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.785242,
+        "lng": 128.903803,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 강릉시",
+        "title": "강릉생태체험박물관 자연아놀자",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~19:00 (입장 마감 17:30) · 휴무: 매주 수요일",
+        "fee": "10,000원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 0507-1309-3773."
+        ],
+        "kidTips": [
+          "강릉생태체험박물관 자연아놀자는 강릉시 포남동에 위치하고 있으며, 다양한 생물들을 보고, 듣고, 느끼며 생태 체험을 할 수 있어 아이들에게 특별한 추억을 만들어 줄 수 있는 박물관이다.",
+          "10:00~19:00 (입장 마감 17:30) · 휴무 매주 수요일."
+        ],
+        "url": "https://blog.naver.com/mobaone",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gangwon-hangangsiwonjicheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/68/4136668_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.72001,
+        "lng": 128.602322,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "강원 평창군",
+        "title": "한강시원지체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~10월)09:30~17:30 (입장 마감 17:00)동절기(11월~2월)09:30~17:00(입장 마감 16:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 033-332-7756."
+        ],
+        "kidTips": [
+          "한강시원지체험관은 택리지, 여지도서, 세종실록 등 여러 기록에 남아있는 한강 시원지 우통수의 역사, 문화적 가치를 조명하고자 개관한 곳이다.",
+          "체험: 나와 감각의 계절 / 선재길 녹색 체험단 / 우통수 역사체험 여행단 등.",
+          "하절기(3월~10월)09:30~17:30 (입장 마감 17:00)동절기(11월~2월)09:30~17:00(입장 마감 16:30 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일."
+        ],
+        "url": "http://www.originofhangang.org/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongnam-geochangwolseongujuchanguigwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/98/3571298_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.7618,
+        "lng": 127.7263,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 거창군",
+        "title": "거창월성우주창의과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (준비 시간 12:00~13:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "일반인 (20세~64세) 3,000원 / 청소년/어린이 (7세~9세) 2,000원 / 체험료 2,000원 ※ 무료 - 6세 미만 / 65세 이상",
+        "freeChild": "6세 미만 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 0507-1333-5470."
+        ],
+        "kidTips": [
+          "거창월성우주창의과학관은 우주에 대한 꿈과 창의력을 키울 수 있도록 경상남도 거창군 북상면 월성리에 건립되었다.",
+          "09:00~18:00 (준비 시간 12:00~13:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴.",
+          "6세 미만 무료."
+        ],
+        "url": "https://gcss.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongnam-sacheonhanggongujugwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/04/4065404_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.0708,
+        "lng": 128.0635,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 사천시",
+        "title": "사천항공우주과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 하절기(3월~10월) 09:00~18:00 (매표 마감 17:00) 동절기(11월~2월) 09:00~17:00 (매표 마감 16:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "어른 4,000원 / 청소년, 어린이 3,000원 / 유아 2,000원 ※ 무료 : 3세 미만 유아",
+        "freeChild": "3세 미만 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 055-831-3344, 3340~1."
+        ],
+        "kidTips": [
+          "사천항공우주과학관은 항공우주과학에 대한 무한한 꿈과 상상의 나래를 펼쳐 나가는 곳이다.",
+          "하절기(3월~10월) 09:00~18:00 (매표 마감 17:00) 동절기(11월~2월) 09:00~17:00 (매표 마감 1 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "3세 미만 무료."
+        ],
+        "url": "https://www.sacheon.go.kr/aerospace",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongnam-haeyangsaengmultemapakeu",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/34/3569034_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.092,
+        "lng": 128.7201,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 창원시",
+        "title": "해양생물테마파크",
+        "env": "indoor",
+        "period": "상시 운영 · 09:00~18:00 (매표 마감 17:00) · 휴무: 매주 월요일",
+        "fee": "어른 2,500원 / 청소년 2,000원 / 어린이 1,500원",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 055-712-0425."
+        ],
+        "kidTips": [
+          "창원시 해양공원 안에는 다양한 시설들이 있는데, 그중에서도 해양생물테마파크는 바닷속의 다양한 동식물들에 대해 체계적으로 배울 수 있는 전시관이다.",
+          "09:00~18:00 (매표 마감 17:00) · 휴무 매주 월요일."
+        ],
+        "url": "https://cwsisul.or.kr/_jhmapark/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongnam-namhaesangsangyangttemokjangpyenbaeksup",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/79/4082679_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.936044,
+        "lng": 127.889447,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 남해군",
+        "title": "남해 상상양떼목장 편백숲",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기 09:00~18:00 (입장 마감 17:00) · 동절기 09:00~17:00 (입장 마감 16:00) · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 055-862-5300."
+        ],
+        "kidTips": [
+          "남해군에 초지에 둘러싸인 상상양떼목장 편백숲이 2017년 5월 공식적으로 오픈을 하였다. 피톤치드를 내뿜는 편백나무 등 각종 수목이 10만 평 초지를 둘러싸고 있다.",
+          "하절기 09:00~18:00 (입장 마감 17:00) · 동절기 09:00~17:00 (입장 마감 16:00).",
+          "유모차 입장 불가."
+        ],
+        "url": "http://yangttefarm.com/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-jejugwahaktamgucheheomgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/59/3585159_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.42662,
+        "lng": 126.531445,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "title": "제주과학탐구체험관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 (입장 마감 16:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 064-710-0803."
+        ],
+        "kidTips": [
+          "제주과학 탐구체험관은 제주시 오라동 제주 미래 교육연구원에 위치하고 있다.",
+          "10:00~17:00 (입장 마감 16:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴.",
+          "입장 무료예요."
+        ],
+        "url": "https://org.jje.go.kr/cisecenter/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-jejuyangttemokjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/20/4145620_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.411238,
+        "lng": 126.365306,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "title": "제주양떼목장",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~18:00 · 입장 마감 17:30 · 휴무: 매주 월요일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 064-799-7346."
+        ],
+        "kidTips": [
+          "제주 애월읍에 있는 제주 양떼목장은 양뿐만 아니라 염소, 말, 돼지 등 다양한 동물들을 만날 수 있는 자연 친화적인 공간이다.",
+          "체험: 동물먹이 주기 체험 | 이용 연령: 전 연령.",
+          "10:00~18:00 · 입장 마감 17:30 · 휴무 매주 월요일.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.sheepinjeju.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-dochidolalpakamokjang",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/09/3555309_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.409723,
+        "lng": 126.366761,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "title": "도치돌 알파카목장",
+        "env": "outdoor",
+        "period": "상시 운영 · 하절기(2월15일~11월) · 10:00~18:00 · 입장 마감 17:00동절기(12월~2월14일) · 09:30~17:30 · 입장 마감 17:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 0507-1361-6694."
+        ],
+        "kidTips": [
+          "푸른 섬 제주 애월 숲 속에 있는 도치돌목장은 너른 초원을 자유롭게 다니는 알파카들을 만날 수 있는 곳으로 유명하다.",
+          "체험: 판초 체험 / 키링 만들기 체험 등 | 이용 연령: 전 연령 (만 14세 미만은 부모 동반 필수).",
+          "하절기(2월15일~11월) · 10:00~18:00 · 입장 마감 17:00동절기(12월~2월14일)."
+        ],
+        "url": "https://www.alpacajeju.com/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeonggi-alkongdalkongyuasupcheheomwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/46/4092746_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.214407,
+        "lng": 127.081748,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 화성시",
+        "title": "알콩달콩유아숲체험원",
+        "env": "outdoor",
+        "period": "상시 운영 · 프로그램별로 상이함 · 휴무: 매주 주말",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 031-338-6169."
+        ],
+        "kidTips": [
+          "석우동 큰재봉공원 습지원 내에 자리한 알콩달콩유아숲체험원은 실내에서 벗어나 자연에서 마음껏 뛰어놀자는 취지로 만든 유아 대상 체험공간이다.",
+          "프로그램별로 상이함 · 휴무 매주 주말.",
+          "유모차 대여는 없어요."
+        ],
+        "url": "https://www.hscity.go.kr/www/partInfo/forestRecreation/forestExperience.jsp",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeonggi-jomyengbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/01/3559501_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.836702,
+        "lng": 126.969168,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 양주시",
+        "title": "조명박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 (입장마감 16:00) · 휴무: 1월 1일 / 설·추석 연휴 / 필룩스창립기념일",
+        "fee": "하절기(2월~11월): 대인 8,000원 / 소인 7,000원 · 동절기(11월~1월): 대인 12,000원 / 소인 10,000원 ※ 무료 : 24개월 미만 (단, 보호자와 가족 동반에 한함 / 단체적용불가)",
+        "freeChild": "24개월 미만 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 070-7780-8911."
+        ],
+        "kidTips": [
+          "조명박물관은 2004년에 (주)필룩스가 설립하여 2005년에 등록된 조명을 주제로 하는 박물관이다.",
+          "10:00~17:00 (입장마감 16:00) · 휴무 1월 1일 / 설·추석 연휴 / 필룩스창립기념일.",
+          "24개월 미만 무료."
+        ],
+        "url": "https://www.lighting-museum.com",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeonggi-hwaseongsieorinimunhwasenteo",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/40/3538740_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.212292,
+        "lng": 126.960913,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 화성시",
+        "title": "화성시어린이문화센터",
+        "env": "indoor",
+        "period": "상시 운영 · 오전권 09:30~13:30 (입장마감 11:30) · 오후권 14:30~18:30 (입장마감 16:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일 및 연휴 주중",
+        "fee": "일반: 어린이(48개월 이상~12세 이하) 13,000원 / 청소년 및 성인(13세 이상~64세 이하) 7,000원 · 화성시민: 어린이(48개월 이상~12세 이하) 9,000원 / 청소년 및 성인(13세 이상~64세 이하) 4,000원 · 단체: 어린이(48개월 이상~12세 이하)…",
+        "freeChild": "48개월 미만 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 031-5183-3200."
+        ],
+        "kidTips": [
+          "화성시어린이문화센터는 화성시에서 마련한 복합문화시설로 어린이들과 함께 ‘미래를 꿈꾸는 어울림의 공간’이다. 호기심과 상상력을 자극하는 다양한 체험과 전시로 어린이의 무한한 꿈을 응원하고 격려한다.",
+          "오전권 09:30~13:30 (입장마감 11:30) · 오후권 14:30~18:30 (입장마감 16:30) · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일 및 연휴 주중.",
+          "48개월 미만 무료."
+        ],
+        "url": "https://childrenjob.hscity.go.kr",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "seoul-hangukeunhaenghwapyeobakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/80/3510480_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.562151,
+        "lng": 126.979992,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 중구",
+        "title": "한국은행 화폐박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 (입장 마감 16:40) · 휴무: 매주 월요일 / 설·추석 연휴 / 근로자의 날 / 선거일 / 12월 29일~",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 02-759-4881."
+        ],
+        "kidTips": [
+          "한국은행 화폐박물관은 우리나라 초기 근대 건축물로서 대한민국 금융의 역사와 함께 해온 유서 깊은 화폐박물관 건물은 1981년 국가중요문화유산으로 지정되었다.",
+          "10:00~17:00 (입장 마감 16:40) · 휴무 매주 월요일 / 설·추석 연휴 / 근로자의 날 / 선거일 / 12월 29일~.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.bok.or.kr/museum/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "seoul-gukribgyengchalbakmulgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/69/3505669_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.572057,
+        "lng": 126.962196,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 종로구",
+        "title": "국립경찰박물관",
+        "env": "indoor",
+        "period": "상시 운영 · 09:30~17:30 (입장 마감 17:00) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 연휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 0507-1327-3681."
+        ],
+        "kidTips": [
+          "2005년 개관한 경찰박물관은 경찰의 역사를 보존하고 경찰의 활동을 직접 체험해 볼 수 있는 공간으로 국민의 경찰에 대한 이해를 넓히고 어린이들에게는 경찰에 대한 꿈을 키워가는 교육의 장으로 자리매김하였다.",
+          "09:30~17:30 (입장 마감 17:00) · 휴무 매주 월요일 / 1월 1일 / 설·추석 연휴.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.policemuseum.go.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "ulsan-gongryongbaljagukgongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/76/4123276_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.562963,
+        "lng": 129.307188,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "울산 중구",
+        "title": "공룡발자국공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 상시 개방 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 울산시청 녹지공원과 052-229-3356 울산종합관광안내소 052-258-8830."
+        ],
+        "kidTips": [
+          "공룡발자국공원에서는 약 1억 년 전인 전기 백악기의 공룡 발자국 화석을 볼 수 있다.",
+          "상시 개방."
+        ],
+        "url": "https://www.junggu.ulsan.kr/tour/board/view.ulsan?boardId=ATTRACTION&categoryCode1=C005&dataSid=711549&menuCd=DOM_000002203007000000&startPage=1",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-cheonanhongdaeyonggwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/64/3568264_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.739619,
+        "lng": 127.295599,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 천안시",
+        "title": "천안홍대용과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 전시관 · 10:00~18:00 · 입장마감 17:00천체투영관 · 10:00~18:00(19:00~22:00 기상악화로 야간 관측불가능시 운영)관측실 · 하절기(3월~9월) 15:00~22:00 · 동절기(10월~2월) 14:00~21:00 · 휴무…",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 무료예요.",
+          "문의 041-564-0113."
+        ],
+        "kidTips": [
+          "충남 천안시 동남구에 위치한 홍대용과학관은 홍대용선생의 위대한 업적을 기리고자 생가지 연접지역에 개관하였다.",
+          "전시관 · 10:00~18:00 · 입장마감 17:00천체투영관 · 휴무 매주 월요일 / 1월 1일 / 설·추석 전일, 당일."
+        ],
+        "url": "https://www.cheonan.go.kr/damheon.do",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "chungnam-bongsusanjayenhyuyangrimsumokwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/50/3591050_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 36.598403,
+        "lng": 126.780867,
+        "kind": "regular",
+        "region": "chungcheong",
+        "regionLabel": "충남 예산군",
+        "title": "봉수산자연휴양림&수목원",
+        "env": "outdoor",
+        "period": "상시 운영 · 수목원 · 하절기(3월~10월) 09:00~18:00 · 동절기(11월~2월) 09:00~17:00숙박시설15:00~익일 12:00 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 041-339-8936."
+        ],
+        "kidTips": [
+          "봉수산자연휴양림은 예산 예당저수지(예당관광지) 남서쪽 인근에 솟은 봉수산(483m)에 조성된 자연휴양림이다.",
+          "수목원 · 하절기(3월~10월) 09:00~18:00."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeju-poreseuteugongryongsapari",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/44/3553644_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 33.463062,
+        "lng": 126.709569,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "title": "포레스트 공룡사파리",
+        "env": "outdoor",
+        "period": "상시 운영 · 09:00~17:30 (입장 마감 16:00) · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 0507-1305-0314."
+        ],
+        "kidTips": [
+          "생동감 있게 움직이는 공룡들과 스탬프 미션이 기다리고 있는 포레스트 공룡사파리는 제주 최대 사파리테마파크이다.",
+          "체험: 동물 먹이주기 체험 등 | 이용 연령: 전 연령 (단, 만 14세 미만 어린이는 부모 동반 필수).",
+          "09:00~17:30 (입장 마감 16:00)."
+        ],
+        "url": "https://www.instagram.com/forest.safari/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeonggi-yongineorinisangsanguisup",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/62/3566762_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.249631,
+        "lng": 127.165158,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 용인시",
+        "title": "용인어린이상상의숲",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 매주 월요일 / 공휴일 / 용인문화재단 창립기념일 / 설·추석 연휴※ 어린이",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 031-323-6500."
+        ],
+        "kidTips": [
+          "용인시민체육공원 내에 위치하고 있는 용인어린이상상의숲은 세상의 모든 어린이들이 마음껏 문화예술로 상상하고 뛰어놀 수 있는 어린이 문화공간이다.",
+          "10:00~17:00 · 휴무 매주 월요일 / 공휴일 / 용인문화재단 창립기념일 / 설·추석 연휴※ 어린이."
+        ],
+        "url": "https://www.yicf.or.kr/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeonggi-suwoneorinigyotonggongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/16/3539216_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 37.245402,
+        "lng": 127.062767,
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "경기 수원시",
+        "title": "수원어린이교통공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 상시 개방 · 연중무휴",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 031-202-0386."
+        ],
+        "kidTips": [
+          "수원어린이교통공원은 아이들이 교통법규와 안전을 재미있게 배울 수 있는 공원이다.",
+          "체험: 어린이 교통안전 교육 | 이용 연령: 5세 이상.",
+          "상시 개방."
+        ],
+        "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic01/traffic01_07.jsp",
+        "ages": [
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongnam-changwonsieorinigyotonggongwon",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/98/4124598_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.23198,
+        "lng": 128.648913,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경남 창원시",
+        "title": "창원시 어린이교통공원",
+        "env": "outdoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 토요일~일요일 / 법정공휴일",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "홈페이지 예약 (만 3세~초등학생)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주차장이 있어요. 요금은 방문 전 공식 안내로 확인하세요.",
+          "문의 055-286-1190."
+        ],
+        "kidTips": [
+          "창원시 어린이교통공원은 교통법규와 교통표지판을 배울 수 있는 체험공원이다. 놀이터와 잔디 공간도 조성되어 있다. 홈페이지 예약을 통해 이용할 수 있으며 만 3세부터 초등학생까지 체험이 가능하다.",
+          "체험: 교통공원 안전교육 / 로보카폴리 관람 / 방송국 스튜디오 체험.",
+          "10:00~17:00 · 휴무 토요일~일요일 / 법정공휴일."
+        ],
+        "url": "http://www.safepark.kr/",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "jeonnam-boseongbibongrigongryongalhwaseoksanji",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/3548836_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 34.695778,
+        "lng": 127.186537,
+        "kind": "regular",
+        "region": "honam",
+        "regionLabel": "전남 보성군",
+        "title": "보성 비봉리 공룡알 화석산지",
+        "env": "outdoor",
+        "period": "상시 운영",
+        "fee": "요금 정보 없음 · 공식 확인 필요",
+        "freeChild": "공식 확인 필요",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 정보 없음 · 공식 확인 필요",
+        "parkingTips": [
+          "주차 정보는 아직 없어요. 방문 전 공식 안내로 확인하세요.",
+          "문의 061-850-5213."
+        ],
+        "kidTips": [
+          "보성 비봉리 공룡알 화석산지는 득량면 비봉리 선소마을 해안의 백악기 퇴적층에 공룡알과 공룡알둥지 화석이 분포하는 곳이다."
+        ],
+        "url": "https://www.boseong.go.kr",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
+      {
+        "id": "gyeongbuk-choemuseongwahakgwan",
+        "checkedAt": "2026-12-26",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/87/3572487_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 35.907739,
+        "lng": 128.881024,
+        "kind": "regular",
+        "region": "yeongnam",
+        "regionLabel": "경북 영천시",
+        "title": "최무선과학관",
+        "env": "indoor",
+        "period": "상시 운영 · 10:00~17:00 · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 정보 없음 · 공식 확인 필요",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주차 요금: 무료.",
+          "문의 054-331-7096."
+        ],
+        "kidTips": [
+          "2012년에 개관한 최무선과학관은 후대의 무기 발전에 크게 기여한 최무선 장군을 기념하고 미래의 주역인 어린이에게 기초과학을 체험할 수 있는 학습의 장을 제공하기 위해 설립되었다.",
+          "10:00~17:00 · 휴무 매주 월요일 / 1월 1일 / 설·추석 당일.",
+          "입장 무료예요."
+        ],
+        "url": "https://www.yc.go.kr/toursub/cms",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      }
     ];
 
     /* ───────── 정적 호스팅 설정 ─────────

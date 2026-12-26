@@ -43,8 +43,8 @@ APP = os.path.dirname(HERE)
 SITE = "https://airang-kr.github.io/Kids-outing/"
 # 캐시 버스트 판올 — 카톡은 og 이미지를 오래 캐시한다. 이미지를 바꾸면 이 값을 올린다.
 # v101: 보딩패스 톤 새 공유 카드는 파일 이름에도 판올을 붙인다(icons/og-wide-v101.png).
-# v102: 공유 카드 그림은 그대로(v101), 판올만 올려 캐시를 비운다(icons/og-wide-v102.png).
-VER = "102"
+# v103: 공유 카드에서 장소 수 숫자를 뺀 숫자 없는 보딩패스(icons/og-wide-v103.png)로 새로 그린다.
+VER = "103"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".png?v=" + VER
 BRAND = "아이랑폴짝"
 
