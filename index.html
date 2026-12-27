@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-RC6kqGVoGgjrkGf9hfkoxplsaxN0uHv/olZVmjotZ90='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-RoEYDYLR+2HHuC4wktyeOJXFCJibRcG6c47ZGOQy9IM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=108" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=108" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=108" />
+  <link rel="icon" href="icons/icon.svg?v=109" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=109" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=109" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v108.jpg?v=108" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v109.jpg?v=109" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 431곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v108.jpg?v=108" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v109.jpg?v=109" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -161,7 +161,7 @@
     "price": "0",
     "priceCurrency": "KRW"
    },
-   "dateModified": "2026-12-26",
+   "dateModified": "2026-12-27",
    "publisher": {
     "@id": "https://airangpolzzak.kr/#website"
    }
@@ -191,7 +191,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-26)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 29곳이고 운영 중 23곳·개막 예정 6곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-27)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 29곳이고 운영 중 23곳·개막 예정 6곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -963,6 +963,197 @@
       font-size: 11px;
       line-height: 1.4;
       color: var(--text-muted);
+    }
+
+    /* v109: 상세 시트 다중 사진 갤러리(사진 2장 이상일 때만) + 전체 화면 사진 뷰어
+       - 4:3 aspect-ratio로 자리를 먼저 잡아 두어 사진이 늦게 와도 레이아웃 이동 0(CLS 유지)
+       - 가로 스와이프는 네이티브 scroll-snap, 세로 스크롤은 시트 본문(#detailBody)이 그대로 받는다. */
+    .sheet-media[data-photo-open] { cursor: zoom-in; }
+    .sheet-gallery {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .sheet-gallery-track {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sheet-gallery-track::-webkit-scrollbar { display: none; }
+    .sheet-gallery-slide {
+      position: relative;
+      flex: 0 0 100%;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: var(--surface-2);
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sheet-gallery-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-count {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(23, 26, 24, 0.62);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .gallery-credit-chip {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 1;
+      max-width: 60%;
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(23, 26, 24, 0.55);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    /* 전체 화면 사진 뷰어 — 상세 시트(70)·토스트(90) 위 */
+    .photo-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      background: #000;
+      color: #fff;
+      overscroll-behavior: contain;
+    }
+    .photo-viewer[hidden] { display: none !important; }
+    .photo-viewer-bar {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+    }
+    .photo-viewer-close {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .photo-viewer-count {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+    .photo-viewer-spacer { width: 44px; height: 44px; }
+    .photo-viewer-track {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .photo-viewer-track::-webkit-scrollbar { display: none; }
+    .photo-viewer-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+    .photo-viewer-slide img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .photo-viewer-credit {
+      flex: 0 0 auto;
+      min-height: 38px;
+      margin: 0;
+      padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
+      font-size: 12px;
+      line-height: 1.45;
+      color: #fafafa;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .photo-viewer-nav { display: none; }
+    @media (min-width: 720px) {
+      .photo-viewer-nav {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .photo-viewer-nav:disabled { opacity: 0.3; cursor: default; }
+      .photo-viewer-nav.prev { left: 14px; }
+      .photo-viewer-nav.next { right: 14px; }
     }
     .ml-media {
       border-radius: 12px;
@@ -3905,6 +4096,7 @@
         <li><a href="p/fest-gwanghwamun-market-2026/index.html">2026 광화문 마켓</a><span> · 서울 종로구 (광화문광장)</span></li>
         <li><a href="p/lotteworld-cookierun-winter-2026/index.html">롯데월드 어드벤처 &#x27;쿠키런 X 롯데월드: 스위트 윈터 어드벤처&#x27;</a><span> · 서울 송파</span></li>
         <li><a href="p/fest-daegu-eworld-lightsup/index.html">이월드 라이츠업: 윈터 원더랜드</a><span> · 대구 달서구</span></li>
+        <li><a href="p/fest-daegu-suseong-light/index.html">제8회 수성빛예술제 &#x27;모두의 빛정원&#x27;</a><span> · 대구 수성구</span></li>
         <li><a href="p/fest-busan-haeundae-light/index.html">제13회 해운대 빛축제 &#x27;딥 다이브 해운대&#x27;</a><span> · 부산 해운대구</span></li>
         <li><a href="p/fest-suncheon-garden-christmas/index.html">순천만국가정원 &#x27;세계의 정원이 크리스마스를 만나다&#x27;</a><span> · 전남 순천</span></li>
         <li><a href="p/fest-seoul-lantern/index.html">서울빛초롱축제</a><span> · 서울 중구·종로구</span></li>
@@ -3913,9 +4105,8 @@
         <li><a href="p/cheongyang-chilgapsan-ice-fountain/index.html">제19회 칠갑산 얼음분수축제</a><span> · 충남 청양</span></li>
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
-        <li><a href="p/fest-daegu-suseong-light/index.html">제8회 수성빛예술제 &#x27;모두의 빛정원&#x27;</a><span> · 대구 수성구</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
-        <li><a href="p/sokcho-sokroro-winter-glow-2026/index.html">2026 속로로 윈터 글로우 (Sokcho Rodeo Winter Glow)</a><span> · 강원 속초 (설악로데오거리)</span></li>
+        <li><a href="p/fest-hangang-christmas-market-2026/index.html">2026 로맨틱 한강 크리스마스 마켓</a><span> · 서울 광진 (뚝섬한강공원 청담대교 하부)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -3924,7 +4115,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=108" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=109" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4197,7 +4388,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2026년 12월 26일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2026년 12월 27일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -4295,6 +4486,19 @@
       <button class="sb-btn sb-primary" id="shareBtn" type="button">🔗 공유</button>
     </div>
   </section>
+
+  <!-- v109: 전체 화면 사진 뷰어 — 상세 시트 사진을 누르면 열린다. 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. -->
+  <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+    <div class="photo-viewer-bar">
+      <button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="사진 닫기">✕</button>
+      <span class="photo-viewer-count" id="photoViewerCount" aria-live="polite">1 / 1</span>
+      <span class="photo-viewer-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="photo-viewer-track" id="photoViewerTrack"></div>
+    <p class="photo-viewer-credit" id="photoViewerCredit"></p>
+    <button class="photo-viewer-nav prev" id="photoViewerPrev" type="button" aria-label="이전 사진">‹</button>
+    <button class="photo-viewer-nav next" id="photoViewerNext" type="button" aria-label="다음 사진">›</button>
+  </div>
 
   <div class="backdrop" id="suggestBackdrop"></div>
   <section class="sheet suggest-sheet" id="suggestSheet" aria-modal="true" role="dialog" aria-labelledby="suggestTitle" aria-hidden="true">
@@ -4490,11 +4694,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=108"></script>
-  <script src="data/tourapi.js?v=108"></script>
-  <script src="data/benefits.js?v=108"></script>
-  <script src="data/facilities.js?v=108"></script>
-  <script src="data/weather.js?v=108"></script>
+  <script src="assets/core.js?v=109"></script>
+  <script src="data/tourapi.js?v=109"></script>
+  <script src="data/benefits.js?v=109"></script>
+  <script src="data/facilities.js?v=109"></script>
+  <script src="data/weather.js?v=109"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -18683,6 +18887,7 @@
       "card-img": "(min-width: 1000px) 330px, (min-width: 720px) 48vw, 358px",
       "ml-img": "(min-width: 720px) 660px, 358px",
       "sheet-img": "(min-width: 720px) 660px, 100vw",
+      "gal-img": "(min-width: 720px) 660px, 100vw",
       "pick-img": "(min-width: 720px) 420px, 100vw",
       "cur-img": "172px",
       "near-thumb": "64px",
@@ -18693,25 +18898,27 @@
       "card-img": [400, 600, 800, 1000],
       "ml-img": [400, 600, 800],
       "sheet-img": [800, 1200, 1440],
+      "gal-img": [400, 600, 800, 1000],
       "pick-img": [400, 600, 800, 1200],
       "cur-img": [240, 400, 600],
       "near-thumb": [120, 240],
       "mp-thumb": [120, 240],
       "diary-img": [120, 240]
     };
-    const PEXELS_BASE = { "card-img": 600, "ml-img": 600, "sheet-img": 1200, "pick-img": 600, "cur-img": 400, "near-thumb": 240, "mp-thumb": 240, "diary-img": 240 };
+    const PEXELS_BASE = { "card-img": 600, "ml-img": 600, "sheet-img": 1200, "gal-img": 600, "pick-img": 600, "cur-img": 400, "near-thumb": 240, "mp-thumb": 240, "diary-img": 240 };
 
     function pexelsWithWidth(url, width) {
       if (/[?&]w=\d+/.test(url)) return url.replace(/([?&])w=\d+/, "$1w=" + width);
       return url + (url.indexOf("?") >= 0 ? "&" : "?") + "w=" + width;
     }
 
-    function imageTag(url, alt, cls, failSelf, eager, priority) {
+    function imageTag(url, alt, cls, failSelf, eager, priority, exactAlt) {
       const src = normalizeImageUrl(url);
       if (!src) return "";
       // 화면 읽어 주는 프로그램이 "무엇을 찍은 사진인지" 알 수 있게 장소명에 '사진'을 붙인다.
+      // v109: exactAlt면 이미 완성한 대체 문구(예: "장소명 사진 2")를 그대로 쓴다.
       const rawAlt = String(alt == null ? "" : alt).trim();
-      const altText = !rawAlt ? "" : (/사진$/.test(rawAlt) ? rawAlt : rawAlt + " 사진");
+      const altText = !rawAlt ? "" : (exactAlt || /사진$/.test(rawAlt) ? rawAlt : rawAlt + " 사진");
       // v73: 인라인 onerror 대신 전역 error 리스너가 data-img-fail을 보고 칸을 접는다(CSP script-src).
       const failMode = failSelf ? "self" : "box";
       // eager는 화면의 주인공 한 장(뽑기 결과)·첫 화면 첫 카드에만 — 시트가 올라오는 순간 빈 칸이 보이지 않게.
@@ -18734,6 +18941,393 @@
       const custom = item && item.image_credit ? String(item.image_credit).trim() : "";
       if (custom) return `<p class="img-credit">${escapeHtml(custom)}</p>`;
       return `<p class="img-credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>`;
+    }
+
+    /* ───────── v109: 다중 사진 갤러리 · 전체 화면 사진 뷰어 ─────────
+     * - 사진이 2장 이상인 장소만 상세 시트 사진을 4:3 가로 스와이프(.sheet-gallery)로 바꾼다.
+     *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
+     * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
+     * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
+    const GALLERY_SRC = "data/gallery.js?v=109";
+    const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
+    let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
+    const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
+    const photoViewer = { open: false, item: null, photos: [], index: 0, returnFocus: null };
+
+    function galleryData() {
+      const g = window.KIDS_GALLERY;
+      return (g && typeof g === "object") ? g : null;
+    }
+
+    // 장소 상세에 보여 줄 사진 목록. gallery.js에 2장 이상이 있고 대표 사진이 아직 같을 때만 갤러리를 쓴다.
+    function itemPhotos(item, detail) {
+      if (!item) return [];
+      const mainUrl = String(item.image || item.thumb || tourApiImage(item, detail) || "").trim();
+      const mainNorm = normalizeImageUrl(mainUrl);
+      const data = galleryData();
+      const rows = data && Array.isArray(data[item.id]) ? data[item.id] : null;
+      if (rows && rows.length >= 2) {
+        const list = [];
+        rows.forEach((row) => {
+          const u = row && row.u ? String(row.u).trim() : "";
+          if (!normalizeImageUrl(u)) return;
+          list.push({ u: u, c: row.c ? String(row.c).trim() : "" });
+        });
+        // 대표 사진(1번)이 지금 장소의 대표 사진과 다르면(계절 사진 교체 등) 낡은 목록이므로 쓰지 않는다.
+        if (list.length >= 2 && (!mainNorm || normalizeImageUrl(list[0].u) === mainNorm)) return list;
+      }
+      if (!mainNorm) return [];
+      const custom = item.image_credit ? String(item.image_credit).trim() : "";
+      return [{ u: mainUrl || mainNorm, c: custom || PHOTO_DEFAULT_CREDIT }];
+    }
+
+    function photoCreditOf(photo, item) {
+      const c = photo && photo.c ? String(photo.c).trim() : "";
+      if (c) return c;
+      const custom = item && item.image_credit ? String(item.image_credit).trim() : "";
+      return custom || PHOTO_DEFAULT_CREDIT;
+    }
+
+    // 갤러리 사진 위 출처 칩 — 긴 출처 문구를 사진을 가리지 않게 짧게.
+    function photoChipText(credit) {
+      const text = String(credit == null ? "" : credit);
+      if (/공공누리\s*제?\s*1\s*유형/.test(text)) {
+        return /한국관광공사|포토코리아/.test(text) ? "공공누리 1유형 · 한국관광공사" : "공공누리 1유형";
+      }
+      if (/Pexels/i.test(text)) return "참고 사진 · Pexels(실제 장소 아님)";
+      if (/Wikimedia|CC BY/i.test(text)) return "Wikimedia CC BY-SA";
+      return text.length > 22 ? text.slice(0, 21) + "…" : text;
+    }
+
+    function photoAltOf(item, n) {
+      return String(item && item.title ? item.title : "") + " 사진 " + n;
+    }
+
+    // 둘째 사진부터는 src 없이 두고(지연 로드) 가까워질 때 JS가 data-gal-src를 src로 옮긴다.
+    function galleryLazyImgTag(url, alt, index) {
+      const src = normalizeImageUrl(url);
+      if (!src) return "";
+      return `<img class="gal-img" data-gal-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-fail="self" data-gal-idx="${index}">`;
+    }
+
+    function galleryHtml(item, photos) {
+      const total = photos.length;
+      const credit = photoCreditOf(photos[0], item);
+      let slides = `<div class="sheet-gallery-slide" data-photo-open="0" role="button" tabindex="0" aria-label="사진 크게 보기 (1/${total})">`
+        + imageTag(photos[0].u, photoAltOf(item, 1), "gal-img", true, true, "high", true) + `</div>`;
+      for (let i = 1; i < total; i += 1) {
+        slides += `<div class="sheet-gallery-slide" data-photo-open="${i}" role="button" tabindex="0" aria-label="사진 크게 보기 (${i + 1}/${total})">`
+          + galleryLazyImgTag(photos[i].u, photoAltOf(item, i + 1), i) + `</div>`;
+      }
+      return `<div class="sheet-gallery" data-no-drag role="region" aria-label="사진 ${total}장">`
+        + `<div class="sheet-gallery-track" id="galleryTrack">${slides}</div>`
+        + `<span class="gallery-credit-chip" id="galleryChip">${escapeHtml(photoChipText(credit))}</span>`
+        + `<span class="gallery-count" id="galleryCount" aria-hidden="true">1 / ${total}</span>`
+        + `</div>`
+        + `<p class="img-credit" id="galleryCredit">${escapeHtml(credit)}</p>`;
+    }
+
+    function singlePhotoHtml(item, photo) {
+      const credit = photoCreditOf(photo, item);
+      return `<div class="sheet-media" data-photo-open="0" role="button" tabindex="0" aria-label="사진 크게 보기">`
+        + imageTag(photo.u, item.title, "sheet-img") + `</div>`
+        + `<p class="img-credit" id="galleryCredit">${escapeHtml(credit)}</p>`;
+    }
+
+    // 첫 openDetail 때 한 번만 data/gallery.js를 동적으로 읽는다(CSP script-src 'self' 허용).
+    function ensureGalleryLoaded() {
+      if (galleryLoadState !== 0) return galleryLoadState;
+      if (galleryData()) { galleryLoadState = 2; return galleryLoadState; }
+      galleryLoadState = 1;
+      try {
+        const s = document.createElement("script");
+        s.src = GALLERY_SRC;
+        s.async = true;
+        s.onload = function () { galleryLoadState = 2; onGalleryLoaded(); };
+        s.onerror = function () { galleryLoadState = 3; };
+        const host = document.head || document.documentElement || document.body;
+        if (host && typeof host.appendChild === "function") host.appendChild(s);
+        else galleryLoadState = 3;
+      } catch (err) { galleryLoadState = 3; }
+      return galleryLoadState;
+    }
+
+    // gallery.js가 도착하면 열려 있는 상세 시트만 다시 그린다(1장뿐이면 그대로 둔다).
+    function onGalleryLoaded() {
+      if (!activeDetailId) return false;
+      const item = ALL_ITEMS.find((x) => x.id === activeDetailId);
+      if (!item) return false;
+      const detail = detailCache[activeDetailId] || null;
+      const photos = itemPhotos(item, detail);
+      if (photos.length >= 2 && photoGallery.photos.length < 2) {
+        renderDetailSheet(item, detail);
+        return true;
+      }
+      return false;
+    }
+
+    function setGalleryIndex(index) {
+      const total = photoGallery.photos.length;
+      if (!total) return 0;
+      const i = Math.max(0, Math.min(total - 1, Math.round(Number(index) || 0)));
+      photoGallery.index = i;
+      const count = document.getElementById("galleryCount");
+      if (count) count.textContent = (i + 1) + " / " + total;
+      const credit = photoCreditOf(photoGallery.photos[i], photoGallery.item);
+      const creditEl = document.getElementById("galleryCredit");
+      if (creditEl) creditEl.textContent = credit;
+      const chip = document.getElementById("galleryChip");
+      if (chip) chip.textContent = photoChipText(credit);
+      return i;
+    }
+
+    function loadGallerySlide(root, center) {
+      if (!root || typeof root.querySelectorAll !== "function") return 0;
+      let loaded = 0;
+      const nodes = root.querySelectorAll("img[data-gal-src]");
+      for (let k = 0; k < nodes.length; k += 1) {
+        const img = nodes[k];
+        const at = Number(img.getAttribute("data-gal-idx"));
+        if (Math.abs(at - center) > 1) continue;
+        const src = img.getAttribute("data-gal-src");
+        if (!src) continue;
+        img.setAttribute("src", src);
+        img.removeAttribute("data-gal-src");
+        loaded += 1;
+      }
+      return loaded;
+    }
+
+    function updateGalleryFromScroll(track) {
+      const w = Number(track && track.clientWidth) || 0;
+      if (!w) return 0;
+      const idx = setGalleryIndex(Math.round((Number(track.scrollLeft) || 0) / w));
+      const root = track.closest ? track.closest(".sheet-gallery") : null;
+      if (root) loadGallerySlide(root, idx);
+      return idx;
+    }
+
+    // renderDetailSheet 뒤에 부른다: 스크롤 추적(패시브+rAF) · 현재 위치 복원 · 둘째 사진 미리 읽기.
+    function initGallerySlider() {
+      if (typeof document.querySelector !== "function") return false;
+      const root = document.querySelector("#sheetDetail .sheet-gallery");
+      if (!root) return false;
+      const track = root.querySelector ? root.querySelector(".sheet-gallery-track") : null;
+      if (!track) return false;
+      if (!root.__galleryBound && typeof track.addEventListener === "function") {
+        root.__galleryBound = true;
+        let raf = 0;
+        track.addEventListener("scroll", () => {
+          if (raf) return;
+          const run = () => { raf = 0; updateGalleryFromScroll(track); };
+          if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(run);
+          else run();
+        }, { passive: true });
+      }
+      const total = photoGallery.photos.length;
+      const idx = Math.max(0, Math.min(total - 1, Number(photoGallery.index) || 0));
+      if (idx > 0) {
+        try { track.scrollLeft = idx * (Number(track.clientWidth) || 0); } catch (err) { /* 위치 복원은 못 해도 된다 */ }
+      }
+      setGalleryIndex(idx);
+      loadGallerySlide(root, idx);
+      const preload = () => loadGallerySlide(root, Math.min(total - 1, idx + 1));
+      if (typeof requestIdleCallback === "function") requestIdleCallback(preload, { timeout: 900 });
+      else if (typeof setTimeout === "function") setTimeout(preload, 300);
+      return true;
+    }
+
+    // 상세 사진(갤러리 슬라이드 또는 1장짜리 사진)을 누르면 그 위치에서 뷰어를 연다.
+    function openPhotoViewer(startIndex) {
+      const photos = photoGallery.photos || [];
+      const item = photoGallery.item;
+      const viewer = document.getElementById("photoViewer");
+      if (!photos.length || !item || !viewer) return false;
+      let idx = (startIndex === undefined || startIndex === null) ? (photoGallery.index || 0) : Number(startIndex);
+      if (!isFinite(idx)) idx = 0;
+      idx = Math.max(0, Math.min(photos.length - 1, Math.round(idx)));
+      photoViewer.open = true;
+      photoViewer.item = item;
+      photoViewer.photos = photos;
+      photoViewer.index = idx;
+      if (document.activeElement && document.activeElement !== viewer) photoViewer.returnFocus = document.activeElement;
+      const track = document.getElementById("photoViewerTrack");
+      let html = "";
+      for (let i = 0; i < photos.length; i += 1) {
+        const src = normalizeImageUrl(photos[i].u);
+        if (!src) continue;
+        const alt = escapeHtml(photoAltOf(item, i + 1));
+        const img = Math.abs(i - idx) <= 1
+          ? `<img class="pv-img" src="${escapeHtml(src)}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-img-fail="self">`
+          : `<img class="pv-img" data-pv-src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-fail="self" data-pv-idx="${i}">`;
+        html += `<div class="photo-viewer-slide">${img}</div>`;
+      }
+      if (track) track.innerHTML = html;
+      viewer.hidden = false;
+      if (viewer.classList) viewer.classList.add("open");
+      setPhotoViewerIndex(idx);
+      jumpPhotoViewerTo(idx, false);
+      backLayerOpen("photo");
+      const closeBtn = document.getElementById("photoViewerClose");
+      if (closeBtn && typeof closeBtn.focus === "function") { try { closeBtn.focus(); } catch (err) { /* 포커스는 못 옮겨도 된다 */ } }
+      return true;
+    }
+
+    function setPhotoViewerIndex(index) {
+      const photos = photoViewer.photos || [];
+      if (!photos.length) return 0;
+      const i = Math.max(0, Math.min(photos.length - 1, Math.round(Number(index) || 0)));
+      photoViewer.index = i;
+      const count = document.getElementById("photoViewerCount");
+      if (count) count.textContent = (i + 1) + " / " + photos.length;
+      const credit = photoCreditOf(photos[i], photoViewer.item);
+      const creditEl = document.getElementById("photoViewerCredit");
+      if (creditEl) creditEl.textContent = credit;
+      const prev = document.getElementById("photoViewerPrev");
+      const next = document.getElementById("photoViewerNext");
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= photos.length - 1;
+      return i;
+    }
+
+    function loadPhotoViewerSlide(center) {
+      const track = document.getElementById("photoViewerTrack");
+      if (!track || typeof track.querySelectorAll !== "function") return 0;
+      let loaded = 0;
+      const nodes = track.querySelectorAll("img[data-pv-src]");
+      for (let k = 0; k < nodes.length; k += 1) {
+        const img = nodes[k];
+        const at = Number(img.getAttribute("data-pv-idx"));
+        if (Math.abs(at - center) > 1) continue;
+        const src = img.getAttribute("data-pv-src");
+        if (!src) continue;
+        img.setAttribute("src", src);
+        img.removeAttribute("data-pv-src");
+        loaded += 1;
+      }
+      return loaded;
+    }
+
+    function jumpPhotoViewerTo(index, smooth) {
+      const track = document.getElementById("photoViewerTrack");
+      if (!track) return false;
+      const w = Number(track.clientWidth) || (typeof window !== "undefined" && Number(window.innerWidth)) || 0;
+      const left = Math.max(0, Number(index) || 0) * w;
+      let reduce = false;
+      try { reduce = !!(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (err) { reduce = false; }
+      try {
+        if (typeof track.scrollTo === "function") track.scrollTo({ left: left, behavior: (smooth && !reduce) ? "smooth" : "auto" });
+        else track.scrollLeft = left;
+      } catch (err) {
+        try { track.scrollLeft = left; } catch (e2) { /* 스크롤은 못 해도 된다 */ }
+      }
+      return true;
+    }
+
+    function stepPhotoViewer(delta) {
+      const total = (photoViewer.photos || []).length;
+      if (!photoViewer.open || total < 2) return photoViewer.index || 0;
+      const next = Math.max(0, Math.min(total - 1, (photoViewer.index || 0) + delta));
+      if (next === photoViewer.index) return next;
+      setPhotoViewerIndex(next);
+      loadPhotoViewerSlide(next);
+      jumpPhotoViewerTo(next, true);
+      return next;
+    }
+
+    function closePhotoViewer() {
+      if (!photoViewer.open) return false;
+      photoViewer.open = false;
+      const viewer = document.getElementById("photoViewer");
+      if (viewer) { viewer.hidden = true; if (viewer.classList) viewer.classList.remove("open"); }
+      const track = document.getElementById("photoViewerTrack");
+      if (track) track.innerHTML = "";
+      backLayerClose("photo");
+      const ret = photoViewer.returnFocus;
+      photoViewer.returnFocus = null;
+      if (ret && typeof ret.focus === "function") { try { ret.focus(); } catch (err) { /* 포커스 복귀는 못 해도 된다 */ } }
+      photoViewer.item = null;
+      photoViewer.photos = [];
+      return true;
+    }
+
+    function photoViewerState() {
+      const photos = photoViewer.photos || [];
+      return {
+        open: !!photoViewer.open,
+        index: photoViewer.index || 0,
+        total: photos.length,
+        countText: photos.length ? ((photoViewer.index || 0) + 1) + " / " + photos.length : "",
+        credit: photos.length ? photoCreditOf(photos[photoViewer.index || 0], photoViewer.item) : "",
+        itemId: photoViewer.open && photoViewer.item ? photoViewer.item.id : ""
+      };
+    }
+
+    function photoGalleryState() {
+      return {
+        itemId: photoGallery.itemId,
+        total: photoGallery.photos.length,
+        index: photoGallery.index || 0,
+        countText: photoGallery.photos.length ? ((photoGallery.index || 0) + 1) + " / " + photoGallery.photos.length : ""
+      };
+    }
+
+    // 상세 시트 안 사진 클릭 위임(갤러리 슬라이드·1장짜리 사진 모두 data-photo-open).
+    function handlePhotoOpenClick(ev) {
+      const node = ev && ev.target;
+      if (!node || typeof node.closest !== "function") return false;
+      const btn = node.closest("[data-photo-open]");
+      if (!btn) return false;
+      if (typeof ev.preventDefault === "function") ev.preventDefault();
+      if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+      const raw = btn.getAttribute ? btn.getAttribute("data-photo-open") : (btn.dataset ? btn.dataset.photoOpen : "");
+      openPhotoViewer(Number(raw) || 0);
+      return true;
+    }
+
+    // 키보드: 갤러리 사진에서 Enter·Space로 열기, 뷰어에서 Esc 닫기 · ←/→ 이동(데스크톱).
+    function handlePhotoKeydown(ev) {
+      if (!ev || !ev.key) return false;
+      if (photoViewer.open) {
+        if (ev.key === "Escape") { if (ev.preventDefault) ev.preventDefault(); closePhotoViewer(); return true; }
+        if (ev.key === "ArrowLeft") { if (ev.preventDefault) ev.preventDefault(); stepPhotoViewer(-1); return true; }
+        if (ev.key === "ArrowRight") { if (ev.preventDefault) ev.preventDefault(); stepPhotoViewer(1); return true; }
+        return false;
+      }
+      if (ev.key !== "Enter" && ev.key !== " ") return false;
+      const node = ev.target;
+      if (!node || typeof node.closest !== "function") return false;
+      const btn = node.closest("[data-photo-open]");
+      if (!btn) return false;
+      if (typeof ev.preventDefault === "function") ev.preventDefault();
+      const raw = btn.getAttribute ? btn.getAttribute("data-photo-open") : (btn.dataset ? btn.dataset.photoOpen : "");
+      openPhotoViewer(Number(raw) || 0);
+      return true;
+    }
+
+    function bindPhotoViewer() {
+      const closeBtn = document.getElementById("photoViewerClose");
+      if (closeBtn) closeBtn.addEventListener("click", closePhotoViewer);
+      const prevBtn = document.getElementById("photoViewerPrev");
+      if (prevBtn) prevBtn.addEventListener("click", () => stepPhotoViewer(-1));
+      const nextBtn = document.getElementById("photoViewerNext");
+      if (nextBtn) nextBtn.addEventListener("click", () => stepPhotoViewer(1));
+      const track = document.getElementById("photoViewerTrack");
+      if (track && track.addEventListener) {
+        let raf = 0;
+        track.addEventListener("scroll", () => {
+          if (raf) return;
+          const run = () => {
+            raf = 0;
+            const w = Number(track.clientWidth) || 0;
+            if (!w) return;
+            const idx = setPhotoViewerIndex(Math.round((Number(track.scrollLeft) || 0) / w));
+            loadPhotoViewerSlide(idx);
+          };
+          if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(run); else run();
+        }, { passive: true });
+      }
+      if (document.addEventListener) document.addEventListener("keydown", handlePhotoKeydown);
     }
 
     /* ───────── 다녀온 기록장 · 찜 (localStorage) ─────────
@@ -21586,12 +22180,20 @@
 
     function renderDetailSheet(item, detail) {
       // 상세가 도착하기 전에도 번들 상세의 사진을 쓰고, 도착하면 그 사진으로 다시 그린다.
-      const photo = itemImage(item, detail);
+      // v109: 사진이 2장 이상이면 4:3 가로 스와이프 갤러리, 1장이면 예전 .sheet-media 그대로.
+      const photos = itemPhotos(item, detail);
+      photoGallery.itemId = item.id;
+      photoGallery.item = item;
+      photoGallery.photos = photos;
+      if (photoGallery.index >= photos.length) photoGallery.index = 0;
+      const mediaHtml = photos.length >= 2
+        ? galleryHtml(item, photos)
+        : (photos.length === 1 ? singlePhotoHtml(item, photos[0]) : "");
       // v90: 3초 요약 → 사진 → 💡 할인 꿀팁 → 요금·일정 → 주차·아이·편의(접힘) → 근처 → 확인 줄 → 후기.
       // 길찾기·저장·공유는 시트 하단 고정 바, 닫기·제목은 스티키 헤더에 있다.
       document.getElementById("sheetDetail").innerHTML =
         summaryCardHtml(item, detail)
-        + (photo ? `<div class="sheet-media">${imageTag(photo, item.title, "sheet-img")}</div>` + imageCreditHtml(photo, item) : "")
+        + mediaHtml
         + discountBoxHtml(item, detail)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
@@ -21600,6 +22202,7 @@
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
       // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
       renderReviewSection(item);
+      initGallerySlider();
     }
 
     // TourAPI 항목: 시트를 먼저 열고 상세를 뒤늦게 채운다. 실패하면 기존 정보 그대로 둔다.
@@ -21935,6 +22538,7 @@
     // 어떤 겹을 어떻게 닫을지. popstate로 닫을 때는 히스토리를 건드리지 않는다.
     const BACK_CLOSERS = {
       detail: () => closeDetail({ stay: true, fromBack: true }),
+      photo: () => closePhotoViewer(),
       suggest: () => closeSuggestSheet({ fromBack: true }),
       depart: () => closeDepartSheet({ fromBack: true }),
       pick: () => closePickSheet({ fromBack: true }),
@@ -22141,6 +22745,10 @@
     function openDetail(id) {
       const item = ALL_ITEMS.find((x) => x.id === id);
       if (!item) return;
+      // v109: 뷰어가 열려 있으면 먼저 닫고, photoGallery는 첫 사진부터, gallery.js는 이 순간 처음 읽는다.
+      if (photoViewer.open) closePhotoViewer();
+      photoGallery.index = 0;
+      ensureGalleryLoaded();
       activeDetailId = id;
       // 📊 어떤 장소를 많이 보는지: 같은 탭에서 처음 열 때 한 번만 남긴다(실패해도 조용히).
       visitTracker.placeView(item.id);
@@ -22242,6 +22850,8 @@
     // opts.fromBack: 뒤로가기(popstate)로 닫힌 경우 — 앱에 머문다(브라우저가 이미 한 칸 되돌렸다).
     function closeDetail(opts) {
       const options = opts || {};
+      // v109: 사진 뷰어가 상세 위에 떠 있으면 뷰어부터 닫한다(뒤로가기 레이어도 함께 정리).
+      if (photoViewer.open) closePhotoViewer();
       // fromBack: 뒤로가기(popstate)가 닫은 경우 — 브라우저가 이미 한 칸 되돌렸으니 가이드로 또 보내지 않는다.
       const stay = !!options.stay || !!options.fromBack;
       const toGuide = !stay && detailFromGuide && guideOrigin;
@@ -23799,6 +24409,8 @@
     if (document.addEventListener) {
       document.addEventListener("keydown", (e) => {
         if (!e || e.key !== "Escape") return;
+        // v109: 전체 화면 사진 뷰어가 떠 있으면 Escape는 뷰어만 닫는다(handlePhotoKeydown).
+        if (photoViewer.open) return;
         if (suggestUi.open) { closeSuggestSheet(); return; }
         // v98: PC에서도 ESC로 상세 시트를 닫는다(제보 시트처럼).
         const detailSheetEl = document.getElementById("detailSheet");
@@ -23939,7 +24551,11 @@
       sheetDetailBox.addEventListener("click", handleCopyUrlClick);
       sheetDetailBox.addEventListener("click", handleCalendarIcsClick);
       sheetDetailBox.addEventListener("click", handleNearbyClick);
+      // v109: 상세 사진(갤러리 슬라이드·1장짜리 사진)을 누르면 전체 화면 뷰어
+      sheetDetailBox.addEventListener("click", handlePhotoOpenClick);
+      sheetDetailBox.addEventListener("keydown", handlePhotoKeydown);
     }
+    bindPhotoViewer();
 
     // 지도 탭 목록 안에서 펼친 상세의 버튼(캘린더·주소 복사·접기)도 같은 방식으로 받는다.
     const mapListBox = document.getElementById("mapList");
