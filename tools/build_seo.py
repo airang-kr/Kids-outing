@@ -50,8 +50,8 @@ SITE = "https://airangpolzzak.kr/"
 # v107: 아이폰 키보드·하단 탭바 버그 수정 — 캐시 판올만 올린다(공유 카드 그림은 v106 JPG와 같음 → og-wide-v107.jpg).
 # v108: 지역명 검색 오탐 수정 — 캐시 판올만 올린다(공유 카드 그림은 v107 JPG와 같음 → og-wide-v108.jpg).
 # v109: 다중 사진 갤러리·전체 화면 사진 뷰어 — 캐시 판올만 올린다(공유 카드 그림은 v108 JPG와 같음 → og-wide-v109.jpg).
-# v110: 누락 명소 28곳 + 추가 발굴 9곳(명소·상설 전시관·화순 13곳) — 캐시 판올만 올린다(공유 카드 그림은 v109 JPG와 같음 → og-wide-v110.jpg).
-VER = "110"
+# v111: 일일 업데이트(상시 전환 4곳·호미곶 해맞이축전·정보 보강 6곳) — 캐시 판올만 올린다(공유 카드 그림은 v110 JPG와 같음 → og-wide-v111.jpg).
+VER = "111"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
