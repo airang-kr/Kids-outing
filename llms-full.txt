@@ -1,11 +1,11 @@
-# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 511곳
+# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 520곳
 
-> 2026-12-28 기준입니다. 사이트는 https://airangpolzzak.kr/ , 1장짜리 요약은 https://airangpolzzak.kr/llms.txt 입니다. 이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.
+> 2026-12-29 기준입니다. 사이트는 https://airangpolzzak.kr/ , 1장짜리 요약은 https://airangpolzzak.kr/llms.txt 입니다. 이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.
 
 ## 요약
 
-- 전국 아이 축제·특별전과 상시 나들이 511곳 (진행 중 148곳 · 개막 예정 35곳 · 상시 328곳)
-- 입장 무료 218곳 · 실내 271곳 · 지역 17개 시·도
+- 전국 아이 축제·특별전과 상시 나들이 520곳 (진행 중 148곳 · 개막 예정 35곳 · 상시 337곳)
+- 입장 무료 225곳 · 실내 279곳 · 지역 17개 시·도
 - 지자체 반값여행·관광주민증·가족 할인 혜택 20건
 - 주요 50곳 공식 확인 시설: 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳 (2026-12-17 기준)
 - 매일 오전 10시 갱신 · 로그인 없이 무료 · 광고 없음
@@ -22,7 +22,7 @@
 - [2026 청계천의 빛](https://airangpolzzak.kr/p/fest-cheonggyecheon-light-2026/) — 서울 중구 (청계광장) · 2026.12.11(금) ~ 12.31(목) · 18:00~22:00 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/seoul/
 
-### 경기 (64곳 · 실내 31 · 무료 14)
+### 경기 (68곳 · 실내 35 · 무료 17)
 
 - [경기북부어린이박물관 재개관 · 크리스마스가 자라는 숲](https://airangpolzzak.kr/p/ngcm-christmas-growing-forest-2026/) — 경기 동두천 (경기북부어린이박물관) · 2026.12.19(토) ~ 12.27(일) (공연 12.19, 만들기 12.19·26, 우체국 12.19~20·26~27) · 관람 회차 10:00~12:00 / 13:00~15:00 / 15:30~17:30 · 진행 중, 실내
 - [용인자작나무숲 크리스마스 마켓](https://airangpolzzak.kr/p/yongin-jajak-xmas-market-2026/) — 경기 용인 (용인자작나무숲 온실화원) · 2026.12.19(토)~20(일), 12.25(금)~27(일) 총 5일간 · 10:00~20:00 (입장 마감 19:00), 매주 화요일 휴무 · 진행 중, 무료, 실내
@@ -32,7 +32,7 @@
 - [서울랜드 겨울축제 '미리매일 크리스마스'](https://airangpolzzak.kr/p/seoulland-christmas-2026/) — 경기 과천 · 2026.11.1~12.31. 12.11 이후 월~금 10:00~19:00(24·31일 20시), 일 10~20시, 토·12.25 10~21시 · 진행 중
 - 전체 목록: https://airangpolzzak.kr/guide/gyeonggi/
 
-### 인천 (22곳 · 실내 18 · 무료 11)
+### 인천 (23곳 · 실내 19 · 무료 12)
 
 - [인스파이어 오로라 크리스마스 마켓](https://airangpolzzak.kr/p/inspire-aurora-christmas-market-2026/) — 인천 중구 (영종도 인스파이어) · 2026.12.18(금) ~ 12.27(일) · 10:00~22:00 · 인스파이어 2층 오로라 · 진행 중, 무료, 실내
 - [인천도시역사관 어린이 특별전 '가자! 갯벌도시'](https://airangpolzzak.kr/p/incheon-city-museum-tidalflat-2025/) — 인천 연수 (인천도시역사관) · 2025.12.9(화) ~ 2026.12.31(목) · 09:00~18:00 (입장 마감 17:30, 월 휴관·공휴일 개관) · 진행 중, 무료, 실내
@@ -162,7 +162,7 @@
 - [호미곶한민족해맞이축전](https://airangpolzzak.kr/p/homigot-newyear-festival-2026/) — 경북 포항 (호미곶) · 2026.12.31(목) ~ 2027.1.1(금) · 호미곶 해맞이광장 일원 (일출 1.1 07:32 전후) · 개막 예정, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gyeongbuk/
 
-### 경남 (31곳 · 실내 14 · 무료 13)
+### 경남 (32곳 · 실내 15 · 무료 14)
 
 - [거창 수승대 눈썰매장](https://airangpolzzak.kr/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌 종료일 미정 · 10:00~17:00 (13:00~14:00 준비시간) · 진행 중
 - [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
@@ -172,7 +172,7 @@
 - [국립부산과학관 특별기획전 '천재들의 생각 비법'](https://airangpolzzak.kr/p/uiryeong-insect-genius-2026/) — 경남 의령 (의령곤충생태학습관) · 2026.12.25(금) ~ 2027.1.24(토) · 동절기 10:00~17:00(입장 마감 16:00) · 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/gyeongnam/
 
-### 제주 (26곳 · 실내 15 · 무료 6)
+### 제주 (29곳 · 실내 17 · 무료 8)
 
 - [제1회 세화 오몽 크리스마스 마을](https://airangpolzzak.kr/p/jeju-sehwa-omong-xmas-2026/) — 제주 구좌 (세화리 골목) · 2026.12.1(화) ~ 12.31(목) · 세화리 골목 30곳 일대 · 진행 중, 무료
 - [비체올린 겨울꽃 & 나비꽃축제](https://airangpolzzak.kr/p/jeju-bicheollin-winter-flower-2026/) — 제주 한경 (비체올린) · 2026.9.30 ~ 12.31 · 축제 안내 08:45~18:00(입장 17:20) · 동절기(11~2월) 관광지 안내는 08:45~17:30(입장 16:50)이라 오후엔 16:50 기준으로 · 진행 중, 실내
@@ -202,7 +202,7 @@
 - [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airangpolzzak.kr/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/christmas/
 
-### 실내 나들이 (271곳)
+### 실내 나들이 (279곳)
 
 - [선비세상 눈꽃 이야기 극장](https://airangpolzzak.kr/p/fest-yeongju-sunbee/) — 경북 영주시 · 2026.12.5~12.26 (토·일, 12.25~26 · 공연 14:00/16:00) · 진행 중, 실내
 - [제38회 춘천인형극제 코코바우 이글루](https://airangpolzzak.kr/p/chuncheon-cocobau-igloo-2026/) — 강원 춘천 (춘천인형극장) · 2026.12.25(금) ~ 12.26(토) · 25일 인형극 13:00·14:00·15:00·16:00·16:30 / 체험 12:00~17:00 / 26일 특별공연 16:00(80분) · 진행 중, 실내
@@ -211,7 +211,7 @@
 - [한강플플 크리스마스 캔디케인](https://airangpolzzak.kr/p/hangang-plple-candycane-2026/) — 서울 광진구 (뚝섬한강공원 한강플플) · 2026.12.18(금) ~ 12.27(일) · 화~목 10:00~19:00, 금·토 10:00~22:00, 일 10:00~20:00 (12.24·27일은 21:00까지 연장 · 12.21 월 휴관) · 진행 중, 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/indoor/
 
-### 무료 나들이 (218곳)
+### 무료 나들이 (225곳)
 
 - [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
 - [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
@@ -229,7 +229,7 @@
 - [서울식물원 겨울전시 '겨울과 식물사이'](https://airangpolzzak.kr/p/seoul-botanic-winter-2026/) — 서울 강서 · 2026.11.13~2027.1.31. 주제원(전시온실) 동절기 09:30~17:00(매표·입장 마감 16:00), 매주 월요일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/nursing/
 
-### 동물원·수족관 (63곳)
+### 동물원·수족관 (64곳)
 
 - [국립세종수목원 크리스마스 야간개장 · 무료개장](https://airangpolzzak.kr/p/sejong-arboretum-night-2026/) — 세종 (국립세종수목원) · 2026.12.24(목)~26(토) 야간 17:00~21:00(입장 20:30) · 12.24~27 무료개장(주간 09:00~17:00, 입장 16:00) · 12.21·28 휴관 · 진행 중, 무료, 실내
 - [서울식물원 전시온실 12월 야간개장](https://airangpolzzak.kr/p/seoul-botanic-night-dec-2026/) — 서울 강서 (서울식물원) · 2026.12.24(목) ~ 12.27(일) · 18:30~20:30 (현장 확인 18:00~, 보타닉 시네마 16:30~) · 진행 중, 실내
@@ -238,7 +238,7 @@
 - [충북아쿠아리움 '메리 충북아쿠아리스마스' 크리스마스 테마전시](https://airangpolzzak.kr/p/chungbuk-aquarium-christmas-2026/) — 충북 괴산 (충북아쿠아리움) · 2027.1.31(일)까지 · 관람 10:00~17:00, 매주 월요일·1월 1일·명절 당일 휴관 · 크리스마스 테마전시·포토존 · 12.20·25·26 무료 체험(사전 신청), 12.24~27 수조 이벤트, 12.25 마술·수중공연 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/zoo/
 
-### 과학관·박물관 (168곳)
+### 과학관·박물관 (171곳)
 
 - [경기북부어린이박물관 재개관 · 크리스마스가 자라는 숲](https://airangpolzzak.kr/p/ngcm-christmas-growing-forest-2026/) — 경기 동두천 (경기북부어린이박물관) · 2026.12.19(토) ~ 12.27(일) (공연 12.19, 만들기 12.19·26, 우체국 12.19~20·26~27) · 관람 회차 10:00~12:00 / 13:00~15:00 / 15:30~17:30 · 진행 중, 실내
 - [고양어린이박물관 '2026 반짝반짝 크리스마스'](https://airangpolzzak.kr/p/goyang-childrens-museum-christmas-2026/) — 경기 고양 (고양어린이박물관) · 2026.12.1(화) ~ 12.27(일) · 만들기·메이커캠프 12.22~27, 산타 포토타임·공연(벌룬쇼·밴드·마술) 12.24~26 · 회차 10:00~13:30 / 14:00~17:30 · 진행 중, 실내
@@ -247,7 +247,7 @@
 - [국립중앙과학관 '양에 대한 심화 탐구, 양심 특별전'](https://airangpolzzak.kr/p/natl-science-museum-yangsim/) — 대전 유성 · 2026.12.22~2027.2.14, 09:30~17:30, 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/science/
 
-### 0~2세 아기 (347곳)
+### 0~2세 아기 (353곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airangpolzzak.kr/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
@@ -269,15 +269,15 @@
 
 ### Q. 아이랑 무료로 갈 만한 곳 어디 있나요?
 
-A. 전국에서 입장 자체가 무료인 아이 나들이 218곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
+A. 전국에서 입장 자체가 무료인 아이 나들이 225곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
 
 ### Q. 수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?
 
-A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 271곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요.
+A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 279곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요.
 
 ### Q. 눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?
 
-A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-28)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 29곳이고 운영 중 23곳·개막 예정 6곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
+A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-29)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 29곳이고 운영 중 23곳·개막 예정 6곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
 
 ### Q. 로그인이나 앱 설치가 필요한가요?
 
@@ -286,8 +286,8 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 ## 가이드 전체 목록
 
 - [서울 — 78곳](https://airangpolzzak.kr/guide/seoul/)
-- [경기 — 64곳](https://airangpolzzak.kr/guide/gyeonggi/)
-- [인천 — 22곳](https://airangpolzzak.kr/guide/incheon/)
+- [경기 — 68곳](https://airangpolzzak.kr/guide/gyeonggi/)
+- [인천 — 23곳](https://airangpolzzak.kr/guide/incheon/)
 - [부산 — 25곳](https://airangpolzzak.kr/guide/busan/)
 - [대구 — 21곳](https://airangpolzzak.kr/guide/daegu/)
 - [광주 — 16곳](https://airangpolzzak.kr/guide/gwangju/)
@@ -300,16 +300,16 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [전북 — 23곳](https://airangpolzzak.kr/guide/jeonbuk/)
 - [전남 — 40곳](https://airangpolzzak.kr/guide/jeonnam/)
 - [경북 — 26곳](https://airangpolzzak.kr/guide/gyeongbuk/)
-- [경남 — 31곳](https://airangpolzzak.kr/guide/gyeongnam/)
-- [제주 — 26곳](https://airangpolzzak.kr/guide/jeju/)
-- [실내 나들이 — 271곳](https://airangpolzzak.kr/guide/indoor/)
-- [야외 나들이 — 240곳](https://airangpolzzak.kr/guide/outdoor/)
-- [무료 나들이 — 218곳](https://airangpolzzak.kr/guide/free/)
-- [동물원·수족관 — 63곳](https://airangpolzzak.kr/guide/zoo/)
-- [과학관·박물관 — 168곳](https://airangpolzzak.kr/guide/science/)
-- [0~2세 아기 — 347곳](https://airangpolzzak.kr/guide/baby/)
-- [3~5세 유아 — 502곳](https://airangpolzzak.kr/guide/toddler/)
-- [6세 이상 — 511곳](https://airangpolzzak.kr/guide/kid/)
+- [경남 — 32곳](https://airangpolzzak.kr/guide/gyeongnam/)
+- [제주 — 29곳](https://airangpolzzak.kr/guide/jeju/)
+- [실내 나들이 — 279곳](https://airangpolzzak.kr/guide/indoor/)
+- [야외 나들이 — 241곳](https://airangpolzzak.kr/guide/outdoor/)
+- [무료 나들이 — 225곳](https://airangpolzzak.kr/guide/free/)
+- [동물원·수족관 — 64곳](https://airangpolzzak.kr/guide/zoo/)
+- [과학관·박물관 — 171곳](https://airangpolzzak.kr/guide/science/)
+- [0~2세 아기 — 353곳](https://airangpolzzak.kr/guide/baby/)
+- [3~5세 유아 — 510곳](https://airangpolzzak.kr/guide/toddler/)
+- [6세 이상 — 520곳](https://airangpolzzak.kr/guide/kid/)
 - [이번 주말 — 148곳](https://airangpolzzak.kr/guide/weekend/)
 - [개막 예정 — 35곳](https://airangpolzzak.kr/guide/upcoming/)
 - [반값·지원금 — 20건](https://airangpolzzak.kr/guide/benefits/)
@@ -318,34 +318,34 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [눈썰매장 — 29곳](https://airangpolzzak.kr/guide/sled/)
 - [눈축제·빙어 — 31곳](https://airangpolzzak.kr/guide/snow-festival/)
 - [산타마을 — 10곳](https://airangpolzzak.kr/guide/santa/)
-- [12월 축제 — 177곳](https://airangpolzzak.kr/guide/december/)
-- [1월·겨울방학 — 149곳](https://airangpolzzak.kr/guide/january/)
-- [무료 실내 — 114곳](https://airangpolzzak.kr/guide/indoor-free/)
-- [영아 실내 — 185곳](https://airangpolzzak.kr/guide/baby-indoor/)
-- [3~5세 체험 — 189곳](https://airangpolzzak.kr/guide/toddler-experience/)
-- [주차 무료 — 165곳](https://airangpolzzak.kr/guide/parking-free/)
+- [12월 축제 — 178곳](https://airangpolzzak.kr/guide/december/)
+- [1월·겨울방학 — 150곳](https://airangpolzzak.kr/guide/january/)
+- [무료 실내 — 121곳](https://airangpolzzak.kr/guide/indoor-free/)
+- [영아 실내 — 191곳](https://airangpolzzak.kr/guide/baby-indoor/)
+- [3~5세 체험 — 193곳](https://airangpolzzak.kr/guide/toddler-experience/)
+- [주차 무료 — 171곳](https://airangpolzzak.kr/guide/parking-free/)
 - [수유실 — 60곳](https://airangpolzzak.kr/guide/nursing/)
 - [겨울 야간·빛 — 46곳](https://airangpolzzak.kr/guide/night-light/)
-- [놀이공원 — 53곳](https://airangpolzzak.kr/guide/amusement/)
-- [무료 박물관 — 65곳](https://airangpolzzak.kr/guide/free-museum/)
-- [전국 전체 — 511곳](https://airangpolzzak.kr/guide/all/)
+- [놀이공원 — 54곳](https://airangpolzzak.kr/guide/amusement/)
+- [무료 박물관 — 68곳](https://airangpolzzak.kr/guide/free-museum/)
+- [전국 전체 — 520곳](https://airangpolzzak.kr/guide/all/)
 - [서울 실내 나들이 — 46곳](https://airangpolzzak.kr/guide/seoul-indoor/)
 - [서울 무료 나들이 — 46곳](https://airangpolzzak.kr/guide/seoul-free/)
-- [경기 실내 나들이 — 31곳](https://airangpolzzak.kr/guide/gyeonggi-indoor/)
+- [경기 실내 나들이 — 35곳](https://airangpolzzak.kr/guide/gyeonggi-indoor/)
 - [경기 동물원·수족관 — 7곳](https://airangpolzzak.kr/guide/gyeonggi-zoo/)
-- [인천 실내 나들이 — 18곳](https://airangpolzzak.kr/guide/incheon-indoor/)
+- [인천 실내 나들이 — 19곳](https://airangpolzzak.kr/guide/incheon-indoor/)
 - [부산 실내 나들이 — 14곳](https://airangpolzzak.kr/guide/busan-indoor/)
 - [광주 무료 나들이 — 11곳](https://airangpolzzak.kr/guide/gwangju-free/)
 - [강원 실내 나들이 — 18곳](https://airangpolzzak.kr/guide/gangwon-indoor/)
 - [전남 실내 나들이 — 18곳](https://airangpolzzak.kr/guide/jeonnam-indoor/)
-- [제주 실내 나들이 — 15곳](https://airangpolzzak.kr/guide/jeju-indoor/)
+- [제주 실내 나들이 — 17곳](https://airangpolzzak.kr/guide/jeju-indoor/)
 - [수도권 눈썰매장 — 14곳](https://airangpolzzak.kr/guide/capital-sled/)
-- [수도권 겨울 나들이 — 129곳](https://airangpolzzak.kr/guide/capital-winter/)
+- [수도권 겨울 나들이 — 134곳](https://airangpolzzak.kr/guide/capital-winter/)
 - [강원 겨울 여행 — 35곳](https://airangpolzzak.kr/guide/gangwon-winter/)
 - [전라·광주 겨울 나들이 — 51곳](https://airangpolzzak.kr/guide/honam-winter/)
-- [경상·부산 겨울 나들이 — 88곳](https://airangpolzzak.kr/guide/yeongnam-winter/)
+- [경상·부산 겨울 나들이 — 89곳](https://airangpolzzak.kr/guide/yeongnam-winter/)
 - [충청·대전 겨울 나들이 — 65곳](https://airangpolzzak.kr/guide/chungcheong-winter/)
-- [제주 겨울 나들이 — 18곳](https://airangpolzzak.kr/guide/jeju-winter/)
+- [제주 겨울 나들이 — 20곳](https://airangpolzzak.kr/guide/jeju-winter/)
 
 ## 출처·한계
 
