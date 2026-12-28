@@ -51,11 +51,12 @@ SITE = "https://airangpolzzak.kr/"
 # v108: 지역명 검색 오탐 수정 — 캐시 판올만 올린다(공유 카드 그림은 v107 JPG와 같음 → og-wide-v108.jpg).
 # v109: 다중 사진 갤러리·전체 화면 사진 뷰어 — 캐시 판올만 올린다(공유 카드 그림은 v108 JPG와 같음 → og-wide-v109.jpg).
 # v111: 일일 업데이트(상시 전환 4곳·호미곶 해맞이축전·정보 보강 6곳) — 캐시 판올만 올린다(공유 카드 그림은 v110 JPG와 같음 → og-wide-v111.jpg).
+# v116: UI 개편 3종(예약 오픈 1줄 콤팩트·이번 주말 사진 3배·상세 히어로 사진) + 아이폰 Safari 상단 잘림·스와이프 과민 닫기 수정 — 캐시 판올만 올린다(그림은 v115 JPG와 같음 → og-wide-v116.jpg).
 # v115: 미확보 장소 실사 확보 9곳 — 캐시 판올만 올린다(그림은 v114 JPG와 같음 → og-wide-v115.jpg).
 # v114: 찜 코스(폴더)·?picks 공유 확장, 예약 오픈 띠, 자연어 검색 — 그림은 v113 JPG와 같음 → og-wide-v114.jpg.
 # v113: 겨울방학 신규 1차 배치 44곳 — 캐시 판올만 올린다(그림은 v112 JPG와 같음 → og-wide-v113.jpg).
 # v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
-VER = "115"
+VER = "116"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.

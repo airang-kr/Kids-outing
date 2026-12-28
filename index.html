@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-XTXGeZCAk0GOhRmDXosBXc8uWmeAUDF2lyrtqBigmB0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-bGE93E7OpwTPvXi2q1oL1N4esWYQqhUvfd/9trIchTw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=115" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=115" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=115" />
+  <link rel="icon" href="icons/icon.svg?v=116" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=116" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=116" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v115.jpg?v=115" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v116.jpg?v=116" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 520곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v115.jpg?v=115" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v116.jpg?v=116" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1467,6 +1467,8 @@
       max-width: 680px;
       margin: 0 auto;
       max-height: 86vh;
+      max-height: calc(100dvh - env(safe-area-inset-top) - 12px);
+      padding-top: env(safe-area-inset-top);
       background: var(--surface);
       border-radius: 22px 22px 0 0;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.22);
@@ -1546,10 +1548,11 @@
     /* ── v90: 상세 시트 1차 UI 개편 — 고정 헤더·하단 바·3초 요약·접기 ── */
     .detail-sheet .sheet-head.detail-head {
       flex-shrink: 0;
-      padding: 0 12px 6px 16px;
+      margin-top: 2px;
+      padding: 0 18px 4px;
       align-items: center;
       gap: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 0;
     }
     .detail-head .head-text {
       flex: 1 1 auto;
@@ -1579,12 +1582,38 @@
       padding: 2px 6px;
       white-space: nowrap;
     }
-    .detail-sheet { max-height: 90vh; }
+    /* v116: 아이폰 사파리 주소창·툴바가 떠 있을 때 90vh가 가시영역을 넘어 상단 제목이 잘리던 문제 —
+       동적 뷰포트(100dvh)·visualViewport 높이(--app-vvh)에서 안전영역·여백을 뺀 값으로 제한한다. */
+    .detail-sheet { max-height: 90vh; max-height: min(90vh, calc(var(--app-vvh, 100dvh) - env(safe-area-inset-top) - 12px)); padding-top: env(safe-area-inset-top); }
     .detail-sheet > .sheet-body {
       flex: 1 1 auto;
       min-height: 0;
-      padding: 8px 18px 10px;
+      padding: 0 18px 10px;
       gap: 7px;
+      overscroll-behavior: contain;
+    }
+    /* v116: 상세 시트 맨 위 풀와이드 히어로 사진(좌우 -18px로 시트 폭 꽉 차게, 높이 약 230px / 16:10) */
+    .sheet-hero { margin: 0 -18px; flex: 0 0 auto; }
+    .sheet-hero:empty { display: none; }
+    .sheet-hero .sheet-media, .sheet-hero .sheet-gallery { border-radius: 0; }
+    .detail-sheet .sheet-media img { height: 230px; }
+    .detail-sheet .sheet-gallery-slide { aspect-ratio: 16 / 10; }
+    .sheet-hero .img-credit { margin: 5px 18px 0; font-size: 10.5px; line-height: 1.4; }
+    .detail-sheet > .sheet-close {
+      position: absolute;
+      top: calc(34px + env(safe-area-inset-top));
+      right: 12px;
+      z-index: 6;
+      background: rgba(20, 22, 20, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 720px) {
+      .detail-sheet .sheet-media img { height: 300px; }
+      .detail-sheet .sheet-gallery-slide { aspect-ratio: 2 / 1; }
     }
     .detail-sheet .sheet-box { padding: 7px 12px; line-height: 1.48; }
     .detail-sheet .near-box { gap: 0; }
@@ -2655,18 +2684,22 @@
     .nl-hint { margin: 2px 0 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
     .nl-hint b { color: var(--accent); }
 
-    /* v114 이번 주 예약 오픈 띠 */
-    .booking-band { margin: 0 0 2px; padding: 9px 10px 8px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); }
-    .bk-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .bk-title { font-size: 13px; font-weight: 800; color: var(--text); }
-    .bk-sub { font-size: 10.5px; color: var(--text-sub); }
-    .bk-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 2px; }
+    /* v116: 이번 주 예약 오픈 — 1줄 콤팩트 알약(썸네일 40px + 날짜·장소 + 🔔). 예전 163px 초록 상자 → 약 60px */
+    .booking-band { margin: 0 0 2px; padding: 0; border: 0; border-radius: 12px; background: transparent; }
+    .bk-main { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .bk-head { flex: 0 0 auto; max-width: 62px; }
+    .bk-title { display: block; font-size: 11px; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .bk-sub { display: none; }
+    .bk-row { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 1px; }
     .bk-row::-webkit-scrollbar { display: none; }
-    .bk-card { flex: 0 0 156px; display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); text-align: left; font-family: inherit; cursor: pointer; }
-    .bk-when { font-size: 10.5px; font-weight: 800; color: var(--accent); }
-    .bk-name { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .bk-meta { font-size: 10px; line-height: 1.35; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bk-ics { align-self: flex-start; margin-top: 2px; height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+    .bk-card { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 52px; padding: 4px 4px 4px 5px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); text-align: left; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(23, 26, 24, 0.05); }
+    .bk-thumb { flex: 0 0 auto; display: block; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; background: var(--accent-soft); }
+    .bk-thumb.img-fail { display: none; }
+    .bk-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; max-width: 112px; }
+    .bk-when { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bk-name { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.25; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bk-meta { display: none; }
+    .bk-ics { flex: 0 0 auto; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
 
     /* v114 내 코스(찜 폴더) 편집 */
     .courses-box { margin: 10px 0 4px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
@@ -3080,7 +3113,7 @@
     }
     .cur-row::-webkit-scrollbar { display: none; }
     .cur-card {
-      flex: 0 0 172px;
+      flex: 0 0 190px;
       scroll-snap-align: start;
       padding: 0;
       border: 1px solid var(--border);
@@ -3096,7 +3129,7 @@
     .cur-card:active { transform: scale(0.99); }
     .cur-media {
       position: relative;
-      height: 42px;
+      height: 118px; /* v116: 42px 납작 띠 → 118px (190px 폭 16:10) */
       background: var(--surface-2);
     }
     .cur-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -4172,7 +4205,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=115" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=116" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4544,9 +4577,11 @@
   <div class="backdrop" id="backdrop"></div>
   <section class="sheet detail-sheet" id="detailSheet" aria-modal="true" role="dialog">
     <div class="sheet-handle" id="detailHandle"></div>
-    <div class="sheet-head detail-head" id="sheetHead"></div>
+    <button class="sheet-close" id="sheetCloseBtn" type="button" aria-label="닫기">✕</button>
     <div class="sheet-body" id="detailBody">
       <div id="sheetContent" style="display:flex;flex-direction:column;gap:7px;">
+        <div id="sheetHero" class="sheet-hero" aria-label="대표 사진"></div>
+        <div class="sheet-head detail-head" id="sheetHead"></div>
         <div id="sheetDetail" style="display:flex;flex-direction:column;gap:7px;"></div>
       </div>
     </div>
@@ -4767,11 +4802,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=115"></script>
-  <script src="data/tourapi.js?v=115"></script>
-  <script src="data/benefits.js?v=115"></script>
-  <script src="data/facilities.js?v=115"></script>
-  <script src="data/weather.js?v=115"></script>
+  <script src="assets/core.js?v=116"></script>
+  <script src="data/tourapi.js?v=116"></script>
+  <script src="data/benefits.js?v=116"></script>
+  <script src="data/facilities.js?v=116"></script>
+  <script src="data/weather.js?v=116"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -22418,7 +22453,7 @@
       "sheet-img": "(min-width: 720px) 660px, 100vw",
       "gal-img": "(min-width: 720px) 660px, 100vw",
       "pick-img": "(min-width: 720px) 420px, 100vw",
-      "cur-img": "172px",
+      "cur-img": "190px",
       "near-thumb": "64px",
       "mp-thumb": "54px",
       "diary-img": "56px"
@@ -22477,7 +22512,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=115";
+    const GALLERY_SRC = "data/gallery.js?v=116";
     const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
     let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
     const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
@@ -22639,7 +22674,7 @@
     // renderDetailSheet 뒤에 부른다: 스크롤 추적(패시브+rAF) · 현재 위치 복원 · 둘째 사진 미리 읽기.
     function initGallerySlider() {
       if (typeof document.querySelector !== "function") return false;
-      const root = document.querySelector("#sheetDetail .sheet-gallery");
+      const root = document.querySelector("#detailSheet .sheet-gallery");
       if (!root) return false;
       const track = root.querySelector ? root.querySelector(".sheet-gallery-track") : null;
       if (!track) return false;
@@ -24495,6 +24530,14 @@
       return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + "(" + wd + ") " + hh + ":" + mm;
     }
 
+    // v116: 알약 칩용 짧은 날짜 — "12/29 09:00" (요일 생략, 1줄에 들어가게)
+    function shortBookingWhen(ms) {
+      const d = new Date(Number(ms) + 9 * 3600000);
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + hh + ":" + mm;
+    }
+
     function bookingBandItems(nowMs) {
       const now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
       if (!window.KidsCore || typeof KidsCore.bookingOpenSchedule !== "function") return [];
@@ -24521,18 +24564,23 @@
       if (!rows.length) { box.hidden = true; box.innerHTML = ""; return; }
       const cards = rows.map((row) => {
         const item = row.item;
-        const label = String((item.bookingOpen && item.bookingOpen.label) || "").trim();
-        const meta = [compactRegion(item), label ? "오픈 " + label : ""].filter(Boolean).join(" · ");
-        const rel = row.days === 0 ? " · 오늘" : (row.days === 1 ? " · 내일" : (row.days === 2 ? " · 모레" : ""));
-        return `<article class="bk-card" data-bk-open="${escapeHtml(item.id)}" role="button" tabindex="0">
-            <span class="bk-when">${escapeHtml(bookingWhenLabel(row.start) + rel)}</span>
-            <span class="bk-name">${escapeHtml(item.title)}</span>
-            <span class="bk-meta">${escapeHtml(meta)}</span>
-            <button class="bk-ics" type="button" data-bk-ics="${escapeHtml(item.id)}">📅 캘린더 알림</button>
+        const rel = row.days === 0 ? " 오늘" : (row.days === 1 ? " 내일" : (row.days === 2 ? " 모레" : ""));
+        // v116: 1줄 콤팩트 알약 — 실제 등록 사진 썸네일 40px + 짧은 날짜·장소명 + 🔔(.ics) 버튼
+        const thumb = itemImage(item);
+        const thumbHtml = thumb
+          ? imageTag(thumb, "", "bk-thumb", true, false)
+          : `<span class="bk-thumb" aria-hidden="true"></span>`;
+        return `<article class="bk-card" data-bk-open="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="${escapeHtml(item.title)} · ${escapeHtml(bookingWhenLabel(row.start) + rel)} · 상세 보기">
+            ${thumbHtml}
+            <span class="bk-info">
+              <span class="bk-when">${escapeHtml(shortBookingWhen(row.start) + rel)}</span>
+              <span class="bk-name">${escapeHtml(item.title)}</span>
+            </span>
+            <button class="bk-ics" type="button" data-bk-ics="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 캘린더 알림 넣기" title="캘린더 10분 전 알림">🔔</button>
           </article>`;
       }).join("");
       box.innerHTML = `<div class="bk-main">
-          <div class="bk-head"><span class="bk-title">🎟️ 이번 주 예약 오픈</span><span class="bk-sub">누르면 상세 · 📅로 캘린더 10분 전 알림</span></div>
+          <div class="bk-head"><span class="bk-title">🎟️ 이번 주 예약 오픈</span><span class="bk-sub">누르면 상세 · 🔔로 캘린더 10분 전 알림</span></div>
           <div class="bk-row">${cards}</div>
         </div>`;
       box.hidden = false;
@@ -26186,9 +26234,11 @@
         : (photos.length === 1 ? singlePhotoHtml(item, photos[0]) : "");
       // v90: 3초 요약 → 사진 → 💡 할인 꿀팁 → 요금·일정 → 주차·아이·편의(접힘) → 근처 → 확인 줄 → 후기.
       // 길찾기·저장·공유는 시트 하단 고정 바, 닫기·제목은 스티키 헤더에 있다.
+      // v116: 사진은 시트 맨 위 풀와이드 히어로(#sheetHero)에 먼저 놓고, 그 아래 뱃지·제목(#sheetHead) → 3초 요약 → 꿀팁 → 요금.
+      const heroBox = document.getElementById("sheetHero");
+      if (heroBox) heroBox.innerHTML = mediaHtml;
       document.getElementById("sheetDetail").innerHTML =
         summaryCardHtml(item, detail)
-        + mediaHtml
         + discountBoxHtml(item, detail)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
@@ -26342,8 +26392,26 @@
       return true;
     }
 
-    const SHEET_DRAG_CLOSE_PX = 80;      // 이만큼(px) 내리면 닫기
-    const SHEET_DRAG_CLOSE_SPEED = 0.55; // px/ms — 짧게라도 빠르게 튕기면 닫기
+    // v116: "살짝만 내려도 창이 닫힌다" 제보 — 본문은 130px 이상(핸들은 64px 이상) 내려야 닫고,
+    // 빠른 튕김도 충분히 내렸을 때만(본문 80px·속도 1.2px/ms) 닫는다. 스크롤이 1px이라도 내려가 있으면 시작/진행 모두 취소.
+    const SHEET_DRAG_CLOSE_PX = 130;        // 본문에서 이만큼(px) 내리면 닫기
+    const SHEET_DRAG_HANDLE_CLOSE_PX = 64;  // 손잡이에서 이만큼 내리면 닫기
+    const SHEET_DRAG_CLOSE_SPEED = 1.2;     // px/ms — 이 속도로 튕기더라도 최소 이동량 이상 내렸을 때만
+    const SHEET_DRAG_FLICK_MIN_BODY = 80;
+    const SHEET_DRAG_FLICK_MIN_HANDLE = 48;
+
+    // v116: 아이폰 사파리 주소창·툴바 높이가 바뀌면 실제 보이는 높이를 --app-vvh에 넣어 시트 max-height에 반영.
+    function syncAppViewportHeight() {
+      try {
+        const vv = window.visualViewport;
+        const h = vv && vv.height ? Math.round(Number(vv.height)) : 0;
+        const root = document.documentElement;
+        if (h > 0 && root && root.style && typeof root.style.setProperty === "function") {
+          root.style.setProperty("--app-vvh", h + "px");
+        }
+        return h;
+      } catch (err) { return 0; }
+    }
 
     function sheetTouchPoint(ev) {
       if (!ev) return null;
@@ -26390,8 +26458,8 @@
         if (!fromHandle && sheetDragBlockedTarget(ev)) return;
         const point = sheetTouchPoint(ev);
         if (!point) return;
-        const atTop = fromHandle || !bodyEl || !(Number(bodyEl.scrollTop) > 0);
-        if (!atTop) return; // 내용을 한창 내려 보는 중이면 스크롤이 먼저지, 시트를 끌지 않는다
+        // v116: 본문은 스크롤이 맨 위(scrollTop === 0)일 때만. 손잡이에서도 스크롤이 내려가 있으면 시트를 끌지 않는다.
+        if (!bodyEl || Number(bodyEl.scrollTop) > 0) return;
         drag.tracking = true;
         drag.dragging = false;
         drag.fromHandle = !!fromHandle;
@@ -26408,12 +26476,13 @@
         const dx = point.x - drag.startX;
         const dy = point.y - drag.startY;
         if (!drag.dragging) {
-          if (Math.abs(dx) > Math.abs(dy) + 6) { drag.tracking = false; return; }
-          if (dy <= 4) {
+          // 수평 손짓(사진 갤러리 스와이프 등)은 시트 끌기로 보지 않는다 — 수직이 확실히 우세할 때만.
+          if (Math.abs(dx) > Math.abs(dy) * 1.15 + 2) { drag.tracking = false; return; }
+          if (dy <= 8) {
             if (dy < -6) drag.tracking = false; // 위로 올리는 손짓 = 내용 스크롤
             return;
           }
-          if (!drag.fromHandle && bodyEl && Number(bodyEl.scrollTop) > 0) { drag.tracking = false; return; }
+          if (bodyEl && Number(bodyEl.scrollTop) > 0) { drag.tracking = false; return; }
           drag.dragging = true;
           sheet.classList.add("dragging");
         }
@@ -26437,14 +26506,17 @@
         if (!drag.tracking) return;
         const pulled = drag.pulled;
         const wasDragging = drag.dragging;
+        const fromHandle = drag.fromHandle;
         const elapsed = Math.max(1, Date.now() - drag.startedAt);
         drag.tracking = false;
         drag.dragging = false;
         drag.pulled = 0;
         sheet.classList.remove("dragging");
         sheet.style.transform = ""; // .open(translateY(0)) 또는 닫힘(105%)으로 transition이 이어 받는다
-        const flicked = pulled >= 24 && pulled / elapsed >= SHEET_DRAG_CLOSE_SPEED;
-        if (wasDragging && (pulled >= SHEET_DRAG_CLOSE_PX || flicked)) {
+        const minPx = fromHandle ? SHEET_DRAG_HANDLE_CLOSE_PX : SHEET_DRAG_CLOSE_PX;
+        const flickMin = fromHandle ? SHEET_DRAG_FLICK_MIN_HANDLE : SHEET_DRAG_FLICK_MIN_BODY;
+        const flicked = pulled >= flickMin && pulled / elapsed >= SHEET_DRAG_CLOSE_SPEED;
+        if (wasDragging && (pulled >= minPx || flicked)) {
           if (typeof onClose === "function") onClose();
           else { sheet.classList.remove("open"); unlockBodyScroll(); }
         }
@@ -26764,13 +26836,12 @@
 
       document.getElementById("sheetHead").innerHTML = `
         <div class="head-text">
-          <h3 class="sheet-title">${item.title}</h3>
           <div class="head-badges">
             <span class="badge ${item.kind === "regular" ? "regular" : (festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon"))}">${statusShort}</span>
             ${envBadge}${ticketBadge}${benefitBadgeHtml(item)}${visitBadge}${ratingBadge}
           </div>
+          <h3 class="sheet-title">${item.title}</h3>
         </div>
-        <button class="sheet-close" id="sheetCloseBtn" type="button" aria-label="닫기">✕</button>
       `;
 
       renderDetailSheet(item, detailCache[id] || null);
@@ -26832,6 +26903,11 @@
       const detailWasOpen = detailSheetEl.classList.contains("open");
       document.getElementById("backdrop").classList.add("open");
       detailSheetEl.classList.add("open");
+      syncAppViewportHeight();
+      // v116: 열자마자 사진(히어로)이 맨 위에서 시작하도록 스크롤을 맨 위로 되돌린다.
+      const detailBodyReset = document.getElementById("detailBody");
+      if (detailBodyReset) detailBodyReset.scrollTop = 0;
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { if (detailBodyReset) detailBodyReset.scrollTop = 0; });
       if (!detailWasOpen) {
         lockBodyScroll();
         // 뒤로가기(안드로이드 버튼·iOS 스와이프)로 이 시트만 닫히도록 히스토리 한 칸을 둔다.
@@ -28600,6 +28676,7 @@
     document.addEventListener("focusout", scheduleKbClose);
     if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
       window.visualViewport.addEventListener("resize", () => {
+        syncAppViewportHeight();
         scrollAnchorY = currentScrollY();
         syncKbOpen();
       });
@@ -28638,6 +28715,12 @@
       // v109: 상세 사진(갤러리 슬라이드·1장짜리 사진)을 누르면 전체 화면 뷰어
       sheetDetailBox.addEventListener("click", handlePhotoOpenClick);
       sheetDetailBox.addEventListener("keydown", handlePhotoKeydown);
+    }
+    // v116: 히어로(#sheetHero)로 옮긴 사진도 같은 위임으로 크게 보기
+    const sheetHeroBox = document.getElementById("sheetHero");
+    if (sheetHeroBox) {
+      sheetHeroBox.addEventListener("click", handlePhotoOpenClick);
+      sheetHeroBox.addEventListener("keydown", handlePhotoKeydown);
     }
     bindPhotoViewer();
 
