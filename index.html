@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-tr7oLZsAWtEwfBUUy/LyAkE7C6nqanKZpAyuoIP5H/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-9NbAbxwhzQKQ5oi70FVPXvpDgifdHaeEQv1gjjAVDpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=113" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=113" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=113" />
+  <link rel="icon" href="icons/icon.svg?v=114" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=114" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=114" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v113.jpg?v=113" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v114.jpg?v=114" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 511곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v113.jpg?v=113" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v114.jpg?v=114" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -2647,6 +2647,63 @@
     .fac-chip { height: 34px; font-size: 12px; padding: 0 12px; }
     .fac-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
+    /* v114 자연어 검색 예시 칩·해석 안내 */
+    .nl-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 0; }
+    .nl-chips::-webkit-scrollbar { display: none; }
+    .nl-chip { flex: 0 0 auto; height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .nl-chip:active { background: var(--accent-soft); }
+    .nl-hint { margin: 2px 0 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); font-size: 11.5px; line-height: 1.45; color: var(--text-sub); }
+    .nl-hint b { color: var(--accent); }
+
+    /* v114 이번 주 예약 오픈 띠 */
+    .booking-band { margin: 0 0 2px; padding: 9px 10px 8px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); }
+    .bk-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .bk-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .bk-sub { font-size: 10.5px; color: var(--text-sub); }
+    .bk-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 2px; }
+    .bk-row::-webkit-scrollbar { display: none; }
+    .bk-card { flex: 0 0 156px; display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); text-align: left; font-family: inherit; cursor: pointer; }
+    .bk-when { font-size: 10.5px; font-weight: 800; color: var(--accent); }
+    .bk-name { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .bk-meta { font-size: 10px; line-height: 1.35; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bk-ics { align-self: flex-start; margin-top: 2px; height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+
+    /* v114 내 코스(찜 폴더) 편집 */
+    .courses-box { margin: 10px 0 4px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+    .courses-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .courses-head b { font-size: 13px; color: var(--text); }
+    .courses-new { height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .courses-hint { margin-top: 5px; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+    .course-form { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding: 9px; border: 1px dashed var(--border); border-radius: 11px; background: var(--surface-2); }
+    .course-form input, .course-form textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 9px; padding: 8px 9px; font-family: inherit; font-size: 16px; color: var(--text); background: var(--surface); }
+    .course-form textarea { min-height: 52px; resize: vertical; }
+    .course-form-acts { display: flex; gap: 6px; }
+    .course-form-acts button { flex: 1; height: 32px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--text-sub); }
+    .course-form-acts .cf-save { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .course-card { margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+    .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .course-name { font-size: 13px; font-weight: 800; color: var(--text); }
+    .course-note { margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--text-sub); white-space: pre-wrap; }
+    .course-x { border: 0; background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; padding: 2px 4px; font-family: inherit; }
+    .course-items { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+    .course-item { display: flex; align-items: center; gap: 6px; padding: 6px 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+    .course-num { flex: 0 0 18px; height: 18px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .course-item-title { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; background: transparent; border: 0; padding: 0; text-align: left; font-family: inherit; }
+    .course-mini { flex: 0 0 auto; width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-sub); font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; padding: 0; }
+    .course-mini[disabled] { opacity: .35; cursor: default; }
+    .course-adds { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border); }
+    .course-adds-t { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+    .course-add-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .course-add-btn { max-width: 100%; height: 28px; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .course-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .course-btn { height: 31px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .course-btn.primary { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .pick-num { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 4px; vertical-align: middle; }
+    .picks-map { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--blue); background: var(--surface); color: var(--blue); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .picks-acts { flex-wrap: wrap; align-items: center; }
+    .course-map-bar { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--blue); border-radius: 11px; background: var(--blue-soft); font-size: 12px; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .course-map-bar button { flex: 0 0 auto; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--blue); background: var(--surface); color: var(--blue); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+
     /* 공유받은 찜 목록(?picks=) 띠 */
     .picks-band {
       margin: 0 0 10px;
@@ -4102,11 +4159,11 @@
         <li><a href="p/cheongyang-chilgapsan-ice-fountain/index.html">제19회 칠갑산 얼음분수축제</a><span> · 충남 청양</span></li>
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
+        <li><a href="p/fest-hwacheon-sancheoneo-2027/index.html">2027 얼음나라화천 산천어축제</a><span> · 강원 화천</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
         <li><a href="p/magok-wish-village-2026/index.html">2026 마곡위시빌리지 (발산역 크리스마스 광장)</a><span> · 서울 강서 (마곡문화거리)</span></li>
         <li><a href="p/countdown-busan-2027/index.html">2027 카운트다운 부산 (광안리해수욕장)</a><span> · 부산 수영구 (광안리해수욕장)</span></li>
-        <li><a href="p/ansan-winter-light-land-2026/index.html">2026 안산 겨울 빛의 나라</a><span> · 경기 안산 (안산문화광장)</span></li>
-        <li><a href="p/daejeon-oworld-redmagic/index.html">대전오월드 겨울축제 &#x27;오월드 레드매직(RED MAGIC)&#x27;</a><span> · 대전 중구</span></li>
+        <li><a href="p/seoul-plaza-on-ice-2026/index.html">서울광장 스케이트장 &#x27;SEOUL ON ICE&#x27;</a><span> · 서울 중구 (서울광장)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -4115,7 +4172,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=113" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=114" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4134,8 +4191,15 @@
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input class="search-input" id="searchInput" type="search" enterkeyhint="search" placeholder="축제명, 지역, 주차장, 무료 키워드 검색" />
+        <input class="search-input" id="searchInput" type="search" enterkeyhint="search" placeholder="축제명, 지역, 무료·실내 키워드 검색" />
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <!-- v114: 자연어·다중 조건 검색 예시 칩(서울/전국 기준 — 특정 거주지 예시 없음) -->
+      <div class="nl-chips" id="nlChips" role="group" aria-label="예시 검색어">
+        <button class="nl-chip" type="button" data-nl-chip="서울 무료 실내">서울 무료 실내</button>
+        <button class="nl-chip" type="button" data-nl-chip="겨울방학 눈썰매">겨울방학 눈썰매</button>
+        <button class="nl-chip" type="button" data-nl-chip="빙어">빙어</button>
+        <button class="nl-chip" type="button" data-nl-chip="실내 수유실">실내 수유실</button>
       </div>
     </div>
   </header>
@@ -4156,6 +4220,9 @@
 
     <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) — v106: 자리 예약(CLS 제거) -->
     <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천"></section>
+
+    <!-- v114: 이번 주 예약 오픈 띠 — 공식 확인된 bookingOpen이 7일 안에 있는 곳만 -->
+    <section class="booking-band" id="bookingBand" aria-label="이번 주 예약 오픈" hidden></section>
 
     <!-- 지금 시즌 바로가기 — v75: 날짜와 실제 데이터로 자동 생성(기존 고정 8칩·중복 칩 제거) -->
     <div class="season-row" id="seasonRow">
@@ -4225,6 +4292,9 @@
 
     <section class="curation" id="curationRows" aria-label="오늘의 큐레이션"></section>
 
+    <!-- v114: 자연어 검색 조건 해석 안내 -->
+    <div class="nl-hint" id="nlHint" hidden></div>
+
     <div class="section-head" id="sectionHead">
       <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 511곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
@@ -4246,6 +4316,9 @@
         <span class="suggest-cta-s">오류·고칠 점을 알려 주세요</span>
       </button>
     </div>
+
+    <!-- v114: 코스 지도 보기 — 코스에 담긴 곳만 지도에 표시할 때 위 띠 -->
+    <div class="course-map-bar" id="courseMapBar" hidden></div>
 
     <section class="map-panel" id="mapPanel" hidden>
       <div class="map-stage">
@@ -4694,11 +4767,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=113"></script>
-  <script src="data/tourapi.js?v=113"></script>
-  <script src="data/benefits.js?v=113"></script>
-  <script src="data/facilities.js?v=113"></script>
-  <script src="data/weather.js?v=113"></script>
+  <script src="assets/core.js?v=114"></script>
+  <script src="data/tourapi.js?v=114"></script>
+  <script src="data/benefits.js?v=114"></script>
+  <script src="data/facilities.js?v=114"></script>
+  <script src="data/weather.js?v=114"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -6501,80 +6574,79 @@
             ]
       },
       {
-            "id": "fest-hwacheon-sancheoneo-2027",
-            "checkedAt": "2026-12-23",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/46/4071246_image2_1.jpg",
-            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-            "lat": 38.1087286,
-            "lng": 127.7115939,
-            "kind": "festival",
-            "region": "chungcheong",
-            "regionLabel": "강원 화천",
-            "title": "2027 얼음나라화천 산천어축제",
-            "status": "soon",
-            "statusLabel": "1.9 개막",
-            "env": "outdoor",
-            "period": "2027.1.9(토)~1.31(일) 23일. 평일 09:00~18:00(접수 08:30~17:00), 주말 08:30~18:00(접수 07:00~17:00). 밤낚시 19:00~21:00",
-            "fee": "입장료 없음(체험별 유료). 얼음낚시·루어낚시·맨손잡기 일반 25,000원 / 우대 20,000원, 15,000원 상당 화천사랑상품권 또는 농특산물 교환권 환급. 눈썰매 5,000원(3,000원 환급), 얼음썰매 5,000원, 실내얼음조각광장 5,000원",
-            "freeChild": "초등학생 미만 무료(보호자 동반). 실내얼음조각광장은 미취학 무료. 맨손잡기는 14세 이상만 참가",
-            "booking": "예약 낚시터(상류)는 온라인 예매, 현장 낚시터(하류)는 당일 선착순. 2027 온라인 예매 일정은 12.20 이후 공지 예정",
-            "parkingShort": "임시주차장 9곳 + 주말 09~18시 20분 간격 순환 셔틀",
-            "parkingTips": [
-                  "청소년수련관 임시주차장은 캠핑카·카라반 출입 통제. 캠핑카는 제3터널 둔치 전용 구역을 이용하세요.",
-                  "주말 현장 낚시 접수는 07시에 시작해 셔틀 첫차(09시)보다 이릅니다. 주말 오전을 노린다면 숙박 후 직접 이동하는 편이 낫습니다."
-            ],
-            "kidTips": [
-                  "현장·예약 접수처 옆에 유아쉼터·수유실·유모차 대여·물품보관함이 09~18시 운영됩니다.",
-                  "주말엔 오전에 현장 낚시터가 마감되는 날이 많습니다. 36개월 미만과 간다면 평일이나 예약 낚시터를 노리세요.",
-                  "얼음 위 체험이라 36개월 미만은 관람·눈썰매 위주가 현실적입니다. 맨손잡기는 14세 이상만 가능합니다."
-            ],
-            "url": "https://www.narafestival.com/01_icenara/",
-            "ages": [
-                  "toddler",
-                  "kid"
-            ]
+        "id": "fest-hwacheon-sancheoneo-2027",
+        "checkedAt": "2026-12-23",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/46/4071246_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "lat": 38.1087286,
+        "lng": 127.7115939,
+        "kind": "festival",
+        "region": "chungcheong",
+        "regionLabel": "강원 화천",
+        "title": "2027 얼음나라화천 산천어축제",
+        "status": "soon",
+        "statusLabel": "1.9 개막",
+        "env": "outdoor",
+        "period": "2027.1.9(토)~1.31(일) 23일. 평일 09:00~18:00(접수 08:30~17:00), 주말 08:30~18:00(접수 07:00~17:00). 밤낚시 19:00~21:00",
+        "fee": "입장료 없음(체험별 유료). 얼음낚시·루어낚시·맨손잡기 일반 25,000원 / 우대 20,000원, 15,000원 상당 화천사랑상품권 또는 농특산물 교환권 환급. 눈썰매 5,000원(3,000원 환급), 얼음썰매 5,000원, 실내얼음조각광장 5,000원",
+        "freeChild": "초등학생 미만 무료(보호자 동반). 실내얼음조각광장은 미취학 무료. 맨손잡기는 14세 이상만 참가",
+        "booking": "예약 낚시터(상류)는 온라인 예매(12/31 15:00 우리은행 2TM 오픈 예정), 현장 낚시터(하류)는 당일 선착순",
+        "parkingShort": "임시주차장 9곳 + 주말 09~18시 20분 간격 순환 셔틀",
+        "parkingTips": [
+          "청소년수련관 임시주차장은 캠핑카·카라반 출입 통제. 캠핑카는 제3터널 둔치 전용 구역을 이용하세요.",
+          "주말 현장 낚시 접수는 07시에 시작해 셔틀 첫차(09시)보다 이릅니다. 주말 오전을 노린다면 숙박 후 직접 이동하는 편이 낫습니다."
+        ],
+        "kidTips": [
+          "현장·예약 접수처 옆에 유아쉼터·수유실·유모차 대여·물품보관함이 09~18시 운영됩니다.",
+          "주말엔 오전에 현장 낚시터가 마감되는 날이 많습니다. 36개월 미만과 간다면 평일이나 예약 낚시터를 노리세요.",
+          "얼음 위 체험이라 36개월 미만은 관람·눈썰매 위주가 현실적입니다. 맨손잡기는 14세 이상만 가능합니다."
+        ],
+        "url": "https://www.narafestival.com/01_icenara/",
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "bookingOpen": {
+          "label": "12/31 15:00",
+          "at": "2026-12-31T15:00:00+09:00",
+          "openStart": "2026-12-31T15:00:00+09:00",
+          "note": "예약접수 얼음낚시 온라인 예매가 12/31(목) 15:00 우리은행 2TM(2tm.co.kr)에서 열려요(예정). 결빙·시스템 사정으로 일정이 바뀔 수 있어요."
+        }
       },
       {
-            "id": "fest-pyeongchang-trout-2027",
-            "checkedAt": "2026-12-26",
-            "image": "https://images.pexels.com/photos/6831093/pexels-photo-6831093.jpeg?auto=compress&cs=tinysrgb&w=1440",
-            "image_credit": "참고 사진 · Tima Miroshnichenko / Pexels (Pexels License) — 실제 장소 사진 아님",
-            "lat": 37.6331225,
-            "lng": 128.5569903,
-            "kind": "festival",
-            "region": "chungcheong",
-            "regionLabel": "강원 평창",
-            "title": "2027 평창송어축제",
-            "status": "soon",
-            "statusLabel": "개막 1.8 · 1.8~2.9",
-            "env": "outdoor",
-            "period": "2027.1.8(금)~2.9(화) 33일, 09:00~17:00(종합매표소 발권 16:00 마감). 진부면 오대천 일원 · 개막 1.1→1.8 연기(12/15 결정), 공식 홈페이지 기준 폐막 2.9 14:00",
-            "fee": "공통 입장권 없이 체험별 요금. 얼음낚시 25,000원·초등 20,000원, 얼음낚시 종합권 43,000원·35,000원, 텐트낚시 39,000원·30,000원, 실내낚시 20,000원, 놀이시설 종합권 30,000원",
-            "freeChild": "미취학 아동은 보호자 동반 시 입장 무료. 단 놀이시설·실내낚시 등 유료 체험은 별도 계산",
-            "booking": "텐트낚시만 온라인 예약(12.15부터), 나머지는 현장 발권",
-            "bookingOpen": {
-                  "label": "12/15",
-                  "at": "2026-12-15T00:00:00+09:00",
-                  "openStart": "2026-12-15T10:00:00+09:00",
-                  "timeGuessed": true,
-                  "note": "텐트낚시 온라인 예약이 12/15부터 열려요. 나머지는 현장 발권이에요."
-            },
-            "parkingShort": "축제장 안내도에 주차장 6곳, 가장 가까운 축제장 주차장 약 180m",
-            "parkingTips": [
-                  "주차 면수·요금은 공식 안내에 없습니다. 진부면민체육공원(약 250m)·하나로마트(약 310m)가 대안입니다.",
-                  "KTX 강릉선 진부(오대산)역에서 진부터미널 경유. 이름이 비슷한 평창역과 다른 역이니 예매 때 확인하세요."
-            ],
-            "kidTips": [
-                  "포근한 날씨로 오대천이 얼지 않아 개막을 1.1에서 1.8로 미뤘어요(12/15 결정). 공식 홈페이지 첫 화면도 1.8~2.9(오후 2시까지)로 바뀌었어요.",
-                  "1.1~1.7 사이 얼음낚시·텐트낚시를 예약해 둔 경우, 숙소 무료 취소 기한을 먼저 보고 예약처리 방법을 축제위원회(033-336-4000)에 확인하세요.",
-                  "얼음 위 활동이라 방수 장갑·미끄럼 방지 신발이 필수. 송어는 1인 2마리까지만 반출됩니다.",
-                  "폐막일 2.9는 14시에 끝나고 매표는 매일 16시 마감이라 오전 방문이 안전합니다."
-            ],
-            "url": "https://festival700.or.kr/",
-            "ages": [
-                  "toddler",
-                  "kid"
-            ]
+        "id": "fest-pyeongchang-trout-2027",
+        "checkedAt": "2026-12-26",
+        "image": "https://images.pexels.com/photos/6831093/pexels-photo-6831093.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Tima Miroshnichenko / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 37.6331225,
+        "lng": 128.5569903,
+        "kind": "festival",
+        "region": "chungcheong",
+        "regionLabel": "강원 평창",
+        "title": "2027 평창송어축제",
+        "status": "soon",
+        "statusLabel": "개막 1.8 · 1.8~2.9",
+        "env": "outdoor",
+        "period": "2027.1.8(금)~2.9(화) 33일, 09:00~17:00(종합매표소 발권 16:00 마감). 진부면 오대천 일원 · 개막 1.1→1.8 연기(12/15 결정), 공식 홈페이지 기준 폐막 2.9 14:00",
+        "fee": "공통 입장권 없이 체험별 요금. 얼음낚시 25,000원·초등 20,000원, 얼음낚시 종합권 43,000원·35,000원, 텐트낚시 39,000원·30,000원, 실내낚시 20,000원, 놀이시설 종합권 30,000원",
+        "freeChild": "미취학 아동은 보호자 동반 시 입장 무료. 단 놀이시설·실내낚시 등 유료 체험은 별도 계산",
+        "booking": "텐트낚시만 온라인 예약(개장일 확정 후 오픈 — 12.18 공지 기준 미정), 나머지는 현장 발권",
+        "parkingShort": "축제장 안내도에 주차장 6곳, 가장 가까운 축제장 주차장 약 180m",
+        "parkingTips": [
+          "주차 면수·요금은 공식 안내에 없습니다. 진부면민체육공원(약 250m)·하나로마트(약 310m)가 대안입니다.",
+          "KTX 강릉선 진부(오대산)역에서 진부터미널 경유. 이름이 비슷한 평창역과 다른 역이니 예매 때 확인하세요."
+        ],
+        "kidTips": [
+          "포근한 날씨로 오대천이 얼지 않아 개막을 1.1에서 1.8로 미뤘어요(12/15 결정). 공식 홈페이지 첫 화면도 1.8~2.9(오후 2시까지)로 바뀌었어요.",
+          "1.1~1.7 사이 얼음낚시·텐트낚시를 예약해 둔 경우, 숙소 무료 취소 기한을 먼저 보고 예약처리 방법을 축제위원회(033-336-4000)에 확인하세요.",
+          "얼음 위 활동이라 방수 장갑·미끄럼 방지 신발이 필수. 송어는 1인 2마리까지만 반출됩니다.",
+          "폐막일 2.9는 14시에 끝나고 매표는 매일 16시 마감이라 오전 방문이 안전합니다."
+        ],
+        "url": "https://festival700.or.kr/",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
       },
       {
             "id": "fest-hongcheon-kkongkkong-2027",
@@ -7319,40 +7391,57 @@
             ]
       },
             {
-                  "id": "seoul-plaza-on-ice-2026",
-                  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg/1280px-Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg",
-                  "image_credit": "Republic of Korea / Wikimedia Commons (CC BY-SA 2.0)",
-                  "checkedAt": "2026-12-13",
-                  "lat": 37.5656412,
-                  "lng": 126.9779943,
-                  "kind": "festival",
-                  "region": "capital",
-                  "regionLabel": "서울 중구 (서울광장)",
-                  "title": "서울광장 스케이트장 'SEOUL ON ICE'",
-                  "status": "live",
-                  "statusLabel": "진행 중(~2027.2.9) · 1,000원",
-                  "env": "outdoor",
-                  "period": "2026.12.18(금) ~ 2027.2.9(화) · 일~목 10:00~21:30, 금·토 ~다음날 00:30 (12.24·12.31은 01:00까지)",
-                  "fee": "1회 1,000원 (스케이트화·헬멧·무릎보호대 대여 포함) · 개장일 12.18 무료 · 20인 이상 단체 30% 할인",
-                  "freeChild": "2020년생(만 6세) 및 이전 출생만 입장 — 유아는 빙판에 오를 수 없음",
-                  "discountTips": ["1회(1시간) 1,000원에 스케이트화·헬멧·무릎보호대 대여 포함. 20인 이상 단체 30% 할인(700원).", "2020년생(만 6세) 및 이전 출생자만 입장 — 36개월 등 유아는 빙판에 오를 수 없어요. 스케이트화는 180mm부터.", "개장일(12.18)은 17:30부터 전 회차 무료(현장 발권만).", "네이버 예약(회차당 300명)+현장 300명, 다음 주 이용분은 매주 월 10:00 오픈."],
-                  "discountSource": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
-                  "discountCheckedAt": "2026-12-23",
-                  "booking": "네이버 예약(회차당 300명) + 현장 판매(300명) · 다음 주 이용분은 매주 월 10:00 오픈",
-                  "parkingShort": "시청역 주변 공영주차장 (지하철 1·2호선 시청역 5번 출구)",
-                  "parkingTips": [
-                        "서울광장에는 주차장이 없어 시청역 인근 공영주차장을 쓰고, 1·2호선 시청역 5번 출구로 나오면 광장이 바로 앞입니다.",
-                        "회차당 600명(온라인 300·현장 300)이라 주말과 크리스마스 주간은 네이버 예약이 안전해요. 다음 주 이용분은 매주 월요일 10:00에 열립니다."
+              "id": "seoul-plaza-on-ice-2026",
+              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg/1280px-Seoul_Plaza_IceSatingRink_20150106_03_%2815598454103%29.jpg",
+              "image_credit": "Republic of Korea / Wikimedia Commons (CC BY-SA 2.0)",
+              "checkedAt": "2026-12-13",
+              "lat": 37.5656412,
+              "lng": 126.9779943,
+              "kind": "festival",
+              "region": "capital",
+              "regionLabel": "서울 중구 (서울광장)",
+              "title": "서울광장 스케이트장 'SEOUL ON ICE'",
+              "status": "live",
+              "statusLabel": "진행 중(~2027.2.9) · 1,000원",
+              "env": "outdoor",
+              "period": "2026.12.18(금) ~ 2027.2.9(화) · 일~목 10:00~21:30, 금·토 ~다음날 00:30 (12.24·12.31은 01:00까지)",
+              "fee": "1회 1,000원 (스케이트화·헬멧·무릎보호대 대여 포함) · 개장일 12.18 무료 · 20인 이상 단체 30% 할인",
+              "freeChild": "2020년생(만 6세) 및 이전 출생만 입장 — 유아는 빙판에 오를 수 없음",
+              "discountTips": [
+                "1회(1시간) 1,000원에 스케이트화·헬멧·무릎보호대 대여 포함. 20인 이상 단체 30% 할인(700원).",
+                "2020년생(만 6세) 및 이전 출생자만 입장 — 36개월 등 유아는 빙판에 오를 수 없어요. 스케이트화는 180mm부터.",
+                "개장일(12.18)은 17:30부터 전 회차 무료(현장 발권만).",
+                "네이버 예약(회차당 300명)+현장 300명, 다음 주 이용분은 매주 월 10:00 오픈."
+              ],
+              "discountSource": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
+              "discountCheckedAt": "2026-12-23",
+              "booking": "네이버 예약(회차당 300명) + 현장 판매(300명) · 다음 주 이용분은 매주 월 10:00 오픈",
+              "parkingShort": "시청역 주변 공영주차장 (지하철 1·2호선 시청역 5번 출구)",
+              "parkingTips": [
+                "서울광장에는 주차장이 없어 시청역 인근 공영주차장을 쓰고, 1·2호선 시청역 5번 출구로 나오면 광장이 바로 앞입니다.",
+                "회차당 600명(온라인 300·현장 300)이라 주말과 크리스마스 주간은 네이버 예약이 안전해요. 다음 주 이용분은 매주 월요일 10:00에 열립니다."
+              ],
+              "kidTips": [
+                "입장 기준이 2020년생 및 이전 출생자라 돌 지난 아이는 빙판에 들어갈 수 없어요. 6세 이상 형제가 있으면 함께, 아니면 광장 밖 서로장터(딸기 아이스마켓)·해치 굿즈숍과 덕수궁 산책으로 바꾸는 편이 좋아요.",
+                "스케이트화는 180mm부터라 발이 작은 아이는 신을 수 없고, 장갑은 꼭 챙겨야 합니다(매표소 1,500원).",
+                "비·폭설·강풍, 미세먼지 비상저감조치·초미세먼지 경보가 있으면 운영을 멈춥니다."
+              ],
+              "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
+              "ages": [
+                "kid"
+              ],
+              "bookingOpen": {
+                "label": "매주 월 10:00",
+                "repeat": {
+                  "freq": "WEEKLY",
+                  "byday": [
+                    "MO"
                   ],
-                  "kidTips": [
-                        "입장 기준이 2020년생 및 이전 출생자라 돌 지난 아이는 빙판에 들어갈 수 없어요. 6세 이상 형제가 있으면 함께, 아니면 광장 밖 서로장터(딸기 아이스마켓)·해치 굿즈숍과 덕수궁 산책으로 바꾸는 편이 좋아요.",
-                        "스케이트화는 180mm부터라 발이 작은 아이는 신을 수 없고, 장갑은 꼭 챙겨야 합니다(매표소 1,500원).",
-                        "비·폭설·강풍, 미세먼지 비상저감조치·초미세먼지 경보가 있으면 운영을 멈춥니다."
-                  ],
-                  "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
-                  "ages": [
-                        "kid"
-                  ],
+                  "time": "10:00",
+                  "until": "2027-02-01T23:59:59+09:00"
+                },
+                "note": "다음 주 이용분이 매주 월요일 10:00에 네이버 예약으로 열려요(회차당 300명). 현장 판매 300명도 있어요."
+              }
             },
             {
                   "id": "bucheon-iceworld-2026",
@@ -8146,7 +8235,19 @@
               "ages": [
                 "toddler",
                 "kid"
-              ]
+              ],
+              "bookingOpen": {
+                "label": "매주 월 10:00",
+                "repeat": {
+                  "freq": "WEEKLY",
+                  "byday": [
+                    "MO"
+                  ],
+                  "time": "10:00",
+                  "until": "2027-02-08T23:59:59+09:00"
+                },
+                "note": "다음 주차 온라인 예매가 매주 월요일 10시에 열려요(1인 최대 5매·2회차까지)."
+              }
             },
                         {
               "id": "gangdong-bread-barbershop-2027",
@@ -10189,41 +10290,53 @@
               ]
             },
 {
-        "id": "jinju-ice-rink-2026",
-        "kind": "festival",
-        "title": "진주시 겨울철 야외스케이트장",
-        "region": "yeongnam",
-        "regionLabel": "경남 진주 (진주실내체육관 남측광장)",
-        "status": "live",
-        "statusLabel": "진행 중(~2027.2.14) · 회차 2,000원",
-        "env": "outdoor",
-        "period": "2026.12.19(토) ~ 2027.2.14(일) · 평일 10:00~17:30 / 주말·공휴일 10:00~20:00 · 회차당 1시간 10분(정빙 20분) · 평일 5회차·주말 최대 7회차",
-        "fee": "회차당 2,000원 (입장료·스케이트·헬멧 대여 포함) · 장갑 필수(현장 구매 2,000원)",
-        "freeChild": "이용 연령: 스케이트장 6세부터 · 썰매장 10세까지 · 눈썰매장 4세부터 (그 외 연령 이용 불가)",
-        "booking": "온라인 60%(진주시 통합예약시스템) + 현장 40% · 매주 월요일 0시에 다음 주 예약 오픈",
-        "parkingShort": "진주실내체육관 남측광장 · 주차 공식 안내 확인",
-        "parkingTips": [
-          "위치: 경남 진주시 남강로 1655 진주실내체육관 남측광장.",
-          "온라인 예약은 진주시 통합예약시스템에서 매주 월요일 0시에 다음 주 이용분이 열려요.",
-          "두꺼운 장갑과 방한복은 개인 준비예요. 문의 010-9701-1700."
-        ],
-        "kidTips": [
-          "아이스링크 2,255㎡와 아이스 튜브 슬라이드, 썰매장·눈썰매장이 함께 있는 겨울 야외 스케이트장이에요.",
-          "스케이트장은 6세 이상, 썰매장은 10세 이하, 눈썰매장은 4세 이상 이용할 수 있어요.",
-          "회차당 1시간 10분 이용이고 회차 사이 20분은 정빙 시간이에요.",
-          "포토존·매점·푸드트럭이 운영돼요."
-        ],
-        "url": "https://www.jinju.go.kr/yeyak/08871/10132/10133.web",
-        "image": "https://images.pexels.com/photos/6289797/pexels-photo-6289797.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · cottonbro studio / Pexels (Pexels License) — 실제 장소 사진 아님",
-        "lat": 35.207816,
-        "lng": 128.125314,
-        "ages": [
-          "toddler",
-          "kid"
-        ],
-        "checkedAt": "2026-12-28"
-      },
+  "id": "jinju-ice-rink-2026",
+  "kind": "festival",
+  "title": "진주시 겨울철 야외스케이트장",
+  "region": "yeongnam",
+  "regionLabel": "경남 진주 (진주실내체육관 남측광장)",
+  "status": "live",
+  "statusLabel": "진행 중(~2027.2.14) · 회차 2,000원",
+  "env": "outdoor",
+  "period": "2026.12.19(토) ~ 2027.2.14(일) · 평일 10:00~17:30 / 주말·공휴일 10:00~20:00 · 회차당 1시간 10분(정빙 20분) · 평일 5회차·주말 최대 7회차",
+  "fee": "회차당 2,000원 (입장료·스케이트·헬멧 대여 포함) · 장갑 필수(현장 구매 2,000원)",
+  "freeChild": "이용 연령: 스케이트장 6세부터 · 썰매장 10세까지 · 눈썰매장 4세부터 (그 외 연령 이용 불가)",
+  "booking": "온라인 60%(진주시 통합예약시스템) + 현장 40% · 매주 월요일 0시에 다음 주 예약 오픈",
+  "parkingShort": "진주실내체육관 남측광장 · 주차 공식 안내 확인",
+  "parkingTips": [
+    "위치: 경남 진주시 남강로 1655 진주실내체육관 남측광장.",
+    "온라인 예약은 진주시 통합예약시스템에서 매주 월요일 0시에 다음 주 이용분이 열려요.",
+    "두꺼운 장갑과 방한복은 개인 준비예요. 문의 010-9701-1700."
+  ],
+  "kidTips": [
+    "아이스링크 2,255㎡와 아이스 튜브 슬라이드, 썰매장·눈썰매장이 함께 있는 겨울 야외 스케이트장이에요.",
+    "스케이트장은 6세 이상, 썰매장은 10세 이하, 눈썰매장은 4세 이상 이용할 수 있어요.",
+    "회차당 1시간 10분 이용이고 회차 사이 20분은 정빙 시간이에요.",
+    "포토존·매점·푸드트럭이 운영돼요."
+  ],
+  "url": "https://www.jinju.go.kr/yeyak/08871/10132/10133.web",
+  "image": "https://images.pexels.com/photos/6289797/pexels-photo-6289797.jpeg?auto=compress&cs=tinysrgb&w=1440",
+  "image_credit": "참고 사진 · cottonbro studio / Pexels (Pexels License) — 실제 장소 사진 아님",
+  "lat": 35.207816,
+  "lng": 128.125314,
+  "ages": [
+    "toddler",
+    "kid"
+  ],
+  "checkedAt": "2026-12-28",
+  "bookingOpen": {
+    "label": "매주 월요일 0시",
+    "repeat": {
+      "freq": "WEEKLY",
+      "byday": [
+        "MO"
+      ],
+      "time": "00:00",
+      "until": "2027-02-08T23:59:59+09:00"
+    },
+    "note": "매주 월요일 0시에 다음 주 이용분(온라인 60%)이 열려요. 당일 현장 발권 40%도 있어요."
+  }
+},
 {
         "id": "uljin-wangpicheon-ice-2026",
         "kind": "festival",
@@ -10453,7 +10566,19 @@
           "baby",
           "toddler",
           "kid"
-        ]
+        ],
+        "bookingOpen": {
+          "label": "매주 화 09:00",
+          "repeat": {
+            "freq": "WEEKLY",
+            "byday": [
+              "TU"
+            ],
+            "time": "09:00",
+            "until": "2027-12-31T23:59:59+09:00"
+          },
+          "note": "매주 화요일 9시에 다음 주 이용분 예약이 열려요(서울시민·생활권)."
+        }
       },
       {
         "id": "petite-france-italy-village",
@@ -11423,36 +11548,63 @@
         ages: ["toddler", "kid"]
       },
       {
-        id: "seoul-sangsang",
+        "id": "seoul-sangsang",
         "checkedAt": "2026-12-25",
         "image": "https://tong.visitkorea.or.kr/cms/resource/64/3539964_image2_1.jpg",
         "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
         "lat": 37.550431,
         "lng": 127.0774945,
-        kind: "regular",
-        region: "capital",
-        regionLabel: "서울 광진구",
-        title: "서울상상나라",
-        env: "indoor",
-        period: "화~일 10:00~18:00 (월 휴관)",
-        fee: "36개월 이상 어린이·성인 4,000원 · 36개월 미만 무료(등본·건강보험증·아기수첩 증빙)",
-        freeChild: "36개월 미만 무료(증빙 지참) · 36개월 미만 2명당 보호자 1인 동반",
-        "discountTips": ["36개월 미만은 무료(등본·건강보험증·아기수첩) — 36개월 미만 2명당 보호자 1인 동반 필수.", "서울시 다둥이 행복카드 소지자(서울시 거주)와 가족은 무료입장(카드·신분증 지참, 단체 불가).", "한부모·기초수급·장애인(동반 성인 1인)·만 65세 이상·국가유공자 등은 무료 — 서울온 앱 자격 확인으로 대체 가능.", "개인 4,000원, 20명 이상 단체 3,000원."],
+        "kind": "regular",
+        "region": "capital",
+        "regionLabel": "서울 광진구",
+        "title": "서울상상나라",
+        "env": "indoor",
+        "period": "화~일 10:00~18:00 (월 휴관)",
+        "fee": "36개월 이상 어린이·성인 4,000원 · 36개월 미만 무료(등본·건강보험증·아기수첩 증빙)",
+        "freeChild": "36개월 미만 무료(증빙 지참) · 36개월 미만 2명당 보호자 1인 동반",
+        "discountTips": [
+          "36개월 미만은 무료(등본·건강보험증·아기수첩) — 36개월 미만 2명당 보호자 1인 동반 필수.",
+          "서울시 다둥이 행복카드 소지자(서울시 거주)와 가족은 무료입장(카드·신분증 지참, 단체 불가).",
+          "한부모·기초수급·장애인(동반 성인 1인)·만 65세 이상·국가유공자 등은 무료 — 서울온 앱 자격 확인으로 대체 가능.",
+          "개인 4,000원, 20명 이상 단체 3,000원."
+        ],
         "discountSource": "https://www.seoulchildrensmuseum.org/reservation/viewAdmission.do",
         "discountCheckedAt": "2026-12-23",
-        booking: "온라인 사전예약 권장(방문일 2주 전 0시 오픈·입장 30분 전까지) · 현장 구매 가능하나 대기",
-        parkingShort: "어린이대공원 정문 주차장 397면(10분당 300원·09~22시) · 유모차 대여 없음",
-        parkingTips: [
+        "booking": "온라인 사전예약 권장(방문일 2주 전 0시 오픈·입장 30분 전까지) · 현장 구매 가능하나 대기",
+        "parkingShort": "어린이대공원 정문 주차장 397면(10분당 300원·09~22시) · 유모차 대여 없음",
+        "parkingTips": [
           "전용 주차장이 없어 어린이대공원 정문 주차장(397면, 10분당 300원)을 써요. 주말·성수기엔 진입 정체가 있어요.",
           "7호선 어린이대공원역 1번 출구(정문)에서 바로 이어져요. 유모차는 1층 안내데스크 뒤에 세워 두고 대여는 안 돼요."
         ],
-        kidTips: [
+        "kidTips": [
           "날씨 좋으면 바로 옆 어린이대공원 산책과 묶기 좋아요.",
           "10:00~18:00(입장 마감 17:00), 매주 월요일·1.1·설·추석 휴관이에요.",
           "36개월 미만은 무료지만 예약 인원에는 넣고, 방문 당일 매표소에서 증빙을 제시해 무료권을 받아요."
         ],
-        url: "https://www.seoulchildrensmuseum.org/",
-        ages: ["baby", "toddler", "kid"]
+        "url": "https://www.seoulchildrensmuseum.org/",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "bookingOpen": {
+          "label": "매일 00시 (2주 전)",
+          "repeat": {
+            "freq": "WEEKLY",
+            "byday": [
+              "SU",
+              "MO",
+              "TU",
+              "WE",
+              "TH",
+              "FR",
+              "SA"
+            ],
+            "time": "00:00",
+            "until": "2027-12-31T23:59:59+09:00"
+          },
+          "note": "방문일 2주 전 0시에 온라인 예약이 열려요(입장 30분 전까지). 현장 구매도 가능하지만 대기가 있어요."
+        }
       },
       {
         id: "daejeon-science",
@@ -11622,7 +11774,12 @@
           "period": "화~일 09:30~17:30 (입장 마감 16:30 · 월요일 휴관)",
           "fee": "상설전시 성인 2,000원 · 초등·청소년 1,000원 / 천체투영관·4D 1,000~1,500원",
           "freeChild": "6세 이하 무료",
-          "discountTips": ["6세 이하(연 나이)는 상설전시관 무료 — 초등학생(7~12세)·청소년 1,000원, 성인 2,000원.", "65세 이상·장애인·국가유공자·기초수급자·차상위·한부모가족 지원대상자는 무료, 다자녀카드 보유자는 상설전시관 개인요금 50% 할인.", "천체투영관은 별도 요금(성인 1,500원, 4~18세 1,000원) — 4세 미만은 입장 불가.", "온라인 사전예약제(관람일 14일 전~), 무료 대상도 인원수만큼 예약. 매주 월요일 휴관(공휴일이면 화요일)."],
+          "discountTips": [
+            "6세 이하(연 나이)는 상설전시관 무료 — 초등학생(7~12세)·청소년 1,000원, 성인 2,000원.",
+            "65세 이상·장애인·국가유공자·기초수급자·차상위·한부모가족 지원대상자는 무료, 다자녀카드 보유자는 상설전시관 개인요금 50% 할인.",
+            "천체투영관은 별도 요금(성인 1,500원, 4~18세 1,000원) — 4세 미만은 입장 불가.",
+            "온라인 사전예약제(관람일 14일 전~), 무료 대상도 인원수만큼 예약. 매주 월요일 휴관(공휴일이면 화요일)."
+          ],
           "discountSource": "https://www.sciencecenter.go.kr/csc/intro/usage",
           "discountCheckedAt": "2026-12-23",
           "booking": "천체투영관·빛놀이터 사전예약 필수 (관람일 14일 전 0시 오픈)",
@@ -11641,7 +11798,25 @@
             "toddler",
             "kid"
           ],
-          "checkedAt": "2026-12-11"
+          "checkedAt": "2026-12-11",
+          "bookingOpen": {
+            "label": "매일 00시 (14일 전)",
+            "repeat": {
+              "freq": "WEEKLY",
+              "byday": [
+                "SU",
+                "MO",
+                "TU",
+                "WE",
+                "TH",
+                "FR",
+                "SA"
+              ],
+              "time": "00:00",
+              "until": "2027-12-31T23:59:59+09:00"
+            },
+            "note": "천체투영관·빛놀이터 사전예약이 관람일 14일 전 0시에 열려요."
+          }
         },
         {
           "id": "seoul-city-science",
@@ -14113,7 +14288,12 @@
         "parkingTips": [
           "주차는 기본 1시간 무료이고 이후에는 요금이 붙어요. 2회차로 길게 보면 요금을 감안하세요."
         ],
-        "kidTips": ["상설전시는 무료지만 36개월 미만 아기도 보호자까지 전원 예약해야 해요.", "관람 30일 전 00시에 온라인 예약이 열리고 1인 7매까지예요. 잔여석만 현장 발권됩니다.", "12.22부터 상설전시 '도시에 살아요'에 《내일의 도시를 만나요》(체험형 13종)가 새로 열려요. 1.31까지 무료 시범운영이에요.", "12.24~27에는 AI 드로잉 로봇이 미래 도시 속 내 모습을 캐리커처로 그려 줘요."],
+        "kidTips": [
+          "상설전시는 무료지만 36개월 미만 아기도 보호자까지 전원 예약해야 해요.",
+          "관람 30일 전 00시에 온라인 예약이 열리고 1인 7매까지예요. 잔여석만 현장 발권됩니다.",
+          "12.22부터 상설전시 '도시에 살아요'에 《내일의 도시를 만나요》(체험형 13종)가 새로 열려요. 1.31까지 무료 시범운영이에요.",
+          "12.24~27에는 AI 드로잉 로봇이 미래 도시 속 내 모습을 캐리커처로 그려 줘요."
+        ],
         "url": "https://child.nmcik.or.kr/",
         "hook": "상설전시 무료 · 1일 2회차 운영",
         "costLabel": "우리 가족 무료",
@@ -14122,7 +14302,25 @@
           "baby",
           "toddler",
           "kid"
-        ]
+        ],
+        "bookingOpen": {
+          "label": "매일 00시 (30일 전)",
+          "repeat": {
+            "freq": "WEEKLY",
+            "byday": [
+              "SU",
+              "MO",
+              "TU",
+              "WE",
+              "TH",
+              "FR",
+              "SA"
+            ],
+            "time": "00:00",
+            "until": "2027-12-31T23:59:59+09:00"
+          },
+          "note": "관람일 30일 전 00시부터 예약할 수 있어요(1인 최대 7매 · 36개월 미만도 예약 필요)."
+        }
       },
       {
         "id": "gimhae-national-children",
@@ -19224,7 +19422,13 @@
                 "toddler",
                 "kid"
               ],
-              "checkedAt": "2026-12-28"
+              "checkedAt": "2026-12-28",
+              "bookingOpen": {
+                "label": "1/20 10:00 (2월분)",
+                "at": "2027-01-20T10:00:00+09:00",
+                "openStart": "2027-01-20T10:00:00+09:00",
+                "note": "매달 20일 10:00에 다음 달 예약이 열려요. 100% 온라인 사전예약제예요."
+              }
             },
             {
               "id": "seonbisesang",
@@ -21971,7 +22175,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=113";
+    const GALLERY_SRC = "data/gallery.js?v=114";
     const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
     let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
     const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
@@ -23978,6 +24182,60 @@
       if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    /* ───────── v114: 이번 주 예약 오픈 띠 ─────────
+     * 공식 확인된 bookingOpen 일정이 앞으로 7일 안에 있는 곳만 모은다(추정 날짜 없음).
+     * 카드를 누르면 상세로, 📅 버튼은 core.js의 .ics(10분 전 알림) 파일을 만든다. */
+    function bookingWhenLabel(ms) {
+      const d = new Date(Number(ms) + 9 * 3600000);
+      const wd = "일월화수목금토".charAt(d.getUTCDay());
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + "(" + wd + ") " + hh + ":" + mm;
+    }
+
+    function bookingBandItems(nowMs) {
+      const now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+      if (!window.KidsCore || typeof KidsCore.bookingOpenSchedule !== "function") return [];
+      const rows = [];
+      ALL_ITEMS.forEach((item) => {
+        if (!hasBookingOpen(item)) return;
+        const sched = KidsCore.bookingOpenSchedule(item, now);
+        if (!sched) return;
+        const days = typeof KidsCore.bookingOpenInDays === "function" ? KidsCore.bookingOpenInDays(item, now) : null;
+        if (days == null || days > 7) return;
+        const repeat = item.bookingOpen && item.bookingOpen.repeat;
+        const dayCount = repeat && repeat.byday ? String(repeat.byday).replace(/[^A-Z]/g, "").length / 2 : 0;
+        rows.push({ item: item, start: sched.start, days: days, daily: dayCount >= 7 });
+      });
+      // 날짜가 정해진 한 번·주간 오픈을 먼저(가까운 순), 매일 반복은 그 뒤에.
+      rows.sort((a, b) => (a.daily === b.daily ? (a.start - b.start) : (a.daily ? 1 : -1)));
+      return rows;
+    }
+
+    function renderBookingBand(show) {
+      const box = document.getElementById("bookingBand");
+      if (!box) return;
+      const rows = show ? bookingBandItems(Date.now()) : [];
+      if (!rows.length) { box.hidden = true; box.innerHTML = ""; return; }
+      const cards = rows.map((row) => {
+        const item = row.item;
+        const label = String((item.bookingOpen && item.bookingOpen.label) || "").trim();
+        const meta = [compactRegion(item), label ? "오픈 " + label : ""].filter(Boolean).join(" · ");
+        const rel = row.days === 0 ? " · 오늘" : (row.days === 1 ? " · 내일" : (row.days === 2 ? " · 모레" : ""));
+        return `<article class="bk-card" data-bk-open="${escapeHtml(item.id)}" role="button" tabindex="0">
+            <span class="bk-when">${escapeHtml(bookingWhenLabel(row.start) + rel)}</span>
+            <span class="bk-name">${escapeHtml(item.title)}</span>
+            <span class="bk-meta">${escapeHtml(meta)}</span>
+            <button class="bk-ics" type="button" data-bk-ics="${escapeHtml(item.id)}">📅 캘린더 알림</button>
+          </article>`;
+      }).join("");
+      box.innerHTML = `<div class="bk-main">
+          <div class="bk-head"><span class="bk-title">🎟️ 이번 주 예약 오픈</span><span class="bk-sub">누르면 상세 · 📅로 캘린더 10분 전 알림</span></div>
+          <div class="bk-row">${cards}</div>
+        </div>`;
+      box.hidden = false;
+    }
+
     /* ───────── 찜 목록 공유(?picks=id1,id2) ─────────
      * 로그인 없이 localStorage에 담은 찜 목록을 주소 하나로 가족에게 보낸다.
      * 받은 사람 화면에는 '공유받은 나들이 후보 N곳' 띠가 목록 위에 먼저 뜬다. */
@@ -23989,27 +24247,61 @@
       return ALL_ITEMS.filter((x) => isFav(x.id)).map((x) => x.id);
     }
 
-    function picksUrlFor(ids) {
+    function picksUrlFor(ids, name, note) {
       const base = String(location.href || "").split("#")[0].split("?")[0];
-      return base + "?picks=" + ids.map((id) => encodeURIComponent(id)).join(",");
+      let url = base + "?picks=" + ids.map((id) => encodeURIComponent(id)).join(",");
+      if (name) url += "&cname=" + encodeURIComponent(String(name));
+      if (note) url += "&cnote=" + encodeURIComponent(String(note));
+      return url;
     }
 
-    function sharePicks() {
-      const ids = favouriteIds().slice(0, PICKS_MAX);
-      if (!ids.length) {
-        showToast("찜한 곳이 없어요. 카드에서 🤍를 눌러 담아 보세요.", 2400);
-        return;
+    // v114: 공유 링크에 함께 실린 코스 이름·메모(?cname=·?cnote=). 주소에서 온 글자는 길이를 줄이고 화면에서 escapeHtml로 그린다.
+    function sharedCourseMeta() {
+      const clean = (value, max) => String(value == null ? "" : value)
+        .replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+      return { name: clean(queryParam.get("cname"), COURSE_NAME_MAX), note: clean(queryParam.get("cnote"), COURSE_NOTE_MAX) };
+    }
+
+    // 코스 이름이 이미 '코스'로 끝나면 '코스 코스'가 되지 않게 한 번만 붙인다.
+    function courseLabel(name) {
+      const text = cleanCourseText(name, COURSE_NAME_MAX);
+      if (!text) return "";
+      return /코스$/.test(text) ? text : text + " 코스";
+    }
+
+    function picksShareText(ids, courseName, courseNote) {
+      const picked = ids.map((id) => ALL_ITEMS.filter((x) => x.id === id)[0]).filter(Boolean);
+      if (courseName) {
+        const lines = picked.slice(0, 8).map((it, idx) => {
+          const meta = [compactRegion(it), railFeeShort(it)].filter(Boolean).join(" · ");
+          return (idx + 1) + ". " + it.title + (meta ? " (" + meta + ")" : "");
+        });
+        if (picked.length > 8) lines.push("외 " + (picked.length - 8) + "곳");
+        const label = courseLabel(courseName) || "나들이 코스";
+        return "🧺 " + label + "예요 🎈" + (courseNote ? "\n" + courseNote : "") + "\n" + lines.join("\n");
       }
       // v80: 받은 사람이 카톡에서 바로 읽고 누르고 싶게 — 목록은 '• 이름 (지역 · 요금)' 형태로.
-      const picked = ids.map((id) => ALL_ITEMS.filter((x) => x.id === id)[0]).filter(Boolean);
       const lines = picked.slice(0, 6).map((it) => {
         const meta = [compactRegion(it), railFeeShort(it)].filter(Boolean).join(" · ");
         return "• " + it.title + (meta ? " (" + meta + ")" : "");
       });
       if (picked.length > 6) lines.push("외 " + (picked.length - 6) + "곳");
-      const text = `이번 주말 아이랑 갈 만한 곳 골라봤어요 🎈\n` + lines.join("\n");
-      trackEvent("picks_share", { count: ids.length });
-      shareTarget("이번 주말 아이랑 갈 곳 " + ids.length + "곳", picksUrlFor(ids), text);
+      return "이번 주말 아이랑 갈 만한 곳 골라봤어요 🎈\n" + lines.join("\n");
+    }
+
+    // course를 넘기면 그 코스(이름·메모·순서 포함)를 공유하고, 없으면 찜한 곳 전체를 공유한다.
+    function sharePicks(course) {
+      const ids = (course && Array.isArray(course.ids) ? course.ids : favouriteIds()).filter((id) => ALL_ITEMS.some((x) => x.id === id)).slice(0, PICKS_MAX);
+      if (!ids.length) {
+        showToast("찜한 곳이 없어요. 카드에서 🤍를 눌러 담아 보세요.", 2400);
+        return;
+      }
+      const name = course ? cleanCourseText(course.name, COURSE_NAME_MAX) : "";
+      const note = course ? cleanCourseText(course.note, COURSE_NOTE_MAX) : "";
+      const text = picksShareText(ids, name, note);
+      const title = name ? courseLabel(name) + " (" + ids.length + "곳)" : "이번 주말 아이랑 갈 곳 " + ids.length + "곳";
+      trackEvent(name ? "course_share" : "picks_share", { count: ids.length });
+      shareTarget(title, picksUrlFor(ids, name, note), text);
     }
 
     function sharedPicksFromQuery() {
@@ -24024,6 +24316,240 @@
       return out.slice(0, PICKS_MAX);
     }
 
+    /* ───────── v114: 내 코스(찜 폴더) — localStorage + 순서·메모·공유 링크 ─────────
+     * 로그인·서버 없이 이 기기에만 저장한다. 코스는 찜(outing_fav_)을 바꾸지 않고 따로 목록을 든다. */
+    const COURSES_KEY = "kidapp_picks_courses_v1";
+    const COURSE_NAME_MAX = 40;
+    const COURSE_NOTE_MAX = 140;
+    let courseFormOpen = false;
+    let editingCourseId = "";
+    let courseMapIds = [];
+    let courseMapName = "";
+
+    function cleanCourseText(value, max) {
+      return String(value == null ? "" : value)
+        .replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+    }
+
+    function validPlaceIds(ids) {
+      const out = [];
+      (Array.isArray(ids) ? ids : []).forEach((id) => {
+        const key = String(id || "");
+        if (key && out.indexOf(key) < 0 && ALL_ITEMS.some((x) => x.id === key)) out.push(key);
+      });
+      return out.slice(0, PICKS_MAX);
+    }
+
+    function loadCourses() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(COURSES_KEY) || "[]");
+        if (!Array.isArray(raw)) return [];
+        return raw.filter((c) => c && c.id && Array.isArray(c.ids)).map((c) => ({
+          id: String(c.id),
+          name: cleanCourseText(c.name, COURSE_NAME_MAX) || "우리 주말 코스",
+          note: cleanCourseText(c.note, COURSE_NOTE_MAX),
+          ids: validPlaceIds(c.ids)
+        }));
+      } catch (err) { return []; }
+    }
+
+    function saveCoursesToStore(list) {
+      try { localStorage.setItem(COURSES_KEY, JSON.stringify(list)); } catch (err) { /* 저장 막힌 화면 */ }
+    }
+
+    function courseById(id) {
+      return loadCourses().filter((c) => c.id === id)[0] || null;
+    }
+
+    function newCourseId() {
+      return "c" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    }
+
+    function createCourse(name, note, ids) {
+      const list = loadCourses();
+      const course = {
+        id: newCourseId(),
+        name: cleanCourseText(name, COURSE_NAME_MAX) || "우리 주말 코스",
+        note: cleanCourseText(note, COURSE_NOTE_MAX),
+        ids: validPlaceIds(ids)
+      };
+      list.push(course);
+      saveCoursesToStore(list.slice(-10));
+      return course;
+    }
+
+    function updateCourse(id, patch) {
+      const list = loadCourses();
+      const hit = list.filter((c) => c.id === id)[0];
+      if (!hit) return null;
+      if (patch && typeof patch.name === "string") hit.name = cleanCourseText(patch.name, COURSE_NAME_MAX) || hit.name;
+      if (patch && typeof patch.note === "string") hit.note = cleanCourseText(patch.note, COURSE_NOTE_MAX);
+      saveCoursesToStore(list);
+      return hit;
+    }
+
+    function deleteCourse(id) {
+      saveCoursesToStore(loadCourses().filter((c) => c.id !== id));
+    }
+
+    function moveCourseItem(id, idx, dir) {
+      const list = loadCourses();
+      const hit = list.filter((c) => c.id === id)[0];
+      if (!hit) return false;
+      const from = Number(idx);
+      const to = dir === "up" ? from - 1 : from + 1;
+      if (!(from >= 0 && from < hit.ids.length && to >= 0 && to < hit.ids.length)) return false;
+      const tmp = hit.ids[from];
+      hit.ids[from] = hit.ids[to];
+      hit.ids[to] = tmp;
+      saveCoursesToStore(list);
+      return true;
+    }
+
+    function removeCourseItem(id, idx) {
+      const list = loadCourses();
+      const hit = list.filter((c) => c.id === id)[0];
+      if (!hit) return false;
+      const at = Number(idx);
+      if (!(at >= 0 && at < hit.ids.length)) return false;
+      hit.ids.splice(at, 1);
+      saveCoursesToStore(list);
+      return true;
+    }
+
+    function addCourseItem(id, placeId) {
+      const list = loadCourses();
+      const hit = list.filter((c) => c.id === id)[0];
+      if (!hit) return false;
+      const pid = String(placeId || "");
+      if (!pid || hit.ids.indexOf(pid) >= 0 || hit.ids.length >= PICKS_MAX || !ALL_ITEMS.some((x) => x.id === pid)) return false;
+      hit.ids.push(pid);
+      saveCoursesToStore(list);
+      return true;
+    }
+
+    // 공유받은 코스를 내 찜에 담고, 코스 이름이 있으면 내 코스로도 저장한다.
+    function importSharedCourse() {
+      sharedPicksIds.forEach((id) => {
+        try { localStorage.setItem("outing_fav_" + id, "1"); } catch (err) { /* 저장 막힌 화면 */ }
+      });
+      const meta = sharedCourseMeta();
+      if (meta.name && sharedPicksIds.length) {
+        const list = loadCourses();
+        const same = list.some((c) => c.name === meta.name && c.ids.join(",") === sharedPicksIds.join(","));
+        if (!same) {
+          list.push({ id: newCourseId(), name: meta.name, note: meta.note, ids: sharedPicksIds.slice(0, PICKS_MAX) });
+          saveCoursesToStore(list.slice(-10));
+        }
+      }
+    }
+
+    function courseCardHtml(course, favs) {
+      const items = validPlaceIds(course.ids).map((id) => ALL_ITEMS.filter((x) => x.id === id)[0]).filter(Boolean);
+      const rows = items.map((it, idx) => `<li class="course-item">
+          <span class="course-num">${idx + 1}</span>
+          <button class="course-item-title" type="button" data-open="${escapeHtml(it.id)}">${escapeHtml(it.title)}</button>
+          <button class="course-mini" type="button" data-course-act="move" data-cid="${escapeHtml(course.id)}" data-idx="${idx}" data-dir="up" aria-label="위로 옮기기" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button class="course-mini" type="button" data-course-act="move" data-cid="${escapeHtml(course.id)}" data-idx="${idx}" data-dir="down" aria-label="아래로 옮기기" ${idx === items.length - 1 ? "disabled" : ""}>↓</button>
+          <button class="course-mini" type="button" data-course-act="remove-item" data-cid="${escapeHtml(course.id)}" data-idx="${idx}" aria-label="코스에서 빼기">✕</button>
+        </li>`).join("");
+      const favIds = (favs || []).map((x) => x.id).filter((id) => course.ids.indexOf(id) < 0);
+      const addBtns = favIds.slice(0, 8).map((id) => {
+        const it = ALL_ITEMS.filter((x) => x.id === id)[0];
+        return it ? `<button class="course-add-btn" type="button" data-course-act="add" data-cid="${escapeHtml(course.id)}" data-id="${escapeHtml(id)}">＋ ${escapeHtml(it.title)}</button>` : "";
+      }).join("");
+      const editing = editingCourseId === course.id;
+      const editForm = editing ? `<div class="course-form">
+            <input id="courseEditNameInput" type="text" maxlength="${COURSE_NAME_MAX}" value="${escapeHtml(course.name)}" placeholder="코스 이름" />
+            <textarea id="courseEditNoteInput" maxlength="${COURSE_NOTE_MAX}" placeholder="메모 (선택)">${escapeHtml(course.note)}</textarea>
+            <div class="course-form-acts"><button type="button" data-course-act="cancel-edit" data-cid="${escapeHtml(course.id)}">취소</button><button class="cf-save" type="button" data-course-act="rename" data-cid="${escapeHtml(course.id)}">저장</button></div>
+          </div>` : "";
+      return `<div class="course-card" data-course="${escapeHtml(course.id)}">
+          <div class="course-top">
+            <div><div class="course-name">🧺 ${escapeHtml(course.name)} <span class="cnt">${items.length}곳</span></div>${course.note ? `<div class="course-note">${escapeHtml(course.note)}</div>` : ""}</div>
+            <button class="course-x" type="button" data-course-act="delete" data-cid="${escapeHtml(course.id)}" aria-label="코스 삭제">✕</button>
+          </div>
+          <ol class="course-items">${rows || `<li class="course-item"><span class="course-item-title">아직 담은 곳이 없어요. 아래에서 찜한 곳을 추가해 보세요.</span></li>`}</ol>
+          ${editForm}
+          ${(favIds.length && course.ids.length < PICKS_MAX) ? `<div class="course-adds"><div class="course-adds-t">찜한 곳에서 추가</div><div class="course-add-row">${addBtns}</div></div>` : ""}
+          <div class="course-acts">
+            <button class="course-btn primary" type="button" data-course-act="share" data-cid="${escapeHtml(course.id)}">🔗 코스 공유</button>
+            <button class="course-btn" type="button" data-course-act="map" data-cid="${escapeHtml(course.id)}">📍 지도로 보기</button>
+            <button class="course-btn" type="button" data-course-act="edit" data-cid="${escapeHtml(course.id)}">✏️ 이름·메모</button>
+          </div>
+        </div>`;
+    }
+
+    function coursesBoardHtml(favs) {
+      const courses = loadCourses();
+      const form = courseFormOpen ? `<div class="course-form">
+          <input id="courseNameInput" type="text" maxlength="${COURSE_NAME_MAX}" value="우리 주말 코스" placeholder="코스 이름 (예: 주말 실내 코스)" />
+          <textarea id="courseNoteInput" maxlength="${COURSE_NOTE_MAX}" placeholder="메모 (선택) — 예: 1층 수유실 먼저 들르기"></textarea>
+          <div class="course-form-acts"><button type="button" data-course-act="cancel-new">취소</button><button class="cf-save" type="button" data-course-act="create">찜한 곳으로 코스 만들기</button></div>
+        </div>` : "";
+      return `<div class="courses-box" id="coursesBox">
+          <div class="courses-head"><b>🧺 내 코스 (찜 폴더)</b><button class="courses-new" type="button" data-course-act="new">＋ 새 코스</button></div>
+          <div class="courses-hint">찜한 곳을 순서대로 묶고 메모를 붙여 링크 하나로 공유해요. ↑↓ 버튼으로 순서를 바꿔요.</div>
+          ${form}
+          ${courses.map((c) => courseCardHtml(c, favs)).join("")}
+        </div>`;
+    }
+
+    function handleCourseAction(act, cid, idx, dir, placeId) {
+      if (act === "new") { courseFormOpen = true; editingCourseId = ""; render(); return; }
+      if (act === "cancel-new") { courseFormOpen = false; render(); return; }
+      if (act === "create") {
+        const favs = favouriteIds();
+        if (!favs.length) { showToast("찜한 곳이 없어요. 카드에서 🤍를 눌러 먼저 담아 주세요.", 2400); return; }
+        const nameEl = document.getElementById("courseNameInput");
+        const noteEl = document.getElementById("courseNoteInput");
+        const course = createCourse(nameEl ? nameEl.value : "", noteEl ? noteEl.value : "", favs);
+        courseFormOpen = false;
+        render();
+        showToast("🧺 ‘" + courseLabel(course.name) + "’를 만들었어요. 순서를 바꾸거나 공유해 보세요.", 2600);
+        return;
+      }
+      if (act === "cancel-edit") { editingCourseId = ""; render(); return; }
+      if (act === "edit") { editingCourseId = editingCourseId === cid ? "" : cid; render(); return; }
+      if (act === "rename") {
+        const nameEl = document.getElementById("courseEditNameInput");
+        const noteEl = document.getElementById("courseEditNoteInput");
+        updateCourse(cid, { name: nameEl ? nameEl.value : "", note: noteEl ? noteEl.value : "" });
+        editingCourseId = "";
+        render();
+        showToast("코스 이름·메모를 저장했어요.", 2000);
+        return;
+      }
+      if (act === "delete") { deleteCourse(cid); editingCourseId = ""; render(); showToast("코스를 삭제했어요.", 1800); return; }
+      if (act === "move") { moveCourseItem(cid, Number(idx), dir); render(); return; }
+      if (act === "remove-item") { removeCourseItem(cid, Number(idx)); render(); return; }
+      if (act === "add") { addCourseItem(cid, placeId); render(); return; }
+      if (act === "share") { const c = courseById(cid); if (c) sharePicks(c); return; }
+      if (act === "map") { const c = courseById(cid); if (c) openCourseMap(c.ids, c.name); return; }
+    }
+
+    function openCourseMap(ids, name) {
+      const valid = validPlaceIds(ids);
+      if (!valid.length) { showToast("지도에 보여 줄 장소가 없어요.", 2000); return; }
+      courseMapIds = valid;
+      courseMapName = String(name || "공유 코스").trim().slice(0, COURSE_NAME_MAX);
+      state.tab = "festival";
+      state.view = "map";
+      state.region = "all";
+      state.theme = "all";
+      state.sub = "all";
+      state.fac = "all";
+      state.age = "all";
+      state.todayOnly = false;
+      state.query = "";
+      if (searchInput) searchInput.value = "";
+      resetMapView();
+      render();
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearCourseMap() { courseMapIds = []; courseMapName = ""; }
+
     function renderPicksBand(show) {
       const box = document.getElementById("picksBand");
       if (!box) return;
@@ -24035,24 +24561,32 @@
         if (hit) items.push(hit);
       });
       if (!items.length) { box.hidden = true; return; }
-      const cards = items.map((item) => {
+      const meta = sharedCourseMeta();
+      const cards = items.map((item, idx) => {
         const photo = itemImage(item);
         const open = openStatusOf(item);
-        const meta = [compactRegion(item), open ? open.label : cardStatus(item).label].filter(Boolean).join(" · ");
+        const line = [compactRegion(item), open ? open.label : cardStatus(item).label].filter(Boolean).join(" · ");
         return `<article class="pick-card" data-picks-open="${escapeHtml(item.id)}" role="button" tabindex="0">
             ${photo ? `<span class="pick-media">${imageTag(photo, item.title, "pick-img")}</span>` : `<span class="pick-media noimg" aria-hidden="true">🎈</span>`}
-            <span class="pick-body"><span class="pick-name">${escapeHtml(item.title)}</span><span class="pick-meta">${escapeHtml(meta)}</span></span>
+            <span class="pick-body"><span class="pick-name"><span class="pick-num">${idx + 1}</span>${escapeHtml(item.title)}</span><span class="pick-meta">${escapeHtml(line)}</span></span>
           </article>`;
       }).join("");
       const allSaved = items.every((x) => isFav(x.id));
+      const titleHtml = meta.name
+        ? `🧺 <b>${escapeHtml(courseLabel(meta.name))}</b> <b>${items.length}</b>곳`
+        : `🔗 공유받은 나들이 후보 <b>${items.length}</b>곳`;
+      const subHtml = meta.note
+        ? `${escapeHtml(meta.note)} · 카드를 누르면 자세히 볼 수 있어요.`
+        : "가족이 골라 보낸 곳이에요. 카드를 누르면 자세히 볼 수 있어요.";
       box.innerHTML = `<div class="picks-head">
-          <div class="picks-title">🔗 공유받은 나들이 후보 <b>${items.length}</b>곳</div>
+          <div class="picks-title">${titleHtml}</div>
           <button class="picks-x" type="button" data-picks-close aria-label="공유 목록 닫기">✕</button>
         </div>
-        <div class="picks-sub">가족이 골라 보낸 곳이에요. 카드를 누르면 자세히 볼 수 있어요.</div>
+        <div class="picks-sub">${subHtml}</div>
         <div class="picks-row">${cards}</div>
         <div class="picks-acts">
           <button class="picks-add ${allSaved ? "on" : ""}" type="button" data-picks-addall ${allSaved ? "disabled" : ""}>${allSaved ? "❤️ 모두 내 찜에 담았어요" : "❤️ 모두 내 찜에 담기"}</button>
+          <button class="picks-map" type="button" data-picks-map>📍 지도 보기</button>
         </div>`;
       box.hidden = false;
     }
@@ -24208,6 +24742,68 @@
       { key: "babyChair", re: /아기의자/, words: "아기의자" }
     ];
 
+    /* ───────── v114: 자연어·다중 조건 검색 파서 ─────────
+     * "서울 무료 실내"·"아기 실내 무료"·"강원 눈썰매"처럼 조건을 이어 쓴 검색어를
+     * 지역(장소 이름·지역 표기에서만, v108) + 입장 무료 + 실내/야외 + 아이 나이 + 시설 + 키워드로 나눠 해석한다.
+     * 한 낱말만 넣은 기존 검색("무료"·"주차장"·"눈썰매")은 v108 그대로 안내 문구까지 본다. */
+    const NL_AGE_WORDS = { "아기": "baby", "영아": "baby", "아가": "baby", "베이비": "baby", "유아": "toddler" };
+    const NL_EXAMPLE_CHIPS = ["서울 무료 실내", "겨울방학 눈썰매", "빙어", "실내 수유실"];
+
+    function nlParseQuery(query) {
+      let raw = String(query == null ? "" : query).trim().toLowerCase();
+      const out = { regionCores: [], regionLabels: [], free: false, freePark: false, env: "", ages: [], facilities: [], keywords: [], labels: [] };
+      if (!raw) return out;
+      if (/무료\s*주차|주차\s*무료/.test(raw)) {
+        out.freePark = true; out.labels.push("무료 주차");
+        raw = raw.replace(/무료\s*주차|주차\s*무료/g, " ");
+      }
+      queryTokens(raw).forEach((t) => {
+        if (t === "무료") { out.free = true; out.labels.push("입장 무료"); return; }
+        if (t === "실내") { out.env = "indoor"; out.labels.push("실내"); return; }
+        if (t === "실외" || t === "야외") { out.env = "outdoor"; out.labels.push("야외"); return; }
+        if (Object.prototype.hasOwnProperty.call(NL_AGE_WORDS, t)) {
+          const age = NL_AGE_WORDS[t];
+          if (out.ages.indexOf(age) < 0) { out.ages.push(age); out.labels.push(age === "baby" ? "0~2세" : "3~5세"); }
+          return;
+        }
+        const regionCore = regionCoreWord(t);
+        if (regionCore) {
+          if (out.regionCores.indexOf(regionCore) < 0) { out.regionCores.push(regionCore); out.regionLabels.push(t); out.labels.push(t); }
+          return;
+        }
+        const facWord = SEARCH_FACILITY_WORDS.find((w) => w.re.test(t));
+        if (facWord) { out.facilities.push(facWord); out.labels.push(facWord.words.split(" ")[0]); return; }
+        out.keywords.push(t);
+      });
+      return out;
+    }
+
+    // v114: 지역 이름은 장소 이름·지역 표기의 '낱말'로 맞춘다 — '대구'가 '해운대구'에 걸리는 식의 부분 문자열 오탐을 막는다.
+    function placeMatchesRegionCore(item, core) {
+      const toks = searchPlaceHaystack(item).split(/[^0-9a-z가-힣]+/).filter(Boolean);
+      for (let i = 0; i < toks.length; i += 1) {
+        const t = toks[i];
+        if (t === core) return true;
+        const base = t.replace(/(시|군|구)$/, "");
+        if (base.length >= 2 && base === core) return true;
+        if (t.indexOf(core) === 0) return true;
+        if (base.length >= 2 && base.indexOf(core) === 0) return true;
+      }
+      return false;
+    }
+
+    // 자연어 검색 해석 한 줄 — 조건이 둘 이상으로 나뉜 검색에서만 보여 준다.
+    function nlParsedHint(query) {
+      const tokens = queryTokens(query);
+      if (tokens.length < 2) return "";
+      const nl = nlParseQuery(query);
+      const parts = [];
+      nl.labels.forEach((l) => parts.push(l));
+      nl.keywords.forEach((k) => parts.push("\u201c" + k + "\u201d"));
+      if (parts.length < 2) return "";
+      return "🔎 " + parts.join(" · ") + " 조건을 함께 적용했어요";
+    }
+
     function queryTokens(query) {
       return String(query == null ? "" : query).trim().toLowerCase().split(/\s+/).filter(Boolean);
     }
@@ -24329,11 +24925,26 @@
     function itemMatchesQuery(item, query) {
       const tokens = queryTokens(query);
       if (!tokens.length) return true;
+      // v114: 조건이 둘 이상인 자연어 검색은 지역·입장 무료·실내/야외·나이·시설·키워드를 따로따로 맞춘다.
+      const nl = nlParseQuery(query);
+      const useNl = tokens.length >= 2 && (nl.free || nl.freePark || nl.env || nl.ages.length || nl.regionCores.length || nl.facilities.length);
+      if (useNl) {
+        if (nl.regionCores.length && !nl.regionCores.every((core) => placeMatchesRegionCore(item, core))) return false;
+        if (nl.free && !(window.KidsCore && KidsCore.isFreeEntry && KidsCore.isFreeEntry(item))) return false;
+        if (nl.freePark && String(item.parkingShort || "").indexOf("무료") < 0) return false;
+        if (nl.env && item.env !== nl.env) return false;
+        if (nl.ages.length) {
+          const ages = Array.isArray(item.ages) ? item.ages : [];
+          if (!nl.ages.some((a) => ages.indexOf(a) >= 0)) return false;
+        }
+        if (nl.facilities.length && !nl.facilities.every((w) => facilityValue(item, null, w.key) === true)) return false;
+        const nlHay = searchHaystack(item);
+        return nl.keywords.every((t) => nlHay.indexOf(t) >= 0);
+      }
       const hay = searchHaystack(item);
-      const placeHay = searchPlaceHaystack(item);
       return tokens.every((t) => {
         const regionCore = regionCoreWord(t);
-        if (regionCore) return placeHay.indexOf(regionCore) >= 0;
+        if (regionCore) return placeMatchesRegionCore(item, regionCore);
         // v112: 시설 낱말(수유실·기저귀·유모차·아기의자)은 안내문 언급이 아니라 확인된 시설 데이터로만 거른다
         // (예: '수유실·유모차 대여는 없다' 문구 때문에 검색에 걸리는 오탐 방지 — v74 B3 그대로).
         const facWord = SEARCH_FACILITY_WORDS.find((w) => w.re.test(t));
@@ -24420,6 +25031,10 @@
     }
 
     function getFiltered() {
+      // v114: 코스 지도 보기 — 코스에 담긴 곳만 지도에 그린다.
+      if (courseMapIds.length && state.view === "map" && state.tab !== "saved") {
+        return ALL_ITEMS.filter((item) => courseMapIds.indexOf(item.id) >= 0);
+      }
       const q = state.query.trim().toLowerCase();
       const tokens = queryTokens(q);
       const theme = state.theme || "all";
@@ -26611,7 +27226,9 @@
       if (!body) {
         body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
       }
-      return tabs + (favs.length ? shareRow : "") + body + careCardHtml() + foot;
+      const hasCourses = loadCourses().length > 0;
+      const board = (favs.length || hasCourses) ? coursesBoardHtml(favs) : "";
+      return tabs + (favs.length ? shareRow : "") + board + body + careCardHtml() + foot;
     }
 
     function bindSavedScreen(grid) {
@@ -26658,6 +27275,17 @@
       grid.querySelectorAll("[data-share-picks]").forEach((btn) => {
         btn.addEventListener("click", () => sharePicks());
       });
+      // v114: 내 코스(찜 폴더) 버튼 — 목록이 다시 그려져도 한 번 붙인 위임 리스너로 받는다.
+      if (grid.dataset && grid.dataset.courseBound !== "1") {
+        grid.dataset.courseBound = "1";
+        grid.addEventListener("click", (e) => {
+          const el = e && e.target;
+          const btn = el && typeof el.closest === "function" ? el.closest("[data-course-act]") : null;
+          if (!btn) return;
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          handleCourseAction(btn.dataset.courseAct || "", btn.dataset.cid || "", btn.dataset.idx, btn.dataset.dir || "", btn.dataset.id || "");
+        });
+      }
       grid.querySelectorAll("[data-care]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (btn.dataset.care === "backup") {
@@ -26849,9 +27477,33 @@
         document.documentElement.classList.toggle("geo-off", !!(geoBar && geoBar.hidden));
       }
 
-      // 공유받은 찜 목록·오늘 날씨 띠는 목록 첫 화면 위쪽에만(검색 중에는 접는다).
+      // 공유받은 찜 목록·오늘 날씨·예약 오픈 띠는 목록 첫 화면 위쪽에만(검색 중에는 접는다).
       renderPicksBand(showTop && state.view === "list");
       renderWeatherBand(showTop && !showMap);
+      renderBookingBand(showTop && state.view === "list");
+
+      // v114: 코스 지도(코스에 담긴 곳만 보기) — 지도 화면을 벗어나면 해제하고, 지도 위 띠로 안내한다.
+      if (!showMap && courseMapIds.length) clearCourseMap();
+      const cmapBar = document.getElementById("courseMapBar");
+      if (cmapBar) {
+        if (showMap && courseMapIds.length) {
+          const n = validPlaceIds(courseMapIds).length;
+          cmapBar.innerHTML = `<span>📍 ${escapeHtml(courseMapName)} 코스 ${n}곳만 지도에 표시 중</span><button type="button" data-course-map-clear>전체 지도 보기</button>`;
+          cmapBar.hidden = false;
+        } else {
+          cmapBar.hidden = true;
+          cmapBar.innerHTML = "";
+        }
+      }
+      // v114: 자연어 검색 예시 칩은 검색어가 비었을 때만, 조건 해석 안내는 검색 중일 때만.
+      const nlChipsEl = document.getElementById("nlChips");
+      if (nlChipsEl) nlChipsEl.hidden = !(showQuick && !searchQ && state.view === "list");
+      const nlHintEl = document.getElementById("nlHint");
+      if (nlHintEl) {
+        const hintText = (searchQ && (state.tab === "festival" || state.tab === "regular")) ? nlParsedHint(searchQ) : "";
+        if (hintText) { nlHintEl.innerHTML = escapeHtml(hintText); nlHintEl.hidden = false; }
+        else { nlHintEl.innerHTML = ""; nlHintEl.hidden = true; }
+      }
 
       // 가로 큐레이션은 검색·테마·필터·지도·혜택 화면에서 접어 목록을 비운다(v74 B4: 필터를 켜면 띠도 함께 숨김).
       const showCuration = showQuick && !showMap && !state.query.trim() && !themeActive && !hasActiveFilter() && state.view === "list";
@@ -27090,6 +27742,32 @@
       });
     })();
 
+    // v114: 이번 주 예약 오픈 띠 — 카드 누르면 상세, 📅 버튼은 .ics 알림 파일
+    (function bindBookingBand() {
+      const box = document.getElementById("bookingBand");
+      if (!box) return;
+      box.addEventListener("click", (e) => {
+        const node = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+        if (!node) return;
+        const icsBtn = node.closest("[data-bk-ics]");
+        if (icsBtn) {
+          if (typeof e.stopPropagation === "function") e.stopPropagation();
+          const item = ALL_ITEMS.filter((x) => x.id === icsBtn.dataset.bkIcs)[0];
+          if (item) downloadBookingIcs(item);
+          return;
+        }
+        const card = node.closest("[data-bk-open]");
+        if (card) openDetail(card.dataset.bkOpen);
+      });
+      box.addEventListener("keydown", (e) => {
+        if (!e || (e.key !== "Enter" && e.key !== " ")) return;
+        const card = e.target && e.target.closest ? e.target.closest("[data-bk-open]") : null;
+        if (!card) return;
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        openDetail(card.dataset.bkOpen);
+      });
+    })();
+
     // 가로 큐레이션 카드 — 누르면 그 장소 상세로.
     (function bindCuration() {
       const box = document.getElementById("curationRows");
@@ -27196,8 +27874,18 @@
     })();
 
     document.getElementById("mapBack").addEventListener("click", () => {
+      if (courseMapIds.length) { clearCourseMap(); render(); return; }
       resetMapView();
       renderMap();
+    });
+
+    // v114: 코스 지도 위 띠의 '전체 지도 보기'
+    const courseMapBarEl = document.getElementById("courseMapBar");
+    if (courseMapBarEl) courseMapBarEl.addEventListener("click", (e) => {
+      const btn = e && e.target && typeof e.target.closest === "function" ? e.target.closest("[data-course-map-clear]") : null;
+      if (!btn) return;
+      clearCourseMap();
+      render();
     });
 
     const mapJumpBtn = document.getElementById("mapJump");
@@ -27533,6 +28221,21 @@
       state.query = "";
       searchClear.classList.remove("show");
       render();
+    });
+    // v114: 예시 검색어 칩 — 누르면 검색창에 넣고 바로 자연어 검색한다.
+    const nlChipsEl = document.getElementById("nlChips");
+    if (nlChipsEl) nlChipsEl.addEventListener("click", (e) => {
+      const btn = e && e.target && typeof e.target.closest === "function" ? e.target.closest("[data-nl-chip]") : null;
+      if (!btn) return;
+      const q = btn.getAttribute("data-nl-chip") || "";
+      if (!q) return;
+      if (state.tab !== "festival" && state.tab !== "regular") { state.tab = "festival"; state.view = "list"; state.theme = "all"; }
+      searchInput.value = q;
+      state.query = q;
+      searchClear.classList.toggle("show", q.length > 0);
+      trackEvent("nl_chip", { q: q });
+      render();
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     // v107: 아이폰 Safari에서 검색 키보드가 올라온 채 결과를 스크롤하면 하단 고정 탭바(.tabbar)가
@@ -28586,12 +29289,18 @@
           return;
         }
         if (node.closest("[data-picks-addall]")) {
-          sharedPicksIds.forEach((id) => {
-            try { localStorage.setItem("outing_fav_" + id, "1"); } catch (err) { /* 저장 막힌 화면 */ }
-          });
+          const meta = sharedCourseMeta();
+          importSharedCourse();
           trackEvent("picks_add_all", { count: sharedPicksIds.length });
           render();
-          showToast("공유받은 " + sharedPicksIds.length + "곳을 내 찜에 담았어요.", 2400);
+          showToast(meta.name
+            ? "공유받은 " + sharedPicksIds.length + "곳을 내 찜과 ‘" + courseLabel(meta.name) + "’에 담았어요."
+            : "공유받은 " + sharedPicksIds.length + "곳을 내 찜에 담았어요.", 2600);
+          return;
+        }
+        if (node.closest("[data-picks-map]")) {
+          const meta = sharedCourseMeta();
+          openCourseMap(sharedPicksIds, meta.name || "공유받은 후보");
           return;
         }
         const card = node.closest("[data-picks-open]");
