@@ -86,8 +86,19 @@ def _cid(row):
     return str(row.get("id", "")).replace("tourapi-", "")
 
 
+TONG_CREDIT = "한국관광공사 포토코리아 (공공누리 제1유형)"
+
+
 def build_bundle():
     items, details, checked_at, excluded = load_source()
+    # v112: TourAPI 사진은 한국관광공사 포토코리아(공공누리 제1유형) — 항목마다 출처·확인일을 남긴다.
+    for row in items:
+        det = details.get(_cid(row)) or {}
+        img = str(det.get("image") or "")
+        if "tong.visitkorea.or.kr" in img and not row.get("image_credit"):
+            row["image_credit"] = TONG_CREDIT
+        if checked_at and not row.get("checkedAt"):
+            row["checkedAt"] = checked_at
     missing = [
         str(row.get("id", "")).replace("tourapi-", "")
         for row in items

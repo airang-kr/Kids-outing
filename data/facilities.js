@@ -441,7 +441,7 @@ window.KIDS_FACILITY_DATA = {
       "source": "https://www.science.go.kr/mps/cntnts/1021/moveCntnts.do",
       "evidence": "꿈아띠체험관 내부 수유실(공식 답변). 수유실·기저귀 교환대: 과학기술관 지하·1층, 미래기술관 1층, 자연사관, 창의나래관 1층(여자화장실), 어린이과학관 1층 키즈프라자, 생물탐구관 1층, 꿈아띠체험관. 유모차·휠체어 무료 대여(종합안내센터, 6개월~36개월, 8대). 단 꿈아띠체험관 내부는 유모차 동반 불가·안내데스크 앞 보관."
     },
-    "sejong-arbor": {
+    "national-sejong-arboretum": {
       "nursing": true,
       "diaper": "unknown",
       "stroller": true,

@@ -51,7 +51,8 @@ SITE = "https://airangpolzzak.kr/"
 # v108: 지역명 검색 오탐 수정 — 캐시 판올만 올린다(공유 카드 그림은 v107 JPG와 같음 → og-wide-v108.jpg).
 # v109: 다중 사진 갤러리·전체 화면 사진 뷰어 — 캐시 판올만 올린다(공유 카드 그림은 v108 JPG와 같음 → og-wide-v109.jpg).
 # v111: 일일 업데이트(상시 전환 4곳·호미곶 해맞이축전·정보 보강 6곳) — 캐시 판올만 올린다(공유 카드 그림은 v110 JPG와 같음 → og-wide-v111.jpg).
-VER = "111"
+# v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
+VER = "112"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -2398,12 +2399,14 @@ def refresh_csp() -> str:
     hashes = " ".join("'sha256-" + base64.b64encode(d).decode("ascii") + "'" for d in blocks)
     content = (
         "default-src 'self'; "
-        f"script-src 'self' https://www.googletagmanager.com {hashes}; "
+        # v112: Cloudflare가 자동 주입하는 Web Analytics beacon.min.js 차단 해소(공식 안내: script-src static.cloudflareinsights.com · connect-src cloudflareinsights.com)
+        f"script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com {hashes}; "
         "style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data: https:; "
         "font-src 'self'; "
         "connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com "
-        "https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com; "
+        "https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com "
+        "https://cloudflareinsights.com; "
         "frame-src 'none'; worker-src 'self'; manifest-src 'self'; "
         "object-src 'none'; base-uri 'self'; form-action 'self'"
     )
@@ -2669,6 +2672,32 @@ def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict]
     return "\n".join(lines)
 
 
+# v112: 합쳐진 장소의 옛 주소(p/<옛ID>/) — 이미 색인된 검색 결과가 404가 되지 않게 새 장소 페이지로 안내한다.
+RETIRED_PAGE_REDIRECTS = {
+    "sejong-arbor": ("national-sejong-arboretum", "국립세종수목원"),
+}
+
+
+def render_redirect_page(old_id: str, new_id: str, label: str) -> str:
+    target = SITE + "p/" + new_id + "/"
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{html.escape(label)} — 새 주소로 이동 | {BRAND}</title>
+<link rel="canonical" href="{html.escape(target)}" />
+<meta name="robots" content="noindex,follow" />
+<meta http-equiv="refresh" content="0; url={html.escape(target)}" />
+</head>
+<body>
+<p>이 장소 페이지는 <a href="{html.escape(target)}">{html.escape(label)}</a> 새 주소로 옮겼어요.</p>
+<script>location.replace({json.dumps(target)});</script>
+</body>
+</html>
+"""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mirror", default="", help="사이트맵·가이드 사본을 둘 배포 저장소 경로")
@@ -2705,6 +2734,14 @@ def main() -> int:
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
             handle.write(render_page(item, detail, items, guide_labels))
         written += 1
+
+    for old_id, (new_id, label) in RETIRED_PAGE_REDIRECTS.items():
+        if old_id in seen or new_id not in seen:
+            continue
+        folder = os.path.join(out_root, old_id)
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
+            handle.write(render_redirect_page(old_id, new_id, label))
 
     guide_root = os.path.join(APP, "guide")
     if os.path.isdir(guide_root):

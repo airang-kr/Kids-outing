@@ -767,6 +767,18 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
 
+## 🧹 v112 — P0 정비 (2026-12-28)
+
+- **국립세종수목원 중복 병합**: Sejong 상시 2건(`sejong-arbor` + `national-sejong-arboretum`)을 최신 항목으로 단일화(반려동물 출입 불가 팁 병합, `checkedAt` 2026-12-28). 옛 `p/sejong-arbor/`는 `p/national-sejong-arboretum/`으로 noindex+meta refresh 리다이렉트(사이트맵 제외). `data/facilities.js` 키도 새 ID로.
+- **검색 색인 확장**: `searchHaystack`이 제목·지역·주차·무료 외에 `kidTips`·`period`·`fee`·`booking`·`statusLabel`·`parkingTips`·테마·시즌 낱말까지 본다. `겨울방학`/`방학`/`빙어`/`딸기`/`눈썰매`/`스케이트` 검색 정상화. v108 지역명 규칙 유지(지역 이름은 `title+regionLabel`에서만 — `화순` 13곳·오탐 0). 시설 낱말(수유실·기저귀·유모차·아기의자)은 확인된 시설 데이터로만.
+- **image_credit 누락 0**: 한국관광공사 포토코리아 124곳 + 지자체·기관 공식 사진 8곳 크레딧 기입, TourAPI 49건(노출 33곳) 항목에도 크레딧·확인일 추가.
+- **checkedAt 누락 0**: 수기 45곳의 마지막 수정일을 git 기록(blame) 기준으로 기입. 기간 `…` 잘림 4건 복구(강진 고려청자박물관·순창발효테마파크·국립울진해양과학관·천안홍대용과학관)와 강진 요금 잘림 복구.
+- **CSP**: Cloudflare Web Analytics beacon 허용 — `script-src https://static.cloudflareinsights.com` · `connect-src https://cloudflareinsights.com`(build_seo refresh_csp 자동 유지).
+- **후기 집계 지연 로드**: 첫 로드의 `reviews?select=place_id,rating&limit=2000` 자동 요청 제거 → 상세 시트·지도 목록 상세를 열 때 1회만 요청(`ensureReviewStats`).
+- **장소 수**: 468 → **467곳**(축제 153 · 상시 281 · TourAPI 33). p/ 467 + 옛 주소 리다이렉트 1 · guide/ 62 · 사이트맵 532 URL.
+- **판올**: `sw.js CACHE_VERSION=v112` · `?v=112` 일괄 · `build_seo.py VER="112"` · `og-wide-v112.jpg`(그림은 v111 JPG와 같음·숫자 없음).
+- **검증**: `tests/verify.py` **2,838건** · `tests/kids-outing/run_test.py` **389건** 실패 0 · 사진 487/487 OK(`reports/2026-12-28/v112-photo-audit.json`).
+
 ## 🎠 일일 업데이트 — v111 (2026-12-28)
 
 - **TourAPI 대조**: `searchFestival2` live 49건(스냅샷 55 → 49, GONE 6 — 모두 12.27 종료: 한강페스티벌 · 대천겨울바다사랑축제 · 강남아이즈 미디어 윈터페스타 · 횡성 트윙클 크리스마스가든 축제 · 2026 강릉 로컬 푸드 팝업스토어 · ACC 윈터 페스타). 그중 3건은 수기 축제로도 있어 병합 유지. NEW 0 / CHANGED 0. `tourapi_details.py` CHECKED_AT 2026-12-28.
