@@ -52,11 +52,13 @@ SITE = "https://airangpolzzak.kr/"
 # v109: 다중 사진 갤러리·전체 화면 사진 뷰어 — 캐시 판올만 올린다(공유 카드 그림은 v108 JPG와 같음 → og-wide-v109.jpg).
 # v111: 일일 업데이트(상시 전환 4곳·호미곶 해맞이축전·정보 보강 6곳) — 캐시 판올만 올린다(공유 카드 그림은 v110 JPG와 같음 → og-wide-v111.jpg).
 # v116: UI 개편 3종(예약 오픈 1줄 콤팩트·이번 주말 사진 3배·상세 히어로 사진) + 아이폰 Safari 상단 잘림·스와이프 과민 닫기 수정 — 캐시 판올만 올린다(그림은 v115 JPG와 같음 → og-wide-v116.jpg).
+# v117: 공공누리 제3유형(원본 무편집) 사진 장소 추가 — 캐시 판올만 올린다(그림은 v116 JPG와 같음 → og-wide-v117.jpg).
+#       제3유형 장소 페이지는 공유 미리보기(og:image)에 그 사진을 쓰지 않는다(2차 가공 금지 → 기본 심볼 카드).
 # v115: 미확보 장소 실사 확보 9곳 — 캐시 판올만 올린다(그림은 v114 JPG와 같음 → og-wide-v115.jpg).
 # v114: 찜 코스(폴더)·?picks 공유 확장, 예약 오픈 띠, 자연어 검색 — 그림은 v113 JPG와 같음 → og-wide-v114.jpg.
 # v113: 겨울방학 신규 1차 배치 44곳 — 캐시 판올만 올린다(그림은 v112 JPG와 같음 → og-wide-v113.jpg).
 # v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
-VER = "116"
+VER = "117"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -607,7 +609,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     title = page_title(item)
     desc = page_description(item)
     image = item_image(item, detail)
-    og_dims = "" if image != DEFAULT_OG else (
+    # v117: 공공누리 제3유형(변경금지) 사진은 원본 그대로 화면에만 싣고, SNS 공유 미리보기(og:image)에는 쓰지 않는다.
+    is_type3 = plain(item.get("imageLicense")) == "type3"
+    share_image = DEFAULT_OG if is_type3 else image
+    hero_lic_attr = ' data-license="type3"' if is_type3 else ""
+    og_dims = "" if share_image != DEFAULT_OG else (
         '<meta property="og:image:width" content="1200" />\n'
         '<meta property="og:image:height" content="630" />\n'
     )
@@ -713,8 +719,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
     # v73: 사진 출처 표시(공공누리 출처표시) — 장소 사진이 실제 사진일 때만 한국관광공사·기관 표기를 붙인다.
     # 기본 공유 카드(og-wide)는 우리 심볼이라 사진 출처를 적지 않는다.
     item_credit = plain(item.get("image_credit"))
+    credit_url = plain(item.get("image_credit_url"))
+    credit_link = (f' <a href="{html.escape(credit_url)}" target="_blank" rel="noopener">공공데이터포털에서 보기</a>'
+                   if re.match(r"^https://", credit_url) else "")
     credit_html = (
-        f'  <p class="credit">{html.escape(item_credit)}</p>\n'
+        f'  <p class="credit">{html.escape(item_credit)}{credit_link}</p>\n'
         if item_credit else (
             '  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내</p>\n'
             if image != DEFAULT_OG else ""
@@ -738,11 +747,11 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 <meta property="og:site_name" content="{BRAND}" />
 <meta property="og:title" content="{html.escape(title)}" />
 <meta property="og:description" content="{html.escape(desc)}" />
-<meta property="og:image" content="{html.escape(image)}" />
+<meta property="og:image" content="{html.escape(share_image)}" />
 {og_dims}<meta property="og:url" content="{url}" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="{html.escape(image)}" />
+<meta name="twitter:image" content="{html.escape(share_image)}" />
 <link rel="icon" href="{SITE}icons/icon.svg?v={VER}" type="image/svg+xml" />
 <link rel="icon" href="{SITE}icons/favicon-32.png?v={VER}" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" sizes="180x180" href="{SITE}icons/apple-touch-icon.png?v={VER}" />
@@ -762,6 +771,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   h1 {{ margin: 0 0 6px; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }}
   .status {{ display: inline-block; margin: 0 0 12px; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; background: #e7f4ed; color: #1b6b4a; }}
   img.hero {{ display: block; width: 100%; height: auto; border-radius: 14px; background: #f0f2ef; }}
+  img.hero[data-license="type3"] {{ object-fit: contain; background: #f2f5f3; }}
   .credit {{ margin: 6px 0 0; font-size: 11.5px; color: #6b726e; text-align: right; }}
   .app-open {{ margin: 12px 0 0; }}
   .app-open .cta {{ margin-top: 0; }}
@@ -812,7 +822,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
   <p class="crumb"><a href="{SITE}">{BRAND}</a> · 전국 아이 축제·나들이</p>
   <h1>{html.escape(plain(item.get("title")))}</h1>
   <p class="status">{html.escape(status)}</p>
-  <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진" />
+  <img class="hero" src="{html.escape(image)}" alt="{html.escape(plain(item.get('title')))} 사진"{hero_lic_attr} />
 {credit_html}  <div class="sum-chips">{chips_html}</div>
   <p class="app-open"><a class="cta" href="{SITE}?pick={html.escape(pid)}&amp;utm_source=seo_place">앱에서 지도·후기 보기</a></p>
 {discount_html}  <dl>
@@ -930,6 +940,7 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True, ut
         detail = details.get(pid.replace("tourapi-", ""), {}) if pid.startswith("tourapi-") else {}
         title = plain(item.get("title"))
         image = item_image(item, detail)
+        lic_attr = ' class="lic-type3"' if plain(item.get("imageLicense")) == "type3" else ""
         fee = plain(item.get("fee"))
         if re.search(r"공식 안내 확인|TourAPI", fee):
             fee = ""
@@ -954,7 +965,7 @@ def guide_cards(items: list[dict], details: dict, heading_count: bool = True, ut
         rows.append(
             '      <li class="card">\n'
             f'        <a class="thumb" href="../../p/{html.escape(pid)}/?from=guide{utm_q}" tabindex="-1"><img src="{html.escape(image)}" '
-            f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78" /></a>\n'
+            f'alt="{html.escape(title)} 사진" loading="lazy" width="104" height="78"{lic_attr} /></a>\n'
             '        <div class="body">\n'
             f'          <a class="name" href="../../p/{html.escape(pid)}/?from=guide{utm_q}">{html.escape(title)}</a>\n'
             f'          <p class="meta">{html.escape(" · ".join(b for b in meta_bits if b))}</p>\n'
@@ -1046,6 +1057,8 @@ GUIDE_CSS = """
   .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
   .card .thumb { display: block; }
   .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
+  /* v117: 공공누리 제3유형(변경금지) 사진은 원본 비율 그대로 — 자르지 않고(contain) 중립 바탕만 깐다 */
+  .card img.lic-type3 { object-fit: contain; background: #f2f5f3; }
   .card .body { min-width: 0; }
   .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
   /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
