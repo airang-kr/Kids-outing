@@ -59,7 +59,7 @@ SITE = "https://airangpolzzak.kr/"
 # v114: 찜 코스(폴더)·?picks 공유 확장, 예약 오픈 띠, 자연어 검색 — 그림은 v113 JPG와 같음 → og-wide-v114.jpg.
 # v113: 겨울방학 신규 1차 배치 44곳 — 캐시 판올만 올린다(그림은 v112 JPG와 같음 → og-wide-v113.jpg).
 # v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
-VER = "118"
+VER = "119"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.

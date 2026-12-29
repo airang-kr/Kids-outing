@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-COvwiM2INLdmhTdghCetLOlIE0DfYaDQTjAVvcbRMQk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-VuqXVOHMA8sujE3VuFjLNrT9tRwQBRYk/MtIqhSE/iE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=118" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=118" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=118" />
+  <link rel="icon" href="icons/icon.svg?v=119" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=119" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=119" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v118.jpg?v=118" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v119.jpg?v=119" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 581곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v118.jpg?v=118" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v119.jpg?v=119" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1120,6 +1120,16 @@
       height: auto;
       object-fit: contain;
     }
+    .photo-viewer-note {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0 16px 4px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #e3e6e4;
+    }
+    .photo-viewer-note[hidden] { display: none !important; }
+    .photo-viewer-credit a, .photo-viewer-note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .photo-viewer-credit {
       flex: 0 0 auto;
       min-height: 38px;
@@ -4179,6 +4189,8 @@
     .diary-img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
     .img-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .kto-note { margin: 10px 2px 0; font-size: 11px; line-height: 1.6; color: var(--text-muted); }
+    .kto-note[hidden] { display: none !important; }
+    .sheet-hero .kto-note { margin: 4px 18px 0; font-size: 10.5px; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -4223,7 +4235,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=118" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=119" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4623,6 +4635,7 @@
       <span class="photo-viewer-spacer" aria-hidden="true"></span>
     </div>
     <div class="photo-viewer-track" id="photoViewerTrack"></div>
+    <p class="photo-viewer-note" id="photoViewerNote" hidden>이 사진은 한국관광공사 TourAPI의 공공누리 제3유형(출처표시·변경금지) 사진을 원본 그대로(자르기·변형 없이) 싣고 있어요. 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.</p>
     <p class="photo-viewer-credit" id="photoViewerCredit"></p>
     <button class="photo-viewer-nav prev" id="photoViewerPrev" type="button" aria-label="이전 사진">‹</button>
     <button class="photo-viewer-nav next" id="photoViewerNext" type="button" aria-label="다음 사진">›</button>
@@ -4822,11 +4835,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=118"></script>
-  <script src="data/tourapi.js?v=118"></script>
-  <script src="data/benefits.js?v=118"></script>
-  <script src="data/facilities.js?v=118"></script>
-  <script src="data/weather.js?v=118"></script>
+  <script src="assets/core.js?v=119"></script>
+  <script src="data/tourapi.js?v=119"></script>
+  <script src="data/benefits.js?v=119"></script>
+  <script src="data/facilities.js?v=119"></script>
+  <script src="data/weather.js?v=119"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -24712,12 +24725,23 @@
     }
     function isType3Item(item) { return imageLicenseOf(item) === "type3"; }
     // 출처 문구에 공공데이터포털 원문 링크(있으면)를 붙인다 — type3 사진의 출처 표시.
-    function creditWithLinkHtml(credit, item) {
+    function creditLinkHtml(credit, url) {
       const text = String(credit == null ? "" : credit);
-      const url = item && item.image_credit_url ? String(item.image_credit_url).trim() : "";
-      const base = /^https:\/\//.test(url) ? text + ` <a href="${escapeHtml(url)}" target="_blank" rel="noopener">공공데이터포털에서 보기</a>` : text;
+      const link = /^https:\/\//.test(String(url || "")) ? String(url).trim() : "";
+      const base = link ? text + ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener">공공데이터포털에서 보기</a>` : text;
       return escapeHtml(base).replace(/&lt;a href=&quot;([^&]+?)&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;([^&]+?)&lt;\/a&gt;/g, (m, href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`);
     }
+    function creditWithLinkHtml(credit, item) {
+      const url = item && item.image_credit_url ? String(item.image_credit_url).trim() : "";
+      return creditLinkHtml(credit, url);
+    }
+    // v119: 갤러리·뷰어에서 지금 보고 있는 사진의 라이선스에 맞는 출처 링크.
+    //   제3유형이면 공공데이터포털 원문 링크, 제1유형이면 항목의 image_credit_url(있을 때) 그대로.
+    function photoCreditLinkHtml(credit, type3, item) {
+      if (type3) return creditLinkHtml(credit, GALLERY_T3_URL);
+      return creditWithLinkHtml(credit, item);
+    }
+    function isType3Photo(photo) { return !!(photo && photo.lic === "type3"); }
 
     function imageTag(url, alt, cls, failSelf, eager, priority, exactAlt, license) {
       const src = normalizeImageUrl(url);
@@ -24756,7 +24780,15 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=118";
+    const GALLERY_SRC = "data/gallery.js?v=119";
+    // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
+    //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
+    //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
+    //     OG·SNS 등 2차 가공물에는 절대 쓰지 않는다.
+    const GALLERY_CREDIT_T1 = "한국관광공사 포토코리아 (공공누리 제1유형)";
+    const GALLERY_CREDIT_T3 = "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)";
+    const GALLERY_T3_URL = "https://www.data.go.kr/data/15101578/openapi.do";
+    const TYPE3_PHOTO_NOTE = "이 사진은 한국관광공사 TourAPI의 공공누리 제3유형(출처표시·변경금지) 사진을 원본 그대로(자르기·변형 없이) 싣고 있어요. 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.";
     const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
     let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
     const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
@@ -24767,7 +24799,8 @@
       return (g && typeof g === "object") ? g : null;
     }
 
-    // 장소 상세에 보여 줄 사진 목록. gallery.js에 2장 이상이 있고 대표 사진이 아직 같을 때만 갤러리를 쓴다.
+    // 장소 상세에 보여 줄 사진 목록. gallery.js에 2장 이상이 있고 그 목록을 만들 때의 대표 사진이 아직 같을 때만 갤러리를 쓴다.
+    // v119: 사진마다 라이선스(lic: "type3" · 그 밖엔 "")가 붙는다. 1번이 대표 사진과 달라도 된다(가장 보기 좋은 현장 사진을 1번으로).
     function itemPhotos(item, detail) {
       if (!item) return [];
       const mainUrl = String(item.image || item.thumb || tourApiImage(item, detail) || "").trim();
@@ -24779,17 +24812,23 @@
         rows.forEach((row) => {
           const u = row && row.u ? String(row.u).trim() : "";
           if (!normalizeImageUrl(u)) return;
-          list.push({ u: u, c: row.c ? String(row.c).trim() : "" });
+          const lic = row.l === "type3" ? "type3" : "";
+          const c = row.c ? String(row.c).trim() : (lic === "type3" ? GALLERY_CREDIT_T3 : GALLERY_CREDIT_T1);
+          list.push({ u: u, c: c, lic: lic });
         });
-        // 대표 사진(1번)이 지금 장소의 대표 사진과 다르면(계절 사진 교체 등) 낡은 목록이므로 쓰지 않는다.
-        if (list.length >= 2 && (!mainNorm || normalizeImageUrl(list[0].u) === mainNorm)) return list;
+        // 목록을 만들 때의 대표 사진(KIDS_GALLERY_MAIN)이 지금 대표 사진과 다르면(계절 사진 교체 등) 낡은 목록이므로 쓰지 않는다.
+        // (v109 목록처럼 KIDS_GALLERY_MAIN이 없으면 예전처럼 1번 사진으로 대신한다.)
+        const mains = (window.KIDS_GALLERY_MAIN && typeof window.KIDS_GALLERY_MAIN === "object") ? window.KIDS_GALLERY_MAIN : null;
+        const builtMain = (mains && mains[item.id]) ? String(mains[item.id]).trim() : String((list[0] && list[0].u) || "");
+        if (list.length >= 2 && (!mainNorm || normalizeImageUrl(builtMain) === mainNorm)) return list;
       }
       if (!mainNorm) return [];
       const custom = item.image_credit ? String(item.image_credit).trim() : "";
-      return [{ u: mainUrl || mainNorm, c: custom || PHOTO_DEFAULT_CREDIT }];
+      return [{ u: mainUrl || mainNorm, c: custom || PHOTO_DEFAULT_CREDIT, lic: isType3Item(item) ? "type3" : "" }];
     }
 
     function photoCreditOf(photo, item) {
+      if (photo && photo.lic === "type3") return (photo.c ? String(photo.c).trim() : GALLERY_CREDIT_T3);
       const c = photo && photo.c ? String(photo.c).trim() : "";
       if (c) return c;
       const custom = item && item.image_credit ? String(item.image_credit).trim() : "";
@@ -24825,26 +24864,28 @@
     function galleryHtml(item, photos) {
       const total = photos.length;
       const credit = photoCreditOf(photos[0], item);
-      const lic = imageLicenseOf(item);
+      const lic0 = isType3Photo(photos[0]) ? "type3" : "";
       let slides = `<div class="sheet-gallery-slide" data-photo-open="0" role="button" tabindex="0" aria-label="사진 크게 보기 (1/${total})">`
-        + imageTag(photos[0].u, photoAltOf(item, 1), "gal-img", true, true, "high", true, lic) + `</div>`;
+        + imageTag(photos[0].u, photoAltOf(item, 1), "gal-img", true, true, "high", true, lic0) + `</div>`;
       for (let i = 1; i < total; i += 1) {
         slides += `<div class="sheet-gallery-slide" data-photo-open="${i}" role="button" tabindex="0" aria-label="사진 크게 보기 (${i + 1}/${total})">`
-          + galleryLazyImgTag(photos[i].u, photoAltOf(item, i + 1), i, lic) + `</div>`;
+          + galleryLazyImgTag(photos[i].u, photoAltOf(item, i + 1), i, isType3Photo(photos[i]) ? "type3" : "") + `</div>`;
       }
       return `<div class="sheet-gallery" data-no-drag role="region" aria-label="사진 ${total}장">`
         + `<div class="sheet-gallery-track" id="galleryTrack">${slides}</div>`
         + `<span class="gallery-credit-chip" id="galleryChip">${escapeHtml(photoChipText(credit))}</span>`
         + `<span class="gallery-count" id="galleryCount" aria-hidden="true">1 / ${total}</span>`
         + `</div>`
-        + `<p class="img-credit" id="galleryCredit">${creditWithLinkHtml(credit, item)}</p>`;
+        + `<p class="img-credit" id="galleryCredit">${photoCreditLinkHtml(credit, isType3Photo(photos[0]), item)}</p>`
+        + `<p class="kto-note" id="galleryType3Note"${isType3Photo(photos[0]) ? "" : " hidden"}>${TYPE3_PHOTO_NOTE}</p>`;
     }
 
     function singlePhotoHtml(item, photo) {
       const credit = photoCreditOf(photo, item);
+      const lic = isType3Photo(photo) ? "type3" : imageLicenseOf(item);
       return `<div class="sheet-media" data-photo-open="0" role="button" tabindex="0" aria-label="사진 크게 보기">`
-        + imageTag(photo.u, item.title, "sheet-img", false, false, "", false, imageLicenseOf(item)) + `</div>`
-        + `<p class="img-credit" id="galleryCredit">${creditWithLinkHtml(credit, item)}</p>`;
+        + imageTag(photo.u, item.title, "sheet-img", false, false, "", false, lic) + `</div>`
+        + `<p class="img-credit" id="galleryCredit">${photoCreditLinkHtml(credit, isType3Photo(photo), item)}</p>`;
     }
 
     // 첫 openDetail 때 한 번만 data/gallery.js를 동적으로 읽는다(CSP script-src 'self' 허용).
@@ -24886,14 +24927,19 @@
       photoGallery.index = i;
       const count = document.getElementById("galleryCount");
       if (count) count.textContent = (i + 1) + " / " + total;
-      const credit = photoCreditOf(photoGallery.photos[i], photoGallery.item);
+      const photo = photoGallery.photos[i];
+      const type3 = isType3Photo(photo);
+      const credit = photoCreditOf(photo, photoGallery.item);
       const creditEl = document.getElementById("galleryCredit");
       if (creditEl) {
-        if (photoGallery.item && photoGallery.item.image_credit_url) creditEl.innerHTML = creditWithLinkHtml(credit, photoGallery.item);
-        else creditEl.textContent = credit;
+        if (type3 || (photoGallery.item && photoGallery.item.image_credit_url)) {
+          creditEl.innerHTML = photoCreditLinkHtml(credit, type3, photoGallery.item);
+        } else creditEl.textContent = credit;
       }
       const chip = document.getElementById("galleryChip");
       if (chip) chip.textContent = photoChipText(credit);
+      const t3note = document.getElementById("galleryType3Note");
+      if (t3note) { t3note.hidden = !type3; if (t3note.style) t3note.style.display = type3 ? "" : "none"; }
       return i;
     }
 
@@ -24973,7 +25019,7 @@
         const src = normalizeImageUrl(photos[i].u);
         if (!src) continue;
         const alt = escapeHtml(photoAltOf(item, i + 1));
-        const pvLic = isType3Item(item) ? " lic-type3" : "";
+        const pvLic = isType3Photo(photos[i]) ? " lic-type3" : "";
         const img = Math.abs(i - idx) <= 1
           ? `<img class="pv-img${pvLic}" src="${escapeHtml(src)}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-img-fail="self">`
           : `<img class="pv-img${pvLic}" data-pv-src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-fail="self" data-pv-idx="${i}">`;
@@ -24997,12 +25043,17 @@
       photoViewer.index = i;
       const count = document.getElementById("photoViewerCount");
       if (count) count.textContent = (i + 1) + " / " + photos.length;
-      const credit = photoCreditOf(photos[i], photoViewer.item);
+      const pvPhoto = photos[i];
+      const pvType3 = isType3Photo(pvPhoto);
+      const credit = photoCreditOf(pvPhoto, photoViewer.item);
       const creditEl = document.getElementById("photoViewerCredit");
       if (creditEl) {
-        if (photoViewer.item && photoViewer.item.image_credit_url) creditEl.innerHTML = creditWithLinkHtml(credit, photoViewer.item);
-        else creditEl.textContent = credit;
+        if (pvType3 || (photoViewer.item && photoViewer.item.image_credit_url)) {
+          creditEl.innerHTML = photoCreditLinkHtml(credit, pvType3, photoViewer.item);
+        } else creditEl.textContent = credit;
       }
+      const pvNote = document.getElementById("photoViewerNote");
+      if (pvNote) { pvNote.hidden = !pvType3; if (pvNote.style) pvNote.style.display = pvType3 ? "" : "none"; }
       const prev = document.getElementById("photoViewerPrev");
       const next = document.getElementById("photoViewerNext");
       if (prev) prev.disabled = i <= 0;
@@ -28506,7 +28557,7 @@
         + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
         + trustLineHtml(item, detail)
-        + type3NoticeHtml(item)
+        + (photos.length < 2 ? type3NoticeHtml(item) : "")
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
       // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
       renderReviewSection(item);
