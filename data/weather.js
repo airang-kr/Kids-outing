@@ -1,39 +1,30 @@
-/* 아이랑폴짝 — 오늘·이번 주 날씨·미세먼지 (서울 기준, 2026-12-28 10:18 생성)
+/* 아이랑폴짝 — 오늘·이번 주 날씨·미세먼지 (서울 기준, 2026-12-29 10:12 생성)
  *
  * 생성: python3 tools/update_weather.py   ← 매일 10시 일일 업데이트에서 갱신
  * 자료: Apple Weather(weather 명령) · AirKorea 미세먼지
  * 앱은 generatedAt이 3일 넘게 지났으면 띠를 그리지 않는다(오래된 날씨를 보여 주지 않음).
  */
 window.KIDS_WEATHER = {
-  "generatedAt": "2026-12-28T10:18:41+09:00",
+  "generatedAt": "2026-12-29T10:12:25+09:00",
   "place": "37.5665, 126.978",
   "label": "서울",
   "timeZone": "Asia/Seoul",
   "now": {
-    "time": "2026-12-28T10:16",
-    "temp": -1,
-    "feels": 2,
-    "cond": "대체로 맑음",
-    "emoji": "🌤️",
-    "humidity": 63
+    "time": "2026-12-29T10:10",
+    "temp": -4,
+    "feels": 1,
+    "cond": "맑음",
+    "emoji": "☀️",
+    "humidity": 54
   },
   "days": [
-    {
-      "date": "2026-12-28",
-      "weekday": "Mon",
-      "cond": "눈",
-      "emoji": "❄️",
-      "low": -3,
-      "high": 2,
-      "precip": 75
-    },
     {
       "date": "2026-12-29",
       "weekday": "Tue",
       "cond": "맑음",
       "emoji": "☀️",
-      "low": -6,
-      "high": 1,
+      "low": -8,
+      "high": 2,
       "precip": 0
     },
     {
@@ -41,8 +32,8 @@ window.KIDS_WEATHER = {
       "weekday": "Wed",
       "cond": "대체로 흐림",
       "emoji": "🌥️",
-      "low": -5,
-      "high": 3,
+      "low": -4,
+      "high": 4,
       "precip": 0
     },
     {
@@ -50,9 +41,9 @@ window.KIDS_WEATHER = {
       "weekday": "Thu",
       "cond": "눈",
       "emoji": "❄️",
-      "low": -4,
-      "high": 2,
-      "precip": 86
+      "low": -5,
+      "high": 3,
+      "precip": 64
     },
     {
       "date": "2027-01-01",
@@ -60,35 +51,44 @@ window.KIDS_WEATHER = {
       "cond": "맑음",
       "emoji": "☀️",
       "low": -12,
-      "high": -4,
+      "high": -5,
       "precip": 0
     },
     {
       "date": "2027-01-02",
       "weekday": "Sat",
-      "cond": "구름 조금",
-      "emoji": "⛅",
+      "cond": "눈",
+      "emoji": "❄️",
       "low": -10,
       "high": -3,
-      "precip": 0
+      "precip": 45
     },
     {
       "date": "2027-01-03",
       "weekday": "Sun",
       "cond": "눈",
       "emoji": "❄️",
-      "low": -11,
+      "low": -10,
       "high": -1,
-      "precip": 35
+      "precip": 44
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": "Mon",
+      "cond": "구름 조금",
+      "emoji": "⛅",
+      "low": -5,
+      "high": 1,
+      "precip": 0
     }
   ],
   "air": {
     "station": "중구",
-    "pm10": 28.0,
-    "pm10Grade": "좋음",
-    "pm25": 14.0,
-    "pm25Grade": "좋음",
-    "observedAt": "2026-12-28T10:00:00+09:00"
+    "pm10": null,
+    "pm10Grade": null,
+    "pm25": 16.0,
+    "pm25Grade": "보통",
+    "observedAt": "2026-12-29T09:00:00+09:00"
   },
   "attribution": {
     "apple": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",

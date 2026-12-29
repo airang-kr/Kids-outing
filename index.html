@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-ltMym8t4Fr2mEoG5Gva8mqSPEU/+Mz2/jMRwMlPk2Zs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-COvwiM2INLdmhTdghCetLOlIE0DfYaDQTjAVvcbRMQk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -71,7 +71,7 @@
     });
   </script>
   <title>아이랑폴짝 — 전국 아이 축제·나들이</title>
-  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 583곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
+  <meta name="description" content="전국 아이 축제·특별전과 상시 나들이 581곳, 반값여행·관광주민증 혜택 20건까지. 주차 꿀팁·월령 배지·최종 확인일·지도 한 화면에서." />
   <meta name="theme-color" content="#1b6b4a" />
   <meta name="theme-color" content="#1b6b4a" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=117" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=117" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=117" />
+  <link rel="icon" href="icons/icon.svg?v=118" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=118" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=118" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v117.jpg?v=117" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v118.jpg?v=118" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 583곳 나들이 지도" />
+  <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 581곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v117.jpg?v=117" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v118.jpg?v=118" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -127,7 +127,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airangpolzzak.kr/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 583곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 581곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -147,7 +147,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 583곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 581곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -175,7 +175,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 243곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 242곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -191,7 +191,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-29)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 37곳이고 운영 중 30곳·개막 예정 6곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-29)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 37곳이고 운영 중 31곳·개막 예정 5곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -4192,7 +4192,7 @@
   <noscript>
     <div class="noscript-seo">
       <h1>전국 아이랑 갈 만한 곳 — 아이랑폴짝</h1>
-      <p>전국 아이 축제·특별전과 상시 나들이 <b>583곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
+      <p>전국 아이 축제·특별전과 상시 나들이 <b>581곳</b>, 지자체 반값·혜택까지 한곳에 모았어요. 목록·지도·필터를 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 아래는 지금 많이 보는 곳 20곳입니다.</p>
       <ul>
 <!-- SEO:NOSCRIPT_LIST start -->
         <li><a href="p/fest-gwangju-pokemon/index.html">포켓몬 화석 박물관 특별전</a><span> · 광주 북구 (국립광주과학관)</span></li>
@@ -4223,7 +4223,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=117" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=118" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4347,7 +4347,7 @@
     <div class="nl-hint" id="nlHint" hidden></div>
 
     <div class="section-head" id="sectionHead">
-      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 583곳</h1>
+      <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 581곳</h1>
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
@@ -4501,7 +4501,7 @@
     <section class="home-intro" id="homeIntro" aria-labelledby="homeIntroTitle">
 <!-- SEO:HOME_INTRO start -->
       <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>
-      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 167건</b>과 <b>상시 나들이 383곳</b>, TourAPI에서 받은 <b>33곳</b>을 합쳐 <b>583곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
+      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 168건</b>과 <b>상시 나들이 383곳</b>, TourAPI에서 받은 <b>30곳</b>을 합쳐 <b>581곳</b>을 한 화면에 모았어요. 비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, 주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>
       <nav class="home-intro-links" aria-label="주요 가이드">
         <a href="guide/weekend/index.html">이번 주말 아이랑</a>
         <a href="guide/indoor/index.html">비 오는 날 실내</a>
@@ -4809,7 +4809,7 @@
       <div class="pick-viewer-actions">
         <button class="btn-secondary" id="pickViewerList" type="button">📋 전체 목록 보기</button>
       </div>
-      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 583곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
+      <p class="pick-viewer-foot">전국 아이 축제·상시 나들이 581곳과 반값·혜택을 주차 꿀팁·월령 배지와 함께 보여 드려요.</p>
     </div>
   </section>
 
@@ -4822,11 +4822,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=117"></script>
-  <script src="data/tourapi.js?v=117"></script>
-  <script src="data/benefits.js?v=117"></script>
-  <script src="data/facilities.js?v=117"></script>
-  <script src="data/weather.js?v=117"></script>
+  <script src="assets/core.js?v=118"></script>
+  <script src="data/tourapi.js?v=118"></script>
+  <script src="data/benefits.js?v=118"></script>
+  <script src="data/facilities.js?v=118"></script>
+  <script src="data/weather.js?v=118"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -9458,40 +9458,40 @@
             }
 ,
             {
-              "id": "seoul-battleship-ice-kingdom-2026",
-              "image": "https://tong.visitkorea.or.kr/cms/resource/89/4126289_image2_1.jpg",
-              "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-              "checkedAt": "2026-12-20",
-              "lat": 37.5535635,
-              "lng": 126.8974321,
-              "kind": "festival",
-              "region": "capital",
-              "regionLabel": "서울 마포 (망원한강공원 서울함공원)",
-              "title": "서울함공원 겨울 특별관 '얼음왕국으로의 초대'",
-              "status": "live",
-              "statusLabel": "진행 중(~2027.1.31) · 입장권 별도",
-              "env": "indoor",
-              "period": "2026.11.14(토) ~ 2027.1.31(일) · 10:00~18:00(입장 마감 17:30) · 매주 월요일·1.1 휴관",
-              "fee": "서울함공원 입장권 성인 3,000원 · 청소년·군인 2,000원 · 어린이 1,000원 (특별관은 입장권으로 관람)",
-              "freeChild": "어린이(만 6~12세) 1,000원 · 미취학 요금은 공식 관람안내에 별도 없어 현장 확인",
-              "booking": "예약 없음 (현장 자유 관람) · 20인 이상 단체만 홈페이지 사전예약",
-              "parkingShort": "전용 주차장 없음 · 6호선 망원역 1번 출구 도보 약 10분",
-              "parkingTips": [
-                "서울함공원 전용 주차장은 없어요. 6호선 망원역 1번 출구에서 도보 약 10분(마포나루길 407)이에요.",
-                "월요일과 1월 1일은 휴관이고 입장은 17:30까지예요. 비 오는 날에도 운영해요."
-              ],
-              "kidTips": [
-                "안내센터 2층이 얼음왕국으로 꾸며져 왕좌 포토존에서 사진을 찍고, 새해 소원을 적어 소원 트리에 걸 수 있어요.",
-                "겨울 테마 키즈 놀이터와 눈꽃 엽서 체험이 있어 아이와 둘러보기 좋아요. 철제 함정 내부에서는 아이 손을 잡고 관람하세요.",
-                "겨울 한강페스티벌(12.19~27) 기간에 뚝섬 한강플플 '크리스마스 캔디케인'과 묶어 보기 좋아요."
-              ],
-              "url": "https://www.seoulbattleshippark.com/notice/215",
-              "ages": [
-                "baby",
-                "toddler",
-                "kid"
-              ]
-            },
+        "id": "seoul-battleship-ice-kingdom-2026",
+        "image": "https://images.pexels.com/photos/35352648/pexels-photo-35352648.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · 李聪明ing / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "checkedAt": "2026-12-29",
+        "lat": 37.5535635,
+        "lng": 126.8974321,
+        "kind": "festival",
+        "region": "capital",
+        "regionLabel": "서울 마포 (망원한강공원 서울함공원)",
+        "title": "서울함공원 겨울 특별관 '얼음왕국으로의 초대'",
+        "status": "live",
+        "statusLabel": "진행 중(~2027.1.31) · 입장권 별도",
+        "env": "indoor",
+        "period": "2026.11.14(토) ~ 2027.1.31(일) · 10:00~18:00(입장 마감 17:30) · 매주 월요일·1.1 휴관",
+        "fee": "특별관 관람 무료 (서울함공원 입장권 소지자) · 서울함공원 입장권 성인 3,000원·청소년·군인 2,000원·어린이 1,000원",
+        "freeChild": "어린이(만 6~12세) 1,000원 · 미취학 요금은 공식 관람안내에 별도 없어 현장 확인 · 특별관은 입장권만 있으면 무료",
+        "booking": "예약 없음 (현장 자유 관람, 안내센터 2층) · 20인 이상 단체만 홈페이지 사전예약",
+        "parkingShort": "전용 주차장 없음 · 6호선 망원역 1번 출구 도보 약 10분",
+        "parkingTips": [
+          "서울함공원 전용 주차장은 없어요. 6호선 망원역 1번 출구에서 도보 약 10분(마포나루길 407)이에요.",
+          "월요일과 1월 1일은 휴관이고 입장은 17:30까지예요. 비 오는 날에도 운영해요."
+        ],
+        "kidTips": [
+          "안내센터 2층이 얼음왕국으로 꾸며져 왕좌 포토존에서 사진을 찍고, 새해 소원을 적어 소원 트리에 걸 수 있어요.",
+          "특별관은 서울함공원 입장권만 있으면 무료이고 예약 없이 자유 관람이에요. 월요일·1월 1일은 휴관, 입장은 17:30까지예요.",
+          "겨울 테마 키즈 놀이터와 눈꽃 엽서 체험이 있어 아이와 둘러보기 좋아요. 철제 함정 내부에서는 아이 손을 잡고 관람하세요."
+        ],
+        "url": "https://www.seoulbattleshippark.com/notice/215",
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ]
+      },
             {
               "id": "chungbuk-aquarium-christmas-2026",
               "image": "https://tong.visitkorea.or.kr/cms/resource/52/4056652_image2_1.jpg",
@@ -10040,42 +10040,42 @@
               ]
             },
             {
-              "id": "dongdaemun-jangan-sled-2026",
-              "image": "https://images.pexels.com/photos/30180528/pexels-photo-30180528.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
-              "checkedAt": "2026-12-24",
-              "lat": 37.568775,
-              "lng": 127.07653,
-              "kind": "festival",
-              "region": "capital",
-              "regionLabel": "서울 동대문 (장안1수변공원)",
-              "title": "동대문구 눈썰매장 (장안1수변공원)",
-              "status": "soon",
-              "statusLabel": "12.29 개장 · 무료",
-              "env": "outdoor",
-              "period": "2026.12.29(화) ~ 2027.2.10(수) 44일 · 10:00~17:00(매시 45분 운영·15분 휴식, 13:00~14:00 정비) · 매주 월요일 휴장 · 한파·폭설 시 임시 휴장",
-              "fee": "무료 (입장·눈썰매·썰매용품 대여 모두 무료 · 일부 놀이·체험시설만 유료)",
-              "freeChild": "36개월 미만은 모든 슬로프 탑승 불가 · 전 연령 입장 무료, 미취학 아동은 보호자 동행 필수",
-              "booking": "예약 없음(현장) · 평일 550명·주말 800명 동시 수용, 초과 시 입장 제한",
-              "parkingShort": "임시주차장: 장안벚꽃로 1개 차로(약 800m, 장안래미안1차~장안현대홈타운) · 운영일 10:00~17:00만 · 월요일·휴장일 주차 시 과태료",
-              "parkingTips": [
-                "전용 주차장은 없고, 눈썰매장 운영일(10:00~17:00)에만 장안벚꽃로 1개 차로(장안래미안1차 101동~장안현대홈타운 101동, 약 800m)를 임시주차장으로 열어요.",
-                "매주 월요일과 눈썰매장이 쉬는 날, 운영시간 외에 주차하면 과태료가 부과돼요. 주차공간이 좁아 대중교통을 권장해요.",
-                "임시주차장은 혼잡도와 민원에 따라 일부 탄력적으로 운영돼요."
-              ],
-              "kidTips": [
-                "대형·소형 눈썰매 슬로프에 보호자와 어린이가 함께 타는 2인용 얼음슬로프가 새로 생겼어요. 키 기준은 성인용 120cm 이상, 유아용 100~120cm 미만, 얼음슬로프는 120cm 미만(보호자 동반 필수)이에요.",
-                "모든 슬로프는 36개월 미만 아동과 임산부·65세 이상은 탈 수 없어요. 얼음슬로프는 두 사람 몸무게 합이 120kg 미만이어야 해요.",
-                "슬로프 이용 시 장갑 착용이 필수예요. 외부 음식물 반입·취식은 안 되고(이유식·생수만 허용), 반려동물·자전거·카트도 못 들어와요.",
-                "난방 휴게공간·매점·의무실·화장실이 있고, 눈놀이터·민속놀이·컬링체험·빙어체험 같은 놀이·체험시설(일부 유료)도 있어요.",
-                "매주 월요일은 시설 정비·안전점검으로 쉬어요. 한파·폭설 등 기상 상황에 따라 임시 휴장할 수 있으니 방문 전 동대문구 공지(체육진흥과 02-2127-4709)를 확인하세요."
-              ],
-              "url": "https://www.ddm.go.kr/www/selectBbsNttView.do?bbsNo=38&key=198&nttNo=198297",
-              "ages": [
-                "toddler",
-                "kid"
-              ]
-            },
+        "id": "dongdaemun-jangan-sled-2026",
+        "image": "https://images.pexels.com/photos/30180528/pexels-photo-30180528.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "checkedAt": "2026-12-29",
+        "lat": 37.568775,
+        "lng": 127.07653,
+        "kind": "festival",
+        "region": "capital",
+        "regionLabel": "서울 동대문 (장안1수변공원)",
+        "title": "동대문구 눈썰매장 (장안1수변공원)",
+        "status": "live",
+        "statusLabel": "진행 중(~2027.2.10) · 무료",
+        "env": "outdoor",
+        "period": "2026.12.29(화) ~ 2027.2.10(수) 44일 · 10:00~17:00(매시 45분 운영·15분 휴식, 13:00~14:00 정비) · 매주 월요일 휴장 · 한파·폭설 시 임시 휴장",
+        "fee": "무료 (입장·눈썰매·썰매용품 대여 모두 무료 · 일부 놀이·체험시설만 유료)",
+        "freeChild": "36개월 미만은 모든 슬로프 탑승 불가 · 전 연령 입장 무료, 미취학 아동은 보호자 동행 필수",
+        "booking": "예약 없음(현장) · 평일 550명·주말 800명 동시 수용, 초과 시 입장 제한",
+        "parkingShort": "임시주차장: 장안벚꽃로 1개 차로(약 800m, 장안래미안1차~장안현대홈타운) · 운영일 10:00~17:00만 · 월요일·휴장일 주차 시 과태료",
+        "parkingTips": [
+          "전용 주차장은 없고, 눈썰매장 운영일(10:00~17:00)에만 장안벚꽃로 1개 차로(장안래미안1차 101동~장안현대홈타운 101동, 약 800m)를 임시주차장으로 열어요.",
+          "매주 월요일과 눈썰매장이 쉬는 날, 운영시간 외에 주차하면 과태료가 부과돼요. 주차공간이 좁아 대중교통을 권장해요.",
+          "임시주차장은 혼잡도와 민원에 따라 일부 탄력적으로 운영돼요."
+        ],
+        "kidTips": [
+          "대형·소형 눈썰매 슬로프에 보호자와 어린이가 함께 타는 2인용 얼음슬로프가 새로 생겼어요. 키 기준은 성인용 120cm 이상, 유아용 100~120cm 미만, 얼음슬로프는 120cm 미만(보호자 동반 필수)이에요.",
+          "모든 슬로프는 36개월 미만 아동과 임산부·65세 이상은 탈 수 없어요. 얼음슬로프는 두 사람 몸무게 합이 120kg 미만이어야 해요.",
+          "슬로프 이용 시 장갑 착용이 필수예요. 외부 음식물 반입·취식은 안 되고(이유식·생수만 허용), 반려동물·자전거·카트도 못 들어와요.",
+          "난방 휴게공간·매점·의무실·화장실이 있고, 눈놀이터·민속놀이·컬링체험·빙어체험 같은 놀이·체험시설(일부 유료)도 있어요.",
+          "매주 월요일은 시설 정비·안전점검으로 쉬어요. 한파·폭설 등 기상 상황에 따라 임시 휴장할 수 있으니 방문 전 동대문구 공지(체육진흥과 02-2127-4709)를 확인하세요."
+        ],
+        "url": "https://www.ddm.go.kr/www/selectBbsNttView.do?bbsNo=38&key=198&nttNo=198297",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
+      },
             {
               "id": "sokcho-sokroro-winter-glow-2026",
               "image": "https://images.pexels.com/photos/11042543/pexels-photo-11042543.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -10404,30 +10404,30 @@
         "statusLabel": "진행 중(~2027.3.7) · 무휴",
         "env": "outdoor",
         "period": "2026.12.19(토) ~ 2027.3.7(일) 79일간 무휴 · 매일 10:00~19:30 · 하루 5회차(회차당 90분)",
-        "fee": "1회 2,000원 · 울진군민 1,000원 · 장비 대여 1,000원",
-        "freeChild": "회차당 90분 이용 · 유아 연령 기준 공식 확인 필요",
+        "fee": "1회(90분) 일반 2,000원 · 울진군민 1,000원 · 장비 대여 1,000원",
+        "freeChild": "회차당 90분 이용 · 스케이트장·얼음썰매장 운영 · 유아 무료 기준은 공식 안내 없음(문의 054-789-5553)",
         "booking": "현장 발권 (회차별 입장)",
-        "parkingShort": "왕피천공원 주차장 · 요금 공식 확인 필요",
+        "parkingShort": "왕피천공원 주차장 (요금 공식 확인 필요)",
         "parkingTips": [
-          "위치: 경북 울진군 근남면 왕피천공원길 1 왕피천공원.",
-          "회차당 90분씩 하루 5회 운영하고 3월 7일까지 쉬는 날 없이 열어요.",
-          "문의 054-789-5553."
+          "위치: 경북 울진군 근남면 왕피천공원길 1 왕피천공원 · 문의 054-789-5553.",
+          "하루 5회차·회차당 90분(10:00~19:30), 3월 7일까지 쉬는 날 없이 운영해요.",
+          "스케이트장과 얼음썰매장, 휴게실·매점이 있어요."
         ],
         "kidTips": [
           "스케이트장과 얼음썰매장, 휴게실·매점이 함께 있어 남녀노소 부담 없이 즐길 수 있어요.",
-          "1회 이용료 일반인 2,000원, 울진군민 1,000원, 장비 대여 1,000원이에요.",
-          "개장일인 12월 19일에는 피겨 선수 축하 공연이 열렸어요."
+          "1회(90분) 일반 2,000원·울진군민 1,000원, 장비 대여 1,000원이에요.",
+          "하루 5회차로 운영하고 3월 7일까지 무휴예요 — 방문 전 054-789-5553으로 회차·결빙 상태를 확인하세요."
         ],
         "url": "https://www.uljin.go.kr/",
-        "image": "https://images.pexels.com/photos/36620777/pexels-photo-36620777.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Peter Dyllong / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "https://images.pexels.com/photos/10626639/pexels-photo-10626639.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Nikita Vinogradov / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 36.96975,
         "lng": 129.403516,
         "ages": [
           "toddler",
           "kid"
         ],
-        "checkedAt": "2026-12-28"
+        "checkedAt": "2026-12-29"
       },
 {
         "id": "cheonan-dosol-ice-2026",
@@ -10561,10 +10561,8 @@
           "물고기 뜨기·전통놀이 등 부대 체험도 있어요."
         ],
         "url": "https://www.ncuc.or.kr/children",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/04/3467404_image2_1.JPG",
-        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
-        "imageLicense": "type3",
-        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "image": "https://images.pexels.com/photos/35817889/pexels-photo-35817889.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Igor Photography / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 37.7170905,
         "lng": 127.1910488,
         "ages": [
@@ -10583,23 +10581,22 @@
         "regionLabel": "충남 천안",
         "env": "outdoor",
         "period": "2027.1.1~2027.2.14 · 10:00~17:00 (슬로프 입장 마감 챌린지 15:30·패밀리 16:00·키즈 17:00)",
-        "fee": "이용 요금은 공식 홈페이지 확인",
-        "freeChild": "연령별 요금은 공식 홈페이지 확인",
-        "booking": "현장 발권 (홈페이지 안내 확인)",
+        "fee": "주중 17,600원 / 주말·공휴일 종일권 23,100원 / 주말·공휴일 오후권(15시 이후·현장판매) 13,200원 · 회원 주중 8,800원·주말 11,550원 (어른·어린이 동일)",
+        "freeChild": "36개월 미만 무료(증빙) · 만 65세 이상·임산부 입장만 무료(슬로프 탑승 불가) · 천안·청주·아산 주민 약 20%, 세 자녀 이상 약 30%, 공무원·연금수급자 50% 할인(중복 불가)",
+        "booking": "현장 발권 (입장 마감 챌린지 15:30·패밀리 16:00·키즈 17:00)",
         "parkingShort": "주차장 있음",
         "parkingTips": [
-          "주소: 충청남도 천안시 동남구 수신면 수신로 576.",
-          "문의 041-560-9114."
+          "주소: 충청남도 천안시 동남구 수신면 수신로 576 · 문의 041-560-9114.",
+          "비수기 주중에는 문의 후 방문하세요 — 운영·할인 상세는 공식 누리집 '예약 및 요금안내'에 있어요."
         ],
         "kidTips": [
-          "챌린지·패밀리·키즈 슬로프로 나뉘어 있어 아이 수준에 맞게 탈 수 있어요.",
-          "기상 상황에 따라 운영 일정이 바뀔 수 있어요."
+          "챌린지(120cm 이상, 10:30~16:00·입장마감 15:30) / 패밀리(100cm 이상, 10:00~16:30·입장마감 16:00) / 키즈(100cm 이하, 10:00~17:00) 슬로프로 나뉘어요.",
+          "전 코스 1인 1튜브이고 튜브 연결은 패밀리 최대 4개·키즈 최대 2개(보호자 1명 동반)까지예요. 만 65세 이상·임산부·음주자는 탑승할 수 없어요.",
+          "온라인 예약 없이 현장 발권이고, 기상 상황과 제설·정설 작업에 따라 운영이 중단될 수 있어요."
         ],
         "url": "https://www.sangnokresort.co.kr",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/60/3067460_image2_1.jpg",
-        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
-        "imageLicense": "type3",
-        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "image": "https://images.pexels.com/photos/29895302/pexels-photo-29895302.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · ozlem / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 36.7366138,
         "lng": 127.2841419,
         "ages": [
@@ -10632,10 +10629,8 @@
           "빙어 뜰채 체험과 모닥불 간식 굽기도 있어요."
         ],
         "url": "https://pinnacleland.co.kr/",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/25/3485925_image2_1.jpg",
-        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
-        "imageLicense": "type3",
-        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "image": "https://images.pexels.com/photos/35836482/pexels-photo-35836482.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Cara Denison / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 36.8724692,
         "lng": 126.9263293,
         "ages": [
@@ -10861,8 +10856,41 @@
         "checkedAt": "2026-12-29",
         "status": "live",
         "statusLabel": "진행 중(1.2 토 10:00~17:00) · 무료"
-      }
-            ];
+      },
+{
+        "id": "fest-andong-amsan-ice-2027",
+        "kind": "festival",
+        "title": "2027 안동암산얼음축제",
+        "region": "yeongnam",
+        "regionLabel": "경북 안동 (암산유원지)",
+        "env": "outdoor",
+        "period": "2027.1.23(토)~1.31(일) 9일간 · 10:00~17:00 · 안동시 행정예고(2026.12.23) 기준 잠정 일정 — 결빙 상태 확인 후 최종 개최 결정",
+        "fee": "입장 무료 · 빙어낚시 15,000원 / 얼음썰매 1인용 10,000원·2~3인용 15,000원 (2025년 기준 · 체험·장비 대여 유료)",
+        "freeChild": "미취학 아동 빙어낚시 무료(보호자 동반, 2025년 기준) · 2027년 요금은 미발표",
+        "booking": "현장 발권 (2027년 세부 운영·예약 미발표)",
+        "parkingShort": "임시주차장 3곳 운영(2025년 기준) · 주말 오전 일찍 도착 권장",
+        "parkingTips": [
+          "축제 기간 주말 4일(1.23·24·30·31) 08:00~18:00 암산길 일반차량 통제(안동시 행정예고) — 광음교→일직면 광음갤러리 구간은 일방통행이에요.",
+          "2025년에는 무료 셔틀버스(안동버스터미널·안동역↔축제장)와 임시주차장 3곳을 운영했어요 — 2027년 운행 여부는 개막 전 공지 확인."
+        ],
+        "kidTips": [
+          "안동시 행정예고(2026.12.23) 기준 1.23~31 잠정 일정이에요. 얼음 두께가 부족하면 2024·2026년처럼 개막 전 취소될 수 있어 출발 전 공지(한국정신문화재단 054-840-3424)를 확인하세요.",
+          "축제가 취소돼도 암산유원지 안 민간 스케이트·썰매장은 결빙 상태에 따라 별도 운영돼요(현장 확인).",
+          "입장은 무료이고 빙어낚시·얼음썰매·스케이트 등 체험과 장비 대여가 유료예요."
+        ],
+        "url": "http://binggo.org",
+        "image": "https://images.pexels.com/photos/11852161/pexels-photo-11852161.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Aleksei Mikhalchuk / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "lat": 36.5060384,
+        "lng": 128.6785912,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-29",
+        "status": "soon",
+        "statusLabel": "1.23 개막 예정 · 결빙 따라 결정"
+      }];
 
     const REGULARS = [
       {
@@ -22793,23 +22821,24 @@
         "region": "capital",
         "regionLabel": "경기 안양",
         "env": "indoor",
-        "period": "화~일 10:00~17:00 (평일 휴게 12:00~14:00) · 매주 월요일 휴관",
-        "fee": "이용 요금·대여비는 공식 홈페이지·전화 확인",
-        "freeChild": "연령별 요금은 전화 확인",
-        "booking": "현장 접수 (단체·강습 별도)",
-        "parkingShort": "주차장 있음",
+        "period": "비수기 화~금 10:05~11:50 / 14:05~16:50(12:00~14:00 HL안양 훈련), 주말 10:05~16:50 · 매주 월요일 휴관 · 성수기(1~2월) 일정은 홈페이지 알림 참고",
+        "fee": "1일 1회 2시간 기준 — 입장권 성인 3,500원·청소년 3,000원·어린이 2,500원 / 세트권(입장+신발 대여) 6,500·6,000·5,500원 · 물품보관 200원",
+        "freeChild": "유아(36개월 미만) 무료 규정은 공식 안내에 없음(어린이 2,500원) · 65세 이상·장애인·국가유공자·다자녀·수급자 등 50% 감면(중복 불가)",
+        "booking": "현장 접수 (티켓 발권기) · 30명 이상 단체 사전예약(031-389-5216)",
+        "parkingShort": "지하주차장 447대 · 최초 60분 무료, 이후 10분당 300원 · 일일입장 3시간 무료",
         "parkingTips": [
-          "주소: 경기도 안양시 동안구 평촌대로 389 (비산동).",
-          "문의 031-389-5278."
+          "주차장 운영 08:00~21:00 · 최초 60분 무료, 이후 10분당 300원(10분 미만도 10분 계산).",
+          "빙상장 강습회원·일일입장 이용객은 3시간 무료 — 지하 2~3층 주차 후 지하 1층 빙상장 프런트 태블릿에서 셀프 등록해요.",
+          "주소: 경기도 안양시 동안구 평촌대로 389 (비산동) · 문의 031-389-5278."
         ],
         "kidTips": [
-          "사계절 실내 빙상장이라 눈·비와 상관없이 스케이트를 탈 수 있어요.",
-          "매주 월요일은 휴관이에요."
+          "사계절 실내 빙상장 — 1일 1회 2시간 기준 성인 3,500원, 어린이 2,500원, 신발 대여 세트권은 어린이 5,500원이에요.",
+          "장갑·헬멧 착용 필수 — 헬멧은 무료 대여, 장갑은 개별 준비(현장 구매 800원)예요.",
+          "매주 월요일 휴관, 비수기 평일은 12:00~14:00 HL안양 훈련으로 일반 이용이 쉬어요. 성수기(1~2월) 일정은 홈페이지 알림을 확인하세요."
         ],
         "url": "https://www.auc.or.kr",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/64/3577764_image2_1.jpg",
-        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-        "imageLicense": "type1",
+        "image": "https://images.pexels.com/photos/6539403/pexels-photo-6539403.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Pavel Danilyuk / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 37.4055982,
         "lng": 126.9494445,
         "ages": [
@@ -23283,10 +23312,8 @@
           "월·화요일은 쉬어요."
         ],
         "url": "https://www.kra.co.kr/letsrunPlay/detail/detail-sled-hill.html",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/39/3350939_image2_1.jpg",
-        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
-        "imageLicense": "type3",
-        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "image": "https://images.pexels.com/photos/30206732/pexels-photo-30206732.jpeg?auto=compress&cs=tinysrgb&w=1440",
+        "image_credit": "참고 사진 · Vladimir Srajber / Pexels (Pexels License) — 실제 장소 사진 아님",
         "lat": 35.1546044,
         "lng": 128.8818963,
         "ages": [
@@ -24729,7 +24756,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=117";
+    const GALLERY_SRC = "data/gallery.js?v=118";
     const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
     let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
     const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
