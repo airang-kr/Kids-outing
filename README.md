@@ -767,6 +767,15 @@ ChatGPT·클로드·퍼플렉서티 같은 AI 검색이 사이트를 읽고 **�
 - **공유 카드(OG)**: `og-card.html` 240 → **260곳**으로 다시 그리고 `icons/og-wide.png`·`og.png` 교체, `og:image?v=81`. 캐시 판올 **v81**.
 - `tests/verify.py` **2,093건** · `tests/kids-outing/run_test.py` **388건** 통과. 장소 260쪽 · 가이드 61쪽 · 사이트맵 325 URL.
 
+## 🖼️ v121 — 포켓몬 화석 박물관 특별전 1번 사진 교체(직접 촬영 배너) (2026-12-29)
+
+- **1번 사진 교체**: `fest-gwangju-pokemon`(포켓몬 화석 박물관 특별전)의 대표 사진·카드 썸네일·상세 히어로 1번을 현장 직접 촬영한 특별전 배너 `img/opt/fest-gwangju-pokemon.jpg`(1080×673 · 229KB · 95 품질 JPEG)로 바꿨다. 지나가는 사람·건물 모서리 없는 깨끗한 배너 크롭 그대로, 히어로는 `object-fit: cover`.
+- **출처 한 줄**: 사진 위 라이선스 칩 없이 사진 아래 한 줄 `아이랑폴짝 직접 촬영`(v120 한 줄 규칙 그대로). `image_credit`도 같은 문구.
+- **갤러리 6장 유지**: `data/gallery.js`의 `fest-gwangju-pokemon`은 1번 직접 촬영 배너 + 기존 국립광주과학관 TourAPI 제1유형 5장(2~6번, 기존 6장 중 외관 1장을 빼 최대 6장 규칙 유지). `KIDS_GALLERY_MAIN`도 새 대표 사진으로 갱신(낡은 목록 판정 0).
+- **OG·가이드**: `tools/build_seo.py`가 `img/opt/` 사진도 절대 주소로 읽게 해 `p/fest-gwangju-pokemon/`의 og:image·hero·JSON-LD와 가이드 카드 썸네일이 새 배너를 쓴다. 나머지 장소(427곳 갤러리·v116·v119·v120 수정)는 그대로.
+- **검증**: `tests/verify.py` **3,075건** · `tests/kids-outing/run_test.py` **389건** 실패 0 · 라이브 390×844·390×664·1440×900 오류 0.
+- **판올**: `sw.js CACHE_VERSION=v121` · `?v=121` 일괄 · `build_seo.py VER="121"` · `og-wide-v121.jpg`(그림은 v120과 같음·숫자 없음).
+
 ## 🏷️ v120 — 사진 위 라이선스 칩 제거 · 사진 아래 출처 한 줄(제3유형은 ⓘ로 펼침) (2026-12-29)
 
 - **사진 위 칩 제거**: 상세 히어로 갤러리 사진 좌하단에 얹던 `#galleryChip`(`공공누리 1유형 · 한국관광공사` 어두운 알약)을 없앴다. 사진 위에는 우하단 `1 / 6` 카운터와 ✕ 닫기 버튼만 남는다.

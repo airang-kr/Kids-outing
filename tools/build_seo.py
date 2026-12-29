@@ -59,7 +59,9 @@ SITE = "https://airangpolzzak.kr/"
 # v114: 찜 코스(폴더)·?picks 공유 확장, 예약 오픈 띠, 자연어 검색 — 그림은 v113 JPG와 같음 → og-wide-v114.jpg.
 # v113: 겨울방학 신규 1차 배치 44곳 — 캐시 판올만 올린다(그림은 v112 JPG와 같음 → og-wide-v113.jpg).
 # v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
-VER = "119"
+# v120: 상세 사진 위 라이선스 칩 제거·사진 아래 출처 한 줄(제3유형은 ⓘ로 펼침) — 캐시 판올만 올린다(그림은 v119 JPG와 같음 → og-wide-v120.jpg).
+# v121: 포켓몬 화석 박물관 특별전 1번 사진을 직접 촬영 배너(img/opt/fest-gwangju-pokemon.jpg)로 교체 — 캐시 판올만 올린다(그림은 v120 JPG와 같음 → og-wide-v121.jpg).
+VER = "121"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -198,6 +200,11 @@ def https_url(value: str) -> str:
 
 def item_image(item: dict, detail: dict) -> str:
     for candidate in (item.get("image"), (detail or {}).get("image")):
+        raw = plain(candidate)
+        # v121: 사이트 안 경량 사진(img/opt/<id>.jpg — 직접 촬영·앱 대표 사진)은 절대 주소로 올린다.
+        #       앱의 normalizeImageUrl과 같은 형식만 허용한다(OG·JSON-LD는 https 절대 주소만 받는다).
+        if re.match(r"^img/opt/[A-Za-z0-9._-]+\.jpe?g$", raw):
+            return SITE + raw
         url = https_url(candidate)
         # TourAPI 썸네일 주소가 아닌 엑박·로고 파일은 걸러 낸다.
         if url and not re.search(r"no_image|noimage|/common/", url, re.I):
