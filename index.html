@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-VuqXVOHMA8sujE3VuFjLNrT9tRwQBRYk/MtIqhSE/iE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-/M9D8v2aTNqMq7Zm79/9gI5X3zNx5tYKhZ8RJX5yzpc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=119" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=119" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=119" />
+  <link rel="icon" href="icons/icon.svg?v=120" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=120" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=120" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v119.jpg?v=119" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v120.jpg?v=120" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 581곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v119.jpg?v=119" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v120.jpg?v=120" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1022,27 +1022,52 @@
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
     }
-    .gallery-credit-chip {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      z-index: 1;
-      max-width: 60%;
-      display: inline-block;
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: rgba(23, 26, 24, 0.55);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.2;
+    /* v120: 사진 위 라이선스 칩은 없앤다 — 사진 아래 한 줄 출처만 남기고,
+       제3유형만 ⓘ(<details>)를 눌러 이용 조건·공공데이터포털 원문 링크를 펼친다. */
+    .img-credit.photo-credit {
+      display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      pointer-events: none;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
     }
+    .credit-more { display: block; white-space: normal; overflow: visible; }
+    .credit-more > summary {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      padding: 2px 0;
+      list-style: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .credit-more > summary::-webkit-details-marker { display: none; }
+    .credit-more > summary::marker { content: ""; }
+    .credit-more > summary .credit-text { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .credit-info {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .credit-more[open] > summary .credit-info { opacity: 1; background: var(--accent-soft); }
+    .credit-detail {
+      margin: 4px 0 0;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      white-space: normal;
+    }
+    .credit-detail a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
     /* 전체 화면 사진 뷰어 — 상세 시트(70)·토스트(90) 위 */
     .photo-viewer {
@@ -1120,27 +1145,21 @@
       height: auto;
       object-fit: contain;
     }
-    .photo-viewer-note {
-      flex: 0 0 auto;
-      margin: 0;
-      padding: 0 16px 4px;
-      font-size: 11px;
-      line-height: 1.45;
-      color: #e3e6e4;
-    }
-    .photo-viewer-note[hidden] { display: none !important; }
-    .photo-viewer-credit a, .photo-viewer-note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+    /* v120: 뷰어 하단도 사진 아래와 같은 한 줄 출처 — 제3유형만 ⓘ로 펼침 */
+    .photo-viewer-credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .photo-viewer-credit {
       flex: 0 0 auto;
       min-height: 38px;
       margin: 0;
       padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
-      font-size: 12px;
-      line-height: 1.45;
-      color: #fafafa;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #c7cfcb;
       text-align: left;
-      overflow-wrap: anywhere;
     }
+    .photo-viewer-credit .credit-info { color: #e8ecea; }
+    .photo-viewer-credit .credit-detail { color: #d7ddda; }
+    .photo-viewer-credit .credit-more[open] > summary .credit-info { background: rgba(255, 255, 255, 0.16); }
     .photo-viewer-nav { display: none; }
     @media (min-width: 720px) {
       .photo-viewer-nav {
@@ -1608,7 +1627,7 @@
     .sheet-hero .sheet-media, .sheet-hero .sheet-gallery { border-radius: 0; }
     .detail-sheet .sheet-media img { height: 230px; }
     .detail-sheet .sheet-gallery-slide { aspect-ratio: 16 / 10; }
-    .sheet-hero .img-credit { margin: 5px 18px 0; font-size: 10.5px; line-height: 1.4; }
+    .sheet-hero .img-credit { margin: 5px 18px 0; font-size: 11px; line-height: 1.45; }
     .detail-sheet > .sheet-close {
       position: absolute;
       top: calc(34px + env(safe-area-inset-top));
@@ -1628,6 +1647,8 @@
     .detail-sheet .sheet-box { padding: 7px 12px; line-height: 1.48; }
     .detail-sheet .near-box { gap: 0; }
     .detail-sheet .img-credit { margin: 3px 2px 0; font-size: 10.5px; }
+    /* v120: 히어로 사진 바로 아래 출처는 11px 한 줄 — 뒤에 오는 .detail-sheet .img-credit(10.5px)보다 우선 */
+    .detail-sheet .sheet-hero .img-credit { margin: 5px 18px 0; font-size: 11px; line-height: 1.45; }
     .detail-sheet .sheet-box h4 { margin-bottom: 2px; }
     .sheet-bottom {
       flex-shrink: 0;
@@ -4188,9 +4209,6 @@
     .near-thumb.lic-type3,
     .diary-img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
     .img-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-    .kto-note { margin: 10px 2px 0; font-size: 11px; line-height: 1.6; color: var(--text-muted); }
-    .kto-note[hidden] { display: none !important; }
-    .sheet-hero .kto-note { margin: 4px 18px 0; font-size: 10.5px; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -4235,7 +4253,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=119" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=120" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4635,8 +4653,7 @@
       <span class="photo-viewer-spacer" aria-hidden="true"></span>
     </div>
     <div class="photo-viewer-track" id="photoViewerTrack"></div>
-    <p class="photo-viewer-note" id="photoViewerNote" hidden>이 사진은 한국관광공사 TourAPI의 공공누리 제3유형(출처표시·변경금지) 사진을 원본 그대로(자르기·변형 없이) 싣고 있어요. 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.</p>
-    <p class="photo-viewer-credit" id="photoViewerCredit"></p>
+    <div class="photo-viewer-credit" id="photoViewerCredit"></div>
     <button class="photo-viewer-nav prev" id="photoViewerPrev" type="button" aria-label="이전 사진">‹</button>
     <button class="photo-viewer-nav next" id="photoViewerNext" type="button" aria-label="다음 사진">›</button>
   </div>
@@ -4835,11 +4852,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=119"></script>
-  <script src="data/tourapi.js?v=119"></script>
-  <script src="data/benefits.js?v=119"></script>
-  <script src="data/facilities.js?v=119"></script>
-  <script src="data/weather.js?v=119"></script>
+  <script src="assets/core.js?v=120"></script>
+  <script src="data/tourapi.js?v=120"></script>
+  <script src="data/benefits.js?v=120"></script>
+  <script src="data/facilities.js?v=120"></script>
+  <script src="data/weather.js?v=120"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -24735,11 +24752,29 @@
       const url = item && item.image_credit_url ? String(item.image_credit_url).trim() : "";
       return creditLinkHtml(credit, url);
     }
-    // v119: 갤러리·뷰어에서 지금 보고 있는 사진의 라이선스에 맞는 출처 링크.
-    //   제3유형이면 공공데이터포털 원문 링크, 제1유형이면 항목의 image_credit_url(있을 때) 그대로.
-    function photoCreditLinkHtml(credit, type3, item) {
-      if (type3) return creditLinkHtml(credit, GALLERY_T3_URL);
-      return creditWithLinkHtml(credit, item);
+    // v120: 사진 아래 출처는 한 줄만 — 긴 크레딧은 짧은 표기로 줄이고, 길면 말줄임(photo-credit).
+    function photoCreditShortText(credit, type3) {
+      const text = String(credit == null ? "" : credit);
+      if (type3 || /공공누리\s*제?\s*3\s*유형/.test(text)) return TYPE3_CREDIT_SHORT;
+      if (/공공누리\s*제?\s*1\s*유형/.test(text)) {
+        return /한국관광공사|포토코리아/.test(text) ? "한국관광공사 · 공공누리 1유형" : text;
+      }
+      const px = /^참고 사진\s*·\s*(.+?)\s*\/\s*Pexels/.exec(text);
+      if (px) return "참고 사진 · " + px[1] + " / Pexels — 실제 장소 아님";
+      return text;
+    }
+    // v120: 사진 아래 출처 한 줄 HTML. 제3유형만 접힌 <details>(ⓘ)로 이용 조건·공공데이터포털 링크를 펼친다.
+    function photoCreditBoxHtml(credit, type3, item) {
+      if (type3) {
+        return `<details class="credit-more"><summary><span class="credit-text">${escapeHtml(TYPE3_CREDIT_SHORT)}</span><span class="credit-info" aria-hidden="true">ⓘ</span></summary>`
+          + `<p class="credit-detail">${escapeHtml(TYPE3_PHOTO_NOTE)} <a href="${escapeHtml(GALLERY_T3_URL)}" target="_blank" rel="noopener">공공데이터포털에서 보기</a></p></details>`;
+      }
+      const short = photoCreditShortText(credit, false);
+      const url = item && item.image_credit_url ? String(item.image_credit_url).trim() : "";
+      if (/^https:\/\//.test(url)) {
+        return `<span class="credit-text">${escapeHtml(short)}</span> <a href="${escapeHtml(url)}" target="_blank" rel="noopener">출처 보기</a>`;
+      }
+      return `<span class="credit-text">${escapeHtml(short)}</span>`;
     }
     function isType3Photo(photo) { return !!(photo && photo.lic === "type3"); }
 
@@ -24780,15 +24815,17 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=119";
+    const GALLERY_SRC = "data/gallery.js?v=120";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
     //     OG·SNS 등 2차 가공물에는 절대 쓰지 않는다.
+    // v120: 사진 위 칩은 없앴다. 사진 아래 한 줄(제3유형은 ⓘ로 펼치는 <details>)만 쓴다.
     const GALLERY_CREDIT_T1 = "한국관광공사 포토코리아 (공공누리 제1유형)";
     const GALLERY_CREDIT_T3 = "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)";
     const GALLERY_T3_URL = "https://www.data.go.kr/data/15101578/openapi.do";
-    const TYPE3_PHOTO_NOTE = "이 사진은 한국관광공사 TourAPI의 공공누리 제3유형(출처표시·변경금지) 사진을 원본 그대로(자르기·변형 없이) 싣고 있어요. 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.";
+    const TYPE3_CREDIT_SHORT = "ⓒ한국관광공사 · 공공누리 3유형(변경금지)";
+    const TYPE3_PHOTO_NOTE = "원본 그대로(자르기·변형 없이) 게재 · 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.";
     const PHOTO_DEFAULT_CREDIT = "사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내";
     let galleryLoadState = 0; // 0 읽기 전 · 1 읽는 중 · 2 사용 가능 · 3 실패
     const photoGallery = { itemId: "", item: null, photos: [], index: 0 };
@@ -24835,20 +24872,6 @@
       return custom || PHOTO_DEFAULT_CREDIT;
     }
 
-    // 갤러리 사진 위 출처 칩 — 긴 출처 문구를 사진을 가리지 않게 짧게.
-    function photoChipText(credit) {
-      const text = String(credit == null ? "" : credit);
-      if (/공공누리\s*제?\s*1\s*유형/.test(text)) {
-        return /한국관광공사|포토코리아/.test(text) ? "공공누리 1유형 · 한국관광공사" : "공공누리 1유형";
-      }
-      if (/공공누리\s*제?\s*3\s*유형/.test(text)) {
-        return /한국관광공사|공공데이터포털/.test(text) ? "공공누리 3유형 · 한국관광공사" : "공공누리 3유형";
-      }
-      if (/Pexels/i.test(text)) return "참고 사진 · Pexels(실제 장소 아님)";
-      if (/Wikimedia|CC BY/i.test(text)) return "Wikimedia CC BY-SA";
-      return text.length > 22 ? text.slice(0, 21) + "…" : text;
-    }
-
     function photoAltOf(item, n) {
       return String(item && item.title ? item.title : "") + " 사진 " + n;
     }
@@ -24873,11 +24896,9 @@
       }
       return `<div class="sheet-gallery" data-no-drag role="region" aria-label="사진 ${total}장">`
         + `<div class="sheet-gallery-track" id="galleryTrack">${slides}</div>`
-        + `<span class="gallery-credit-chip" id="galleryChip">${escapeHtml(photoChipText(credit))}</span>`
         + `<span class="gallery-count" id="galleryCount" aria-hidden="true">1 / ${total}</span>`
         + `</div>`
-        + `<p class="img-credit" id="galleryCredit">${photoCreditLinkHtml(credit, isType3Photo(photos[0]), item)}</p>`
-        + `<p class="kto-note" id="galleryType3Note"${isType3Photo(photos[0]) ? "" : " hidden"}>${TYPE3_PHOTO_NOTE}</p>`;
+        + `<div class="img-credit photo-credit" id="galleryCredit">${photoCreditBoxHtml(credit, isType3Photo(photos[0]), item)}</div>`;
     }
 
     function singlePhotoHtml(item, photo) {
@@ -24885,7 +24906,7 @@
       const lic = isType3Photo(photo) ? "type3" : imageLicenseOf(item);
       return `<div class="sheet-media" data-photo-open="0" role="button" tabindex="0" aria-label="사진 크게 보기">`
         + imageTag(photo.u, item.title, "sheet-img", false, false, "", false, lic) + `</div>`
-        + `<p class="img-credit" id="galleryCredit">${photoCreditLinkHtml(credit, isType3Photo(photo), item)}</p>`;
+        + `<div class="img-credit photo-credit" id="galleryCredit">${photoCreditBoxHtml(credit, lic === "type3", item)}</div>`;
     }
 
     // 첫 openDetail 때 한 번만 data/gallery.js를 동적으로 읽는다(CSP script-src 'self' 허용).
@@ -24931,15 +24952,8 @@
       const type3 = isType3Photo(photo);
       const credit = photoCreditOf(photo, photoGallery.item);
       const creditEl = document.getElementById("galleryCredit");
-      if (creditEl) {
-        if (type3 || (photoGallery.item && photoGallery.item.image_credit_url)) {
-          creditEl.innerHTML = photoCreditLinkHtml(credit, type3, photoGallery.item);
-        } else creditEl.textContent = credit;
-      }
-      const chip = document.getElementById("galleryChip");
-      if (chip) chip.textContent = photoChipText(credit);
-      const t3note = document.getElementById("galleryType3Note");
-      if (t3note) { t3note.hidden = !type3; if (t3note.style) t3note.style.display = type3 ? "" : "none"; }
+      // v120: 슬라이드를 넘길 때마다 그 사진의 한 줄 출처(제3유형은 접힌 ⓘ)로 바꿔 쓴다.
+      if (creditEl) creditEl.innerHTML = photoCreditBoxHtml(credit, type3, photoGallery.item);
       return i;
     }
 
@@ -25047,13 +25061,8 @@
       const pvType3 = isType3Photo(pvPhoto);
       const credit = photoCreditOf(pvPhoto, photoViewer.item);
       const creditEl = document.getElementById("photoViewerCredit");
-      if (creditEl) {
-        if (pvType3 || (photoViewer.item && photoViewer.item.image_credit_url)) {
-          creditEl.innerHTML = photoCreditLinkHtml(credit, pvType3, photoViewer.item);
-        } else creditEl.textContent = credit;
-      }
-      const pvNote = document.getElementById("photoViewerNote");
-      if (pvNote) { pvNote.hidden = !pvType3; if (pvNote.style) pvNote.style.display = pvType3 ? "" : "none"; }
+      // v120: 뷰어 하단도 같은 한 줄 출처 — 제3유형이면 접힌 ⓘ로 이용 조건·원문 링크.
+      if (creditEl) creditEl.innerHTML = photoCreditBoxHtml(credit, pvType3, photoViewer.item);
       const prev = document.getElementById("photoViewerPrev");
       const next = document.getElementById("photoViewerNext");
       if (prev) prev.disabled = i <= 0;
@@ -28528,11 +28537,8 @@
       return html;
     }
 
-    // v117: 공공누리 제3유형 사진을 쓴 장소의 상세 하단 고지 — 출처 표시 + 비후원 안내.
-    function type3NoticeHtml(item) {
-      if (!isType3Item(item)) return "";
-      return `<p class="kto-note">이 장소의 사진은 한국관광공사 TourAPI의 공공누리 제3유형(출처표시·변경금지) 사진을 원본 그대로(자르기·변형 없이) 싣고 있어요. 한국관광공사는 본 서비스를 후원하거나 제휴 관계에 있지 않습니다.</p>`;
-    }
+    // v120: 제3유형 비후원·이용 조건 고지는 사진 바로 아래 한 줄 출처의 ⓘ(<details>)로 합쳤다.
+    //   (v117 본문 하단 kto-note · v119 갤러리 별도 고지줄은 없앴다 — 같은 문구가 두 번 나오지 않게)
 
     function renderDetailSheet(item, detail) {
       // 상세가 도착하기 전에도 번들 상세의 사진을 쓰고, 도착하면 그 사진으로 다시 그린다.
@@ -28557,7 +28563,6 @@
         + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
         + trustLineHtml(item, detail)
-        + (photos.length < 2 ? type3NoticeHtml(item) : "")
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
       // 후기 영역을 그리면 그 안(제목 바로 아래)에 '다녀왔어요' 스탬프도 함께 들어간다.
       renderReviewSection(item);
