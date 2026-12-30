@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-er/eYMpY0VGNdKU4wNoga2yBAG88rMB4adId46oku1o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-QHJiaPGWS8UnxEbr6lkdrjvLYPk98nD8CPd0pkNTYnM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -4310,7 +4310,8 @@
     .bk-strip:active { transform: scale(.99); }
     .bk-pill { flex: 0 0 auto; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--r-xs); background: var(--warm-soft); color: var(--warm); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
     .bk-line { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-    .bk-line .bk-when { color: var(--accent); }
+    .bk-line .bk-name { display: inline; font-size: inherit; font-weight: 700; color: var(--text); }
+    .bk-line .bk-when { display: inline; color: var(--accent); font-size: inherit; }
     .bk-chev { width: 15px; height: 15px; color: var(--text-muted); }
     .booking-sheet .bks-list { display: flex; flex-direction: column; gap: 8px; }
     .bks-row { display: flex; align-items: center; gap: 8px; }
@@ -30568,7 +30569,7 @@
       }
       const diaryTab = document.getElementById("diaryTab");
       if (diaryTab) {
-        diaryTab.setAttribute("aria-label", diaryTotal ? `내 기록 — 찜·다녀온 곳 ${diaryTotal}곳` : "내 기록 — 다녀온 곳·찜한 곳");
+        diaryTab.setAttribute("aria-label", diaryTotal ? `저장 — 찜·다녀온 곳 ${diaryTotal}곳` : "저장 — 다녀온 곳·찜한 곳");
       }
 
       // 찜(❤️)은 앱바 아이콘으로 — 개수를 배지로 보여 준다.
