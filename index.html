@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-30/h3XKB6p25l4Kfpwa0wGVu/m9/PZS/uK7nx/+vXzw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-UHRt4JywkDP/UJUzWY+C1qhPzMo4AQbNuU/Mtjk063U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=122" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=122" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=122" />
+  <link rel="icon" href="icons/icon.svg?v=123" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=123" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=123" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v122.jpg?v=122" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v123.jpg?v=123" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 583곳 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v122.jpg?v=122" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v123.jpg?v=123" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4253,7 +4253,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=122" width="27" height="27" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=123" width="27" height="27" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
           <!-- v106: 첫 화면 신뢰 1줄 — 숫자 없는 고정 문구 -->
@@ -4852,11 +4852,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=122"></script>
-  <script src="data/tourapi.js?v=122"></script>
-  <script src="data/benefits.js?v=122"></script>
-  <script src="data/facilities.js?v=122"></script>
-  <script src="data/weather.js?v=122"></script>
+  <script src="assets/core.js?v=123"></script>
+  <script src="data/tourapi.js?v=123"></script>
+  <script src="data/benefits.js?v=123"></script>
+  <script src="data/facilities.js?v=123"></script>
+  <script src="data/weather.js?v=123"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -24940,7 +24940,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=122";
+    const GALLERY_SRC = "data/gallery.js?v=123";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,

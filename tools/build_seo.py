@@ -62,7 +62,8 @@ SITE = "https://airangpolzzak.kr/"
 # v120: 상세 사진 위 라이선스 칩 제거·사진 아래 출처 한 줄(제3유형은 ⓘ로 펼침) — 캐시 판올만 올린다(그림은 v119 JPG와 같음 → og-wide-v120.jpg).
 # v121: 포켓몬 화석 박물관 특별전 1번 사진을 직접 촬영 배너(img/opt/fest-gwangju-pokemon.jpg)로 교체 — 캐시 판올만 올린다(그림은 v120 JPG와 같음 → og-wide-v121.jpg).
 # v122: 일일 업데이트(수기 1곳 신규 평택 무봉산·종료 22곳 정리·TourAPI 47건) — 캐시 판올만 올린다(그림은 v121 JPG와 같음 → og-wide-v122.jpg).
-VER = "122"
+# v123: 서비스 소개에서 광고 유무 문구 제거(llms.txt·llms-full.txt) — 캐시 판올만 올린다(그림은 v122 JPG와 같음 → og-wide-v123.jpg).
+VER = "123"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -2561,7 +2562,7 @@ def render_llms_txt(items: list[dict], guides: list[dict], benefits: list[dict],
         f"# {BRAND} — 전국 아이 나들이·축제·수유실 정보",
         "",
         f"> 전국 아이 축제·특별전 {fest}건과 상시 나들이 {reg}곳을 합쳐 {n}곳을 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. "
-        "수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치·광고가 없습니다.",
+        "수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치 없이 바로 쓸 수 있습니다.",
         "",
         f"- 사이트: {SITE}",
         f"- 전체 데이터·FAQ 문서: {SITE}llms-full.txt",
@@ -2644,7 +2645,7 @@ def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict]
         f"- 입장 무료 {sum(1 for i in items if is_free(i))}곳 · 실내 {sum(1 for i in items if is_indoor(i))}곳 · 지역 17개 시·도",
         f"- 지자체 반값여행·관광주민증·가족 할인 혜택 {len(benefits)}건",
         f"- 주요 {fac['count']}곳 공식 확인 시설: 수유실 {fac['nursing']}곳 · 기저귀교환대 {fac['diaper']}곳 · 유모차 대여 {fac['stroller']}곳 ({fac['checked']} 기준)",
-        "- 매일 오전 10시 갱신 · 로그인 없이 무료 · 광고 없음",
+        "- 매일 오전 10시 갱신 · 로그인 없이 무료",
         "",
         "## 지역별 대표 장소",
         "",
