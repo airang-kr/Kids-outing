@@ -60,10 +60,9 @@
   var PLACE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   // 내 주소(커스텀 도메인 airangpolzzak.kr · 옛 깃허브 페이지)에서 넘어온 것은 유입으로 치지 않는다.
   var OWN_HOSTS = ["airangpolzzak.kr", "www.airangpolzzak.kr", "airang-kr.github.io"];
-  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92).
+  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92 · v122 검색봇 추가: Google-InspectionTool·AdsBot·NaverBot·Daum·DuckDuckBot·Slurp·YandexBot·Applebot·일반 *bot 패턴).
   // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
-  var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;
-
+  var BOT_UA_RE = /(?:Googlebot|Google-InspectionTool|AdsBot|bingbot|NaverBot|Yeti|Daumoa|Daum|DuckDuckBot|Slurp|Baiduspider|YandexBot|Applebot|Bytespider|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|AhrefsBot|SemrushBot|crawler|spider|(?:[a-z0-9_.-]+bot)(?:[\/\s;:)\-]|$))/i;
   var doc = typeof document !== "undefined" ? document : null;
   var loc = typeof location !== "undefined" ? location : null;
   var search = loc ? String(loc.search || "") : "";
@@ -105,7 +104,7 @@
     return clip(query("utm_source").trim(), UTM_MAX);
   }
 
-  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92).
+  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92 · v122 검색봇 추가).
   function isBotOrAutomation() {
     var ua = "";
     try {
@@ -114,6 +113,8 @@
         ua = String(navigator.userAgent || "");
       }
     } catch (err) { return false; }
+    // v122: 'CUBOT' 휴대폰 이름처럼 사람 UA의 기기 이름에 들어 있는 'bot'은 봇으로 보지 않는다.
+    if (ua && /cubot/i.test(ua)) ua = ua.replace(/cubot/ig, " ");
     return !!ua && BOT_UA_RE.test(ua);
   }
 

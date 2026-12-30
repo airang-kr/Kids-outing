@@ -61,7 +61,8 @@ SITE = "https://airangpolzzak.kr/"
 # v112: P0 정비(세종수목원 중복 병합·검색 색인 확장·image_credit 132곳·CSP·후기 지연 로드) — 캐시 판올만 올린다(그림은 v111 JPG와 같음 → og-wide-v112.jpg).
 # v120: 상세 사진 위 라이선스 칩 제거·사진 아래 출처 한 줄(제3유형은 ⓘ로 펼침) — 캐시 판올만 올린다(그림은 v119 JPG와 같음 → og-wide-v120.jpg).
 # v121: 포켓몬 화석 박물관 특별전 1번 사진을 직접 촬영 배너(img/opt/fest-gwangju-pokemon.jpg)로 교체 — 캐시 판올만 올린다(그림은 v120 JPG와 같음 → og-wide-v121.jpg).
-VER = "121"
+# v122: 일일 업데이트(수기 1곳 신규 평택 무봉산·종료 22곳 정리·TourAPI 47건) — 캐시 판올만 올린다(그림은 v121 JPG와 같음 → og-wide-v122.jpg).
+VER = "122"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.

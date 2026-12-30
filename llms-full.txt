@@ -1,11 +1,11 @@
-# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 581곳
+# 아이랑폴짝 전체 데이터 — 전국 아이 나들이 583곳
 
-> 2026-12-29 기준입니다. 사이트는 https://airangpolzzak.kr/ , 1장짜리 요약은 https://airangpolzzak.kr/llms.txt 입니다. 이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.
+> 2026-12-30 기준입니다. 사이트는 https://airangpolzzak.kr/ , 1장짜리 요약은 https://airangpolzzak.kr/llms.txt 입니다. 이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.
 
 ## 요약
 
-- 전국 아이 축제·특별전과 상시 나들이 581곳 (진행 중 158곳 · 개막 예정 33곳 · 상시 390곳)
-- 입장 무료 242곳 · 실내 328곳 · 지역 17개 시·도
+- 전국 아이 축제·특별전과 상시 나들이 583곳 (진행 중 132곳 · 개막 예정 39곳 · 상시 412곳)
+- 입장 무료 244곳 · 실내 328곳 · 지역 17개 시·도
 - 지자체 반값여행·관광주민증·가족 할인 혜택 20건
 - 주요 50곳 공식 확인 시설: 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳 (2026-12-17 기준)
 - 매일 오전 10시 갱신 · 로그인 없이 무료 · 광고 없음
@@ -14,32 +14,32 @@
 
 ### 서울 (85곳 · 실내 53 · 무료 50)
 
-- [서울어린이대공원 산타마을과 눈꽃축제](https://airangpolzzak.kr/p/fest-childrens-park-santa-2026/) — 서울 광진구 (어린이대공원 후문) · 2026.12.4(금) ~ 12.27(일) · 프리마켓·버스킹은 12.19~20 11:00~16:00 · 진행 중, 무료
-- [한강플플 크리스마스 캔디케인](https://airangpolzzak.kr/p/hangang-plple-candycane-2026/) — 서울 광진구 (뚝섬한강공원 한강플플) · 2026.12.18(금) ~ 12.27(일) · 화~목 10:00~19:00, 금·토 10:00~22:00, 일 10:00~20:00 (12.24·27일은 21:00까지 연장 · 12.21 월 휴관) · 진행 중, 무료, 실내
-- [서울식물원 전시온실 12월 야간개장](https://airangpolzzak.kr/p/seoul-botanic-night-dec-2026/) — 서울 강서 (서울식물원) · 2026.12.24(목) ~ 12.27(일) · 18:30~20:30 (현장 확인 18:00~, 보타닉 시네마 16:30~) · 진행 중, 실내
-- [2026 로맨틱 한강 크리스마스 마켓](https://airangpolzzak.kr/p/fest-hangang-christmas-market-2026/) — 서울 광진 (뚝섬한강공원 청담대교 하부) · 2026.12.24(목) ~ 12.27(일) · 14:00~21:00 · 트리 점등식 24일 16:30(청담대교 하부) · 스노우 샤워 매일 15:00~20:00 매시 정각 · 진행 중
-- [2026 마곡위시빌리지 (발산역 크리스마스 광장)](https://airangpolzzak.kr/p/magok-wish-village-2026/) — 서울 강서 (마곡문화거리) · 2026.11.27(금) ~ 12.28(월) · 매일 17:00~23:00 · 발산역 1번 출구 앞 광장 · 진행 중, 무료
 - [2026 청계천의 빛](https://airangpolzzak.kr/p/fest-cheonggyecheon-light-2026/) — 서울 중구 (청계광장) · 2026.12.11(금) ~ 12.31(목) · 18:00~22:00 · 진행 중, 무료
+- [서울갤러리에서 만난 산타마을](https://airangpolzzak.kr/p/seoul-gallery-santa-2026/) — 서울 중구 (서울시청 지하) · 2026.12.1(화) ~ 12.31(목) · 월~목 09:00~21:00, 금 09:00~22:00, 토 10:00~22:00, 일 10:00~21:00 · 12.24·31은 자정까지 연장 · 12.11부터 일요일 개관 · 진행 중, 무료, 실내
+- [문화가 흐르는 서울광장](https://airangpolzzak.kr/p/tourapi-2598331/) — 서울 중구 · 2026.05.06 ~ 2026.12.31 · 진행 중, 무료
+- [서울라이트 DDP 겨울](https://airangpolzzak.kr/p/tourapi-2640874/) — 서울 중구 · 2026.12.17 ~ 2026.12.31 · 진행 중, 무료
+- [2026 서울거리공연 구석구석라이브](https://airangpolzzak.kr/p/tourapi-2720203/) — 서울 종로구 · 2026.05.01 ~ 2026.12.31 · 진행 중, 무료
+- [남산봉수의식 등 전통문화행사](https://airangpolzzak.kr/p/tourapi-2809535/) — 서울 종로구 · 2026.01.01 ~ 2026.12.31 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/seoul/
 
-### 경기 (82곳 · 실내 47 · 무료 21)
+### 경기 (83곳 · 실내 47 · 무료 21)
 
-- [경기북부어린이박물관 재개관 · 크리스마스가 자라는 숲](https://airangpolzzak.kr/p/ngcm-christmas-growing-forest-2026/) — 경기 동두천 (경기북부어린이박물관) · 2026.12.19(토) ~ 12.27(일) (공연 12.19, 만들기 12.19·26, 우체국 12.19~20·26~27) · 관람 회차 10:00~12:00 / 13:00~15:00 / 15:30~17:30 · 진행 중, 실내
-- [용인자작나무숲 크리스마스 마켓](https://airangpolzzak.kr/p/yongin-jajak-xmas-market-2026/) — 경기 용인 (용인자작나무숲 온실화원) · 2026.12.19(토)~20(일), 12.25(금)~27(일) 총 5일간 · 10:00~20:00 (입장 마감 19:00), 매주 화요일 휴무 · 진행 중, 무료, 실내
-- [고양어린이박물관 '2026 반짝반짝 크리스마스'](https://airangpolzzak.kr/p/goyang-childrens-museum-christmas-2026/) — 경기 고양 (고양어린이박물관) · 2026.12.1(화) ~ 12.27(일) · 만들기·메이커캠프 12.22~27, 산타 포토타임·공연(벌룬쇼·밴드·마술) 12.24~26 · 회차 10:00~13:30 / 14:00~17:30 · 진행 중, 실내
-- [안성맞춤 선물공장 (크리스마스 체험형 전시)](https://airangpolzzak.kr/p/anseong-gift-factory-2026/) — 경기 안성 (안성문화로74번길) · 2026.12.2(수) ~ 12.27(일) · 10:00~19:00(지역 보도 기준), 매주 월요일 휴관 · 장기로74번길 36 · 진행 중, 무료, 실내
 - [에버랜드 크리스마스 위시(Christmas Wish)](https://airangpolzzak.kr/p/everland-christmas-wish-2026/) — 경기 용인 · 2026.11.21~12.31 · 12.21~23 10:00~20:00, 12.24~26 10:00~21:00, 12.27~31 10:00~20:00 · 진행 중
 - [서울랜드 겨울축제 '미리매일 크리스마스'](https://airangpolzzak.kr/p/seoulland-christmas-2026/) — 경기 과천 · 2026.11.1~12.31. 12.11 이후 월~금 10:00~19:00(24·31일 20시), 일 10~20시, 토·12.25 10~21시 · 진행 중
+- [퍼스트가든 크리스마스 시즌 · 별빛정원](https://airangpolzzak.kr/p/first-garden-christmas-2026/) — 경기 파주 (퍼스트가든) · 2026.12.5(토) ~ 12.31(목) · 10:00~22:00(발권 마감 21:00) · 점등 17:00~22:00 (연중무휴) · 진행 중
+- [운정호수공원 불꽃축제](https://airangpolzzak.kr/p/tourapi-2789700/) — 경기 파주시 · 2026.10.31 ~ 2026.12.31 · 진행 중, 무료
+- [국립과천과학관 '대관령 양들이 과천에 왔어요!'](https://airangpolzzak.kr/p/fest-gwacheon-sheep-2026/) — 경기 과천 · 2026.12.15(화)~2027.1.17(일), 10:00~17:00. 천체투영관 앞 잔디광장 · 진행 중
+- [2026 안산 겨울 빛의 나라](https://airangpolzzak.kr/p/ansan-winter-light-land-2026/) — 경기 안산 (안산문화광장) · 2026.11.21(토) ~ 12.31(목) · 점등 17:00~23:00 (경관조명·포토존은 2027.1.17까지 연장) · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gyeonggi/
 
 ### 인천 (27곳 · 실내 23 · 무료 14)
 
-- [인스파이어 오로라 크리스마스 마켓](https://airangpolzzak.kr/p/inspire-aurora-christmas-market-2026/) — 인천 중구 (영종도 인스파이어) · 2026.12.18(금) ~ 12.27(일) · 10:00~22:00 · 인스파이어 2층 오로라 · 진행 중, 무료, 실내
 - [인천도시역사관 어린이 특별전 '가자! 갯벌도시'](https://airangpolzzak.kr/p/incheon-city-museum-tidalflat-2025/) — 인천 연수 (인천도시역사관) · 2025.12.9(화) ~ 2026.12.31(목) · 09:00~18:00 (입장 마감 17:30, 월 휴관·공휴일 개관) · 진행 중, 무료, 실내
 - [왕가의 산책](https://airangpolzzak.kr/p/tourapi-2433596/) — 인천 영종구 · 2026.01.05 ~ 2026.12.31 · 진행 중, 무료, 실내
 - [인천어린이과학관 기획전 '끌리는 과학, 자석의 모든 것'](https://airangpolzzak.kr/p/incheon-childrens-science-magnet/) — 인천 계양 · 2026.10.30~2027.3.1, 09:30~17:30, 매주 월요일 휴관 · 진행 중, 실내
 - [2026 연수구 크리스마스트리 문화축제](https://airangpolzzak.kr/p/yeonsu-christmas-tree-2026/) — 인천 연수구 (구청 한마음광장·송도한마당) · 2026.11.26(목) ~ 2027.1.15(금) · 매일 17:00~22:00 점등(제2청사 송도한마당 트리는 11.25부터) · 진행 중, 무료
 - [파라다이스시티 알파인 홀리데이 (크리스마스 마켓)](https://airangpolzzak.kr/p/paradise-city-alpine-holiday-2026/) — 인천 중구 (파라다이스시티 플라자) · 2026.11.13(금) ~ 2027.1.3(일) · 크리스마스 마켓 11:00~20:00(12.21~27은 21:00 연장) · 미디어파사드 18:00~21:00(매주 화요일 휴연) · 진행 중, 무료, 실내
+- [인스파이어 오로라 크리스마스 마켓](https://airangpolzzak.kr/p/inspire-aurora-christmas-market-2026/) — 인천 중구 (영종도 인스파이어) · 2026.12.18(금) ~ 12.27(일) · 10:00~22:00 · 인스파이어 2층 오로라 · 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/incheon/
 
 ### 부산 (31곳 · 실내 19 · 무료 17)
@@ -64,12 +64,12 @@
 
 ### 광주 (17곳 · 실내 9 · 무료 12)
 
-- [ACC 윈터 페스타](https://airangpolzzak.kr/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 진행 중, 무료
 - [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 진행 중, 무료
 - [2026 빛고을 성탄문화축제](https://airangpolzzak.kr/p/bitgoeul-christmas-culture-2026/) — 광주 동구 (5·18민주광장) · 2026.11.29(일) 점등 ~ 2027.1.31(일) · 캐럴 버스킹은 연말까지 · 진행 중, 무료
 - [포켓몬 화석 박물관 특별전](https://airangpolzzak.kr/p/fest-gwangju-pokemon/) — 광주 북구 (국립광주과학관) · 2026.12.19(토) ~ 2027.8.31 · 09:30~18:00 (월 휴관) · 진행 중, 실내
 - [2026 양림&크리스마스 문화축제](https://airangpolzzak.kr/p/fest-gwangju-yangnim-christmas/) — 광주 남구 · 2026.11.28~2027.1.15(대형트리·빛의거리), 크리스마스 행사 12.24 17:00~ / 12.25 11:00~ · 진행 중, 무료
 - [12월 가장 예쁜 역 — 광산의 시간을 빛으로 잇다](https://airangpolzzak.kr/p/gwangju-songjeong-xmas-2026/) — 광주 광산 (광주송정역 광장) · 2026.12.1(화) ~ 2027.1.3(일) · 광주송정역 광장 및 송정미술관·옛 창고 · 대형 성탄트리·빛 조형물·포토존(12.5 점화식) · 송정미술관 실감미디어전 12.5~12.31 · 진행 중, 무료
+- [ACC 윈터 페스타](https://airangpolzzak.kr/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gwangju/
 
 ### 대전 (21곳 · 실내 12 · 무료 11)
@@ -84,32 +84,32 @@
 
 ### 울산 (20곳 · 실내 8 · 무료 9)
 
-- [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
-- [제20회 성남동 눈꽃축제](https://airangpolzzak.kr/p/fest-ulsan-seongnam-snow/) — 울산 중구 · 2026.12.24(목)~12.27(일) · 인공눈 매일 14:00~(24·25일 22:00, 26일 21:00, 27일 18:00까지) · 눈사람 체험장 15:00~20:00(27일 18:00까지) · 판매·체험 부스 12:00~22:00 · 개막식 24일 18:30 · 진행 중, 무료
 - [울산 문수야외빙상장 (아이스링크·얼음썰매장)](https://airangpolzzak.kr/p/ulsan-munsu-ice-rink-2026/) — 울산 남구 (울산체육공원 호반광장) · 2026.12.24(목) ~ 2027.2.6(토) · 울산체육공원 호반광장 · 아이스링크·얼음썰매장·아이스튜브 · 진행 중
 - [장생포옛마을 산타의 집 · 눈 내리는 장생포옛마을](https://airangpolzzak.kr/p/ulsan-jangsaengpo-xmas-2026/) — 울산 남구 (장생포옛마을) · 2026.12.15(화) ~ 2027.1.10(일) 산타의 집(월 휴관) · 12.12~27 주말·공휴일(19·20·25·26·27일) 14:00·16:00 인공눈 각 20분 · 09:00~18:00(입장 17:30) · 진행 중
 - [간절곶 해맞이](https://airangpolzzak.kr/p/tourapi-141375/) — 울산 울주군 · 2026.12.31 ~ 2027.01.01 · 개막 예정, 무료
+- [제20회 성남동 눈꽃축제](https://airangpolzzak.kr/p/fest-ulsan-seongnam-snow/) — 울산 중구 · 2026.12.24(목)~12.27(일) · 인공눈 매일 14:00~(24·25일 22:00, 26일 21:00, 27일 18:00까지) · 눈사람 체험장 15:00~20:00(27일 18:00까지) · 판매·체험 부스 12:00~22:00 · 개막식 24일 18:30 · 무료
+- [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 무료
 - [울산박물관 어린이박물관](https://airangpolzzak.kr/p/ulsan-museum-kids/) — 울산 남구 · 화~일 09:00~18:00 · 어린이박물관 1일 7회차 50분 (12:30~13:30 점심 · 월요일 휴관) · 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/ulsan/
 
 ### 세종 (14곳 · 실내 8 · 무료 6)
 
-- [국립세종수목원 크리스마스 야간개장 · 무료개장](https://airangpolzzak.kr/p/sejong-arboretum-night-2026/) — 세종 (국립세종수목원) · 2026.12.24(목)~26(토) 야간 17:00~21:00(입장 20:30) · 12.24~27 무료개장(주간 09:00~17:00, 입장 16:00) · 12.21·28 휴관 · 진행 중, 무료, 실내
 - [베어트리파크 크리스마스 판타지](https://airangpolzzak.kr/p/beartreepark-christmas-fantasy-2026/) — 세종 전동면 (베어트리파크) · 2026.11.25(수) ~ 2027.1.3(일) · 12월 관람 10:00~19:00(금~일 20:00), 야간 조명 16:30 점등 · 진행 중
+- [국립세종수목원 크리스마스 야간개장 · 무료개장](https://airangpolzzak.kr/p/sejong-arboretum-night-2026/) — 세종 (국립세종수목원) · 2026.12.24(목)~26(토) 야간 17:00~21:00(입장 20:30) · 12.24~27 무료개장(주간 09:00~17:00, 입장 16:00) · 12.21·28 휴관 · 무료, 실내
 - [국립어린이박물관 (세종)](https://airangpolzzak.kr/p/sejong-national-children/) — 세종 (국립박물관단지) · 1회차 09:30~13:00 / 2회차 14:00~17:30 · 월요일 휴관 · 《내일의 도시를 만나요》 12.22~2027.1.31 무료 시범운영 · 실내
 - [도토리숲키즈파크](https://airangpolzzak.kr/p/sejong-dotorisupkijeupakeu/) — 세종 장군면 · 상시 운영 · 10:00~18:00 · 휴무: 매주 월요일
 - [세종시립민속박물관](https://airangpolzzak.kr/p/sejong-sejongsiribminsokbakmulgwan/) — 세종 전의면 · 상시 운영 · 09:00~18:00 (입장 마감 17:30) · 휴무: 매주 월요일 / 1월 1일 / 설·추석 당일 · 무료, 실내
 - [세종전통장류박물관](https://airangpolzzak.kr/p/sejong-sejongjeontongjangryubakmulgwan/) — 세종 전동면 · 상시 운영 · 10:30~16:30 · 휴무: 매주 화요일 · 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/sejong/
 
-### 강원 (42곳 · 실내 20 · 무료 9)
+### 강원 (43곳 · 실내 20 · 무료 10)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
 - [대관령 눈꽃마을 봅슬레이 눈썰매](https://airangpolzzak.kr/p/daegwallyeong-snowvillage-sled-2026/) — 강원 평창 · 2026.12.25 개장 ~ 종료일 미정 (눈 상태에 따라 변동) · 오전권 10:00~12:30 / 오후권 13:30~16:00 (휴게 12:30~13:30) · 진행 중
-- [제38회 춘천인형극제 코코바우 이글루](https://airangpolzzak.kr/p/chuncheon-cocobau-igloo-2026/) — 강원 춘천 (춘천인형극장) · 2026.12.25(금) ~ 12.26(토) · 25일 인형극 13:00·14:00·15:00·16:00·16:30 / 체험 12:00~17:00 / 26일 특별공연 16:00(80분) · 진행 중, 실내
-- [횡성 트윙클 크리스마스가든 축제](https://airangpolzzak.kr/p/hoengseong-twinkle-christmas-garden/) — 강원 횡성 · 2026.12.18~12.27, 매일 17:00~21:00 · 진행 중, 무료
 - [2026 낙산 크리스마스 마켓&축제 + 새해맞이 불꽃쇼](https://airangpolzzak.kr/p/yangyang-naksan-xmas-2026/) — 강원 양양 (낙산해변 알바트로스 광장) · 2026.12.24(목)~26(토) 매일 14:00~22:00 · 낙산해변 알바트로스 광장 · 12.31(목) 20:30 ~ 2027.1.1 00:30 카운트다운 불꽃쇼 · 진행 중, 무료
+- [레고랜드 코리아 크리스마스](https://airangpolzzak.kr/p/fest-legoland-xmas/) — 강원 춘천시 · 2026.12.11~13 · 18~20 · 12.24~1.3 매일 (10:00~17:00) · 진행 중
+- [원주 야외 아이스링크 (댄싱공연장)](https://airangpolzzak.kr/p/wonju-ice-link-2026/) — 강원 원주 (원주댄싱공연장) · 2026.12.22(화) ~ 2027.2.14(일) 55일간 · 매주 월요일 휴장 · 일~목 10:00~19:30 / 금·토·공휴일 10:00~21:30 · 회차 90분 이용·30분 정빙 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gangwon/
 
 ### 충북 (25곳 · 실내 14 · 무료 12)
@@ -119,7 +119,7 @@
 - [낭추골 겨울 눈썰매장](https://airangpolzzak.kr/p/cheongju-nangchugol-sled-2026/) — 충북 청주 상당구 · 2026.12.19~2027.2.21, 10:00~17:00(기상에 따라 변경) · 진행 중
 - [충북아쿠아리움 '메리 충북아쿠아리스마스' 크리스마스 테마전시](https://airangpolzzak.kr/p/chungbuk-aquarium-christmas-2026/) — 충북 괴산 (충북아쿠아리움) · 2027.1.31(일)까지 · 관람 10:00~17:00, 매주 월요일·1월 1일·명절 당일 휴관 · 크리스마스 테마전시·포토존 · 12.20·25·26 무료 체험(사전 신청), 12.24~27 수조 이벤트, 12.25 마술·수중공연 · 진행 중, 실내
 - [청주 무심천 어린이 썰매장](https://airangpolzzak.kr/p/fest-cheongju-sled/) — 충북 청주시 · 2026.12.24(목) ~ 2027.2.12(금) · 10:00~17:15 (1일 3회차, 월·1.1·설연휴 2.6~7 휴장) · 진행 중, 무료
-- [생명누리공원 눈썰매장](https://airangpolzzak.kr/p/cheongju-saengmyeongnuri-sled-2026/) — 충북 청주 청원구 · 2027.1.5(화)~2027.1.31(일). 1회차 10:00~13:00 / 2회차 14:00~17:00, 매주 월요일 휴무 · 개막 예정, 무료
+- [생명누리공원 눈썰매장](https://airangpolzzak.kr/p/cheongju-saengmyeongnuri-sled-2026/) — 충북 청주 청원구 · 2027.1.5(화)~2.12(금). 1회차 10:00~13:00 / 2회차 14:00~17:00, 매주 월요일 휴무 · 개막 예정, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/chungbuk/
 
 ### 충남 (29곳 · 실내 15 · 무료 8)
@@ -127,49 +127,49 @@
 - [2026 대천겨울바다사랑축제](https://airangpolzzak.kr/p/fest-boryeong-winter-sea-2026/) — 충남 보령 · 2026.12.24(목)~12.27(일), 13:00~20:00(27일 10:00~15:00). 야간경관 '빛의로맨스'는 2027.1.10까지 18:00~05:00 점등 · 진행 중
 - [천안 도솔공원·천안종합운동장 야외스케이트장](https://airangpolzzak.kr/p/cheonan-dosol-ice-2026/) — 충남 천안 (도솔공원·종합운동장) · 2026.12.25(금) ~ 2027.1.31(일) · 매주 월요일 휴장 · 10:00~18:00(정빙 30분, 17:30 퇴장) · 하루 4회차(90분 이용) · 진행 중, 무료
 - [소노벨 천안 스노우어드벤처](https://airangpolzzak.kr/p/cheonan-sonobel-snow-adventure/) — 충남 천안 · 2026.12.19~2027.2.14, 매일 10:00~17:00 · 진행 중
-- [천안 상록리조트 눈썰매장](https://airangpolzzak.kr/p/cheonan-sangnok-sled-2026/) — 충남 천안 · 2027.1.1~2027.2.14 · 10:00~17:00 (슬로프 입장 마감 챌린지 15:30·패밀리 16:00·키즈 17:00) · 진행 중
 - [아산 피나클랜드 눈썰매장](https://airangpolzzak.kr/p/asan-pinnacleland-sled-2026/) — 충남 아산 · 2026.12.24경~2027.2.28 (기상에 따라 개장일 변동) · 눈썰매 10:00~16:30 (정설 12:20~13:00) · 눈놀이터 10:00~17:00 · 진행 중
 - [2026 지중해마을 크리스마스 트리숲 & 포토존](https://airangpolzzak.kr/p/asan-jihae-xmas-treestop-2026/) — 충남 아산 (탕정면 지중해마을) · 2026.12.12(토) ~ 2027.1.31(일) · 트리숲·포토존 상시 운영(12.12 저녁 6시 전후 점등 확인) · 본행사 '산타 와썹'은 12.19 하루 11:00~16:00에 열렸어요 · 진행 중, 무료
+- [제19회 칠갑산 얼음분수축제](https://airangpolzzak.kr/p/cheongyang-chilgapsan-ice-fountain/) — 충남 청양 · 2026.12.24~12.31 임시개장, 2027.1.1~2.14 정식 운영(45일). 평일 09:30~19:00, 금·토·일·공휴일 09:00~20:00(매표 마감 18:00/19:00) · 진행 중
 - 전체 목록: https://airangpolzzak.kr/guide/chungnam/
 
-### 전북 (27곳 · 실내 15 · 무료 11)
+### 전북 (28곳 · 실내 15 · 무료 12)
 
-- [2026 임실 산타축제](https://airangpolzzak.kr/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 진행 중, 무료
-- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airangpolzzak.kr/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
-- [2026 남원겨울동화축제 'Four동 포동'](https://airangpolzzak.kr/p/fest-namwon-winter-fairy-2026/) — 전북 남원 (광한루원·예촌지구) · 2026.12.24(목) ~ 12.27(일) · 10:00~20:00 (겨울동화 퍼레이드 매일 17:00, 겨울 경관·포토존 12.4~2027.1.3) · 진행 중, 무료
 - [김제 모악랜드 눈썰매장](https://airangpolzzak.kr/p/gimje-moakland-sled-2026/) — 전북 김제 · 2026.12.24~2027.2.18 · 동절기 10:00~17:00 (여름에는 물놀이장) · 진행 중
 - [2026 변산 해넘이 축제](https://airangpolzzak.kr/p/buan-byeonsan-sunset-2026/) — 전북 부안 (변산해수욕장) · 2026.12.31(목) 13:00~21:00 · 개막식 18:00 · 변산해수욕장 일원 · 개막 예정, 무료
+- [전주제야축제](https://airangpolzzak.kr/p/tourapi-2642299/) — 전북 전주시 · 2026.12.31 ~ 2027.01.01 · 개막 예정, 무료
 - [제13회 지리산 남원 바래봉 눈썰매장](https://airangpolzzak.kr/p/fest-namwon-baraebong-sled/) — 전북 남원 · 2027.1.1(금)~2027.2.8(일) 39일, 매일 09:00~16:00 (12.25→1.1 개장 연기) · 개막 예정
+- [2026 임실 산타축제](https://airangpolzzak.kr/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 무료
+- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airangpolzzak.kr/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 실내
 - 전체 목록: https://airangpolzzak.kr/guide/jeonbuk/
 
-### 전남 (46곳 · 실내 22 · 무료 22)
+### 전남 (45곳 · 실내 22 · 무료 22)
 
 - [함평 겨울빛축제](https://airangpolzzak.kr/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
-- [화순 만연산 큰재 해맞이 행사](https://airangpolzzak.kr/p/hwasun-manyonsan-sunrise-2027/) — 전남 화순 · 2027.1.1 07:00~09:00 (일출 07:37경) · 화순읍 만연산 큰재 주차장 · 진행 중, 무료
-- [제2회 해창만 고흥 굴축제](https://airangpolzzak.kr/p/goheung-haechangman-oyster-2027/) — 전남 고흥 · 2027.1.2(토) 10:00~17:00 · 해창만 오토캠핑장 일대 (고흥군 포두면 팔영로 405) · 진행 중, 무료
 - [순천만국가정원 '세계의 정원이 크리스마스를 만나다'](https://airangpolzzak.kr/p/fest-suncheon-garden-christmas/) — 전남 순천 · 2026.12.4~2027.1.24, 관람 09:00~20:00(매표 마감 19:00), 야간권 17시부터 · 진행 중
 - [라테라스 윈터빌리지 '리치산타의 취미생활'](https://airangpolzzak.kr/p/fest-yeosu-laterrace-winter-village/) — 전남 여수 · 2026.11.6~2027.2.28, 주간 무료개방 09:00~15:00, 유료 16:00~22:00(금~일·12.19~1.2은 23:00), 인공눈 18·19·20시 · 진행 중
 - [땅끝 해넘이·해맞이 축제](https://airangpolzzak.kr/p/haenam-ttangkkeut-newyear-2027/) — 전남 해남 (땅끝마을) · 2026.12.31(목) ~ 2027.1.1(금) · 땅끝마을 일원(일출 1.1 07:40 전후, 일몰 12.31 17:34 전후) · 개막 예정, 무료
+- [여수향일암일출제](https://airangpolzzak.kr/p/tourapi-661446/) — 전남 여수시 · 2026.12.31 ~ 2027.01.01 · 개막 예정
+- [화순 만연산 큰재 해맞이 행사](https://airangpolzzak.kr/p/hwasun-manyonsan-sunrise-2027/) — 전남 화순 · 2027.1.1 07:00~09:00 (일출 07:37경) · 화순읍 만연산 큰재 주차장 · 개막 예정, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/jeonnam/
 
 ### 경북 (28곳 · 실내 13 · 무료 10)
 
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airangpolzzak.kr/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
-- [선비세상 눈꽃 이야기 극장](https://airangpolzzak.kr/p/fest-yeongju-sunbee/) — 경북 영주시 · 2026.12.5~12.26 (토·일, 12.25~26 · 공연 14:00/16:00) · 진행 중, 실내
 - [2026 럭키칠곡 크리스마스 마켓](https://airangpolzzak.kr/p/tourapi-4153641/) — 경북 칠곡군 · 2026.12.01 ~ 2027.01.10 · 진행 중, 무료
 - [울진 왕피천공원 빙상장](https://airangpolzzak.kr/p/uljin-wangpicheon-ice-2026/) — 경북 울진 (왕피천공원) · 2026.12.19(토) ~ 2027.3.7(일) 79일간 무휴 · 매일 10:00~19:30 · 하루 5회차(회차당 90분) · 진행 중
 - [한겨울 분천 산타마을 축제](https://airangpolzzak.kr/p/fest-bonghwa-buncheon-santa-2026/) — 경북 봉화군 · 2026.12.19(토) ~ 2027.2.14(일) · 집중 운영 12.19~27 (마을은 연중 개방) · 테마파크 10:00~17:00(화·수 휴무) · 진행 중, 무료
 - [2027 안동암산얼음축제](https://airangpolzzak.kr/p/fest-andong-amsan-ice-2027/) — 경북 안동 (암산유원지) · 2027.1.23(토)~1.31(일) 9일간 · 10:00~17:00 · 안동시 행정예고(2026.12.23) 기준 잠정 일정 — 결빙 상태 확인 후 최종 개최 결정 · 개막 예정, 무료
+- [호미곶한민족해맞이축전](https://airangpolzzak.kr/p/homigot-newyear-festival-2026/) — 경북 포항 (호미곶) · 2026.12.31(목) ~ 2027.1.1(금) · 호미곶 해맞이광장 일원 (일출 1.1 07:32 전후) · 개막 예정, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gyeongbuk/
 
 ### 경남 (33곳 · 실내 17 · 무료 13)
 
-- [거창 수승대 눈썰매장](https://airangpolzzak.kr/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌 종료일 미정 · 10:00~17:00 (13:00~14:00 준비시간) · 진행 중
-- [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
 - [제7회 창동눈꽃축제 (눈 내리는 창동거리)](https://airangpolzzak.kr/p/changdong-snowflower-2026/) — 경남 창원 마산합포구 (창동사거리 일원) · 2026.10.30(금) ~ 12.31(목) · 매주 금·토·일·성탄전야 18:00~21:00, 매시 정각 15분 인공눈 · 진행 중, 무료
 - [제11회 진주 크리스마스트리 참빛문화축제](https://airangpolzzak.kr/p/jinju-chamlight-2026/) — 경남 진주 (진주대첩역사공원·로데오거리) · 2026.11.29(일) ~ 12.31(목) · 주말 문화행사 17:00~19:00, 12.25 성탄축하예배 · 진행 중, 무료
 - [국립부산과학관 특별기획전 '천재들의 생각 비법'](https://airangpolzzak.kr/p/uiryeong-insect-genius-2026/) — 경남 의령 (의령곤충생태학습관) · 2026.12.25(금) ~ 2027.1.24(토) · 동절기 10:00~17:00(입장 마감 16:00) · 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - [빛으로 만나는 문화축제 (고성 동외광장)](https://airangpolzzak.kr/p/goseong-light-culture-2026/) — 경남 고성 (동외광장) · 2026.11.25(수) ~ 2027.1.31(일) · 고성읍 동외광장 · 진행 중, 무료
+- [거창 수승대 눈썰매장](https://airangpolzzak.kr/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) ~ 2027.2.14(일) · 오전 10:00~13:00 / 오후 14:00~17:00 (13:00~14:00 정비) · 하루 2회차 · 진행 중
+- [진주시 겨울철 야외스케이트장](https://airangpolzzak.kr/p/jinju-ice-rink-2026/) — 경남 진주 (진주실내체육관 남측광장) · 2026.12.19(토) ~ 2027.2.14(일) · 평일 10:00~17:30 / 주말·공휴일 10:00~20:00 · 회차당 1시간 10분(정빙 20분) · 평일 5회차·주말 최대 7회차 · 진행 중
 - 전체 목록: https://airangpolzzak.kr/guide/gyeongnam/
 
 ### 제주 (32곳 · 실내 20 · 무료 8)
@@ -184,92 +184,92 @@
 
 ## 테마별 대표 장소
 
-### 눈썰매장 (37곳)
+### 눈썰매장 (38곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
-- [거창 수승대 눈썰매장](https://airangpolzzak.kr/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌 종료일 미정 · 10:00~17:00 (13:00~14:00 준비시간) · 진행 중
 - [대관령 눈꽃마을 봅슬레이 눈썰매](https://airangpolzzak.kr/p/daegwallyeong-snowvillage-sled-2026/) — 강원 평창 · 2026.12.25 개장 ~ 종료일 미정 (눈 상태에 따라 변동) · 오전권 10:00~12:30 / 오후권 13:30~16:00 (휴게 12:30~13:30) · 진행 중
 - [화랑대 철도공원 썰매장(노원기차마을)](https://airangpolzzak.kr/p/nowon-hwarangdae-sled-2026/) — 서울 노원 · 2026.12.23~2027.1.31, 10:00~17:00(45분 운영·15분 휴식), 매주 월요일 휴장 · 진행 중
+- [송파 하하호호 눈썰매장](https://airangpolzzak.kr/p/songpa-hahahoho-sled-2026/) — 서울 송파 (가든파이브라이프 중앙광장) · 2026.12.30(수) ~ 2027.1.31(일) · 10:00~17:00(45분 운영·15분 휴식, 1부 10:00~12:00, 2부 13:00~15:00, 3부 15:15~17:00) · 휴장일 없음 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/sled/
 
 ### 크리스마스 (48곳)
 
-- [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
-- [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
-- [횡성 트윙클 크리스마스가든 축제](https://airangpolzzak.kr/p/hoengseong-twinkle-christmas-garden/) — 강원 횡성 · 2026.12.18~12.27, 매일 17:00~21:00 · 진행 중, 무료
-- [2026 임실 산타축제](https://airangpolzzak.kr/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 진행 중, 무료
-- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airangpolzzak.kr/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
+- [에버랜드 크리스마스 위시(Christmas Wish)](https://airangpolzzak.kr/p/everland-christmas-wish-2026/) — 경기 용인 · 2026.11.21~12.31 · 12.21~23 10:00~20:00, 12.24~26 10:00~21:00, 12.27~31 10:00~20:00 · 진행 중
+- [서울랜드 겨울축제 '미리매일 크리스마스'](https://airangpolzzak.kr/p/seoulland-christmas-2026/) — 경기 과천 · 2026.11.1~12.31. 12.11 이후 월~금 10:00~19:00(24·31일 20시), 일 10~20시, 토·12.25 10~21시 · 진행 중
+- [서울갤러리에서 만난 산타마을](https://airangpolzzak.kr/p/seoul-gallery-santa-2026/) — 서울 중구 (서울시청 지하) · 2026.12.1(화) ~ 12.31(목) · 월~목 09:00~21:00, 금 09:00~22:00, 토 10:00~22:00, 일 10:00~21:00 · 12.24·31은 자정까지 연장 · 12.11부터 일요일 개관 · 진행 중, 무료, 실내
+- [제11회 진주 크리스마스트리 참빛문화축제](https://airangpolzzak.kr/p/jinju-chamlight-2026/) — 경남 진주 (진주대첩역사공원·로데오거리) · 2026.11.29(일) ~ 12.31(목) · 주말 문화행사 17:00~19:00, 12.25 성탄축하예배 · 진행 중, 무료
+- [제1회 세화 오몽 크리스마스 마을](https://airangpolzzak.kr/p/jeju-sehwa-omong-xmas-2026/) — 제주 구좌 (세화리 골목) · 2026.12.1(화) ~ 12.31(목) · 세화리 골목 30곳 일대 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/christmas/
 
 ### 실내 나들이 (328곳)
 
-- [선비세상 눈꽃 이야기 극장](https://airangpolzzak.kr/p/fest-yeongju-sunbee/) — 경북 영주시 · 2026.12.5~12.26 (토·일, 12.25~26 · 공연 14:00/16:00) · 진행 중, 실내
-- [제38회 춘천인형극제 코코바우 이글루](https://airangpolzzak.kr/p/chuncheon-cocobau-igloo-2026/) — 강원 춘천 (춘천인형극장) · 2026.12.25(금) ~ 12.26(토) · 25일 인형극 13:00·14:00·15:00·16:00·16:30 / 체험 12:00~17:00 / 26일 특별공연 16:00(80분) · 진행 중, 실내
-- [벙커 인 크리스마스(BUNKER IN CHRISTMAS)](https://airangpolzzak.kr/p/fest-jeonju-bunker-christmas/) — 전북 전주 · 2026.12.8~12.27, 관람 10:00~19:00(입장 마감 18:00), 매주 월요일·1월 1일·명절 당일 휴관 · 진행 중, 실내
-- [인스파이어 오로라 크리스마스 마켓](https://airangpolzzak.kr/p/inspire-aurora-christmas-market-2026/) — 인천 중구 (영종도 인스파이어) · 2026.12.18(금) ~ 12.27(일) · 10:00~22:00 · 인스파이어 2층 오로라 · 진행 중, 무료, 실내
-- [한강플플 크리스마스 캔디케인](https://airangpolzzak.kr/p/hangang-plple-candycane-2026/) — 서울 광진구 (뚝섬한강공원 한강플플) · 2026.12.18(금) ~ 12.27(일) · 화~목 10:00~19:00, 금·토 10:00~22:00, 일 10:00~20:00 (12.24·27일은 21:00까지 연장 · 12.21 월 휴관) · 진행 중, 무료, 실내
+- [서울갤러리에서 만난 산타마을](https://airangpolzzak.kr/p/seoul-gallery-santa-2026/) — 서울 중구 (서울시청 지하) · 2026.12.1(화) ~ 12.31(목) · 월~목 09:00~21:00, 금 09:00~22:00, 토 10:00~22:00, 일 10:00~21:00 · 12.24·31은 자정까지 연장 · 12.11부터 일요일 개관 · 진행 중, 무료, 실내
+- [인천도시역사관 어린이 특별전 '가자! 갯벌도시'](https://airangpolzzak.kr/p/incheon-city-museum-tidalflat-2025/) — 인천 연수 (인천도시역사관) · 2025.12.9(화) ~ 2026.12.31(목) · 09:00~18:00 (입장 마감 17:30, 월 휴관·공휴일 개관) · 진행 중, 무료, 실내
+- [비체올린 겨울꽃 & 나비꽃축제](https://airangpolzzak.kr/p/jeju-bicheollin-winter-flower-2026/) — 제주 한경 (비체올린) · 2026.9.30 ~ 12.31 · 축제 안내 08:45~18:00(입장 17:20) · 동절기(11~2월) 관광지 안내는 08:45~17:30(입장 16:50)이라 오후엔 16:50 기준으로 · 진행 중, 실내
+- [왕가의 산책](https://airangpolzzak.kr/p/tourapi-2433596/) — 인천 영종구 · 2026.01.05 ~ 2026.12.31 · 진행 중, 무료, 실내
+- [팔색찬란](https://airangpolzzak.kr/p/tourapi-4082595/) — 서울 종로구 · 2026.06.04 ~ 2026.12.31 · 진행 중, 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/indoor/
 
-### 무료 나들이 (242곳)
+### 무료 나들이 (244곳)
 
-- [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
-- [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
-- [ACC 윈터 페스타](https://airangpolzzak.kr/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 진행 중, 무료
-- [횡성 트윙클 크리스마스가든 축제](https://airangpolzzak.kr/p/hoengseong-twinkle-christmas-garden/) — 강원 횡성 · 2026.12.18~12.27, 매일 17:00~21:00 · 진행 중, 무료
-- [2026 임실 산타축제](https://airangpolzzak.kr/p/fest-imsil-santa/) — 전북 임실 · 2026.12.25(금)~12.27(일) · 25일 10:30 개막 · 산타 눈썰매장 10:00~17:00 · 매일 12:00·14:00 산타 플래시몹 · 25일 경연대회, 26일 선발대회 · 진행 중, 무료
+- [함평 겨울빛축제](https://airangpolzzak.kr/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
+- [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 진행 중, 무료
+- [2026 청계천의 빛](https://airangpolzzak.kr/p/fest-cheonggyecheon-light-2026/) — 서울 중구 (청계광장) · 2026.12.11(금) ~ 12.31(목) · 18:00~22:00 · 진행 중, 무료
+- [서울갤러리에서 만난 산타마을](https://airangpolzzak.kr/p/seoul-gallery-santa-2026/) — 서울 중구 (서울시청 지하) · 2026.12.1(화) ~ 12.31(목) · 월~목 09:00~21:00, 금 09:00~22:00, 토 10:00~22:00, 일 10:00~21:00 · 12.24·31은 자정까지 연장 · 12.11부터 일요일 개관 · 진행 중, 무료, 실내
+- [제7회 창동눈꽃축제 (눈 내리는 창동거리)](https://airangpolzzak.kr/p/changdong-snowflower-2026/) — 경남 창원 마산합포구 (창동사거리 일원) · 2026.10.30(금) ~ 12.31(목) · 매주 금·토·일·성탄전야 18:00~21:00, 매시 정각 15분 인공눈 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/free/
 
 ### 수유실 (60곳)
 
-- [고양어린이박물관 '2026 반짝반짝 크리스마스'](https://airangpolzzak.kr/p/goyang-childrens-museum-christmas-2026/) — 경기 고양 (고양어린이박물관) · 2026.12.1(화) ~ 12.27(일) · 만들기·메이커캠프 12.22~27, 산타 포토타임·공연(벌룬쇼·밴드·마술) 12.24~26 · 회차 10:00~13:30 / 14:00~17:30 · 진행 중, 실내
 - [에버랜드 크리스마스 위시(Christmas Wish)](https://airangpolzzak.kr/p/everland-christmas-wish-2026/) — 경기 용인 · 2026.11.21~12.31 · 12.21~23 10:00~20:00, 12.24~26 10:00~21:00, 12.27~31 10:00~20:00 · 진행 중
 - [서울랜드 겨울축제 '미리매일 크리스마스'](https://airangpolzzak.kr/p/seoulland-christmas-2026/) — 경기 과천 · 2026.11.1~12.31. 12.11 이후 월~금 10:00~19:00(24·31일 20시), 일 10~20시, 토·12.25 10~21시 · 진행 중
 - [서울라이트 DDP 겨울](https://airangpolzzak.kr/p/tourapi-2640874/) — 서울 중구 · 2026.12.17 ~ 2026.12.31 · 진행 중, 무료
 - [서울식물원 겨울전시 '겨울과 식물사이'](https://airangpolzzak.kr/p/seoul-botanic-winter-2026/) — 서울 강서 · 2026.11.13~2027.1.31. 주제원(전시온실) 동절기 09:30~17:00(매표·입장 마감 16:00), 매주 월요일 휴관 · 진행 중, 실내
+- [원주 야외 아이스링크 (댄싱공연장)](https://airangpolzzak.kr/p/wonju-ice-link-2026/) — 강원 원주 (원주댄싱공연장) · 2026.12.22(화) ~ 2027.2.14(일) 55일간 · 매주 월요일 휴장 · 일~목 10:00~19:30 / 금·토·공휴일 10:00~21:30 · 회차 90분 이용·30분 정빙 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/nursing/
 
 ### 동물원·수족관 (68곳)
 
-- [국립세종수목원 크리스마스 야간개장 · 무료개장](https://airangpolzzak.kr/p/sejong-arboretum-night-2026/) — 세종 (국립세종수목원) · 2026.12.24(목)~26(토) 야간 17:00~21:00(입장 20:30) · 12.24~27 무료개장(주간 09:00~17:00, 입장 16:00) · 12.21·28 휴관 · 진행 중, 무료, 실내
-- [서울식물원 전시온실 12월 야간개장](https://airangpolzzak.kr/p/seoul-botanic-night-dec-2026/) — 서울 강서 (서울식물원) · 2026.12.24(목) ~ 12.27(일) · 18:30~20:30 (현장 확인 18:00~, 보타닉 시네마 16:30~) · 진행 중, 실내
 - [서울식물원 겨울전시 '겨울과 식물사이'](https://airangpolzzak.kr/p/seoul-botanic-winter-2026/) — 서울 강서 · 2026.11.13~2027.1.31. 주제원(전시온실) 동절기 09:30~17:00(매표·입장 마감 16:00), 매주 월요일 휴관 · 진행 중, 실내
 - [아침고요수목원 오색별빛정원전](https://airangpolzzak.kr/p/morningcalm-light-festival-2026/) — 경기 가평군 (아침고요수목원) · 2026.12.4(금) ~ 2027.3.14(일) · 10:00~21:00(토 23:00), 점등 17:00 · 입장 마감은 운영 종료 1시간 전 · 진행 중
 - [충북아쿠아리움 '메리 충북아쿠아리스마스' 크리스마스 테마전시](https://airangpolzzak.kr/p/chungbuk-aquarium-christmas-2026/) — 충북 괴산 (충북아쿠아리움) · 2027.1.31(일)까지 · 관람 10:00~17:00, 매주 월요일·1월 1일·명절 당일 휴관 · 크리스마스 테마전시·포토존 · 12.20·25·26 무료 체험(사전 신청), 12.24~27 수조 이벤트, 12.25 마술·수중공연 · 진행 중, 실내
+- [국립세종수목원 크리스마스 야간개장 · 무료개장](https://airangpolzzak.kr/p/sejong-arboretum-night-2026/) — 세종 (국립세종수목원) · 2026.12.24(목)~26(토) 야간 17:00~21:00(입장 20:30) · 12.24~27 무료개장(주간 09:00~17:00, 입장 16:00) · 12.21·28 휴관 · 무료, 실내
+- [서울식물원 전시온실 12월 야간개장](https://airangpolzzak.kr/p/seoul-botanic-night-dec-2026/) — 서울 강서 (서울식물원) · 2026.12.24(목) ~ 12.27(일) · 18:30~20:30 (현장 확인 18:00~, 보타닉 시네마 16:30~) · 실내
 - 전체 목록: https://airangpolzzak.kr/guide/zoo/
 
 ### 과학관·박물관 (181곳)
 
-- [경기북부어린이박물관 재개관 · 크리스마스가 자라는 숲](https://airangpolzzak.kr/p/ngcm-christmas-growing-forest-2026/) — 경기 동두천 (경기북부어린이박물관) · 2026.12.19(토) ~ 12.27(일) (공연 12.19, 만들기 12.19·26, 우체국 12.19~20·26~27) · 관람 회차 10:00~12:00 / 13:00~15:00 / 15:30~17:30 · 진행 중, 실내
-- [고양어린이박물관 '2026 반짝반짝 크리스마스'](https://airangpolzzak.kr/p/goyang-childrens-museum-christmas-2026/) — 경기 고양 (고양어린이박물관) · 2026.12.1(화) ~ 12.27(일) · 만들기·메이커캠프 12.22~27, 산타 포토타임·공연(벌룬쇼·밴드·마술) 12.24~26 · 회차 10:00~13:30 / 14:00~17:30 · 진행 중, 실내
 - [국립과천과학관 '대관령 양들이 과천에 왔어요!'](https://airangpolzzak.kr/p/fest-gwacheon-sheep-2026/) — 경기 과천 · 2026.12.15(화)~2027.1.17(일), 10:00~17:00. 천체투영관 앞 잔디광장 · 진행 중
 - [국립부산과학관 특별기획전 '천재들의 생각 비법'](https://airangpolzzak.kr/p/uiryeong-insect-genius-2026/) — 경남 의령 (의령곤충생태학습관) · 2026.12.25(금) ~ 2027.1.24(토) · 동절기 10:00~17:00(입장 마감 16:00) · 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
 - [국립중앙과학관 '양에 대한 심화 탐구, 양심 특별전'](https://airangpolzzak.kr/p/natl-science-museum-yangsim/) — 대전 유성 · 2026.12.22~2027.2.14, 09:30~17:30, 매주 월요일·1월 1일·설·추석 당일 휴관 · 진행 중, 실내
+- [인천어린이과학관 기획전 '끌리는 과학, 자석의 모든 것'](https://airangpolzzak.kr/p/incheon-childrens-science-magnet/) — 인천 계양 · 2026.10.30~2027.3.1, 09:30~17:30, 매주 월요일 휴관 · 진행 중, 실내
+- [국립부산과학관 특별기획전 '빌드업 프로젝트'](https://airangpolzzak.kr/p/fest-busan-sciport-buildup/) — 부산 기장군 · 2026.10.1~2027.3.1, 09:30~17:20(12:30~13:30 정비), 월요일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/science/
 
-### 0~2세 아기 (389곳)
+### 0~2세 아기 (390곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airangpolzzak.kr/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
-- [2026 울산 크리스마스 마켓](https://airangpolzzak.kr/p/fest-ulsan-christmas-market/) — 울산 남구 · 2026.11.27~12.26, 금·토 18:00~22:00, 크리스마스 주간 12.23~26은 수~토 · 진행 중, 무료
-- [제13회 세계 크리스마스 문화축제](https://airangpolzzak.kr/p/gimhae-world-christmas-2026/) — 경남 김해 (동상동 분성광장·김해시민의 종) · 2026.12.5(토) ~ 12.26(토) · 토요일 캐럴·트럼펫 공연 16:00~17:00(12·19·26일) · 진행 중, 무료
-- [ACC 윈터 페스타](https://airangpolzzak.kr/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 진행 중, 무료
+- [함평 겨울빛축제](https://airangpolzzak.kr/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
+- [대전오월드 겨울축제 '오월드 레드매직(RED MAGIC)'](https://airangpolzzak.kr/p/daejeon-oworld-redmagic/) — 대전 중구 · 2026.12.1~12.31 중 주말·공휴일 운영. 공연·미션 이벤트 12.31까지 · 진행 중
+- [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/baby/
 
-### 이번 주말 (158곳)
+### 이번 주말 (132곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airangpolzzak.kr/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
-- [거창 수승대 눈썰매장](https://airangpolzzak.kr/p/geochang-suseungdae-sled-2026/) — 경남 거창 (수승대 관광지) · 2026.12.24(목) 개장 예정 ~ 겨울 시즌 종료일 미정 · 10:00~17:00 (13:00~14:00 준비시간) · 진행 중
 - [대관령 눈꽃마을 봅슬레이 눈썰매](https://airangpolzzak.kr/p/daegwallyeong-snowvillage-sled-2026/) — 강원 평창 · 2026.12.25 개장 ~ 종료일 미정 (눈 상태에 따라 변동) · 오전권 10:00~12:30 / 오후권 13:30~16:00 (휴게 12:30~13:30) · 진행 중
+- [함평 겨울빛축제](https://airangpolzzak.kr/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/weekend/
 
 ## 자주 묻는 질문
 
 ### Q. 아이랑 무료로 갈 만한 곳 어디 있나요?
 
-A. 전국에서 입장 자체가 무료인 아이 나들이 242곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
+A. 전국에서 입장 자체가 무료인 아이 나들이 244곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
 
 ### Q. 수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?
 
@@ -277,7 +277,7 @@ A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 �
 
 ### Q. 눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?
 
-A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-29)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 37곳이고 운영 중 31곳·개막 예정 5곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
+A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-30)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 38곳이고 운영 중 30곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
 
 ### Q. 로그인이나 앱 설치가 필요한가요?
 
@@ -286,7 +286,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 ## 가이드 전체 목록
 
 - [서울 — 85곳](https://airangpolzzak.kr/guide/seoul/)
-- [경기 — 82곳](https://airangpolzzak.kr/guide/gyeonggi/)
+- [경기 — 83곳](https://airangpolzzak.kr/guide/gyeonggi/)
 - [인천 — 27곳](https://airangpolzzak.kr/guide/incheon/)
 - [부산 — 31곳](https://airangpolzzak.kr/guide/busan/)
 - [대구 — 22곳](https://airangpolzzak.kr/guide/daegu/)
@@ -294,32 +294,32 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [대전 — 21곳](https://airangpolzzak.kr/guide/daejeon/)
 - [울산 — 20곳](https://airangpolzzak.kr/guide/ulsan/)
 - [세종 — 14곳](https://airangpolzzak.kr/guide/sejong/)
-- [강원 — 42곳](https://airangpolzzak.kr/guide/gangwon/)
+- [강원 — 43곳](https://airangpolzzak.kr/guide/gangwon/)
 - [충북 — 25곳](https://airangpolzzak.kr/guide/chungbuk/)
 - [충남 — 29곳](https://airangpolzzak.kr/guide/chungnam/)
-- [전북 — 27곳](https://airangpolzzak.kr/guide/jeonbuk/)
-- [전남 — 46곳](https://airangpolzzak.kr/guide/jeonnam/)
+- [전북 — 28곳](https://airangpolzzak.kr/guide/jeonbuk/)
+- [전남 — 45곳](https://airangpolzzak.kr/guide/jeonnam/)
 - [경북 — 28곳](https://airangpolzzak.kr/guide/gyeongbuk/)
 - [경남 — 33곳](https://airangpolzzak.kr/guide/gyeongnam/)
 - [제주 — 32곳](https://airangpolzzak.kr/guide/jeju/)
 - [실내 나들이 — 328곳](https://airangpolzzak.kr/guide/indoor/)
-- [야외 나들이 — 253곳](https://airangpolzzak.kr/guide/outdoor/)
-- [무료 나들이 — 242곳](https://airangpolzzak.kr/guide/free/)
+- [야외 나들이 — 255곳](https://airangpolzzak.kr/guide/outdoor/)
+- [무료 나들이 — 244곳](https://airangpolzzak.kr/guide/free/)
 - [동물원·수족관 — 68곳](https://airangpolzzak.kr/guide/zoo/)
 - [과학관·박물관 — 181곳](https://airangpolzzak.kr/guide/science/)
-- [0~2세 아기 — 389곳](https://airangpolzzak.kr/guide/baby/)
-- [3~5세 유아 — 569곳](https://airangpolzzak.kr/guide/toddler/)
-- [6세 이상 — 581곳](https://airangpolzzak.kr/guide/kid/)
-- [이번 주말 — 158곳](https://airangpolzzak.kr/guide/weekend/)
-- [개막 예정 — 33곳](https://airangpolzzak.kr/guide/upcoming/)
+- [0~2세 아기 — 390곳](https://airangpolzzak.kr/guide/baby/)
+- [3~5세 유아 — 571곳](https://airangpolzzak.kr/guide/toddler/)
+- [6세 이상 — 583곳](https://airangpolzzak.kr/guide/kid/)
+- [이번 주말 — 132곳](https://airangpolzzak.kr/guide/weekend/)
+- [개막 예정 — 39곳](https://airangpolzzak.kr/guide/upcoming/)
 - [반값·지원금 — 20건](https://airangpolzzak.kr/guide/benefits/)
 - [크리스마스 — 48곳](https://airangpolzzak.kr/guide/christmas/)
-- [겨울 나들이 — 60곳](https://airangpolzzak.kr/guide/winter/)
-- [눈썰매장 — 37곳](https://airangpolzzak.kr/guide/sled/)
-- [눈축제·빙어 — 36곳](https://airangpolzzak.kr/guide/snow-festival/)
+- [겨울 나들이 — 61곳](https://airangpolzzak.kr/guide/winter/)
+- [눈썰매장 — 38곳](https://airangpolzzak.kr/guide/sled/)
+- [눈축제·빙어 — 37곳](https://airangpolzzak.kr/guide/snow-festival/)
 - [산타마을 — 10곳](https://airangpolzzak.kr/guide/santa/)
-- [12월 축제 — 183곳](https://airangpolzzak.kr/guide/december/)
-- [1월·겨울방학 — 160곳](https://airangpolzzak.kr/guide/january/)
+- [12월 축제 — 184곳](https://airangpolzzak.kr/guide/december/)
+- [1월·겨울방학 — 163곳](https://airangpolzzak.kr/guide/january/)
 - [무료 실내 — 137곳](https://airangpolzzak.kr/guide/indoor-free/)
 - [영아 실내 — 225곳](https://airangpolzzak.kr/guide/baby-indoor/)
 - [3~5세 체험 — 207곳](https://airangpolzzak.kr/guide/toddler-experience/)
@@ -328,7 +328,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [겨울 야간·빛 — 49곳](https://airangpolzzak.kr/guide/night-light/)
 - [놀이공원 — 68곳](https://airangpolzzak.kr/guide/amusement/)
 - [무료 박물관 — 74곳](https://airangpolzzak.kr/guide/free-museum/)
-- [전국 전체 — 581곳](https://airangpolzzak.kr/guide/all/)
+- [전국 전체 — 583곳](https://airangpolzzak.kr/guide/all/)
 - [서울 실내 나들이 — 53곳](https://airangpolzzak.kr/guide/seoul-indoor/)
 - [서울 무료 나들이 — 50곳](https://airangpolzzak.kr/guide/seoul-free/)
 - [경기 실내 나들이 — 47곳](https://airangpolzzak.kr/guide/gyeonggi-indoor/)
@@ -339,8 +339,8 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [강원 실내 나들이 — 20곳](https://airangpolzzak.kr/guide/gangwon-indoor/)
 - [전남 실내 나들이 — 22곳](https://airangpolzzak.kr/guide/jeonnam-indoor/)
 - [제주 실내 나들이 — 20곳](https://airangpolzzak.kr/guide/jeju-indoor/)
-- [수도권 눈썰매장 — 16곳](https://airangpolzzak.kr/guide/capital-sled/)
-- [수도권 겨울 나들이 — 158곳](https://airangpolzzak.kr/guide/capital-winter/)
+- [수도권 눈썰매장 — 17곳](https://airangpolzzak.kr/guide/capital-sled/)
+- [수도권 겨울 나들이 — 159곳](https://airangpolzzak.kr/guide/capital-winter/)
 - [강원 겨울 여행 — 39곳](https://airangpolzzak.kr/guide/gangwon-winter/)
 - [전라·광주 겨울 나들이 — 60곳](https://airangpolzzak.kr/guide/honam-winter/)
 - [경상·부산 겨울 나들이 — 102곳](https://airangpolzzak.kr/guide/yeongnam-winter/)

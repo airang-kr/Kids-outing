@@ -2175,10 +2175,9 @@
   var VISITOR_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
   // v104: 커스텀 도메인으로 이전. 옛 깃허브 페이지 주소에서 넘어온 유입도 내 주소로 친다.
   var OWN_HOSTS = ["airangpolzzak.kr", "www.airangpolzzak.kr", "airang-kr.github.io"];
-  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92). assets/track.js 와 같은 식이다.
+  // 봇·크롤러·링크 미리보기·자동화 브라우저 UA(v92 · v122 검색봇 추가: Google-InspectionTool·AdsBot·NaverBot·Daum·DuckDuckBot·Slurp·YandexBot·Applebot·일반 *bot 패턴). assets/track.js 와 같은 식이다.
   // ⚠️ Instagram·Barcelona(스레드)·KAKAOTALK 인앱 브라우저는 실제 사용자이므로 넣지 않는다.
-  var BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|Googlebot|bingbot|Yeti|Daumoa|Bytespider|AhrefsBot|SemrushBot|crawler|spider|bot\/)/i;
-
+  var BOT_UA_RE = /(?:Googlebot|Google-InspectionTool|AdsBot|bingbot|NaverBot|Yeti|Daumoa|Daum|DuckDuckBot|Slurp|Baiduspider|YandexBot|Applebot|Bytespider|facebookexternalhit|Facebot|Meta-ExternalAgent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|kakaotalk-scrap|HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Lighthouse|AhrefsBot|SemrushBot|crawler|spider|(?:[a-z0-9_.-]+bot)(?:[\/\s;:)\-]|$))/i;
   // 한 칸 정리: 제어문자·줄바꿈은 공백으로, 앞뒤 공백 제거, 길이 제한.
   function trackText(value, max) {
     var text = String(value == null ? "" : value)
@@ -2216,13 +2215,15 @@
     return trackText(trackQuery(search, "utm_source"), UTM_MAX);
   }
 
-  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92).
+  // 자동화 브라우저(webdriver)이거나 봇·크롤러·미리보기 UA면 true (v92 · v122 검색봇 추가).
   function trackIsBotOrAutomation(nav) {
     var navigator_ = nav !== undefined ? nav : (typeof navigator !== "undefined" ? navigator : null);
     if (!navigator_) return false;
     try {
       if (navigator_.webdriver === true) return true;
       var ua = String(navigator_.userAgent || "");
+      // v122: 'CUBOT' 휴대폰 이름처럼 사람 UA의 기기 이름에 들어 있는 'bot'은 봇으로 보지 않는다.
+      if (/cubot/i.test(ua)) ua = ua.replace(/cubot/ig, " ");
       return !!ua && BOT_UA_RE.test(ua);
     } catch (err) { return false; }
   }
