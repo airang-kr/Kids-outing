@@ -63,7 +63,8 @@ SITE = "https://airangpolzzak.kr/"
 # v121: 포켓몬 화석 박물관 특별전 1번 사진을 직접 촬영 배너(img/opt/fest-gwangju-pokemon.jpg)로 교체 — 캐시 판올만 올린다(그림은 v120 JPG와 같음 → og-wide-v121.jpg).
 # v122: 일일 업데이트(수기 1곳 신규 평택 무봉산·종료 22곳 정리·TourAPI 47건) — 캐시 판올만 올린다(그림은 v121 JPG와 같음 → og-wide-v122.jpg).
 # v123: 서비스 소개에서 광고 유무 문구 제거(llms.txt·llms-full.txt) — 캐시 판올만 올린다(그림은 v122 JPG와 같음 → og-wide-v123.jpg).
-VER = "123"
+# v124: v200 Phase 1 — 홈 재구성(사진 Peek Rail·칩 1줄·예약 오픈 1줄 띠·4탭) + 공개 제목·소개에서 변동 숫자 제거 — 캐시 판올만 올린다(그림은 v123 JPG와 같음 → og-wide-v124.jpg).
+VER = "124"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -2302,28 +2303,24 @@ def update_home(items: list[dict], guides: list[dict], top: list[dict], today: s
     fest = sum(1 for i in manual if plain(i.get("kind")) == "festival")
     reg = sum(1 for i in manual if plain(i.get("kind")) == "regular")
 
-    page = re.sub(r"상시 나들이 \d+곳", f"상시 나들이 {n}곳", page, count=1)
-    page = re.sub(r"상시 나들이 \d+곳과 반값", f"상시 나들이 {n}곳과 반값", page, count=1)
+    # v124: 공개 제목(h1)·소개·og:image:alt에서는 매일 바뀌는 장소 수를 뺀다(박님 12-26 원칙).
+    #   제목·소개 문구는 고정하고, 실제 수치는 JSON-LD·llms.txt·가이드 통계에만 둔다.
     page = re.sub(
         r'(<h1 class="section-title" id="sectionTitle">)(.*?)(</h1>)',
-        lambda m: m.group(1) + f"전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이 {n}곳" + m.group(3),
+        lambda m: m.group(1) + "전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이" + m.group(3),
         page, count=1, flags=re.S,
     )
-    page = re.sub(r"전국 아이 축제·특별전과 상시 나들이 <b>\d+곳</b>",
-                  f"전국 아이 축제·특별전과 상시 나들이 <b>{n}곳</b>", page, count=1)
-    # v77: 공유 카드 대체 텍스트(og:image:alt)의 곳 수 — 지금은 손으로 고쳐야 해서 낡기 쉬웠다.
-    page = re.sub(r'(<meta property="og:image:alt" content="[^"]*전국 )\d+(곳)',
-                  lambda m: m.group(1) + str(n) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(")',
+                  lambda m: m.group(1) + "아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" + m.group(2),
+                  page, count=1)
 
-    tour_text = f", TourAPI에서 받은 <b>{tour}곳</b>" if tour else ""
     links = "\n".join(
         f'        <a href="guide/{slug}/index.html">{html.escape(label)}</a>'
         for slug, label in HOME_INTRO_LINKS
     )
     intro = (
         '      <h2 class="home-intro-title" id="homeIntroTitle">아이랑폴짝은 이런 곳이에요</h2>\n'
-        f'      <p class="home-intro-text">전국 아이랑 갈 만한 <b>축제·특별전 {fest}건</b>과 '
-        f'<b>상시 나들이 {reg}곳</b>{tour_text}을 합쳐 <b>{n}곳</b>을 한 화면에 모았어요. '
+        '      <p class="home-intro-text">전국 아이랑 갈 만한 축제·특별전과 상시 나들이를 한 화면에 모았어요. '
         '비 오는 날 실내, 0~2세 아기, 무료 나들이, 이번 주말처럼 상황으로 골라 볼 수 있고, '
         '주차 팁·유아 요금·최종 확인일까지 같이 보여 줍니다.</p>\n'
         '      <nav class="home-intro-links" aria-label="주요 가이드">\n'
@@ -2561,14 +2558,14 @@ def render_llms_txt(items: list[dict], guides: list[dict], benefits: list[dict],
     lines = [
         f"# {BRAND} — 전국 아이 나들이·축제·수유실 정보",
         "",
-        f"> 전국 아이 축제·특별전 {fest}건과 상시 나들이 {reg}곳을 합쳐 {n}곳을 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. "
-        "수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인·회원가입·앱 설치 없이 바로 쓸 수 있습니다.",
+        "> 전국 아이 축제·특별전과 상시 나들이를 매일 오전 10시에 공식 출처로 다시 확인해 보여 주는 무료 웹앱입니다. "
+        "수유실·기저귀교환대·유모차 대여·주차·휴관일과 지자체 반값여행·관광주민증 혜택까지 한 화면에 담았고, 로그인 없이 바로 볼 수 있습니다.",
         "",
         f"- 사이트: {SITE}",
         f"- 전체 데이터·FAQ 문서: {SITE}llms-full.txt",
         f"- 사이트맵: {SITE}sitemap.xml",
         "- 운영자·문의: onepick_note0@naver.com (개인 운영)",
-        "- 언어: 한국어(ko-KR) · 요금: 무료 · 회원가입: 없음",
+        "- 언어: 한국어(ko-KR) · 요금: 무료 · 로그인 없이 바로 이용",
         f"- 정보 기준일: {today}",
         "",
         "## 운영 방식",
@@ -2634,7 +2631,7 @@ def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict]
     n = len(items)
     fac = facility_counts()
     lines = [
-        f"# {BRAND} 전체 데이터 — 전국 아이 나들이 {n}곳",
+        f"# {BRAND} 전체 데이터 — 전국 아이 나들이·축제·수유실",
         "",
         f"> {today} 기준입니다. 사이트는 {SITE} , 1장짜리 요약은 {SITE}llms.txt 입니다. "
         "이 문서는 AI 검색이 장소·기준·자주 묻는 답을 그대로 인용할 수 있게 만든 텍스트판입니다.",
