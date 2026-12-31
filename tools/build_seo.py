@@ -65,7 +65,8 @@ SITE = "https://airangpolzzak.kr/"
 # v123: 서비스 소개에서 광고 유무 문구 제거(llms.txt·llms-full.txt) — 캐시 판올만 올린다(그림은 v122 JPG와 같음 → og-wide-v123.jpg).
 # v124: v200 Phase 1 — 홈 재구성(사진 Peek Rail·칩 1줄·예약 오픈 1줄 띠·4탭) + 공개 제목·소개에서 변동 숫자 제거 — 캐시 판올만 올린다(그림은 v123 JPG와 같음 → og-wide-v124.jpg).
 # v125: 카테고리 전수 교정(놀이·테마파크·동물원·눈축제·야간·주차무료·과학관·겨울·눈썰매·무료) + 홈 카테고리 사진 타일·전체/축제/상시 스위치·지도 FAB 제거·예약 스트립 날짜 고정 — 캐시 판올만 올린다(그림은 v124 JPG와 같음 → og-wide-v126.jpg).
-VER = "126"
+# v127: 0곳 시·군 발굴 신규 57곳(수기 651 + TourAPI 32 = 683곳) + 카드 메타 말줄임 CSS — 캐시 판올만 올린다(그림은 v126 JPG와 같음 → og-wide-v127.jpg).
+VER = "127"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
