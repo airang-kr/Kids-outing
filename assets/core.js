@@ -1376,21 +1376,137 @@
     return tips.length ? tips[0] : String(item.period || item.booking || "").trim();
   }
 
-  /* ───────── 퀵 테마 · 나이 · 마감/휴관 · 근처 추천 ───────── */
-  // v75 추천 1안: 1년 내내 쓰는 장소 유형 타일 5개. 화면(index.html)과 테스트가 같은 목록을 쓴다.
-  // 낱말 규칙은 tools/build_seo.py의 가이드와 같게 맞춰, 앱 숫자와 가이드 장소 수가 일치한다.
-  //   zoo = ZOO_WORDS(동물원·수족관·생태·수목원·식물원·목장·해양·양떼) → 27곳
-  //   museum = SCI_WORDS(과학관·박물관·체험관·전시관·천문대·로봇·발명·미술관) → 58곳
-  //   park = 놀이공원 가이드(amusement) 규칙 → 20곳
-  var THEMES = ["indoor", "zoo", "museum", "park", "free"];
+  /* ───────── v125: 카테고리 전수 교정 — 명시 목록(앱·가이드 공용) ─────────
+   * 2026-12-31 전수 감사에서 제목 낱말 규칙(PARK_RE·ZOO_RE 등)이 엉뚱한 곳을 끌어들여 오분류가 컸다.
+   * 성격 테마는 장소 ID 명시 목록으로 바꾸고, tools/build_seo.py의 THEMES도 같은 목록을 쓴다.
+   *   amusement(놀이·테마파크) = 테마파크 10 + 워터파크 4 + 키즈파크 4 + 신규 19 = 37곳
+   *   zoo(동물원·수족관) = 동물원·아쿠아리움·목장·자연생태관 41곳
+   *   scienceExtra = 제목 규칙에 안 걸리는 과학관·박물관·체험관 30곳
+   *   freeExtra = '입장 무료 … 일부 유료' 등으로 빠졌던 12곳
+   *   nightLight = 겨울 야간·빛 33곳 · snowFestival = 눈축제·빙어 16곳
+   *   sledExtra = 제목에 '썰매'가 없는 썰매장 5곳 · winterExtra = 부천 아이스월드 1곳
+   *   parkingFreeDrop = '최초 30분 무료' 같은 부분·조건부 무료 35곳
+   */
+  var CATEGORY_IDS = {
+    "amusement": [
+      "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
+      "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
+      "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
+      "sealala-waterpark", "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
+      "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
+      "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
+      "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",
+      "gumi-geumoland", "daegu-spavalley-waterpark", "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld",
+      "jeju-ecoland-themepark", "jeju-soingook-themepark", "jeju-surprise-themepark", "jeju-waterworld",
+      "jeju-centralpark"
+    ],
+    "zoo": [
+      "chungbuk-aquarium-christmas-2026", "chungju-aquarium", "gwacheon-grandpark-zoo", "seocheon-nie-ecorium",
+      "seocheon-mabik", "jeonju-eco-museum", "busan-marine-natural-history", "seoul-childrens-grand-park-zoo",
+      "seoul-lotteworld-aquarium", "seoul-coex-aquarium", "gyeonggi-aquaplanet-ilsan", "cheongju-zoo",
+      "danyang-aquarium", "yeosu-aquaplanet", "jeju-aquaplanet", "jeonju-zoo",
+      "gwangju-uchi-zoo", "ulsan-grandpark-zoo", "yecheon-insect-ecopark", "busan-sealife",
+      "gyeonggi-aquaplanet-gwanggyo", "daegu-daeguakuarium", "daegu-dalseongseubjisaengtaehakseubgwan", "ulsan-ulsanyangttemokjang",
+      "ulsan-jangsaengpogoraesaengtaecheheomgwan", "incheon-neulsolgilgongwonyangttemokjang", "jeonnam-ttangkkeuthaeyangjayensabakmulgwan", "daejeon-daejeonekseupoakuarium",
+      "daejeon-daejeongonchungsaengtaegwan", "chungbuk-chungjujayensaengtaecheheomgwan", "chungnam-ageuroraendeutaesinmokjang", "gangwon-gangreungsaengtaecheheombakmulgwanjayenanolja",
+      "gyeongnam-haeyangsaengmultemapakeu", "gyeongnam-namhaesangsangyangttemokjangpyenbaeksup", "jeju-jejuyangttemokjang", "jeju-dochidolalpakamokjang",
+      "seoul-forest-insect-garden", "changwon-junam-eco-center", "gyeongju-birdpark", "anseong-farmland-merry-winter-farm-2026",
+      "imsil-cheese-park"
+    ],
+    "scienceExtra": [
+      "incheon-nibr", "seoul-sangsang", "gwangju-acc-children", "incheon-oktokkiujusenteo",
+      "gyeonggi-hwaseongsieorinimunhwasenteo", "daejeon-childrens-center", "daegu-childrens-world", "gyeonggi-yongineorinisangsanguisup",
+      "cheonan-children-dreamnuri", "gaya-history-center", "incheon-grand-park-wood", "daejeon-wood-culture",
+      "gurye-wood-culture", "geochang-wood-culture", "suwon-dodream", "busan-climate-center",
+      "yongin-climate-change-center", "seonbisesang", "gwangju-energy-park", "daegu-gunwisamgukyusatemapakeu",
+      "danyang-pops-world", "daegu-daegusiminanjeontemapakeu", "jeonbuk-sunchangbalhyotemapakeu", "suncheonman-jobworld",
+      "jeonbuk-sinjaesaengeneojitemapakeu", "fest-kintex-boardgame-family-2027", "haslla-art-world", "gyeonggi-jobworld",
+      "jeonnam-honggildongtemapakeu", "geoje-shipbuilding-marine-museum"
+    ],
+    "freeExtra": [
+      "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "fest-hangang-christmas-market-2026", "natl-science-museum-yangsim",
+      "chungbuk-aquarium-christmas-2026", "ngcm-christmas-growing-forest-2026", "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo",
+      "seoul-energy-dream", "sejong-national-children", "mmca-gwacheon", "gwacheon-science"
+    ],
+    "nightLight": [
+      "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-hampyeong-light",
+      "fest-gwangju-yangnim-christmas", "fest-gwangju-bitgoeul-winter", "fest-suncheon-garden-christmas", "fest-daegu-suseong-light",
+      "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light", "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter",
+      "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026", "fest-cheonggyecheon-light-2026", "yuseong-winter-light-street-2026",
+      "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026", "bitgoeul-christmas-culture-2026",
+      "sejong-arboretum-night-2026", "jinju-chamlight-2026", "gwangju-songjeong-xmas-2026", "ansan-winter-light-land-2026",
+      "seoul-botanic-night-dec-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026", "goseong-light-culture-2026",
+      "yangpyeong-winter-2026", "first-garden-christmas-2026", "sokcho-sokroro-winter-glow-2026", "tourapi-2640874",
+      "tourapi-3073454"
+    ],
+    "snowFestival": [
+      "cheongyang-chilgapsan-ice-fountain", "fest-ulsan-seongnam-snow", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027",
+      "fest-hongcheon-kkongkkong-2027", "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027",
+      "fest-jecheon-winter-kingdom-2026", "fest-childrens-park-santa-2026", "yangju-snow-festival-sled-2027", "changdong-snowflower-2026",
+      "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027", "tourapi-1762432"
+    ],
+    "sledExtra": [
+      "letsrun-park-busan-sledhill", "dobong-winterpark-2026", "dalseong-winter-wonder-lake-2026", "nami-winter-wonder-2026",
+      "daejeon-ggumdori-skate-2026"
+    ],
+    "winterExtra": [
+      "bucheon-iceworld-2026"
+    ],
+    "parkingFreeDrop": [
+      "fest-legoland-xmas", "nowon-hwarangdae-sled-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
+      "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "fest-ulsan-christmas-market", "seongnam-winter-skate-sled-2026",
+      "asan-jihae-xmas-treestop-2026", "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo",
+      "gwangju-science", "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum",
+      "gyeongju-museum-kids", "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo",
+      "iksan-modern-history-museum", "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan",
+      "daejeon-daejeonekseupoakuarium", "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city",
+      "shinsegae-daegu", "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids",
+      "anyang-ice-rink", "thehyundai-seoul", "hyundai-outlet-space1"
+    ],
+    "parkingFreeKeep": [
+      "incheon-wolmibadayelcha", "taebaek-365-safetown-kids"
+    ],
+  };
+  function idSet(list) {
+    var map = {};
+    for (var i = 0; i < list.length; i += 1) map[list[i]] = true;
+    return map;
+  }
+  var AMUSEMENT_SET = idSet(CATEGORY_IDS.amusement);
+  var ZOO_SET = idSet(CATEGORY_IDS.zoo);
+  var SCIENCE_EXTRA_SET = idSet(CATEGORY_IDS.scienceExtra);
+  var FREE_EXTRA_SET = idSet(CATEGORY_IDS.freeExtra);
+  var NIGHT_LIGHT_SET = idSet(CATEGORY_IDS.nightLight);
+  var SNOW_FESTIVAL_SET = idSet(CATEGORY_IDS.snowFestival);
+  var SLED_EXTRA_SET = idSet(CATEGORY_IDS.sledExtra);
+  var WINTER_EXTRA_SET = idSet(CATEGORY_IDS.winterExtra);
+  var PARKING_FREE_DROP_SET = idSet(CATEGORY_IDS.parkingFreeDrop);
+  var PARKING_FREE_KEEP_SET = idSet(CATEGORY_IDS.parkingFreeKeep);
 
-  var ZOO_RE = /동물원|수족관|아쿠아|아쿠아리움|생태|수목원|식물원|목장|해양|양떼/;
-  var MUSEUM_RE = /과학관|박물관|체험관|전시관|천문대|로봇|발명|미술관/;
-  var PARK_RE = /놀이공원|랜드|파크|월드|유원지/;
+  var THEMES = ["indoor", "zoo", "museum", "park", "free", "sled"];
+
+  var MUSEUM_RE = /과학관|박물관|체험관|전시관|천문대|발명|미술관/;
+  var SLED_RE = /눈썰매|썰매|스노우|슬라이딩/;
+  var WINTER_RE = /겨울|눈썰매|스키|빙어|얼음|눈축제|스케이트|스케이팅|빙상|아이스링크|아이스월드|얼음썰매|윈터/;
+
+  // v125: '주차 무료' — 주차장이 무료인 곳만. '최초 30분 무료·이용 시 2시간 무료·유료' 같은
+  //       부분·조건부 무료는 무료로 세지 않는다(가이드 parking-free와 같은 규칙).
+  var PARKING_PARTIAL_RE = /유료|최초|\d+\s*시간\s*무료|\d+\s*분\s*무료|회차\s*무료|인증\s*시|이용\s*시|구매\s*시|영수증|사전정산|이후/;
+  function isParkingFree(item) {
+    if (!item) return false;
+    var id = String(item.id || "");
+    if (PARKING_FREE_DROP_SET[id]) return false;
+    if (PARKING_FREE_KEEP_SET[id]) return true;
+    var ps = String(item.parkingShort == null ? "" : item.parkingShort);
+    if (ps.indexOf("무료") < 0) return false;
+    return !PARKING_PARTIAL_RE.test(ps);
+  }
 
   // 입장이 무료인 곳만. "입장료 유료(36개월 미만 무료)" 같은 문장은 무료가 아니다.
+  // v125: '입장 무료 … 일부 유료'·'관람료 무료'·'상설전시 무료' 등으로 빠졌던 12곳은 명시 목록으로 더한다.
   function isFreeEntry(item) {
     if (!item) return false;
+    if (FREE_EXTRA_SET[String(item.id || "")]) return true;
     var fee = String(item.fee == null ? "" : item.fee).replace(/\([^)]*\)/g, " ");
     if (/유료|할인|예매/.test(fee)) return false;
     if (/^\s*무료/.test(fee)) return true;
@@ -1423,10 +1539,18 @@
     if (theme === "indoor") return item.env === "indoor";
     if (theme === "free") return isFreeEntry(item);
     var title = String(item.title || "");
-    if (theme === "zoo") return ZOO_RE.test(title);
-    if (theme === "museum") return MUSEUM_RE.test(title);
-    if (theme === "park") return PARK_RE.test(title);
+    var id = String(item.id || "");
+    if (theme === "zoo") return !!ZOO_SET[id];
+    if (theme === "museum") return MUSEUM_RE.test(title) || !!SCIENCE_EXTRA_SET[id];
+    if (theme === "park") return !!AMUSEMENT_SET[id];
+    if (theme === "sled") return SLED_RE.test(title) || !!SLED_EXTRA_SET[id];
     return false;
+  }
+
+  // v125: 겨울 나들이 가이드(winter)와 같은 규칙 — 스케이트·빙상·아이스링크·윈터 포함.
+  function winterMatch(item) {
+    if (!item) return false;
+    return WINTER_RE.test(String(item.title || "")) || !!WINTER_EXTRA_SET[String(item.id || "")];
   }
 
   /* ───────── v75: 첫 화면 윗줄 '지금' 시즌 칩 (자동 생성) ─────────
@@ -1510,10 +1634,11 @@
     return range[0].slice(0, 7) <= month && month <= range[1].slice(0, 7);
   }
 
+  // v125: sled는 가이드(sled)와 같은 규칙(제목 규칙 + 명시 5곳), night-light는 오분류를 걷어 낸 명시 33곳.
   var SEASON_MATCH = {
-    sled: function (item) { return /눈썰매|썰매|스노우|슬라이딩/.test(String(item && item.title || "")); },
+    sled: function (item) { return !!item && (SLED_RE.test(String(item.title || "")) || !!SLED_EXTRA_SET[String(item.id || "")]); },
     christmas: function (item) { return /크리스마스|산타|트리/.test(String(item && item.title || "")); },
-    "night-light": function (item) { return item ? /야간|야경|빛|라이트|루미/.test(seasonText(item)) : false; },
+    "night-light": function (item) { return !!item && !!NIGHT_LIGHT_SET[String(item.id || "")]; },
     january: function (item) { return item ? periodInMonth(item, "2027-01") : false; },
     upcoming: function (item) { return !!item && item.status === "soon"; },
     weekend: function (item) { return !!item && item.status === "live"; },
@@ -2530,6 +2655,9 @@
     THEMES: THEMES,
     AGES: AGES,
     themeMatch: themeMatch,
+    winterMatch: winterMatch,
+    CATEGORY_IDS: CATEGORY_IDS,
+    isParkingFree: isParkingFree,
     SEASON_CHIPS: SEASON_CHIPS,
     SEASON_MAX: SEASON_MAX,
     seasonMatch: seasonMatch,

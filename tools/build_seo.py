@@ -64,7 +64,8 @@ SITE = "https://airangpolzzak.kr/"
 # v122: 일일 업데이트(수기 1곳 신규 평택 무봉산·종료 22곳 정리·TourAPI 47건) — 캐시 판올만 올린다(그림은 v121 JPG와 같음 → og-wide-v122.jpg).
 # v123: 서비스 소개에서 광고 유무 문구 제거(llms.txt·llms-full.txt) — 캐시 판올만 올린다(그림은 v122 JPG와 같음 → og-wide-v123.jpg).
 # v124: v200 Phase 1 — 홈 재구성(사진 Peek Rail·칩 1줄·예약 오픈 1줄 띠·4탭) + 공개 제목·소개에서 변동 숫자 제거 — 캐시 판올만 올린다(그림은 v123 JPG와 같음 → og-wide-v124.jpg).
-VER = "124"
+# v125: 카테고리 전수 교정(놀이·테마파크·동물원·눈축제·야간·주차무료·과학관·겨울·눈썰매·무료) + 홈 카테고리 사진 타일·전체/축제/상시 스위치·지도 FAB 제거·예약 스트립 날짜 고정 — 캐시 판올만 올린다(그림은 v124 JPG와 같음 → og-wide-v125.jpg).
+VER = "125"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -313,13 +314,36 @@ def period_dates(period: str) -> tuple[str, str]:
     return days[0].isoformat(), days[-1].isoformat()
 
 
+PARKING_PARTIAL_RE = re.compile(r"유료|최초|\d+\s*시간\s*무료|\d+\s*분\s*무료|회차\s*무료|인증\s*시|이용\s*시|구매\s*시|영수증|사전정산|이후")
+
+
+def is_parking_free(item: dict) -> bool:
+    """주차가 무료인 곳 — 앱의 KidsCore.isParkingFree와 같은 규칙(v125).
+
+    parkingShort에 '무료'가 있어도 '최초 30분 무료·이용 시 2시간 무료·유료' 같은 부분·조건부는
+    무료로 세지 않는다. 명시 예외(공영 무료 주차장이 따로 있는 곳 등)는 keep으로 되살린다.
+    """
+    iid = plain(item.get("id"))
+    if iid in PARKING_FREE_DROP_IDS:
+        return False
+    if iid in PARKING_FREE_KEEP_IDS:
+        return True
+    ps = plain(item.get("parkingShort"))
+    if "무료" not in ps:
+        return False
+    return PARKING_PARTIAL_RE.search(ps) is None
+
+
 def is_free(item: dict) -> bool:
-    """입장 자체가 무료인 곳 — 앱의 무료 필터(KidsCore.isFreeEntry)와 같은 규칙(v73 통일).
+    """입장 자체가 무료인 곳 — 앱의 무료 필터(KidsCore.isFreeEntry)와 같은 규칙(v73·v125 통일).
 
     ① 괄호 안 비고를 지운 뒤 ② 유료·할인·예매가 있으면 무료가 아니고
     ③ '무료'로 시작하거나 입장 무료·관람 무료·전 연령 무료가 있으면 무료로 센다.
     '36개월 미만 무료'처럼 유아만 면제되는 곳은 무료로 세지 않는다.
+    v125: '입장 무료 … 일부 유료'·'관람료 무료'·'상설전시 무료' 등으로 빠졌던 12곳은 명시 목록으로 더한다.
     """
+    if plain(item.get("id")) in FREE_EXTRA_IDS:
+        return True
     fee = re.sub(r"\([^)]*\)", " ", str(item.get("fee") or ""))
     if re.search(r"유료|할인|예매", fee):
         return False
@@ -333,7 +357,9 @@ def is_indoor(item: dict) -> bool:
 
 
 SNOW_WORDS = re.compile(r"눈썰매|썰매|스노우|슬라이딩")
-WINTER_WORDS = re.compile(r"겨울|눈|빛|크리스마스|산타|스케이트|썰매|스노우|눈꽃|얼음|빙어")
+# v125: 겨울 나들이(winter) — 스케이트·빙상·아이스링크·아이스월드·얼음썰매·윈터 포함(권역 겨울도 같은 낱말).
+WINTER_TITLE_RE = re.compile(r"겨울|눈썰매|스키|빙어|얼음|눈축제|스케이트|스케이팅|빙상|아이스링크|아이스월드|얼음썰매|윈터")
+WINTER_WORDS = re.compile(r"겨울|눈|빛|크리스마스|산타|스케이트|스케이팅|썰매|스노우|눈꽃|얼음|빙어|빙상|아이스링크|아이스월드|윈터")
 EXP_WORDS = re.compile(r"동물원|수족관|아쿠아|생태|과학관|박물관|체험관|전시관|미술관")
 
 
@@ -344,7 +370,16 @@ def item_text(item: dict) -> str:
 
 
 def is_snow_sled(item: dict) -> bool:
+    if plain(item.get("id")) in SLED_EXTRA_IDS:
+        return True
     return SNOW_WORDS.search(plain(item.get("title"))) is not None
+
+
+def is_winter(item: dict) -> bool:
+    """겨울 나들이 — 앱의 KidsCore.winterMatch와 같은 규칙(v125)."""
+    if plain(item.get("id")) in WINTER_EXTRA_IDS:
+        return True
+    return WINTER_TITLE_RE.search(plain(item.get("title"))) is not None
 
 
 def is_winterish(item: dict) -> bool:
@@ -861,8 +896,114 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 
 # ══════════════════════════ 가이드(지역·테마) ══════════════════════════
 
-ZOO_WORDS = re.compile(r"동물원|수족관|아쿠아|아쿠아리움|생태|수목원|식물원|목장|해양|양떼")
-SCI_WORDS = re.compile(r"과학관|박물관|체험관|전시관|천문대|로봇|발명|미술관")
+# ────────────────── v125: 카테고리 전수 교정 — 명시 목록(앱 assets/core.js와 같은 목록) ──────────────────
+# 2026-12-31 전수 감사에서 제목 낱말 규칙이 엉뚱한 곳을 끌어들여(놀이공원 68→37, 동물원 68→41 등)
+# 성격 테마는 장소 ID 명시 목록으로 바꾼다. 앱의 KidsCore.themeMatch·seasonMatch·isFreeEntry·
+# isParkingFree와 같은 목록·같은 규칙을 쓴다(앱 숫자 = 가이드 숫자).
+AMUSEMENT_IDS = frozenset([
+    "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
+    "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
+    "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
+    "sealala-waterpark", "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
+    "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
+    "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
+    "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",
+    "gumi-geumoland", "daegu-spavalley-waterpark", "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld",
+    "jeju-ecoland-themepark", "jeju-soingook-themepark", "jeju-surprise-themepark", "jeju-waterworld",
+    "jeju-centralpark",
+])
+ZOO_IDS = frozenset([
+    "chungbuk-aquarium-christmas-2026", "chungju-aquarium", "gwacheon-grandpark-zoo", "seocheon-nie-ecorium",
+    "seocheon-mabik", "jeonju-eco-museum", "busan-marine-natural-history", "seoul-childrens-grand-park-zoo",
+    "seoul-lotteworld-aquarium", "seoul-coex-aquarium", "gyeonggi-aquaplanet-ilsan", "cheongju-zoo",
+    "danyang-aquarium", "yeosu-aquaplanet", "jeju-aquaplanet", "jeonju-zoo",
+    "gwangju-uchi-zoo", "ulsan-grandpark-zoo", "yecheon-insect-ecopark", "busan-sealife",
+    "gyeonggi-aquaplanet-gwanggyo", "daegu-daeguakuarium", "daegu-dalseongseubjisaengtaehakseubgwan", "ulsan-ulsanyangttemokjang",
+    "ulsan-jangsaengpogoraesaengtaecheheomgwan", "incheon-neulsolgilgongwonyangttemokjang", "jeonnam-ttangkkeuthaeyangjayensabakmulgwan", "daejeon-daejeonekseupoakuarium",
+    "daejeon-daejeongonchungsaengtaegwan", "chungbuk-chungjujayensaengtaecheheomgwan", "chungnam-ageuroraendeutaesinmokjang", "gangwon-gangreungsaengtaecheheombakmulgwanjayenanolja",
+    "gyeongnam-haeyangsaengmultemapakeu", "gyeongnam-namhaesangsangyangttemokjangpyenbaeksup", "jeju-jejuyangttemokjang", "jeju-dochidolalpakamokjang",
+    "seoul-forest-insect-garden", "changwon-junam-eco-center", "gyeongju-birdpark", "anseong-farmland-merry-winter-farm-2026",
+    "imsil-cheese-park",
+])
+SCIENCE_EXTRA_IDS = frozenset([
+    "incheon-nibr", "seoul-sangsang", "gwangju-acc-children", "incheon-oktokkiujusenteo",
+    "gyeonggi-hwaseongsieorinimunhwasenteo", "daejeon-childrens-center", "daegu-childrens-world", "gyeonggi-yongineorinisangsanguisup",
+    "cheonan-children-dreamnuri", "gaya-history-center", "incheon-grand-park-wood", "daejeon-wood-culture",
+    "gurye-wood-culture", "geochang-wood-culture", "suwon-dodream", "busan-climate-center",
+    "yongin-climate-change-center", "seonbisesang", "gwangju-energy-park", "daegu-gunwisamgukyusatemapakeu",
+    "danyang-pops-world", "daegu-daegusiminanjeontemapakeu", "jeonbuk-sunchangbalhyotemapakeu", "suncheonman-jobworld",
+    "jeonbuk-sinjaesaengeneojitemapakeu", "fest-kintex-boardgame-family-2027", "haslla-art-world", "gyeonggi-jobworld",
+    "jeonnam-honggildongtemapakeu", "geoje-shipbuilding-marine-museum",
+])
+FREE_EXTRA_IDS = frozenset([
+    "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "fest-hangang-christmas-market-2026", "natl-science-museum-yangsim",
+    "chungbuk-aquarium-christmas-2026", "ngcm-christmas-growing-forest-2026", "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo",
+    "seoul-energy-dream", "sejong-national-children", "mmca-gwacheon", "gwacheon-science",
+])
+NIGHT_LIGHT_IDS = frozenset([
+    "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-hampyeong-light",
+    "fest-gwangju-yangnim-christmas", "fest-gwangju-bitgoeul-winter", "fest-suncheon-garden-christmas", "fest-daegu-suseong-light",
+    "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light", "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter",
+    "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026", "fest-cheonggyecheon-light-2026", "yuseong-winter-light-street-2026",
+    "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026", "bitgoeul-christmas-culture-2026",
+    "sejong-arboretum-night-2026", "jinju-chamlight-2026", "gwangju-songjeong-xmas-2026", "ansan-winter-light-land-2026",
+    "seoul-botanic-night-dec-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026", "goseong-light-culture-2026",
+    "yangpyeong-winter-2026", "first-garden-christmas-2026", "sokcho-sokroro-winter-glow-2026", "tourapi-2640874",
+    "tourapi-3073454",
+])
+SNOW_FESTIVAL_IDS = frozenset([
+    "cheongyang-chilgapsan-ice-fountain", "fest-ulsan-seongnam-snow", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027",
+    "fest-hongcheon-kkongkkong-2027", "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027",
+    "fest-jecheon-winter-kingdom-2026", "fest-childrens-park-santa-2026", "yangju-snow-festival-sled-2027", "changdong-snowflower-2026",
+    "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027", "tourapi-1762432",
+])
+SLED_EXTRA_IDS = frozenset([
+    "letsrun-park-busan-sledhill", "dobong-winterpark-2026", "dalseong-winter-wonder-lake-2026", "nami-winter-wonder-2026",
+    "daejeon-ggumdori-skate-2026",
+])
+WINTER_EXTRA_IDS = frozenset([
+    "bucheon-iceworld-2026",
+])
+PARKING_FREE_DROP_IDS = frozenset([
+    "fest-legoland-xmas", "nowon-hwarangdae-sled-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
+    "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "fest-ulsan-christmas-market", "seongnam-winter-skate-sled-2026",
+    "asan-jihae-xmas-treestop-2026", "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo",
+    "gwangju-science", "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum",
+    "gyeongju-museum-kids", "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo",
+    "iksan-modern-history-museum", "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan",
+    "daejeon-daejeonekseupoakuarium", "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city",
+    "shinsegae-daegu", "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids",
+    "anyang-ice-rink", "thehyundai-seoul", "hyundai-outlet-space1",
+])
+PARKING_FREE_KEEP_IDS = frozenset([
+    "incheon-wolmibadayelcha", "taebaek-365-safetown-kids",
+])
+
+
+# v125: 과학관·박물관은 제목 낱말 규칙에 명시 목록 30곳을 더한다(로봇 낱말은 뺐다 — 마산로봇랜드는 놀이·테마파크).
+SCI_WORDS = re.compile(r"과학관|박물관|체험관|전시관|천문대|발명|미술관")
+
+
+def is_zoo(item: dict) -> bool:
+    return plain(item.get("id")) in ZOO_IDS
+
+
+def is_amusement(item: dict) -> bool:
+    return plain(item.get("id")) in AMUSEMENT_IDS
+
+
+def is_science(item: dict) -> bool:
+    if plain(item.get("id")) in SCIENCE_EXTRA_IDS:
+        return True
+    return SCI_WORDS.search(plain(item.get("title"))) is not None
+
+
+def is_snow_festival(item: dict) -> bool:
+    return plain(item.get("id")) in SNOW_FESTIVAL_IDS
+
+
+def is_night_light(item: dict) -> bool:
+    return plain(item.get("id")) in NIGHT_LIGHT_IDS
 
 REGIONS = [
     ("seoul", "서울", ["경기", "인천"]),
@@ -1208,17 +1349,17 @@ THEMES = [
         "title_head": "아이랑 무료 나들이 {n}곳 — 입장료 0원 박물관·공원",
         "desc_tpl": "입장료가 없는 아이랑 나들이 {n}곳. 무료 박물관·공원·축제를 지역·요금·주차 정보와 함께 모았어요. 유아 무료 조건까지 확인했어요.",
         "lead": "입장료가 아예 없거나 전 연령 무료인 곳만 골랐어요. 무료 축제·특별전 {live}곳과 상시 무료 나들이 {regular}곳이고, 지방은 주차까지 무료인 경우가 많아요.",
-        "note": "무료 기준은 입장료가 '무료'이거나 '전 연령 무료'인 곳이에요. 유아만 무료인 곳은 여기에 넣지 않았어요.",
+        "note": "무료 기준은 입장료가 '무료'이거나 '입장 무료·관람료 무료·전 연령 무료'로 안내된 곳이에요. '입장 무료, 일부 체험 유료'처럼 입장 자체가 무료인 곳은 넣었고, 유아만 무료인 곳은 넣지 않았어요.",
         "match": lambda it: is_free(it),
     },
     {
-        "slug": "zoo", "label": "동물원·수족관", "nav_sub": "동물·아쿠아리움·생태",
+        "slug": "zoo", "label": "동물원·수족관", "nav_sub": "동물·아쿠아리움·목장",
         "h1": "아이랑 동물원·수족관 — 전국 아쿠아리움·생태관",
         "title_head": "아이랑 동물원·수족관 {n}곳 — 아쿠아리움·생태관 총정리",
         "desc_tpl": "아이랑 갈 동물원·수족관·생태관 {n}곳. 서울대공원부터 롯데월드 아쿠아리움, 지방 동물원까지 요금·주차·아이 팁과 함께 모았어요.",
-        "lead": "동물원·수족관·생태관 이름이 붙은 곳 {n}곳이에요. 규모가 큰 곳은 하루, 작은 곳은 반나절로 잡으면 좋아요. 무료인 곳도 {free}곳 있어요.",
+        "lead": "동물원·수족관·아쿠아리움·목장·자연생태관 {n}곳이에요. 식물원·수목원·해양 박물관은 빼고 동물을 직접 볼 수 있는 곳만 골랐어요. 무료인 곳도 {free}곳 있어요.",
         "note": "겨울엔 야외 사육장 관람 시간이 짧아질 수 있어요. 실내관 중심 수족관은 날씨 영향이 적어요.",
-        "match": lambda it: ZOO_WORDS.search(plain(it.get("title"))) is not None,
+        "match": lambda it: is_zoo(it),
     },
     {
         "slug": "science", "label": "과학관·박물관", "nav_sub": "체험관·전시관",
@@ -1227,7 +1368,7 @@ THEMES = [
         "desc_tpl": "아이랑 갈 과학관·박물관·체험관 {n}곳. 국립과학관부터 어린이박물관까지 무료 {free}곳, 요금·예약·주차 정보와 함께.",
         "lead": "과학관·박물관·어린이체험관 {n}곳이에요. 대부분 실내라 날씨와 상관없이 갈 수 있고, 무료로 운영하는 국립 시설도 {free}곳 있어요.",
         "note": "인기 체험관은 주말 예약이 빨리 차요. 무료라도 사전 예약이 필요한 곳이 많으니 공식 안내를 먼저 보세요.",
-        "match": lambda it: SCI_WORDS.search(plain(it.get("title"))) is not None,
+        "match": lambda it: is_science(it),
     },
     {
         "slug": "baby", "label": "0~2세 아기", "nav_sub": "돌 전후 첫 나들이",
@@ -1304,7 +1445,7 @@ THEMES = [
         "lead": "겨울에만 열리는 눈썰매·스키·빙어 축제와 겨울 실내 나들이 {n}곳이에요. 요금과 아이 나이 조건이 곳마다 달라요.",
         "note": "눈썰매장은 36개월 미만이 못 타는 곳이 많아요. 장소 상세의 '유아' 항목을 먼저 확인하세요.",
         "mode": "region",
-        "match": lambda it: re.search(r"겨울|눈썰매|스키|빙어|얼음|눈축제", plain(it.get("title"))) is not None,
+        "match": lambda it: is_winter(it),
     },
     {
         "slug": "sled", "label": "눈썰매장", "nav_sub": "2026-27 겨울 눈썰매",
@@ -1324,7 +1465,7 @@ THEMES = [
         "lead": "눈과 얼음으로 노는 겨울 축제 {n}곳이에요. 진행 중 {live}곳, 개막을 앞둔 {soon}곳이 있고, 얼음낚시·눈썰매 체험 요금이 곳마다 달라요.",
         "note": "얼음낚시는 5세 이상만 되는 곳이 많아요. 아이 나이 제한을 먼저 보고 방한 장비와 여벌 옷을 챙기세요.",
         "mode": "region",
-        "match": lambda it: re.search(r"빙어|산천어|송어|얼음|눈꽃|눈축제|꽁꽁|스노우", item_text(it)) is not None,
+        "match": lambda it: is_snow_festival(it),
     },
     {
         "slug": "santa", "label": "산타마을", "nav_sub": "산타·트리 행사",
@@ -1334,7 +1475,7 @@ THEMES = [
         "lead": "이름에 산타가 들어간 겨울 행사 {n}곳이에요. 대부분 12월 말에 끝나니 마감이 가까운 순서로 확인하세요.",
         "note": "산타 행사는 크리스마스 당일과 그 전 주말에 사람이 가장 많아요. 사진은 오전에 찍는 편이 낫습니다.",
         "mode": "region",
-        "match": lambda it: "산타" in item_text(it),
+        "match": lambda it: "산타" in plain(it.get("title")),
     },
     {
         "slug": "december", "label": "12월 축제", "nav_sub": "이번 달 열리는 곳",
@@ -1394,7 +1535,7 @@ THEMES = [
         "lead": "주차장이 무료인 곳 {n}곳이에요. 아이 동반은 짐이 많아 주차비와 주차장에서의 거리가 만족도를 가르는 경우가 많아요.",
         "note": "무료 주차장은 주말 오전에 빨리 차요. 만차 시 대체 주차장을 장소 상세의 주차 팁에서 확인하세요.",
         "mode": "region",
-        "match": lambda it: "무료" in plain(it.get("parkingShort")),
+        "match": lambda it: is_parking_free(it),
     },
     {
         "slug": "nursing", "label": "수유실", "nav_sub": "수유·기저귀 확인",
@@ -1414,17 +1555,17 @@ THEMES = [
         "lead": "겨울 저녁에 불이 들어오는 축제·야간 개장 {n}곳이에요. 야외가 많아 아이와는 18~19시에 밝은 구간만 도는 편이 좋아요.",
         "note": "야간에는 기온이 빠르게 떨어져요. 핫팩과 담요를 챙기고, 밝은 조명이 있는 길로 다니세요.",
         "mode": "region",
-        "match": lambda it: re.search(r"야간|야경|빛|라이트|루미", item_text(it)) is not None,
+        "match": lambda it: is_night_light(it),
     },
     {
-        "slug": "amusement", "label": "놀이공원", "nav_sub": "테마파크·랜드",
+        "slug": "amusement", "label": "놀이·테마파크", "nav_sub": "테마파크·놀이동산·워터파크",
         "h1": "아이랑 놀이공원·테마파크 — 전국 키즈 놀이공원",
-        "title_head": "아이랑 놀이공원·테마파크 {n}곳 — 키즈 놀이공원",
-        "desc_tpl": "아이랑 갈 놀이공원·테마파크 {n}곳. 36개월 미만 무료·탑승 제한, 자유이용권 요금, 주차까지 한 페이지에 정리했어요.",
-        "lead": "이름에 놀이공원·랜드·파크가 들어간 곳 {n}곳이에요. 키 제한과 무료 입장 기준이 곳마다 달라 아이 나이에 맞춰 고르세요.",
+        "title_head": "아이랑 놀이·테마파크 {n}곳 — 키즈 놀이공원",
+        "desc_tpl": "아이랑 갈 놀이·테마파크 {n}곳. 테마파크·놀이동산·워터파크·실내 키즈파크를 36개월 미만 무료·탑승 제한, 자유이용권 요금, 주차까지 한 페이지에 정리했어요.",
+        "lead": "놀이기구·퍼레이드·물놀이가 중심인 놀이·테마파크 {n}곳이에요. 이름에 '파크·랜드'가 붙어도 쇼핑몰·체험관·수목원은 빼고 직접 놀 수 있는 곳만 골랐어요. 키 제한과 무료 입장 기준이 곳마다 달라 아이 나이에 맞춰 고르세요.",
         "note": "놀이기구는 키 제한이 있어요. 36개월 미만은 입장 무료여도 탈 수 있는 기구가 적으니 놀이터·퍼레이드 위주로 계획하세요.",
         "mode": "region",
-        "match": lambda it: re.search(r"놀이공원|랜드|파크|월드|유원지", plain(it.get("title"))) is not None,
+        "match": lambda it: is_amusement(it),
     },
     {
         "slug": "free-museum", "label": "무료 박물관", "nav_sub": "국립·공립 0원",
@@ -1452,7 +1593,7 @@ COMBOS = [
     ("seoul-indoor", "서울", "seoul", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
     ("seoul-free", "서울", "seoul", "무료 나들이", "입장이 무료인", lambda it: is_free(it)),
     ("gyeonggi-indoor", "경기", "gyeonggi", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
-    ("gyeonggi-zoo", "경기", "gyeonggi", "동물원·수족관", "동물원·수족관·생태관", lambda it: ZOO_WORDS.search(plain(it.get("title"))) is not None),
+    ("gyeonggi-zoo", "경기", "gyeonggi", "동물원·수족관", "동물원·수족관·목장", lambda it: is_zoo(it)),
     ("incheon-indoor", "인천", "incheon", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
     ("busan-indoor", "부산", "busan", "실내 나들이", "비 오는 날 갈 실내", lambda it: is_indoor(it)),
     ("gwangju-free", "광주", "gwangju", "무료 나들이", "입장이 무료인", lambda it: is_free(it)),

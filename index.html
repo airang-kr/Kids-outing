@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-QHJiaPGWS8UnxEbr6lkdrjvLYPk98nD8CPd0pkNTYnM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-ZReOo2URkHQj3ddShYtG4+Z2r57XF2iRllc3GIMJ3rk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=124" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=124" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=124" />
+  <link rel="icon" href="icons/icon.svg?v=125" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=125" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=125" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v124.jpg?v=124" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v125.jpg?v=125" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v124.jpg?v=124" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v125.jpg?v=125" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -127,7 +127,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airangpolzzak.kr/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 583곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 602곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -147,7 +147,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 583곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 602곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -175,7 +175,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 244곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 259곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -183,7 +183,7 @@
      "name": "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 328곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요."
+      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 334곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요."
      }
     },
     {
@@ -191,7 +191,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-31)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 38곳이고 운영 중 30곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2026-12-31)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 43곳이고 운영 중 34곳·개막 예정 7곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -4269,11 +4269,23 @@
 
     /* 홈 히어로 — 칩 1줄 · 사진 Peek Rail · 예약 띠 */
     .home-hero { margin: 0 -16px; }
-    .cat-chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 8px 20px 2px; -webkit-overflow-scrolling: touch; }
-    .cat-chips::-webkit-scrollbar { display: none; }
-    .cat-chip { flex: 0 0 auto; position: relative; height: 34px; padding: 0 15px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .16s ease, color .16s ease; touch-action: manipulation; }
-    .cat-chip::after { content: ""; position: absolute; inset: -5px 0; }
-    .cat-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    /* v125: 홈 상단 1줄 스위치 — 전체 / 축제·행사 / 상시 나들이 (슬림 세그먼트) */
+    .home-kind { display: flex; gap: 2px; margin: 8px 20px 0; padding: 3px; border-radius: var(--r-pill); background: var(--surface-2); }
+    .home-kind .kind-btn { flex: 1 1 0; height: 30px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-sub); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; transition: background .16s ease, color .16s ease; touch-action: manipulation; }
+    .home-kind .kind-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--sh-e1); }
+    /* v125 A안: 실제 미니 사진 타일 48×48 · 반경 15 · 라벨 11px Bold 1줄 · 1줄 가로 스크롤 */
+    .cat-tiles { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 12px 20px 4px; -webkit-overflow-scrolling: touch; }
+    .cat-tiles::-webkit-scrollbar { display: none; }
+    .cat-tile { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 48px; padding: 0; border: 0; background: none; font-family: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; }
+    .cat-thumb { position: relative; display: block; width: 48px; height: 48px; border-radius: 15px; overflow: hidden; background: var(--surface-2); transition: box-shadow .16s ease; }
+    .cat-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cat-thumb .cat-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; width: 100%; height: 100%; background: var(--surface); }
+    .cat-thumb .cat-mosaic img { min-width: 0; min-height: 0; }
+    .cat-thumb-benefit { display: flex; align-items: center; justify-content: center; background: var(--warm); color: #fff; }
+    .cat-thumb-benefit .ic { width: 24px; height: 24px; }
+    .cat-label { display: block; max-width: none; font-size: 11px; font-weight: 700; line-height: 14px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+    .cat-tile.active .cat-label { color: var(--accent); }
+    .cat-tile.active .cat-thumb { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4.5px var(--accent); }
     .rail-section { margin-top: 18px; }
     .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 20px; margin-bottom: 10px; }
     .rail-title { margin: 0; font-size: 21px; line-height: 28px; font-weight: 800; letter-spacing: -0.015em; color: var(--text); }
@@ -4309,9 +4321,11 @@
     .bk-strip { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 12px 0 11px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-e1); font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
     .bk-strip:active { transform: scale(.99); }
     .bk-pill { flex: 0 0 auto; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--r-xs); background: var(--warm-soft); color: var(--warm); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
-    .bk-line { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-    .bk-line .bk-name { display: inline; font-size: inherit; font-weight: 700; color: var(--text); }
-    .bk-line .bk-when { display: inline; color: var(--accent); font-size: inherit; }
+    /* v125: 제목만 말줄임 — 날짜·시간(.bk-when)은 flex-shrink: 0으로 항상 보인다 */
+    .bk-line { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+    .bk-line .bk-name { flex: 0 1 auto; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: inherit; font-weight: 700; color: var(--text); }
+    .bk-line .bk-sep { flex: 0 0 auto; margin: 0 4px; color: var(--text-muted); }
+    .bk-line .bk-when { flex: 0 0 auto; flex-shrink: 0; display: block; color: var(--accent); font-size: inherit; white-space: nowrap; }
     .bk-chev { width: 15px; height: 15px; color: var(--text-muted); }
     .booking-sheet .bks-list { display: flex; flex-direction: column; gap: 8px; }
     .bks-row { display: flex; align-items: center; gap: 8px; }
@@ -4320,11 +4334,6 @@
     .bks-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bks-ics { flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--accent); cursor: pointer; }
     .bks-ics .ic { width: 19px; height: 19px; }
-
-    /* 지도 보기 FAB */
-    .map-fab { position: fixed; right: 20px; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 12px); z-index: 35; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 13px; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700; box-shadow: var(--sh-e3); cursor: pointer; touch-action: manipulation; }
-    .map-fab .ic { width: 17px; height: 17px; color: var(--accent); }
-    .map-fab:active { transform: scale(.98); }
 
     /* 필터 시트 안 도구·목록 종류 스위치 */
     .kind-switch { display: flex; gap: 6px; }
@@ -4368,8 +4377,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .rail-card, .bk-strip, .map-fab, .cat-chip, .card, .tab-icon { transition: none !important; }
-      .rail-card:active, .bk-strip:active, .map-fab:active, .card:active { transform: none !important; }
+      .rail-card, .bk-strip, .cat-thumb, .card, .tab-icon, .home-kind .kind-btn { transition: none !important; }
+      .rail-card:active, .bk-strip:active, .card:active { transform: none !important; }
     }
   </style>
 </head>
@@ -4439,7 +4448,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=124" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=125" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -4483,15 +4492,46 @@
     <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) — v106: 자리 예약(CLS 제거) -->
     <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천"></section>
 
-    <!-- v124 v200 Phase 1: 홈 상단 재구성 — 칩 1줄 → 「이번 주말 추천」 실사 Peek Rail → 46px 예약 오픈 1줄 띠 → 「실내·따뜻한 곳」 레일 -->
+    <!-- v125: 홈 상단 — 전체/축제·행사/상시 나들이 스위치 1줄 → 실제 미니 사진 카테고리 타일 1줄(A안) → 「이번 주말 추천」 → 46px 예약 오픈 1줄 띠 → 「실내·따뜻한 곳」 -->
     <div class="home-hero" id="homeHero">
-      <div class="cat-chips" id="catChips" role="group" aria-label="빠른 카테고리">
-        <button class="cat-chip active" type="button" data-cat="all" aria-pressed="true">전체</button>
-        <button class="cat-chip" type="button" data-cat="indoor" aria-pressed="false">실내</button>
-        <button class="cat-chip" type="button" data-cat="sled" aria-pressed="false">눈썰매</button>
-        <button class="cat-chip" type="button" data-cat="show" aria-pressed="false">전시·공연</button>
-        <button class="cat-chip" type="button" data-cat="free" aria-pressed="false">무료</button>
-        <button class="cat-chip" type="button" data-cat="weekend" aria-pressed="false">이번 주말</button>
+      <div class="home-kind" id="homeKindSwitch" role="group" aria-label="목록 종류">
+        <button class="kind-btn active" type="button" data-kind-tab="all" aria-pressed="true">전체</button>
+        <button class="kind-btn" type="button" data-kind-tab="festival" aria-pressed="false">축제·행사</button>
+        <button class="kind-btn" type="button" data-kind-tab="regular" aria-pressed="false">상시 나들이</button>
+      </div>
+      <div class="cat-tiles" id="catChips" role="group" aria-label="빠른 카테고리">
+        <button class="cat-tile active" type="button" data-cat="all" aria-pressed="true">
+          <span class="cat-thumb"><span class="cat-mosaic"><img src="img/opt/seoul-lotteworld-aquarium.jpg" alt="실내" width="23" height="23" /><img src="img/opt/fest-cheongju-sled.jpg" alt="눈썰매" width="23" height="23" /><img src="img/opt/fest-daegu-eworld-lightsup.jpg" alt="놀이·테마파크" width="23" height="23" /><img src="img/opt/cheongju-zoo.jpg" alt="동물원" width="23" height="23" /></span></span>
+          <span class="cat-label">전체</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="indoor" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/seoul-lotteworld-aquarium.jpg" alt="실내 나들이" width="48" height="48" style="object-position:46% 44%" /></span>
+          <span class="cat-label">실내</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="sled" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/fest-cheongju-sled.jpg" alt="눈썰매장" width="48" height="48" style="object-position:38% 70%" /></span>
+          <span class="cat-label">눈썰매</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="play" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/fest-daegu-eworld-lightsup.jpg" alt="놀이·테마파크" width="48" height="48" style="object-position:50% 42%" /></span>
+          <span class="cat-label">놀이·테마파크</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="zoo" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/cheongju-zoo.jpg" alt="동물원" width="48" height="48" style="object-position:42% 62%" /></span>
+          <span class="cat-label">동물원</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="show" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/seoul-nat-childrens-science.jpg" alt="전시·공연" width="48" height="48" style="object-position:42% 45%" /></span>
+          <span class="cat-label">전시·공연</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="free" aria-pressed="false">
+          <span class="cat-thumb"><img src="img/opt/busan-childrens-park.jpg" alt="무료 나들이" width="48" height="48" style="object-position:50% 45%" /></span>
+          <span class="cat-label">무료</span>
+        </button>
+        <button class="cat-tile" type="button" data-cat="benefit" aria-pressed="false">
+          <span class="cat-thumb cat-thumb-benefit"><svg class="ic" aria-hidden="true"><use href="#ic-ticket"/></svg></span>
+          <span class="cat-label">반값·혜택</span>
+        </button>
       </div>
 
       <section class="rail-section" id="weekendSection" aria-labelledby="weekendTitle">
@@ -4554,7 +4594,7 @@
         </button>
         <button class="quick-tile" id="qtile-park" type="button" data-theme="park" aria-pressed="false">
           <span class="qt-emoji" aria-hidden="true">🎢</span>
-          <span class="qt-label">놀이공원</span>
+          <span class="qt-label">놀이·테마파크</span>
           <span class="qt-hint" id="qtCount-park"><b>25</b>곳</span>
         </button>
         <button class="quick-tile" id="qtile-indoor" type="button" data-theme="indoor" aria-pressed="false">
@@ -4599,9 +4639,6 @@
 
     <!-- v114: 자연어 검색 조건 해석 안내 -->
     <div class="nl-hint" id="nlHint" hidden></div>
-
-    <!-- v124: 지도 보기 FAB — 홈 목록 위에 떠서 지도 화면으로 바로 간다 -->
-    <button class="map-fab" id="mapFab" type="button" aria-label="지도 보기"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><span>지도 보기</span></button>
 
     <div class="section-head" id="sectionHead">
       <h1 class="section-title" id="sectionTitle">전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이</h1>
@@ -5093,11 +5130,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=124"></script>
-  <script src="data/tourapi.js?v=124"></script>
-  <script src="data/benefits.js?v=124"></script>
-  <script src="data/facilities.js?v=124"></script>
-  <script src="data/weather.js?v=124"></script>
+  <script src="assets/core.js?v=125"></script>
+  <script src="data/tourapi.js?v=125"></script>
+  <script src="data/benefits.js?v=125"></script>
+  <script src="data/facilities.js?v=125"></script>
+  <script src="data/weather.js?v=125"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -23821,6 +23858,660 @@
           "kid"
         ],
         "checkedAt": "2026-12-29"
+      },
+      {
+        "id": "seoul-childrens-grand-park-rides",
+        "kind": "regular",
+        "title": "서울어린이대공원 놀이동산",
+        "region": "capital",
+        "regionLabel": "서울 광진 (어린이대공원)",
+        "env": "outdoor",
+        "period": "평일 10:00~18:30 / 주말·공휴일 10:00~19:30 · 공원 05:00~22:00 연중무휴",
+        "fee": "자유이용권 어른 30,000원·청소년 27,000원·어린이(36개월~) 26,000원 / 5회 20,000·18,000·17,000원 / 3회 14,000·12,000·11,500원 / 1회 5,500·5,000·4,500원",
+        "freeChild": "36개월 미만 무료 (현장 확인)",
+        "booking": "현장 발권 · 온라인(네이버예약)은 전날까지 10% 할인, 당일 구매 불가",
+        "parkingShort": "후문 주차장 (유료 · 승용 5분당 150원)",
+        "parkingTips": [
+          "주소: 서울특별시 광진구 능동로 216 (어린이대공원 내).",
+          "문의 놀이동산 02-458-5580 · 공원 02-450-9311.",
+          "주차 승용 5분당 150원 · 중형 300원 · 대형 450원."
+        ],
+        "kidTips": [
+          "놀이동산은 유료, 공원·동물원은 무료예요.",
+          "온라인(네이버예약)은 전날까지 10% 할인이고 당일 구매는 안 돼요.",
+          "평일 10:00~18:30 / 주말·공휴일 10:00~19:30에 열어요."
+        ],
+        "url": "https://sisul.or.kr/open_content/childrenpark/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/11/4143611_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.5493033,
+        "lng": 127.0762633,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-shinhwa-themepark",
+        "kind": "regular",
+        "title": "신화테마파크",
+        "region": "honam",
+        "regionLabel": "제주 서귀포 (신화월드)",
+        "env": "outdoor",
+        "period": "매일 10:00~20:00(6~8월 21:00) · 연중무휴 · 매표 17:00~19:00까지 · 2027.1.1~ 일부 매장 리뉴얼로 이용 제한",
+        "fee": "입장 무료 · 자유이용권 비수기(11~2월) 29,000원 / 평수기(3~10월) 39,000원 · 빅3 18,000원 · 싱글라이드 7,000원",
+        "freeChild": "36개월 미만 무료 (증빙)",
+        "booking": "현장 발권 · 신화리워드·도민 할인 별도",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 제주특별자치도 서귀포시 안덕면 신화역사로304번길 98 (제주신화월드 내).",
+          "문의 1670-1188 · 064-908-3325."
+        ],
+        "kidTips": [
+          "입장은 무료, 놀이기구 이용권만 사요.",
+          "비수기(11~2월) 자유이용권 29,000원이에요.",
+          "36개월 미만은 증빙을 챙기면 무료예요."
+        ],
+        "url": "https://www.shinhwaworld.com/themepark.jhtml?lang=kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/41/3550541_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 33.3064876,
+        "lng": 126.3075933,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "chuncheon-yuklimland",
+        "kind": "regular",
+        "title": "춘천 육림랜드",
+        "region": "chungcheong",
+        "regionLabel": "강원 춘천",
+        "env": "outdoor",
+        "period": "일·월·수·목·금 10:00~18:00 / 토 10:00~19:00 · 매주 화요일 휴무(국경일이면 개장) · 입장마감 17:30(주말 18:00)",
+        "fee": "입장권 일반 12,000원·청소년 10,000원·어린이 8,000원 / 놀이기구 1종 4,500원 · 곰돌이표(5종) 20,000원 · 호돌이표(10종) 35,000원",
+        "freeChild": "영유아 무료 기준은 현장 확인",
+        "booking": "현장 발권",
+        "parkingShort": "주차 무료 (100대)",
+        "parkingTips": [
+          "주소: 강원특별자치도 춘천시 영서로 2965 (사농동).",
+          "문의 033-252-7225 · 0507-1463-7225.",
+          "유모차 대여 가능(현장 문의)."
+        ],
+        "kidTips": [
+          "놀이동산·동물원·양떼목장이 한곳에 있어요.",
+          "매주 화요일은 쉬어요(국경일이면 개장).",
+          "입장권과 놀이기구 이용권을 따로 사요."
+        ],
+        "url": "http://www.yuklimland.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/23/3562223_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.917261,
+        "lng": 127.7209311,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "seocheon-geumgang-hagutdok-amusement-park",
+        "kind": "regular",
+        "title": "금강하굿둑놀이동산",
+        "region": "chungcheong",
+        "regionLabel": "충남 서천",
+        "env": "outdoor",
+        "period": "금~일 09:30~19:00 (월~목 휴무) · 겨울 운영 여부는 방문 전 확인",
+        "fee": "1종 대인 6,000원·소인 5,000원 / 4종 할인권 대인 18,000원·소인 15,000원 · 입장 무료",
+        "freeChild": "24개월 미만 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "주소: 충청남도 서천군 마서면 장산로855번길 13.",
+          "문의 041-957-0525."
+        ],
+        "kidTips": [
+          "금~일 주말에만 문을 열어요(월~목 휴무).",
+          "입장은 무료, 놀이기구는 1종씩 사요.",
+          "겨울 운영 여부는 방문 전에 전화로 확인하세요."
+        ],
+        "url": "https://www.instagram.com/goldriver.park/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/64/3567064_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.0191515,
+        "lng": 126.7359561,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "pohang-haesang-park-character-themepark",
+        "kind": "regular",
+        "title": "포항해상공원 캐릭터테마파크",
+        "region": "yeongnam",
+        "regionLabel": "경북 포항",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음 · 상시 개방",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 경상북도 포항시 남구 송도동 474-11 (해상공원).",
+          "문의 포항시청 해양산업과 054-270-3694."
+        ],
+        "kidTips": [
+          "캐릭터 조형물과 음악분수가 있는 무료 해상공원이에요.",
+          "상시 개방이라 시간에 구애 없이 들러요."
+        ],
+        "url": "https://www.pohang.go.kr/phtour/wmap/tourInformation/view.do?menu_idx=104&tour_info_idx=50",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/97/3586597_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.038,
+        "lng": 129.3716,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-wind1947-cart-themepark",
+        "kind": "regular",
+        "title": "윈드1947 카트테마파크",
+        "region": "honam",
+        "regionLabel": "제주 서귀포",
+        "env": "outdoor",
+        "period": "운영 시간은 공식 홈페이지에서 확인",
+        "fee": "요금은 공식 홈페이지에서 확인",
+        "freeChild": "영유아 기준은 공식 안내 확인",
+        "booking": "공식 홈페이지·현장 확인",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "주소: 제주특별자치도 서귀포시 토평공단로 78-27.",
+          "운영 시간·요금은 공식 홈페이지(wind1947.com)에서 확인하세요."
+        ],
+        "kidTips": [
+          "카트 체험 테마파크예요. 키·나이 제한과 요금은 공식 안내를 확인하세요."
+        ],
+        "url": "http://www.wind1947.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/17/4145317_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 33.2895163,
+        "lng": 126.5888259,
+        "ages": [
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwangju-familyland",
+        "kind": "regular",
+        "title": "광주 패밀리랜드",
+        "region": "honam",
+        "regionLabel": "광주 북구",
+        "env": "outdoor",
+        "period": "12월 평일 10:00~17:30 / 주말·12.25 10:00~18:00 / 12.28~31 10:00~17:30 · 연중무휴(기상에 따라 변동)",
+        "fee": "공원입장 성인 6,000원·청소년 5,000원·어린이(36개월~초등) 4,000원 / 자유이용권 32,000·28,000·22,000원(빅아이 별도) / 보보5(5회) 20,000·18,000·14,000원 / 1회권 4,000~6,000원",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권 · 20인 이상 단체는 전화 예약(062-607-8025)",
+        "parkingShort": "주차장 있음 (1,500대 · 소형 5시간 1,000원)",
+        "parkingTips": [
+          "주소: 광주광역시 북구 우치로 677 (생용동).",
+          "문의 062-607-8000.",
+          "소형 5시간 이하 1,000원(초과 1시간 400원) · 경차·장애인·유공자 50% 감면."
+        ],
+        "kidTips": [
+          "수유실이 있어요(드라이빙 스쿨 뒤).",
+          "유모차 대여는 패밀리 광장 옆(보증금 5,000원)이에요.",
+          "36개월 미만은 입장 무료예요.",
+          "관람차 '빅아이'는 별도 요금이에요."
+        ],
+        "url": "http://www.gjfamilyland.com/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/14/3351314_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.2226915,
+        "lng": 126.8935926,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeosu-uworld-luge-themepark",
+        "kind": "regular",
+        "title": "여수 유월드 루지 테마파크",
+        "region": "honam",
+        "regionLabel": "전남 여수",
+        "env": "outdoor",
+        "period": "동절기(11~1월) 운영일 10:00~18:00 · 평일 휴장일 있음(12월 매주 화·수요일 휴장 공식 캘린더 확인) · 발권 마감 루지 종료 30분 전",
+        "fee": "루지 2회 대인 25,900원·소인 13,900원 / 3회 28,900·16,900원 / 5회 33,900·21,900원 / 콤보(루지3+놀이공원 또는 키즈파크) 32,900원 / 올데이패스 45,900원",
+        "freeChild": "36개월 미만 다이노밸리 입장 무료(기구 별도) · 루지 85cm 미만 탑승 불가",
+        "booking": "온라인·현장 발권 · 운영 캘린더 확인",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 전라남도 여수시 소라면 안심산길 155.",
+          "문의 061-810-6000."
+        ],
+        "kidTips": [
+          "루지 키 85cm 미만은 탈 수 없고, 85~130cm는 보호자와 함께 타요.",
+          "12월 매주 화·수요일은 쉬는 날이 있어요.",
+          "다이노밸리 놀이공원과 쥬라기 어드벤처 키즈파크가 있어요."
+        ],
+        "url": "https://u-world.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/83/3350883_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.7477966,
+        "lng": 127.6416037,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "iksan-dino-kids-world",
+        "kind": "regular",
+        "title": "익산 공룡테마공원(다이노키즈월드)",
+        "region": "honam",
+        "regionLabel": "전북 익산",
+        "env": "indoor",
+        "period": "10:00~17:00(6~8월 주말·공휴일 18:00까지) · 매주 월요일 휴관(월요일이 공휴일이면 다음 평일) · 1/1 휴관 · 현장발권 09:45~16:40",
+        "fee": "유아(4~7세) 4,000원 / 어린이(8~13세) 평일 6,000원·주말 8,000원 / 성인 4,000원 (1시간 기준 · 익산시민 50%) · 야외 슬라이드·스카이점프 1회 3,000원",
+        "freeChild": "4세 미만 무료 (현장 확인)",
+        "booking": "현장 발권 (실내 50분 회차제)",
+        "parkingShort": "주차장 있음 (소형 227대·대형 10대)",
+        "parkingTips": [
+          "주소: 전북특별자치도 익산시 왕궁면 호반로 8 (보석박물관 옆).",
+          "문의 063-859-4775."
+        ],
+        "kidTips": [
+          "실내 놀이체험은 50분 회차제(10·11·13·14·15·16시)예요.",
+          "매주 월요일 휴관(공휴일이면 다음 평일)이에요.",
+          "야외 공룡테마공원·슬라이드·롤글라이더가 있어요."
+        ],
+        "url": "https://www.iksan.go.kr/dino",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/09/3369909_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.9893232,
+        "lng": 127.1043849,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "asan-dinosaur-world",
+        "kind": "regular",
+        "title": "아산 공룡월드",
+        "region": "chungcheong",
+        "regionLabel": "충남 아산",
+        "env": "indoor",
+        "period": "주중 10:30~18:00 / 토·일·공휴일 10:30~19:30 · 연중무휴(매주 화요일은 공연 휴무)",
+        "fee": "일반(24개월 이상·성인) 20,000원 / 유아(12~24개월 미만) 10,000원 · 아산시민·장애인·70세↑ 등 16,500원 · 온라인 18,000원",
+        "freeChild": "12개월 미만 무료 (증빙서류 지참)",
+        "booking": "온라인·현장 발권",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 충청남도 아산시 둔포면 해위안길 127 (퍼스트빌리지 1층).",
+          "문의 041-536-0635."
+        ],
+        "kidTips": [
+          "워킹공룡쇼·마술쇼·풍선쇼를 보는 실내 공룡 테마파크예요.",
+          "매주 화요일은 공연을 쉬어요(체험장만 운영).",
+          "12개월 미만은 증빙을 챙기면 무료예요."
+        ],
+        "url": "https://www.1stvillage.com/page/04_01",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/68/2770568_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.8968236,
+        "lng": 127.029077,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gumi-geumoland",
+        "kind": "regular",
+        "title": "금오랜드",
+        "region": "yeongnam",
+        "regionLabel": "경북 구미",
+        "env": "outdoor",
+        "period": "주중 10:00~18:00 / 주말·공휴일 10:00~19:00 · 휴무일은 공식 확인(연중무휴·월요일 휴무 안내가 달라요)",
+        "fee": "입장 무료 / BIG1 5,000원·BIG3 12,000원·BIG5 18,000원 / 자유이용권 7세~성인 29,000원·24개월~6세 23,000원(주말·공휴일만) / 대관람차 별도",
+        "freeChild": "24개월 미만은 보호자 티켓으로 회전목마·공중자전거만 동반 탑승",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음 (유료 · 승용 1,500원)",
+        "parkingTips": [
+          "주소: 경상북도 구미시 금오산로 339 (금오산도립공원 입구).",
+          "문의 0507-1381-8501 · 054-451-8500.",
+          "주차 승용 1,500원·경차 500원."
+        ],
+        "kidTips": [
+          "입장은 무료, 놀이기구는 이용권을 사서 타요.",
+          "사계절 썰매장·아이스링크·동물원이 함께 있어요.",
+          "24개월 미만은 회전목마·공중자전거만 보호자와 같이 탈 수 있어요."
+        ],
+        "url": "https://gumoland.com/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/00/4118700_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.1133024,
+        "lng": 128.315584,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "daegu-spavalley-waterpark",
+        "kind": "regular",
+        "title": "스파밸리 워터파크",
+        "region": "yeongnam",
+        "regionLabel": "대구 달성",
+        "env": "indoor",
+        "period": "동계시즌 2026.12.5~2027.3.1 · 실내 09:00~18:00 / 야외 평일 09:00~17:00·주말 09:30~17:30 · 12/19부터 매일 운영",
+        "fee": "동계 종일권 정상가 대인 38,000원·소인 30,000원 (제휴카드 할인 별도)",
+        "freeChild": "영유아 무료 기준은 공식 안내 확인",
+        "booking": "홈페이지·현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "주소: 대구광역시 달성군 가창면 가창로 891.",
+          "문의 1688-8511."
+        ],
+        "kidTips": [
+          "동계시즌엔 실내 워터파크와 온천을 함께 즐겨요.",
+          "12/19부터는 매일 운영해요(12/5~18은 주말만).",
+          "실내는 09:00~18:00이에요."
+        ],
+        "url": "https://www.spavalley.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/39/4081039_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.7880124,
+        "lng": 128.6361183,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "pyeongchang-yongpyong-dino-ocean-land",
+        "kind": "regular",
+        "title": "용평 공룡해양랜드",
+        "region": "chungcheong",
+        "regionLabel": "강원 평창",
+        "env": "indoor",
+        "period": "평일 10:00~19:00 / 주말 09:30~19:00 · 성수기(5~9월·12~2월) 연중무휴, 비수기 수·목 휴무",
+        "fee": "개인 14,000원 · 단체(20인↑) 7,000원 · 강원도민·용평 회원 8,400원 · 투숙객 9,800원 · VR·AR 각 6,000원, 카트 4,000원 별도",
+        "freeChild": "36개월 미만 무료 (부모 동반)",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음 (그린피아 지하)",
+        "parkingTips": [
+          "주소: 강원특별자치도 평창군 대관령면 올림픽로 715 (용평리조트 그린피아 지하 3층).",
+          "문의 033-336-6677."
+        ],
+        "kidTips": [
+          "실내 공룡·해양생물·곤충 테마관이에요.",
+          "VR·AR 놀이방과 공룡카트도 있어요.",
+          "36개월 미만은 부모 동반 시 무료예요."
+        ],
+        "url": "https://dinoyp.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/04/3055104_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.642411,
+        "lng": 128.677251,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeongseon-high1-waterworld",
+        "kind": "regular",
+        "title": "하이원 워터월드",
+        "region": "chungcheong",
+        "regionLabel": "강원 정선",
+        "env": "indoor",
+        "period": "동계성수기 2026.12.18~2027.3.1 · 실내만 12:00~20:00 (실외 미운영)",
+        "fee": "동계성수기 종일권 대인 54,000원·소인(만 3~12세) 46,000원 / 오후(14시)·야간(16시)권 대인 42,000·소인 36,000원",
+        "freeChild": "36개월 미만 무료 (증빙)",
+        "booking": "홈페이지·현장 발권",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 강원특별자치도 정선군 사북읍 하이원길 175 (하이원리조트).",
+          "문의 1588-7789.",
+          "구명조끼 7,000원·타월 4,000원 별도."
+        ],
+        "kidTips": [
+          "겨울엔 실내 워터월드만 12:00~20:00 운영해요.",
+          "36개월 미만은 증빙을 챙기면 무료예요.",
+          "구명조끼·타월은 대여비가 따로 있어요."
+        ],
+        "url": "https://www.high1.com/waterworld",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/4110736_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.2108999,
+        "lng": 128.8158221,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-ecoland-themepark",
+        "kind": "regular",
+        "title": "에코랜드 테마파크",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "env": "outdoor",
+        "period": "매일 08:50~18:30(매표 17:10) · 겨울(12~2월) 08:50~17:30·막차 16:30 · 연중무휴",
+        "fee": "성인 21,000원·청소년 18,000원·어린이(36개월↑) 15,000원 / 제주도민 15,000·13,000·11,000원 / 연간이용권 70,000원",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권 (온라인 예매 가능)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 제주특별자치도 제주시 조천읍 번영로 1278-169.",
+          "문의 064-802-8000."
+        ],
+        "kidTips": [
+          "곶자왈 숲속을 기차로 4.5km 달려요(5개 역).",
+          "겨울엔 막차가 16:30이에요.",
+          "36개월 미만은 무료예요."
+        ],
+        "url": "http://theme.ecolandjeju.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/43/3396943_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 33.4553485,
+        "lng": 126.6688528,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-soingook-themepark",
+        "kind": "regular",
+        "title": "소인국테마파크",
+        "region": "honam",
+        "regionLabel": "제주 서귀포",
+        "env": "outdoor",
+        "period": "09:00~18:00(입장 마감 17:00) · 연중무휴",
+        "fee": "성인 12,000원·청소년 9,000원·어린이/군인/경로/장애인 7,000원",
+        "freeChild": "36개월 이하 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차장 있음",
+        "parkingTips": [
+          "주소: 제주특별자치도 서귀포시 안덕면 화순서동로 347.",
+          "문의 064-794-5400."
+        ],
+        "kidTips": [
+          "세계 미니어처와 통통열차·대형 그네가 있는 테마파크예요.",
+          "입장 마감은 17:00이에요.",
+          "36개월 이하 무료예요."
+        ],
+        "url": "https://soingook.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/18/3502718_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 33.2815894,
+        "lng": 126.3320757,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-surprise-themepark",
+        "kind": "regular",
+        "title": "서프라이즈 테마파크",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "env": "outdoor",
+        "period": "09:00~17:30(입장 마감 16:30) · 연중무휴 · 기상에 따라 변경",
+        "fee": "성인 12,000원·청소년 11,000원·소인 10,000원 / 단체 11,000·10,000·8,000원 / 도민 8,000·7,000·7,000원",
+        "freeChild": "36개월 미만 무료 (증빙)",
+        "booking": "현장 발권 (단체는 사전 예약)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 제주특별자치도 제주시 조천읍 남조로 2243.",
+          "문의 064-783-7272."
+        ],
+        "kidTips": [
+          "아트전시관·영상체험관·야외 미로가 있어요.",
+          "입장 마감은 16:30이에요.",
+          "36개월 미만은 증빙을 챙기면 무료예요."
+        ],
+        "url": "https://surprisethemepark.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/96/3332496_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 33.4651859,
+        "lng": 126.6595931,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-waterworld",
+        "kind": "regular",
+        "title": "워터월드 제주",
+        "region": "honam",
+        "regionLabel": "제주 서귀포",
+        "env": "indoor",
+        "period": "10:00~20:00(입장 마감 19:00) · 연중무휴",
+        "fee": "성인 29,000원·청소년(14~19세) 26,000원·어린이(36개월~13세) 24,000원",
+        "freeChild": "36개월 미만 무료",
+        "booking": "현장 발권 (공식 채널 확인)",
+        "parkingShort": "주차 무료 (월드컵경기장)",
+        "parkingTips": [
+          "주소: 제주특별자치도 서귀포시 월드컵로 33 (제주월드컵경기장 내).",
+          "문의 0507-1344-6430."
+        ],
+        "kidTips": [
+          "물놀이 수영장이 아니라 물 미디어아트 테마파크예요(12개 테마 공간).",
+          "36개월 미만은 무료예요.",
+          "입장 마감은 19:00이에요."
+        ],
+        "url": "https://www.instagram.com/waterworld_jeju/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/50/3480450_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 33.2464803,
+        "lng": 126.506817,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeju-centralpark",
+        "kind": "regular",
+        "title": "제주센트럴파크",
+        "region": "honam",
+        "regionLabel": "제주 제주시",
+        "env": "outdoor",
+        "period": "09:00~18:00(입장 마감 17:00 · 카트 16:30 마감) · 연중무휴",
+        "fee": "성인 7,000원·청소년 5,000원·어린이 4,000원 (도민·단체 할인) / 카트 패키지 입장료+고카트 1회전 15,000원~",
+        "freeChild": "영유아 무료 기준은 공식 안내 확인",
+        "booking": "현장 발권",
+        "parkingShort": "주차 무료 (150대)",
+        "parkingTips": [
+          "주소: 제주특별자치도 제주시 조천읍 비자림로 606.",
+          "문의 064-782-7720."
+        ],
+        "kidTips": [
+          "세계 건축 116종 미니어처와 캐릭터·공룡·레이싱카트가 있어요.",
+          "카트 마감은 16:30이에요.",
+          "옛 이름은 제주미니랜드예요."
+        ],
+        "url": "https://www.instagram.com/jejucentralpark",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/45/3034545_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 33.4331954,
+        "lng": 126.6745535,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
       }
             ];
 
@@ -24014,7 +24705,7 @@
     const THEME_UI = [
       { key: "museum", label: "박물관·과학", emoji: "🏛️", title: "🏛️ 박물관·과학", banner: "🏛️ 박물관·과학만 보는 중" },
       { key: "zoo", label: "동물·수족관", emoji: "🦁", title: "🦁 동물·수족관", banner: "🦁 동물·수족관만 보는 중" },
-      { key: "park", label: "놀이공원", emoji: "🎢", title: "🎢 놀이공원", banner: "🎢 놀이공원만 보는 중" },
+      { key: "park", label: "놀이·테마파크", emoji: "🎢", title: "🎢 놀이·테마파크", banner: "🎢 놀이·테마파크만 보는 중" },
       { key: "indoor", label: "비 와도 실내", emoji: "☔", title: "☔ 비 와도 실내", banner: "☔ 비 와도 실내만 보는 중" },
       { key: "free", label: "0원", emoji: "🎟️", title: "🎟️ 0원 나들이", banner: "🎟️ 0원만 보는 중" }
     ];
@@ -24027,8 +24718,13 @@
       { key: "kid", label: "6세+" }
     ];
 
+    // v125: 홈 카테고리 타일에서만 쓰는 테마(눈썰매) — 필터 시트의 빠른 테마 타일 5개(THEME_UI)에는 넣지 않는다.
+    const CHIP_THEME_UI = {
+      sled: { key: "sled", label: "눈썰매", emoji: "🎿", title: "🎿 눈썰매장", banner: "🎿 눈썰매장만 보는 중" }
+    };
+
     function themeInfo(key) {
-      return THEME_UI.find((t) => t.key === key) || null;
+      return THEME_UI.find((t) => t.key === key) || CHIP_THEME_UI[key] || null;
     }
 
     // v75: 예전 판올에서 고른 '반값·혜택'·'딱 한 곳' 테마는 타일에서 빠졌으니 목록 전체로 되돌린다.
@@ -25189,7 +25885,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=124";
+    const GALLERY_SRC = "data/gallery.js?v=125";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -27260,7 +27956,30 @@
       }
     }
 
-    // v124: 홈 카테고리 칩 — 기존 필터 상태(state)를 그대로 써서 목록을 거른다(기능 100% 유지).
+    // v125: 홈 1줄 스위치 — 전체(축제·상시 합침) / 축제·행사 / 상시 나들이. 기존 state(tab·cat)를 그대로 쓴다.
+    function applyHomeKind(kind) {
+      const key = String(kind || "all");
+      state.view = "list";
+      state.sub = "all";
+      state.theme = "all";
+      state.query = "";
+      state.cat = "";
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      if (key === "all") { state.tab = "festival"; state.cat = "all"; }
+      else if (key === "regular") state.tab = "regular";
+      else state.tab = "festival";
+      sessionStorage.setItem("kidapp_tab", state.tab);
+      sessionStorage.setItem("kidapp_view", "list");
+      sessionStorage.setItem("kidapp_sub", state.sub);
+      sessionStorage.setItem("kidapp_theme", state.theme);
+      sessionStorage.setItem("kidapp_cat", state.cat);
+      resetMapView();
+      render();
+    }
+
+    // v125: 홈 카테고리 타일(A안 — 실제 미니 사진) — 기존 필터 상태(state)를 그대로 써서 목록을 거른다.
+    //   전체=축제·상시 합침 · 실내 · 눈썰매(sled 규칙) · 놀이·테마파크(park) · 동물원(zoo) · 전시·공연(축제) · 무료 · 반값·혜택(혜택 화면)
     function applyCatChip(cat) {
       const key = String(cat || "all");
       state.view = "list";
@@ -27273,41 +27992,75 @@
       const si = document.getElementById("searchInput");
       if (si) si.value = "";
       if (key === "all") { state.tab = "festival"; state.cat = "all"; }
-      else if (key === "indoor") state.theme = "indoor";
-      else if (key === "free") state.theme = "free";
-      else if (key === "weekend") { state.tab = "festival"; state.sub = "live"; }
-      else if (key === "sled") { state.query = "눈썰매"; if (si) si.value = "눈썰매"; }
+      else if (key === "indoor") { state.tab = "festival"; state.theme = "indoor"; }
+      else if (key === "sled") { state.tab = "festival"; state.theme = "sled"; }
+      else if (key === "play") { state.tab = "festival"; state.theme = "park"; }
+      else if (key === "zoo") { state.tab = "festival"; state.theme = "zoo"; }
       else if (key === "show") { state.tab = "festival"; }
+      else if (key === "free") { state.tab = "festival"; state.theme = "free"; }
+      else if (key === "benefit") { state.tab = "festival"; state.view = "benefits"; }
       sessionStorage.setItem("kidapp_tab", state.tab);
-      sessionStorage.setItem("kidapp_view", "list");
+      sessionStorage.setItem("kidapp_view", state.view);
       sessionStorage.setItem("kidapp_sub", state.sub);
       sessionStorage.setItem("kidapp_theme", state.theme);
       sessionStorage.setItem("kidapp_cat", state.cat);
       resetMapView();
       render();
+      if (key === "benefit" && typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function activeCatKey() {
+      if (state.view === "benefits") return "benefit";
+      if (state.view !== "list") return "";
       const q = String(state.query || "").trim();
-      if (q === "눈썰매") return "sled";
+      if (state.theme === "park") return "play";
+      if (state.theme === "zoo") return "zoo";
+      if (state.theme === "sled") return "sled";
       if (state.theme === "indoor") return "indoor";
       if (state.theme === "free") return "free";
-      if (state.tab === "festival" && state.sub === "live" && state.theme === "all" && !q) return "weekend";
-      if (state.tab === "festival" && state.sub === "all" && state.theme === "all" && !q) {
-        return state.cat === "all" ? "all" : "show";
-      }
+      if (state.tab === "festival" && state.cat === "all" && state.sub === "all" && !q) return "all";
+      if (state.tab === "festival" && state.cat === "" && state.sub === "all" && state.theme === "all" && !q) return "show";
       return "";
     }
 
     function syncCatChips() {
       const box = document.getElementById("catChips");
-      if (!box || !box.querySelectorAll) return;
-      const key = activeCatKey();
-      box.querySelectorAll(".cat-chip").forEach((btn) => {
-        const on = btn.dataset && btn.dataset.cat === key;
-        btn.classList.toggle("active", on);
-        if (btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+      if (box && box.querySelectorAll) {
+        const key = activeCatKey();
+        box.querySelectorAll(".cat-tile").forEach((btn) => {
+          const on = btn.dataset && btn.dataset.cat === key;
+          btn.classList.toggle("active", on);
+          if (btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      syncHomeKind();
+    }
+
+    // v125: 홈 1줄 스위치 활성 표시 — 목록 화면일 때만. 전체=축제·상시 합침(cat=all), 축제·행사=festival, 상시 나들이=regular.
+    function activeHomeKind() {
+      const listView = state.view === "list" && (state.tab === "festival" || state.tab === "regular");
+      return !listView ? "" : (state.tab === "regular" ? "regular" : ((state.tab === "festival" && state.cat === "all") ? "all" : "festival"));
+    }
+
+    function syncHomeKind() {
+      const box = document.getElementById("homeKindSwitch");
+      if (box && box.querySelectorAll) {
+        const key = activeHomeKind();
+        box.querySelectorAll(".kind-btn").forEach((btn) => {
+          const on = !!btn.dataset && btn.dataset.kindTab === key;
+          btn.classList.toggle("active", on);
+          if (btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      const sheetBox = document.getElementById("kindSwitch");
+      if (sheetBox && sheetBox.querySelectorAll) {
+        const key = state.tab === "regular" ? "regular" : "festival";
+        sheetBox.querySelectorAll(".seg-btn").forEach((btn) => {
+          const on = !!btn.dataset && btn.dataset.kindTab === key;
+          btn.classList.toggle("active", on);
+          if (btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
     }
 
     // 「전체 보기」 — 목록을 그 조건으로 바꾸고 목록 제목 자리로 내려 준다.
@@ -27354,6 +28107,14 @@
       return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + hh + ":" + mm;
     }
 
+    // v125: 예약 오픈 스트립용 짧은 제목 — 앞 연도(2027·2026~27)와 '제15회'를 떼어 1줄에 들어가게 한다.
+    function shortBookingTitle(title) {
+      let t = String(title == null ? "" : title).trim();
+      t = t.replace(/^20\d{2}(?:\s*[~\-–]\s*(?:20)?\d{2})?\s*/, "");
+      t = t.replace(/^제\s*\d+\s*회\s*/, "");
+      return t || String(title == null ? "" : title).trim();
+    }
+
     function bookingBandItems(nowMs) {
       const now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
       if (!window.KidsCore || typeof KidsCore.bookingOpenSchedule !== "function") return [];
@@ -27386,9 +28147,11 @@
       const row = rows[0];
       const item = row.item;
       const when = shortBookingWhen(row.start) + bookingRelLabel(row.days);
+      // v125: 제목만 말줄임 — 날짜·시간(.bk-when)은 flex-shrink:0이라 절대 잘리지 않는다.
+      //       긴 제목은 앞 연도·회차를 떼어 짧게 보여 준다.
       box.innerHTML = `<button class="bk-strip" type="button" data-bk-strip="1" aria-haspopup="dialog" aria-controls="bookingSheet" aria-label="이번 주 예약 오픈 ${rows.length}건 — 전체 보기">
           <span class="bk-pill">예약 오픈</span>
-          <span class="bk-line"><span class="bk-name">${escapeHtml(item.title)}</span> · <span class="bk-when">${escapeHtml(when)}</span></span>
+          <span class="bk-line"><span class="bk-name">${escapeHtml(shortBookingTitle(item.title))}</span><span class="bk-sep" aria-hidden="true">·</span><span class="bk-when">${escapeHtml(when)}</span></span>
           <svg class="ic bk-chev" aria-hidden="true"><use href="#ic-chev-r"/></svg>
         </button>`;
       box.hidden = false;
@@ -28279,7 +29042,7 @@
             if (state.sub === "live" && item.status !== "live") return false;
             if (state.sub === "soon" && item.status !== "soon") return false;
             if (state.sub === "indoor" && item.env !== "indoor") return false;
-            if (state.sub === "freepark" && !item.parkingShort.includes("무료")) return false;
+            if (state.sub === "freepark" && !(window.KidsCore && KidsCore.isParkingFree ? KidsCore.isParkingFree(item) : item.parkingShort.includes("무료"))) return false;
             if (state.sub === "freeentry" && !item.fee.includes("무료")) return false;
           } else if (state.tab === "regular" && !crossTheme) {
             if (state.sub === "indoor" && item.env !== "indoor") return false;
@@ -30753,12 +31516,11 @@
       renderCuration();
       document.getElementById("curationRows").style.display = showCuration ? "flex" : "none";
 
-      // v124: 홈 히어로(칩 1줄 → 「이번 주말 추천」 → 예약 오픈 띠 → 「실내·따뜻한 곳」) · 지도 보기 FAB
+      // v125: 홈 히어로(전체/축제/상시 스위치 → 카테고리 사진 타일 → 「이번 주말 추천」 → 예약 오픈 띠 → 「실내·따뜻한 곳」)
+      //      고정 '지도 보기' FAB은 하단 지도 탭과 겹쳐 제거했다.
       const showHero = showTop && state.view === "list";
       renderHomeRails(showHero);
       syncCatChips();
-      const mapFabEl = document.getElementById("mapFab");
-      if (mapFabEl) mapFabEl.hidden = !showHero;
 
       if (isOwnerTab) {
         document.getElementById("mapPanel").hidden = true;
@@ -30924,7 +31686,7 @@
       });
     });
 
-    // v124: 홈 히어로 이벤트 — 레일 카드(상세) · 전체 보기 · 카테고리 칩 · 지도 보기 FAB · 필터 시트 도구
+    // v124·v125: 홈 히어로 이벤트 — 레일 카드(상세) · 전체 보기 · 카테고리 타일 · 전체/축제/상시 스위치 · 필터 시트 도구
     (function bindHomeHeroV124() {
       const hero = document.getElementById("homeHero");
       if (hero && hero.addEventListener) {
@@ -30945,8 +31707,6 @@
           if (btn) applyCatChip(btn.dataset.cat);
         });
       }
-      const fab = document.getElementById("mapFab");
-      if (fab && fab.addEventListener) fab.addEventListener("click", openMapTab);
       const sbtn = document.getElementById("appbarSearchBtn");
       if (sbtn && sbtn.addEventListener) {
         sbtn.addEventListener("click", () => {
@@ -30954,29 +31714,16 @@
           if (si && typeof si.focus === "function") si.focus();
         });
       }
-      const kindBox = document.getElementById("kindSwitch");
-      if (kindBox && kindBox.addEventListener) {
+      ["homeKindSwitch", "kindSwitch"].forEach((id) => {
+        const kindBox = document.getElementById(id);
+        if (!kindBox || !kindBox.addEventListener) return;
         kindBox.addEventListener("click", (e) => {
           const node = e && e.target && typeof e.target.closest === "function" ? e.target : null;
           const btn = node ? node.closest("[data-kind-tab]") : null;
           if (!btn) return;
-          state.tab = btn.dataset.kindTab === "regular" ? "regular" : "festival";
-          state.view = "list";
-          state.sub = "all";
-          state.theme = "all";
-          state.query = "";
-          state.cat = "";
-          const si = document.getElementById("searchInput");
-          if (si) si.value = "";
-          sessionStorage.setItem("kidapp_tab", state.tab);
-          sessionStorage.setItem("kidapp_view", "list");
-          sessionStorage.setItem("kidapp_sub", state.sub);
-          sessionStorage.setItem("kidapp_theme", state.theme);
-          sessionStorage.setItem("kidapp_cat", state.cat);
-          resetMapView();
-          render();
+          applyHomeKind(btn.dataset.kindTab);
         });
-      }
+      });
       const pickTool = document.getElementById("pickToolBtn");
       if (pickTool && pickTool.addEventListener) pickTool.addEventListener("click", () => openPickSheet());
       const benTool = document.getElementById("benefitsToolBtn");
