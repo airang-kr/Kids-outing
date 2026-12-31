@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-UW4A0QuVHBbOxlnddv17jtpkUvh+e3grhikTVyexJY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-v1ZazrsfIZ1mBe6yR2Z0hA4VWYXsllImaguAXg9gTPo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=135" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=135" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=135" />
+  <link rel="icon" href="icons/icon.svg?v=136" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=136" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=136" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v135.jpg?v=135" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v136.jpg?v=136" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v135.jpg?v=135" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v136.jpg?v=136" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1665,8 +1665,16 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      /* v136: 버튼이 5개(후기 포함)라도 한 줄 유지 — 좁은 화면에서는 가로로만 스크롤된다 */
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
     .sheet-jump[hidden] { display: none; }
+    .sheet-jump::-webkit-scrollbar { display: none; }
     .sheet-jump .jump-btn {
       flex: 0 0 auto;
       display: inline-flex;
@@ -1700,10 +1708,19 @@
     .sheet-jump .jump-btn.active .jump-badge,
     .sheet-jump .jump-btn[aria-current="true"] .jump-badge { background: #FFFFFF; color: #1F6B4B; }
     /* 점프로 이동하는 섹션은 sticky 바 높이(약 50px) + 여유만큼 위를 비워 바에 가리지 않게 한다 */
-    #secInfo, #secTips, #hotelRail, #secNear { scroll-margin-top: 56px; }
+    #secInfo, #secTips, #hotelRail, #secNear, #reviewMount { scroll-margin-top: 56px; }
+    /* v136: '후기' 버튼이 더해진 5버튼 — 폰 폭에서도 한 줄에 다 들어오고 닫기 ✕ 와 겹치지 않게 압축 */
+    @media (max-width: 480px) {
+      .sheet-jump { gap: 3px; padding: 6px 58px 7px 14px; }
+      .sheet-jump .jump-btn { gap: 3px; padding: 0 5px; font-size: 12px; }
+      .sheet-jump .jump-ic { width: 12px; height: 12px; }
+      .sheet-jump .jump-badge { min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }
+    }
     @media (max-width: 374px) {
-      .sheet-jump { gap: 4px; padding-left: 14px; padding-right: 58px; }
-      .sheet-jump .jump-btn { padding: 0 8px; font-size: 12px; }
+      .sheet-jump { gap: 2px; padding: 6px 58px 7px 12px; }
+      .sheet-jump .jump-btn { gap: 2px; padding: 0 4px; font-size: 11px; }
+      .sheet-jump .jump-ic { width: 11px; height: 11px; }
+      .sheet-jump .jump-badge { min-width: 15px; height: 15px; padding: 0 3px; font-size: 9.5px; }
     }
     /* v116: 아이폰 사파리 주소창·툴바가 떠 있을 때 90vh가 가시영역을 넘어 상단 제목이 잘리던 문제 —
        동적 뷰포트(100dvh)·visualViewport 높이(--app-vvh)에서 안전영역·여백을 뺀 값으로 제한한다. */
@@ -1782,6 +1799,10 @@
     .sheet-bottom .sb-btn:active { transform: translateY(1px); }
     .sheet-bottom .sb-primary { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
     .sheet-bottom .sb-btn[aria-pressed="true"] { background: var(--warm-soft); border-color: #f1d5bf; color: var(--warm); }
+    /* v136: 후기 입력칸에 포커스가 가면(아이폰 키보드가 올라오면) 하단 액션바(카카오맵·네이버지도·저장·공유)가
+       키보드 위로 떠서 입력칸을 가리던 문제 — 입력하는 동안만 하단 바를 숨긴다(포커스가 빠지면 곧바로 복귀). */
+    body.review-typing .sheet-bottom,
+    .detail-sheet.review-typing .sheet-bottom { display: none !important; }
 
     /* 3초 요약 카드 */
     .summary-card {
@@ -4691,7 +4712,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=135" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=136" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5389,11 +5410,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=135"></script>
-  <script src="data/tourapi.js?v=135"></script>
-  <script src="data/benefits.js?v=135"></script>
-  <script src="data/facilities.js?v=135"></script>
-  <script src="data/weather.js?v=135"></script>
+  <script src="assets/core.js?v=136"></script>
+  <script src="data/tourapi.js?v=136"></script>
+  <script src="data/benefits.js?v=136"></script>
+  <script src="data/facilities.js?v=136"></script>
+  <script src="data/weather.js?v=136"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -32482,7 +32503,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=135";
+    const GALLERY_SRC = "data/gallery.js?v=136";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -34162,6 +34183,7 @@
       nick.maxLength = 16;
       nick.placeholder = "닉네임(선택)";
       nick.setAttribute("aria-label", "닉네임(선택)");
+      nick.setAttribute("data-review-field", "1"); // v136: 키보드에 가리지 않게 review-typing 대상
       nick.value = draft.nick;
       nick.addEventListener("input", () => {
         draft.nick = nick.value;
@@ -34175,6 +34197,7 @@
       months.placeholder = "아이 개월";
       months.value = draft.months;
       months.setAttribute("aria-label", "아이 개월 수(선택)");
+      months.setAttribute("data-review-field", "1");
       months.addEventListener("input", () => { draft.months = months.value; });
       line.appendChild(nick);
       line.appendChild(months);
@@ -34217,6 +34240,7 @@
       text.maxLength = REVIEW_TEXT_MAX;
       text.placeholder = "한 줄 후기 (120자까지) · 예: 36개월인데 눈썰매 대신 눈놀이장에서 실컷 놀았어요";
       text.setAttribute("aria-label", "한 줄 후기(120자까지)");
+      text.setAttribute("data-review-field", "1");
       text.value = draft.text;
       const counter = mkEl("span", "rv-count", `${String(text.value || "").length}/${REVIEW_TEXT_MAX}`);
       text.addEventListener("input", () => {
@@ -34313,11 +34337,91 @@
       wrap.appendChild(list);
       mount.appendChild(wrap);
       applySheetRating(item);
+      // v136: 후기 수가 바뀌면 점프 바 '후기' 버튼의 숫자 배지를 맞추고,
+      //   입력칸이 사라졌으면(후기를 등록해 다시 그린 경우 등) 하단 액션바 숨김(review-typing)을 푼다.
+      syncReviewJumpBadge(item);
+      if (!isReviewField(document.activeElement)) endReviewTyping();
 
       if (!reviewTried[item.id]) {
         reviewTried[item.id] = true;
         loadPlaceReviews(item.id);
       }
+    }
+
+    /* ───────── v136: 후기 입력 중 아이폰 키보드에 하단 액션바가 가려지는 문제 ─────────
+     * 후기 입력칸(닉네임·아이 개월·한 줄 후기)에 포커스가 가면 body·#detailSheet 에 review-typing 을 붙여
+     * 키보드 위로 떠오르던 하단 고정 바(.sheet-bottom: 카카오맵·네이버지도·저장·공유)를 잠시 숨기고,
+     * 입력칸을 키보드 위 보이는 영역 가운데로 올린다. 다른 후기 칸으로 옮겨 가면 그대로 두고,
+     * 포커스가 빠지면 150ms 뒤 하단 바를 되돌린다. */
+    const REVIEW_FIELD_ATTR = "data-review-field";
+    let reviewTypingTimer = 0;  // 하단 바 되돌리기(150ms) 타이머
+    let reviewCenterTimer = 0;  // 키보드가 올라온 뒤 입력칸 가운데 정렬 타이머
+
+    function isReviewField(el) {
+      if (!el) return false;
+      if (typeof el.getAttribute === "function" && el.getAttribute(REVIEW_FIELD_ATTR) !== null) return true;
+      return !!(typeof el.closest === "function" && el.closest("[" + REVIEW_FIELD_ATTR + "]"));
+    }
+
+    function setReviewTyping(on) {
+      const cls = !!on;
+      try { if (document.body && document.body.classList) document.body.classList.toggle("review-typing", cls); } catch (err) { /* 무시 */ }
+      const sheet = document.getElementById("detailSheet");
+      if (sheet && sheet.classList) sheet.classList.toggle("review-typing", cls);
+    }
+
+    // 입력칸을 지금 보이는 영역(키보드 위) 가운데로 부드럽게 올린다.
+    function centerReviewField(field) {
+      if (!field || typeof field.scrollIntoView !== "function") return false;
+      try { field.scrollIntoView({ behavior: "smooth", block: "center" }); return true; } catch (err) { return false; }
+    }
+
+    function beginReviewTyping(field) {
+      if (reviewTypingTimer) { clearTimeout(reviewTypingTimer); reviewTypingTimer = 0; }
+      setReviewTyping(true);
+      centerReviewField(field);
+      // 키보드가 다 올라와 화면이 줄어든 뒤(약 300ms) 한 번 더 가운데로 맞춘다.
+      if (reviewCenterTimer) clearTimeout(reviewCenterTimer);
+      reviewCenterTimer = setTimeout(() => {
+        reviewCenterTimer = 0;
+        const cur = document.activeElement;
+        if (isReviewField(cur)) centerReviewField(cur);
+      }, 300);
+    }
+
+    function endReviewTyping() {
+      if (reviewTypingTimer) { clearTimeout(reviewTypingTimer); reviewTypingTimer = 0; }
+      if (reviewCenterTimer) { clearTimeout(reviewCenterTimer); reviewCenterTimer = 0; }
+      setReviewTyping(false);
+    }
+
+    function scheduleReviewTypingEnd() {
+      if (reviewTypingTimer) clearTimeout(reviewTypingTimer);
+      reviewTypingTimer = setTimeout(() => {
+        reviewTypingTimer = 0;
+        if (isReviewField(document.activeElement)) return; // 다른 후기 입력칸으로 옮겨 가는 중이면 그대로
+        setReviewTyping(false);
+      }, 150);
+    }
+
+    document.addEventListener("focusin", (e) => {
+      const el = e && e.target;
+      if (isReviewField(el)) beginReviewTyping(el);
+    });
+    document.addEventListener("focusout", (e) => {
+      if (isReviewField(e && e.target)) scheduleReviewTypingEnd();
+    });
+    // 키보드가 올라오거나 높이가 바뀌면(visualViewport resize) 입력칸을 다시 가운데로 맞춘다.
+    if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
+      window.visualViewport.addEventListener("resize", () => {
+        if (!document.body || !document.body.classList || !document.body.classList.contains("review-typing")) return;
+        if (reviewCenterTimer) clearTimeout(reviewCenterTimer);
+        reviewCenterTimer = setTimeout(() => {
+          reviewCenterTimer = 0;
+          const cur = document.activeElement;
+          if (isReviewField(cur)) centerReviewField(cur);
+        }, 120);
+      });
     }
 
     /* ───────── 홈 퀵 테마 · 나이 칩 · 가로 큐레이션 ───────── */
@@ -36945,13 +37049,23 @@
       info: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.5V17"/><path d="M12 7.5h.01"/></svg>',
       tips: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.6.5 1 1.3 1 2.1V16h5.4v-.2c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
       hotel: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 18v-4a2 2 0 0 0-2-2h-7v2"/><circle cx="6.5" cy="10.5" r="1.5"/></svg>',
-      near: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
+      near: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+      // v136: 후기 버튼 — 미니 말풍선(한 줄 후기)
+      review: '<svg class="jump-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8"/><path d="M8 12.5h5"/></svg>'
     };
-    const JUMP_TARGET_IDS = { info: "secInfo", tips: "secTips", hotel: "hotelRail", near: "secNear" };
-    const JUMP_ORDER = ["info", "tips", "hotel", "near"];
+    const JUMP_TARGET_IDS = { info: "secInfo", tips: "secTips", hotel: "hotelRail", near: "secNear", review: "reviewMount" };
+    const JUMP_ORDER = ["info", "tips", "hotel", "near", "review"];
     const JUMP_SCROLL_GAP = 56; // sticky 바 높이(약 50px) + 6px — CSS scroll-margin-top 과 같은 값
-    const jumpState = { keys: [], active: "" };
+    const jumpState = { keys: [], active: "", placeId: "", reviewCount: 0 };
     const jumpLock = { until: 0 };
+
+    // v136: '후기' 버튼은 💬 다녀온 한 줄 후기 섹션(#reviewMount)이 실제로 그려진 상세 시트에만 둔다.
+    function hasReviewSection() {
+      const mount = document.getElementById("reviewMount");
+      if (!mount) return false;
+      if (mount.children && mount.children.length) return true;
+      return !!(typeof mount.querySelector === "function" && mount.querySelector(".rv-wrap"));
+    }
 
     // 이 장소에서 보여 줄 점프 버튼 목록(렌더된 섹션과 1:1).
     function jumpItemsFor(item) {
@@ -36963,6 +37077,8 @@
       const rail = hotelRailFor(item);
       if (rail && rail.hotels && rail.hotels.length) list.push({ key: "hotel", label: "숙소", count: rail.hotels.length });
       if (nearbyItemsFor(item).length) list.push({ key: "near", label: "주변" });
+      // v136: 후기 버튼 — 등록된 후기가 1개 이상일 때만 작은 숫자 배지, 없으면 깔끔하게 '후기'만.
+      if (hasReviewSection()) list.push({ key: "review", label: "후기", count: reviewCount(item.id) });
       return list;
     }
 
@@ -36972,7 +37088,7 @@
       return list.map((it) => {
         const badge = it.count ? `<span class="jump-badge">${escapeHtml(String(it.count))}</span>` : "";
         const cls = it.key === "hotel" ? "jump-btn hotel" : "jump-btn";
-        const aria = it.count ? `${it.label} ${it.count}곳` : it.label;
+        const aria = it.count ? `${it.label} ${it.count}${it.key === "review" ? "개" : "곳"}` : it.label;
         return `<button class="${cls}" type="button" data-jump="${it.key}" aria-label="${escapeHtml(aria)}">${JUMP_ICONS[it.key]}<span>${escapeHtml(it.label)}</span>${badge}</button>`;
       }).join("");
     }
@@ -37031,6 +37147,8 @@
       const list = jumpItemsFor(item);
       jumpState.keys = (list.length >= 2) ? list.map((x) => x.key) : [];
       jumpState.active = "";
+      jumpState.placeId = item ? item.id : "";
+      jumpState.reviewCount = item ? reviewCount(item.id) : 0;
       if (list.length < 2) {
         bar.innerHTML = "";
         bar.hidden = true;
@@ -37042,6 +37160,20 @@
       bar.innerHTML = html;
       bar.setAttribute("data-active", "");
       return html;
+    }
+
+    // v136: 후기 집계가 늦게 도착하거나 후기를 새로 남겨 후기 수가 바뀌면 점프 바를 통째로 다시 그리지 않고
+    //   (지금 켜진 활성 버튼 유지) '후기' 버튼의 숫자 배지만 맞춘다.
+    function syncReviewJumpBadge(item) {
+      const bar = document.getElementById("sheetJumpBar");
+      if (!bar || bar.hidden || !item || jumpState.placeId !== item.id) return false;
+      if (jumpState.keys.indexOf("review") < 0) return false;
+      const n = reviewCount(item.id);
+      if (n === jumpState.reviewCount) return false;
+      jumpState.reviewCount = n;
+      bar.innerHTML = jumpBarHtml(item);
+      markJumpActive(jumpState.active);
+      return true;
     }
 
     function jumpToSection(key) {
@@ -37819,6 +37951,8 @@
       detailFromGuide = false;
       detailViewerReturn = "";
       activeDetailId = null;
+      // v136: 후기 입력 중이었다면 하단 액션바 숨김(review-typing)을 풀고 시트를 닫는다.
+      endReviewTyping();
       const sheet = document.getElementById("detailSheet");
       const wasOpen = sheet.classList.contains("open");
       document.getElementById("backdrop").classList.remove("open");
