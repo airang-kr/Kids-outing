@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-v1ZazrsfIZ1mBe6yR2Z0hA4VWYXsllImaguAXg9gTPo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-TolDmyOWLEbkX1LRwTJqWk1atCEpJKtvWzSO7WDjE7E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=136" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=136" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=136" />
+  <link rel="icon" href="icons/icon.svg?v=137" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=137" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=137" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v136.jpg?v=136" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v137.jpg?v=137" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v136.jpg?v=136" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v137.jpg?v=137" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4640,6 +4640,85 @@
       .install-bar-go:active, .ig-btn:active, .empty-cta:active, .map-jump:active { transform: none !important; }
     }
 
+    /* ───────── v137 — 🗺️ 지도 탭 리디자인 A안 · 컬러 1(시·도 파스텔) · 전국 12버블 ───────── */
+    /* 바다 그라디언트(#BFE2FA → #ADD8F7 → #9ACBF2) · 시·도 파스텔 채움 · 흰 경계 1.4 · 해안 그림자(#2F6FA8) */
+    .map-stage { background: linear-gradient(180deg, #BFE2FA 0%, #ADD8F7 58%, #9ACBF2 100%); }
+    #koreaMap .prov { fill: #FFFDF9; stroke: #FFFFFF; stroke-width: var(--map-sw, 1.4); stroke-linejoin: round; }
+    #koreaMap .prov[data-prov="서울"] { fill: #FFCBAE; }
+    #koreaMap .prov[data-prov="인천"] { fill: #E4F5CF; }
+    #koreaMap .prov[data-prov="경기"] { fill: #DCF2C4; }
+    #koreaMap .prov[data-prov="강원"] { fill: #C6F0E1; }
+    #koreaMap .prov[data-prov="대전"] { fill: #FBF0B2; }
+    #koreaMap .prov[data-prov="세종"] { fill: #F7E9A6; }
+    #koreaMap .prov[data-prov="충북"] { fill: #F9EEB8; }
+    #koreaMap .prov[data-prov="충남"] { fill: #FCF3C2; }
+    #koreaMap .prov[data-prov="전북"] { fill: #E2D7FB; }
+    #koreaMap .prov[data-prov="광주"] { fill: #FFD5BC; }
+    #koreaMap .prov[data-prov="전남"] { fill: #C9EFE1; }
+    #koreaMap .prov[data-prov="경북"] { fill: #C8E3FB; }
+    #koreaMap .prov[data-prov="대구"] { fill: #DED6FB; }
+    #koreaMap .prov[data-prov="경남"] { fill: #C4ECF1; }
+    #koreaMap .prov[data-prov="부산"] { fill: #F8F0AE; }
+    #koreaMap .prov[data-prov="울산"] { fill: #FBF4C6; }
+    #koreaMap .prov[data-prov="제주"] { fill: #FFC7AE; }
+    #koreaMap .prov[data-prov="울릉도"] { fill: #C8E3FB; }
+    #koreaMap .prov.on { stroke: #1F6B4B; stroke-width: var(--map-sw-on, 1.8); }
+    #koreaMap.zoomed #provLayer { filter: none; }
+    #koreaMap .inset-frame { fill: rgba(255,255,255,.46); stroke: #9EB9D0; stroke-width: var(--map-sw-thin, 0.8); stroke-dasharray: 3 2.6; }
+    #koreaMap .inset-label { fill: #4F7494; font-size: 9px; font-weight: 800; }
+    #koreaMap .sealabel { fill: #4C7EA8; font-size: 11.5px; font-weight: 800; letter-spacing: 2.2px; pointer-events: none; }
+    #koreaMap .sealabel.sm { font-size: 10.5px; letter-spacing: 1.6px; }
+    #koreaMap.zoomed #seaLabels { display: none; }
+    /* 전국 12버블 — 딥그린 #185A40 · 흰 테두리 2.2px(굵기는 화면 px 기준으로 JS가 u를 곱해 넣는다) · 크기 3단 25/30/34px · 아래 지역 라벨 */
+    #koreaMap .bub { cursor: pointer; }
+    #koreaMap .bub-c { fill: #185A40; stroke: #FFFFFF; }
+    #koreaMap .bub-t { fill: #FFFFFF; font-weight: 800; font-family: inherit; text-anchor: middle; dominant-baseline: central; letter-spacing: -0.02em; pointer-events: none; }
+    #koreaMap .bub-l { fill: #14402E; font-weight: 800; font-family: inherit; text-anchor: middle; letter-spacing: -0.01em; paint-order: stroke; stroke: rgba(255,255,255,.96); pointer-events: none; }
+    #koreaMap .bub-l.lg { letter-spacing: -0.04em; }
+    /* 지도 밖 한 줄 안내 — 왼쪽 지도 핀 범례(● 진행중 ● 예정 ● 상시) · 오른쪽 "숫자를 누르면 그 지역만 확대" */
+    .map-mapline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px; padding: 0 4px; }
+    .map-mapline .map-legend { position: static; left: auto; bottom: auto; display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 11px; font-weight: 700; color: var(--text-sub); }
+    .map-mapline .map-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .map-mapline .map-legend .lg-cap { color: var(--text-muted); font-weight: 800; }
+    .map-mapline .map-legend i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    .map-mapline .map-legend .lg-live { background: #16a34a; }
+    .map-mapline .map-legend .lg-soon { background: #ea580c; }
+    .map-mapline .map-legend .lg-regular { background: #2563eb; }
+    .map-mapline .map-hint { position: static; right: auto; top: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: right; white-space: nowrap; }
+    /* 지도 탭 머리 — 검색창과 필터 버튼을 한 줄로(#mapTopRow) · 제목·부제 · 중복 숫자 정리 */
+    .map-toprow { display: none; }
+    html.map-view .appbar-search { display: none; }
+    html.map-view .map-toprow { display: flex; align-items: center; gap: 7px; padding: 4px 0 0; }
+    html.map-view .map-toprow .search-box { flex: 1 1 0; min-width: 0; }
+    html.map-view .map-toprow .filter-tools { flex: 0 0 auto; min-height: 0; margin: 0; gap: 6px; }
+    html.map-view .map-toprow .filter-toggle { height: 42px; border-radius: var(--r-md); padding: 0 13px; gap: 5px; font-size: 12.5px; font-weight: 800; box-shadow: var(--sh-e1); }
+    html.map-view .map-toprow .filter-toggle .ft-caret { display: none; }
+    html.map-view .map-toprow .filter-active { display: none; }
+    html.map-view .map-toprow .filter-clear { height: 42px; border-radius: var(--r-md); }
+    html.map-view .section-head.is-map { margin: 9px 4px 0; align-items: baseline; }
+    html.map-view .section-head.is-map .section-title { line-height: 26px; }
+    html.map-view .section-head.is-map .section-count { font-size: 13px; font-weight: 800; color: var(--text-sub); }
+    html.map-view .count-note { margin: -2px 4px 7px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted); }
+    html.map-view .map-panel { gap: 12px; }
+    /* 모바일 지도 높이 — 시안(390×844) 기준 446px · viewBox 334:596 비율로 제주도까지 한 화면에 */
+    @media (max-width: 640px) {
+      #koreaMap { height: 446px; height: clamp(300px, 52.8dvh, 446px); }
+    }
+    @media (max-width: 640px) and (max-height: 660px) {
+      #koreaMap { height: 320px; }
+    }
+    .map-mapline .map-legend { flex: 0 0 auto; white-space: nowrap; }
+    .map-mapline .map-hint { flex: 0 0 auto; margin-left: auto; }
+    @media (max-width: 389px) {
+      .map-mapline .map-legend { gap: 5px; font-size: 10.5px; }
+      .map-mapline .map-hint { font-size: 10.5px; }
+    }
+    @media (max-width: 359px) {
+      .map-mapline { flex-wrap: wrap; row-gap: 2px; }
+      .map-mapline .map-legend { gap: 4px; font-size: 10px; }
+      .map-mapline .map-hint { font-size: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -4712,7 +4791,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=136" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=137" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -4723,8 +4802,8 @@
         <button class="appbar-search-btn" id="appbarSearchBtn" type="button" aria-label="검색창으로 이동"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg></button>
       </div>
     </div>
-    <div class="appbar-search">
-      <div class="search-box">
+    <div class="appbar-search" id="appbarSearch">
+      <div class="search-box" id="searchBox">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-search"/></svg>
         <input class="search-input" id="searchInput" type="search" enterkeyhint="search" placeholder="축제·지역, '무료 실내' 검색" />
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
@@ -4834,6 +4913,9 @@
       <span id="themeBannerText">테마로 보는 중</span>
       <span class="tb-x">해제 ✕</span>
     </button>
+
+    <!-- v137: 지도 탭에서 검색창(#searchBox)과 필터 버튼(#filterTools)이 이 한 줄(#mapTopRow)로 옮겨 온다(render의 syncMapToolbar) -->
+    <div class="map-toprow" id="mapTopRow" hidden></div>
 
     <!-- v74: 필터 4줄은 접어 두고(첫 화면 슬림화), 켜진 조건은 한 줄 요약과 전체 해제로 -->
     <div class="filter-tools" id="filterTools">
@@ -4946,19 +5028,22 @@
     <section class="map-panel" id="mapPanel" hidden>
       <div class="map-stage">
         <button class="map-back" id="mapBack" type="button" hidden>← 전체 지도</button>
-        <div class="map-hint" id="mapHint">숫자 누르면 아래 목록 · 두 손가락으로 확대·이동</div>
         <button class="map-loc-btn" id="mapLocBtn" type="button" aria-label="내 위치 주변 보기" title="내 위치 주변 보기">📍</button>
-        <div class="map-legend" aria-label="핀 색 안내">
-          <span><i class="lg-live"></i>진행중</span>
-          <span><i class="lg-soon"></i>예정</span>
-          <span><i class="lg-regular"></i>상시</span>
-        </div>
         <div class="map-zoom" aria-label="지도 확대 축소">
           <button class="map-zoom-btn" id="mapZoomIn" type="button" aria-label="지도 확대">+</button>
           <button class="map-zoom-btn" id="mapZoomOut" type="button" aria-label="지도 축소">−</button>
         </div>
-        <svg id="koreaMap" viewBox="58 2 326 566" role="img" aria-label="전국 지도">
-          <g id="provLayer">            <path class="prov" data-region="capital" data-prov="서울" d="M171.2 119.9L171.9 114.7L170.5 109.3L169.1 106.9L166.2 106.7L163.7 107.3L159.1 113.7L155.4 114.0L154.8 117.3L151.2 119.0L148.6 117.4L146.3 117.3L145.1 119.8L148.6 124.4L149.1 127.2L153.0 129.0L155.4 132.1L158.9 132.2L165.8 130.1L166.7 132.1L173.5 129.2L175.7 126.1L175.0 123.5L177.3 122.2L177.6 120.7L176.9 119.2L171.2 119.9Z"/>
+        <svg id="koreaMap" viewBox="54 -10 334 596" role="img" aria-label="전국 지도">
+          <defs>
+            <filter id="mapSoft" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="0.9" stdDeviation="0.7" flood-color="#2F6FA8" flood-opacity="0.55"/></filter>
+            <filter id="bubSh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#092D1E" flood-opacity="0.34"/></filter>
+          </defs>
+          <g id="seaLabels" aria-hidden="true">
+            <text class="sealabel" x="90" y="250" text-anchor="middle">서해</text>
+            <text class="sealabel" x="360" y="140" text-anchor="middle">동해</text>
+            <text class="sealabel sm" x="215" y="440" text-anchor="middle">남해</text>
+          </g>
+          <g id="provLayer" filter="url(#mapSoft)">            <path class="prov" data-region="capital" data-prov="서울" d="M171.2 119.9L171.9 114.7L170.5 109.3L169.1 106.9L166.2 106.7L163.7 107.3L159.1 113.7L155.4 114.0L154.8 117.3L151.2 119.0L148.6 117.4L146.3 117.3L145.1 119.8L148.6 124.4L149.1 127.2L153.0 129.0L155.4 132.1L158.9 132.2L165.8 130.1L166.7 132.1L173.5 129.2L175.7 126.1L175.0 123.5L177.3 122.2L177.6 120.7L176.9 119.2L171.2 119.9Z"/>
             <path class="prov" data-region="capital" data-prov="인천" d="M129.7 120.1L130.0 125.3L133.0 124.6L129.0 127.8L129.1 131.0L132.6 133.6L130.7 137.0L132.7 138.6L134.7 136.1L139.2 137.3L143.4 135.4L145.3 130.7L143.2 128.6L142.3 124.3L137.6 119.8L129.7 120.1ZM126.5 123.6L122.5 121.6L121.4 122.0L120.8 124.2L119.2 125.1L114.8 125.3L111.1 127.8L110.0 127.6L110.4 130.8L111.9 131.3L113.2 130.5L114.9 132.8L116.8 132.9L121.9 128.4L128.1 126.0L126.5 123.6Z"/>
             <path class="prov" data-region="capital" data-prov="경기" d="M159.1 53.7L155.3 61.5L149.4 66.8L142.5 77.1L139.3 79.6L134.8 81.2L134.3 83.6L134.9 92.2L136.9 91.3L137.5 92.0L136.3 95.6L137.6 100.7L135.8 106.4L142.0 111.2L136.9 109.8L134.4 107.8L134.8 100.4L133.4 98.5L129.7 99.5L124.2 98.2L125.0 107.7L126.2 114.3L129.7 120.1L137.6 119.8L142.3 124.3L142.3 126.7L143.2 128.6L145.3 130.7L143.4 135.4L139.2 137.3L136.5 140.6L136.7 141.8L140.2 144.4L149.8 146.4L151.3 148.2L149.6 148.5L147.2 147.6L145.8 149.6L145.0 152.7L144.2 153.0L143.0 151.8L143.0 149.6L141.8 150.2L138.3 148.8L135.3 148.8L134.2 149.6L135.9 153.2L139.1 153.7L138.1 155.0L135.2 156.4L134.7 157.5L135.0 158.8L138.1 158.5L136.4 161.1L136.9 162.5L138.7 162.2L142.3 158.5L145.8 156.5L146.2 158.5L148.0 159.1L150.8 157.1L151.3 157.5L150.8 160.0L145.1 161.1L142.7 163.2L141.8 164.9L142.0 170.1L145.7 171.2L148.8 170.5L149.6 171.3L150.4 170.9L152.0 165.0L152.9 165.4L152.3 168.0L154.6 173.6L153.1 172.8L151.3 172.9L152.4 174.2L147.6 174.7L148.7 177.4L151.6 180.2L154.7 182.0L157.4 182.4L159.3 181.8L159.9 181.1L159.6 178.0L160.4 177.0L165.2 175.6L165.0 176.8L161.3 178.3L162.4 179.7L161.8 182.2L158.7 184.5L165.7 185.3L172.4 182.4L175.9 184.0L179.0 186.6L182.8 187.1L192.6 183.5L193.3 180.6L196.7 178.3L199.6 174.0L201.7 175.0L203.7 173.6L215.3 153.9L223.9 134.7L224.5 132.4L224.0 130.2L226.6 126.6L228.2 125.9L229.0 124.2L226.9 121.6L220.3 120.3L211.7 115.7L209.4 115.4L207.3 116.0L205.5 114.5L206.8 107.2L204.7 107.9L203.7 106.7L206.1 104.0L205.0 100.4L205.3 95.8L211.1 92.3L212.0 90.9L212.4 86.9L210.5 84.0L207.4 83.0L206.3 80.1L202.6 80.1L200.5 78.6L198.3 68.9L197.8 68.4L196.2 69.0L194.8 68.1L191.4 69.2L187.1 67.8L185.8 66.6L185.8 64.8L187.2 61.6L186.0 61.1L182.5 64.1L180.6 64.5L179.0 63.4L178.0 61.1L177.2 62.7L177.2 66.0L176.1 67.6L173.1 66.3L169.5 62.9L168.5 63.0L164.7 57.0L159.1 53.7ZM122.0 115.3L124.7 111.9L123.6 109.8L123.6 105.4L122.5 102.6L122.7 98.3L115.3 92.6L113.8 92.9L111.1 95.4L110.6 102.3L114.6 109.8L113.3 111.3L110.8 111.9L114.1 114.8L119.4 113.9L122.0 115.3ZM104.8 94.8L100.8 93.8L98.7 97.9L99.1 99.0L101.5 98.2L106.6 98.8L108.6 95.8L107.9 95.0L104.8 94.8ZM109.8 105.5L107.7 103.4L107.1 100.4L106.3 100.4L103.7 105.1L109.2 109.3L110.8 109.2L111.5 107.1L109.8 105.5ZM130.6 149.5L127.7 147.9L127.6 146.2L126.2 147.1L124.8 146.5L126.2 151.1L124.5 155.2L126.4 155.0L130.5 151.7L130.6 149.5Z"/>
             <path class="prov" data-region="chungcheong" data-prov="대전" d="M200.8 237.6L199.0 231.5L197.9 231.2L196.9 232.5L194.3 233.1L191.9 232.4L192.2 230.7L190.3 227.1L179.5 229.4L185.3 239.0L185.7 246.2L187.4 251.7L191.4 250.6L198.2 245.9L200.8 237.6Z"/>
@@ -4982,6 +5067,15 @@
             </g></g>
           <g id="pinLayer"></g>
         </svg>
+      </div>
+      <div class="map-mapline" id="mapMapline">
+        <div class="map-legend" aria-label="지도 핀 색 안내">
+          <span class="lg-cap">지도 핀</span>
+          <span><i class="lg-live"></i>진행중</span>
+          <span><i class="lg-soon"></i>예정</span>
+          <span><i class="lg-regular"></i>상시</span>
+        </div>
+        <div class="map-hint" id="mapHint">숫자를 누르면 그 지역만 확대</div>
       </div>
       <button class="map-jump" id="mapJump" type="button" aria-controls="mapList">↓ 목록 보기</button>
       <div class="map-preview" id="mapPreview" hidden></div>
@@ -5410,11 +5504,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=136"></script>
-  <script src="data/tourapi.js?v=136"></script>
-  <script src="data/benefits.js?v=136"></script>
-  <script src="data/facilities.js?v=136"></script>
-  <script src="data/weather.js?v=136"></script>
+  <script src="assets/core.js?v=137"></script>
+  <script src="data/tourapi.js?v=137"></script>
+  <script src="data/benefits.js?v=137"></script>
+  <script src="data/facilities.js?v=137"></script>
+  <script src="data/weather.js?v=137"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -31249,52 +31343,53 @@
       sessionStorage.setItem("kidapp_theme", "all");
     }
 
+    // v137: 전국 기본 줌 12버블(A안 · 시·도 파스텔) 권역 이름 — 시·도 17개를 12묶음으로
     const REGION_NAME = {
-      capital: "서울·경기·인천",
+      seoul: "서울",
+      gyeonggi: "경기·인천",
       gangwon: "강원",
-      chungcheong: "대전·충청",
+      chungcheong: "충청",
       jeonbuk: "전북",
-      honam: "광주·전남",
-      jeju: "제주",
-      gyeongbuk: "대구·경북",
-      gyeongnam: "부산·울산·경남"
+      gwangju: "광주",
+      jeonnam: "전남",
+      gyeongbuk: "경북",
+      daegu: "대구",
+      busanulsan: "부산·울산",
+      gyeongnam: "경남",
+      jeju: "제주"
     };
 
     // 지도 투영: TourAPI·큐레이션 좌표를 같은 프레임으로 옮긴다 (등장방형, 위도 36° 기준 축척 보정)
-    const MAP_HOME = { x: 58, y: 2, w: 326, h: 566 };
+    // v137: viewBox를 남쪽으로 넓혀(54 -10 334 596) 제주도가 라벨까지 잘리지 않는다.
+    const MAP_HOME = { x: 54, y: -10, w: 334, h: 596 };
     const MAP_LNG0 = 125.0, MAP_LAT0 = 38.75, MAP_KX = 80.9, MAP_KY = 100.0;
     const mapX = (lng) => (Number(lng) - MAP_LNG0) * MAP_KX;
     const mapY = (lat) => (MAP_LAT0 - Number(lat)) * MAP_KY;
 
-    const isJeju = (item) => /^제주/.test(String(item.regionLabel || ""));
-    const isJeonbuk = (item) => /^전북/.test(String(item.regionLabel || ""));
-    const isGangwon = (item) => /^강원/.test(String(item.regionLabel || ""));
-    const isGyeongnam = (item) => /^(부산|울산|경남)/.test(String(item.regionLabel || ""));
-    // 전체 보기에서 실제 지도 위치 그대로 시·도 권역 버블 배치
+    // 장소의 시·도 = regionLabel 첫 낱말("서울 중구 (청계광장)" → "서울").
+    const provOf = (item) => String((item && item.regionLabel) || "").trim().split(/\s+/)[0] || "";
+    // v137 A안: 전국 기본 줌에서만 보이는 시·도 12버블. 개수는 renderMap이 지금 목록(필터·날짜 반영)에서 실시간으로 센다(하드코딩 금지).
+    // anchor = 시·도 경계 안의 지도 좌표(안점). 크기 3단(25/30/34px)은 drawRegionBubbles 참고.
     const CLUSTERS = [
-      { key: "capital", anchor: [160, 118], test: (it) => it.region === "capital" },
-      { key: "gangwon", anchor: [262, 95], test: (it) => it.region === "chungcheong" && isGangwon(it) },
-      { key: "chungcheong", anchor: [176, 222], test: (it) => it.region === "chungcheong" && !isGangwon(it) },
-      { key: "gyeongbuk", anchor: [298, 232], test: (it) => it.region === "yeongnam" && !isGyeongnam(it) },
-      { key: "gyeongnam", anchor: [298, 342], test: (it) => it.region === "yeongnam" && isGyeongnam(it) },
-      { key: "jeonbuk", anchor: [168, 296], test: (it) => it.region === "honam" && isJeonbuk(it) },
-      { key: "honam", anchor: [145, 384], test: (it) => it.region === "honam" && !isJeju(it) && !isJeonbuk(it) },
-      { key: "jeju", anchor: [124, 527], labelAbove: true, test: (it) => it.region === "honam" && isJeju(it) }
+      { key: "seoul", provs: ["서울"], anchor: [161, 119] },
+      { key: "gyeonggi", provs: ["경기", "인천"], anchor: [212, 138] },
+      { key: "gangwon", provs: ["강원"], anchor: [262, 95] },
+      { key: "chungcheong", provs: ["대전", "세종", "충북", "충남"], anchor: [166, 228] },
+      { key: "jeonbuk", provs: ["전북"], anchor: [166, 296] },
+      { key: "gwangju", provs: ["광주"], anchor: [153, 353] },
+      { key: "jeonnam", provs: ["전남"], anchor: [118, 412] },
+      { key: "gyeongbuk", provs: ["경북"], anchor: [296, 232] },
+      { key: "daegu", provs: ["대구"], anchor: [291, 290] },
+      { key: "busanulsan", provs: ["부산", "울산"], anchor: [334, 355] },
+      { key: "gyeongnam", provs: ["경남"], anchor: [258, 356] },
+      { key: "jeju", provs: ["제주"], anchor: [126, 537] }
     ];
-    const CLUSTER_PROV = {
-      capital: ["서울", "인천", "경기"],
-      gangwon: ["강원"],
-      chungcheong: ["대전", "세종", "충북", "충남"],
-      gyeongbuk: ["대구", "경북", "울릉도"],
-      gyeongnam: ["부산", "울산", "경남"],
-      jeonbuk: ["전북"],
-      honam: ["광주", "전남"],
-      jeju: ["제주"]
-    };
-    const PROV_TO_CLUSTER = {};
-    Object.keys(CLUSTER_PROV).forEach((ck) => {
-      CLUSTER_PROV[ck].forEach((p) => { PROV_TO_CLUSTER[p] = ck; });
+    CLUSTERS.forEach((c) => {
+      c.name = REGION_NAME[c.key] || c.key;
+      c.test = (it) => c.provs.indexOf(provOf(it)) !== -1;
     });
+    const CLUSTER_PROV = {};
+    CLUSTERS.forEach((c) => { CLUSTER_PROV[c.key] = c.provs.slice(); });
     const mapView = { region: null, bounds: null };
     let mapSelected = null;
     let mapClusterSelected = null;
@@ -31302,6 +31397,7 @@
     // 지도 목록에서 누른 항목은 그 행 바로 아래에 상세를 펼친다(위로 스크롤하지 않게).
     let inlineDetailId = null;
     let lastMapListArgs = null;
+    let mapToolsParked = false; // v137: 지도 탭에서 검색창·필터 버튼을 #mapTopRow로 옮겨 두었는지
 
     /* ───────── 내 위치 · 출발 지역 · 거리순 ───────── */
     // 위치는 사용자가 직접 눌렀을 때만 묻는다. 받은 좌표는 같은 세션에서만 재사용한다.
@@ -32503,7 +32599,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=136";
+    const GALLERY_SRC = "data/gallery.js?v=137";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -35930,6 +36026,113 @@
       inlineDetailId = null;
     }
 
+    // v137: 지도 화면 제목 한 줄 — 전국 / 시·도·권역 버블 / 권역 칩 / 검색어.
+    function mapTitleText() {
+      const REGION_TITLE = { capital: "수도권", chungcheong: "충청·강원", honam: "호남·제주", yeongnam: "영남" };
+      const q = state.query.trim();
+      if (q) return `🔎 "${q}" 지도 검색`;
+      if (mapView.region) return `${REGION_NAME[mapView.region] || "지역"} 지도`;
+      return (state.region !== "all" && REGION_TITLE[state.region]) ? `${REGION_TITLE[state.region]} 지도` : "전국 아이 지도";
+    }
+
+    // v137: 지도 탭에서는 검색창(#searchBox)과 필터 버튼(#filterTools)을 한 줄(#mapTopRow)로 모은다.
+    //   같은 노드를 옮기기만 해서 검색 입력값·이벤트·필터 조건 배지는 그대로다. 다른 화면으로 나가면 제자리로 되돌린다.
+    function syncMapToolbar(showMap) {
+      const row = document.getElementById("mapTopRow");
+      const appSearch = document.getElementById("appbarSearch");
+      const sBox = document.getElementById("searchBox");
+      const tools = document.getElementById("filterTools");
+      const group = document.getElementById("filterGroup");
+      if (!row || !appSearch || !sBox || !tools) return;
+      if (showMap) {
+        row.hidden = false;
+        if (sBox.parentNode !== row) {
+          row.appendChild(sBox);
+          row.appendChild(tools);
+        }
+        mapToolsParked = true;
+      } else if (mapToolsParked) {
+        row.hidden = true;
+        if (typeof appSearch.insertBefore === "function") appSearch.insertBefore(sBox, appSearch.firstChild || null);
+        else appSearch.appendChild(sBox);
+        if (group && group.parentNode && typeof group.parentNode.insertBefore === "function") {
+          group.parentNode.insertBefore(tools, group);
+        }
+        mapToolsParked = false;
+      } else {
+        row.hidden = true;
+      }
+    }
+
+    // v137: 전국 기본 줌 시·도 12버블의 개수 — 지금 목록(필터·날짜 반영, 좌표 있는 곳)에서 그 자리에서 합산한다.
+    function bubbleCounts(items) {
+      const counts = {};
+      CLUSTERS.forEach((c) => { counts[c.key] = 0; });
+      items.forEach((it) => {
+        const prov = provOf(it);
+        for (let i = 0; i < CLUSTERS.length; i += 1) {
+          if (CLUSTERS[i].provs.indexOf(prov) !== -1) { counts[CLUSTERS[i].key] += 1; break; }
+        }
+      });
+      return counts;
+    }
+
+    // 버블 반지름(화면 px) 3단 — 100곳 이상 34px · 50곳 이상 30px · 그 밖 25px
+    function bubbleRadius(n) {
+      if (n >= 100) return 17;
+      if (n >= 50) return 15;
+      return 12.5;
+    }
+
+    // v137 A안: 전국 기본 줌의 시·도 12버블 + 아래 지역 라벨(겹침 0). 누르면 그 지역으로 확대한다.
+    function drawRegionBubbles(items, u) {
+      const pinLayer = document.getElementById("pinLayer");
+      const counts = bubbleCounts(items);
+      CLUSTERS.forEach((c) => {
+        const n = counts[c.key];
+        if (!n) return; // 필터로 그 지역에 남는 곳이 없으면 버블도 그리지 않는다
+        const cx = c.anchor[0];
+        const cy = c.anchor[1];
+        const r = bubbleRadius(n); // 화면 px 반지름 — u를 곱해 화면 폭·높이가 달라도 25/30/34px
+        const g = svgEl("g", {
+          class: "bub", role: "button", tabindex: "0",
+          "data-bub": c.key, "data-name": c.name, "data-count": String(n),
+          "aria-label": `${c.name} ${n}곳 — 눌러서 확대`
+        });
+        g.appendChild(svgEl("circle", {
+          class: "bub-c", cx: cx, cy: cy, r: (r * u).toFixed(2),
+          "stroke-width": (2.2 * u).toFixed(2), filter: "url(#bubSh)"
+        }));
+        const num = svgEl("text", {
+          class: "bub-t", x: cx, y: cy, "font-size": ((String(n).length >= 3 ? 13 : 14) * u).toFixed(2)
+        });
+        num.textContent = String(n);
+        g.appendChild(num);
+        const lab = svgEl("text", {
+          class: "bub-l" + (c.name.length > 2 ? " lg" : ""), x: cx, y: (cy + (r + 13.7) * u).toFixed(2),
+          "font-size": (10.5 * u).toFixed(2), "stroke-width": (2.6 * u).toFixed(2)
+        });
+        lab.textContent = c.name;
+        g.appendChild(lab);
+        g.addEventListener("click", (e) => {
+          if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+          focusMapRegion(c.key);
+        });
+        pinLayer.appendChild(g);
+      });
+    }
+
+    // 버블을 누르면 그 시·도만 확대 — 안내 문구·제목·목록이 함께 바뀐다(← 전체 지도로 복귀).
+    function focusMapRegion(key) {
+      mapView.region = key;
+      mapView.bounds = null;
+      mapSelected = null;
+      mapClusterSelected = null;
+      inlineDetailId = null;
+      mapListExpanded = false;
+      render();
+    }
+
     // 지도를 아무리 확대해도 탭 한 번으로 아래 목록으로 내려간다(스티키 앱바 높이만큼 빼고 부드럽게).
     function scrollToMapList() {
       const head = document.getElementById("mapListHead");
@@ -35962,7 +36165,7 @@
       if (nw >= MAP_HOME.w - 2 && nh >= MAP_HOME.h - 2) {
         mapView.region = null;
         mapView.bounds = null;
-        renderMap();
+        render();
         return;
       }
       const ax = cur.x + cur.w * cxRatio;
@@ -36005,13 +36208,19 @@
       });
 
       const isZoomed = Boolean(mapView.region || mapView.bounds);
+      // v137: 전국 기본 줌(전국 보기)에서만 시·도 12버블. 확대하면 기존 격자 묶음·낱개 핀(● 진행중/● 예정/● 상시)으로 돌아간다.
+      const atHome = !mapView.region && !mapView.bounds;
       back.hidden = !isZoomed;
       document.getElementById("koreaMap").classList.toggle("zoomed", isZoomed);
       hint.textContent = mapView.region
         ? `${REGION_NAME[mapView.region] || "지도"} · 끌어서 이동`
-        : (isZoomed ? "끌어서 이동 · 핀을 눌러 확인" : "숫자 누르면 아래 목록 · 두 손가락으로 확대·이동");
+        : (isZoomed ? "끌어서 이동 · 핀을 눌러 확인" : "숫자를 누르면 그 지역만 확대");
+      const stEl = document.getElementById("sectionTitle");
+      if (stEl) stEl.textContent = mapTitleText();
 
       const local = mapView.region ? clusterItems(mapView.region, items) : items;
+      const rcEl = document.getElementById("resultCount");
+      if (rcEl) rcEl.textContent = `${mapView.region ? local.length : filtered.length}곳`;
       // u = 화면 1px에 해당하는 지도 단위. 확대해도 핀·버블 크기가 화면에서 같게 보인다.
       // 폰처럼 지도 높이를 고정해 맞춘 화면(세로가 먼저 차는 경우)에서는 실제 배율로 계산해
       // 핀·숫자가 작아지지 않게 한다. (데스크톱은 지금까지와 같은 값 = bounds.w / 340)
@@ -36022,9 +36231,19 @@
         const fit = Math.min(mapRect.width / bounds.w, mapRect.height / bounds.h);
         if (fit < (mapRect.width / bounds.w) - 0.001) u = 1 / fit;
       }
+      // v137: 확대해도 시·도 경계·해안 그림자·바다 이름이 두꺼워지거나 부풀지 않게 — 굵기를 화면 px 기준(u)으로 다시 잡는다.
+      const mapSvgEl = document.getElementById("koreaMap");
+      if (mapSvgEl && mapSvgEl.style && typeof mapSvgEl.style.setProperty === "function") {
+        mapSvgEl.style.setProperty("--map-sw", (1.4 * u).toFixed(2) + "px");
+        mapSvgEl.style.setProperty("--map-sw-on", (2.2 * u).toFixed(2) + "px");
+        mapSvgEl.style.setProperty("--map-sw-thin", (0.8 * u).toFixed(2) + "px");
+      }
       const allowCluster = bounds.w > 18;
 
-      if (!allowCluster) {
+      if (atHome) {
+        // v137 A안: 전국 기본 줌 — 시·도 12버블(실시간 개수 · 라벨). 버블을 누르면 focusMapRegion이 그 지역으로 확대한다.
+        drawRegionBubbles(items, u);
+      } else if (!allowCluster) {
         // 더 묶을 수 없는 배율: 좌표가 겹치는 항목은 작은 부채꼴로 펼쳐 모두 누를 수 있게 한다.
         const stack = new Map();
         local.forEach((it) => {
@@ -38873,6 +39092,11 @@
       const filterAllowed = !(state.tab === "saved" || isOwnerTab || showBenefits);
       const filterToolsEl = document.getElementById("filterTools");
       if (filterToolsEl) filterToolsEl.hidden = !filterAllowed;
+      // v137: 지도 탭 전용 머리 — 검색창+필터 한 줄(#mapTopRow)로 옮기고 html.map-view 스타일을 켠다.
+      if (document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.toggle("map-view", !!showMap);
+      }
+      syncMapToolbar(!!showMap);
       updateFilterUi(filterAllowed);
       syncNav(isOwnerTab, isListTab);
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
@@ -38992,14 +39216,8 @@
       if (searchQ && !themeRow && (state.tab === "festival" || state.tab === "regular")) {
         sectionTitleText = `🔎 "${searchQ}" 검색 결과`;
       }
-      // v128: 지도 화면 제목은 짧게 한 줄 — "전국 아이 지도" / 권역 칩을 고르면 "수도권 지도" / 검색 중이면 "🔎 … 지도 검색"
-      if (showMap) {
-        const REGION_TITLE = { capital: "수도권", chungcheong: "충청·강원", honam: "호남·제주", yeongnam: "영남" };
-        const mapBase = mapView.region
-          ? `${REGION_NAME[mapView.region] || "지역"} 지도`
-          : (state.region !== "all" && REGION_TITLE[state.region] ? `${REGION_TITLE[state.region]} 지도` : "전국 아이 지도");
-        sectionTitleText = searchQ ? `🔎 "${searchQ}" 지도 검색` : mapBase;
-      }
+      // v128·v137: 지도 화면 제목은 짧게 한 줄 — "전국 아이 지도" / 권역 칩·버블을 고르면 "수도권 지도"·"서울 지도" / 검색 중이면 "🔎 … 지도 검색"
+      if (showMap) sectionTitleText = mapTitleText();
       document.getElementById("sectionTitle").textContent = sectionTitleText;
 
       const savedVisited = state.tab === "saved" && state.savedSub === "visited";
@@ -39014,9 +39232,15 @@
         if (!isOwnerTab && !showBenefits && state.tab !== "saved") {
           if (allView && (state.view === "list" || showMap)) {
             const endedN = endedItems().length;
-            note = endedN
-              ? `지금 갈 수 있는 ${list.length}곳 · 지난 행사 ${endedN}곳 제외 · 전체 등록 ${ALL_ITEMS.length}곳`
-              : `지금 갈 수 있는 ${list.length}곳 · 전체 등록 ${ALL_ITEMS.length}곳`;
+            // v137: 지도 탭은 제목 옆 숫자(751곳)가 이미 '지금 갈 수 있는 곳'이라 부제에서 같은 숫자를 빼고
+            //       지난 행사 제외·전체 등록만 한 줄로 보여 준다(중복 숫자 정리).
+            if (showMap) {
+              note = endedN ? `지난 행사 ${endedN}곳 제외 · 전체 등록 ${ALL_ITEMS.length}곳` : `전체 등록 ${ALL_ITEMS.length}곳`;
+            } else {
+              note = endedN
+                ? `지금 갈 수 있는 ${list.length}곳 · 지난 행사 ${endedN}곳 제외 · 전체 등록 ${ALL_ITEMS.length}곳`
+                : `지금 갈 수 있는 ${list.length}곳 · 전체 등록 ${ALL_ITEMS.length}곳`;
+            }
           } else if (state.todayOnly) {
             note = `✅ 오늘 문 여는 곳만 센 숫자예요 · 전체 등록 ${ALL_ITEMS.length}곳`;
           }
@@ -39473,7 +39697,7 @@
     document.getElementById("mapBack").addEventListener("click", () => {
       if (courseMapIds.length) { clearCourseMap(); render(); return; }
       resetMapView();
-      renderMap();
+      render();
     });
 
     // v114: 코스 지도 위 띠의 '전체 지도 보기'
