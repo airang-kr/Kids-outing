@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-Y+2pf+CiQdXF96Ul5XXRzwcYjOVZsJhJwNSy1CJpv9I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-FyThetC16HRo43fFFNv+xVbJAje5xt8Jmom14FZ5Myc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=129" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=129" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=129" />
+  <link rel="icon" href="icons/icon.svg?v=130" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=130" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=130" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v129.jpg?v=129" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v130.jpg?v=130" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v129.jpg?v=129" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v130.jpg?v=130" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -127,7 +127,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airangpolzzak.kr/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 684곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 780곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -147,7 +147,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 684곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 780곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -175,7 +175,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 310곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 378곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -183,7 +183,7 @@
      "name": "수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 372곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요."
+      "text": "네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 대여가 되는 곳만 골라 볼 수 있어요. 주요 50곳은 공식 안내에서 직접 확인해 수유실 47곳·기저귀교환대 36곳·유모차 대여 45곳을 표시했고, 나머지 곳은 장소 안내문에 적힌 내용을 보여 줘요. 실내 나들이는 400곳이고, 수유실 가이드는 https://airangpolzzak.kr/guide/nursing/ 에 있어요."
      }
     },
     {
@@ -4579,7 +4579,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=129" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=130" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5273,11 +5273,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=129"></script>
-  <script src="data/tourapi.js?v=129"></script>
-  <script src="data/benefits.js?v=129"></script>
-  <script src="data/facilities.js?v=129"></script>
-  <script src="data/weather.js?v=129"></script>
+  <script src="assets/core.js?v=130"></script>
+  <script src="data/tourapi.js?v=130"></script>
+  <script src="data/benefits.js?v=130"></script>
+  <script src="data/facilities.js?v=130"></script>
+  <script src="data/weather.js?v=130"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -27449,6 +27449,3368 @@
           "toddler",
           "kid"
         ]
+      },
+      {
+        "id": "bukseoul-dream-forest-art-center",
+        "kind": "regular",
+        "title": "북서울꿈의숲 아트센터",
+        "region": "capital",
+        "regionLabel": "서울 강북",
+        "env": "indoor",
+        "period": "프로그램별 상이 · 상상톡톡미술관·드림갤러리 매주 월요일 휴관",
+        "fee": "프로그램별 상이 (공연·전시별)",
+        "freeChild": "프로그램별 기준 상이 — 공식 안내 확인",
+        "booking": "공연·전시 예매 (공식 홈페이지)",
+        "parkingShort": "북서울꿈의숲 공영주차장 이용 (유료)",
+        "parkingTips": [
+          "주소: 서울특별시 강북구 월계로 173 (번동).",
+          "문의: 꿈의숲 아트센터 02-2289-5401.",
+          "북서울꿈의숲 공영주차장 이용 (유료)."
+        ],
+        "kidTips": [
+          "북서울꿈의숲 서문 입구에 있는 종합 예술 공간이에요.",
+          "국내 유일의 자연 속 어린이 미술관 '상상톡톡미술관'이 있어요.",
+          "콘서트홀·퍼포먼스홀 공연과 드림갤러리 전시를 함께 볼 수 있어요."
+        ],
+        "url": "https://www.sejongpac.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/36/3589336_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.6214199,
+        "lng": 127.0385639,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "seongbuk-museum-of-art",
+        "kind": "regular",
+        "title": "성북구립미술관",
+        "region": "capital",
+        "regionLabel": "서울 성북",
+        "env": "indoor",
+        "period": "10:00~18:00 (입장 마감 17:30) · 매주 월요일·1월 1일·설·추석 당일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 서울특별시 성북구 성북로 134 (성북동).",
+          "문의: 02-6925-5011.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "자치구 최초의 공립미술관으로 2009년 문을 열었어요.",
+          "한국 근현대미술 중심 전시와 지역 주민 교육 프로그램을 운영해요.",
+          "성북동 한옥 골목 산책과 함께 둘러보기 좋아요."
+        ],
+        "url": "https://sma.sbculture.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/86/3417686_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.5948372,
+        "lng": 126.9948871,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwanaksan-nakseongdae-park",
+        "kind": "regular",
+        "title": "관악산 낙성대공원",
+        "region": "capital",
+        "regionLabel": "서울 관악",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 서울특별시 관악구 낙성대로 77.",
+          "문의: 낙성대공원 관리사무소 02-879-6524.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "강감찬 장군을 기리며 조성한 공원으로 안국사 사당과 3층석탑이 있어요.",
+          "울창한 숲과 계절 꽃·가을 단풍이 아름다워 산책하기 좋아요.",
+          "관악산 입구라 호수공원·숲속 도서관으로 이어 걷기 좋아요."
+        ],
+        "url": "http://www.gwanak.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/59/3503459_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.4710777,
+        "lng": 126.9602315,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwanaksan-nature-park",
+        "kind": "regular",
+        "title": "관악산자연공원",
+        "region": "capital",
+        "regionLabel": "서울 관악",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능 (최초 1시간 무료, 이후 5분당 250원)",
+        "parkingTips": [
+          "주소: 서울특별시 관악구 신림동 산27-1.",
+          "문의: 관악구청 공원녹지정책과 02-879-6521.",
+          "주차 가능 (최초 1시간 무료, 이후 5분당 250원)."
+        ],
+        "kidTips": [
+          "호수공원·숲속 도서관·전통 야외 소극장·전망대가 있는 도시자연공원이에요.",
+          "정자와 분수가 있어 쉬어 가기 좋아요.",
+          "관악산 둘레 산책로와 무장애 숲길로 이어져요."
+        ],
+        "url": "https://parks.seoul.go.kr/park",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/19/4296519_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.466963,
+        "lng": 126.9464689,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwanaksan-barrier-free-forest-trail",
+        "kind": "regular",
+        "title": "관악산 무장애숲길",
+        "region": "capital",
+        "regionLabel": "서울 관악",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 서울특별시 관악구 관악산나들길 149 (신림동).",
+          "문의: 관악구청 여가도시과 02-879-6551.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "전 구간 경사도 8% 미만 데크 숲길이라 유모차·휠체어로 오를 수 있어요.",
+          "순환형 숲길과 지그재그 등반형 숲길로 나뉘어 있어요.",
+          "곳곳에 의자·피크닉 테이블 쉼터가 있어요."
+        ],
+        "url": "https://www.gwanak.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/11/3502111_image2_1.jpeg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.4555997,
+        "lng": 126.9457512,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumcheon-sports-park",
+        "kind": "regular",
+        "title": "금천 체육공원",
+        "region": "capital",
+        "regionLabel": "서울 금천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (대중교통 이용)",
+        "parkingTips": [
+          "주소: 서울특별시 금천구 독산로54길 102-27 (독산동).",
+          "문의: 금천구청 공원녹지과 02-2627-1655.",
+          "주차 불가 (대중교통 이용)."
+        ],
+        "kidTips": [
+          "조합놀이대와 농구장·배드민턴장·게이트볼장이 있는 다목적 공원이에요.",
+          "어린이 놀이터가 있어 아이와 놀기 좋아요.",
+          "야외무대와 광장·정자가 있어요."
+        ],
+        "url": "https://www.geumcheon.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/37/3467637_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.468181,
+        "lng": 126.908677,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "guro-street-park",
+        "kind": "regular",
+        "title": "구로거리공원",
+        "region": "capital",
+        "regionLabel": "서울 구로",
+        "env": "outdoor",
+        "period": "연중 개방",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 서울특별시 구로구 공원로 73-1 (구로동).",
+          "문의: 02-860-2114.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "지역 축제·공연·전시가 열리는 구로의 도심 공원이에요.",
+          "산책로와 쉼터가 있어 가볍게 걷기 좋아요."
+        ],
+        "url": "https://www.guro.go.kr/www/index.do",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/37/3455137_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.5030276,
+        "lng": 126.888349,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "guro-industrial-workers-museum",
+        "kind": "regular",
+        "title": "구로공단 노동자생활체험관",
+        "region": "capital",
+        "regionLabel": "서울 금천",
+        "env": "indoor",
+        "period": "10:00~17:00 (입장 마감 16:30) · 매주 일요일·1월 1일·설·추석 연휴 휴관",
+        "fee": "무료 (체험료 별도)",
+        "freeChild": "전 연령 무료",
+        "booking": "현장 관람 (10인 이상 단체는 전화 예약)",
+        "parkingShort": "주차 가능 (유료 · 최초 60분 3,000원, 이후 60분당 3,000원, 최대 15,000원)",
+        "parkingTips": [
+          "주소: 서울특별시 금천구 벚꽃로44길 17 (가산동).",
+          "문의: 02-830-8426.",
+          "주차 가능 (유료 · 최초 60분 3,000원, 이후 60분당 3,000원, 최대 15,000원)."
+        ],
+        "kidTips": [
+          "1960~80년대 구로공단 여공들의 쪽방을 재현한 체험관이에요.",
+          "순이의 하루 AR체험, 옛날 과자 먹기, 키링 만들기 같은 체험 프로그램이 있어요.",
+          "역사도보투어와 사진 촬영도 함께 할 수 있어요."
+        ],
+        "url": "https://gchistory.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/89/3400289_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.4828046,
+        "lng": 126.883634,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "joseon-tongsinsa-history-museum",
+        "kind": "regular",
+        "title": "조선통신사역사관",
+        "region": "yeongnam",
+        "regionLabel": "부산 동구",
+        "env": "indoor",
+        "period": "09:00~18:00 (입장 마감 17:30) · 매주 월요일(공휴일이면 다음 평일)·1월 1일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 부산광역시 동구 자성로 99 (범일동).",
+          "문의: 051-631-0858.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "1607년부터 12차례 일본에 다녀온 조선통신사를 멀티미디어로 보여 줘요.",
+          "부산진성공원 바로 옆이라 함께 둘러보기 좋아요.",
+          "역사를 쉽게 이해하도록 체험·교육 프로그램을 운영해요."
+        ],
+        "url": "http://www.tongsinsa.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/30/3493530_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.1357199,
+        "lng": 129.0620959,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yuchihwan-postbox-observatory",
+        "kind": "regular",
+        "title": "유치환 우체통 전망대",
+        "region": "yeongnam",
+        "regionLabel": "부산 동구",
+        "env": "outdoor",
+        "period": "화~토 10:00~19:00 · 일 09:00~18:00 · 매주 월요일·법정공휴일·설·추석 연휴 휴무",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (대중교통·도보 이용)",
+        "parkingTips": [
+          "주소: 부산광역시 동구 망양로580번길 2 (초량동).",
+          "문의: 051-469-9818.",
+          "주차 불가 (대중교통·도보 이용)."
+        ],
+        "kidTips": [
+          "부산항을 한눈에 내려다보는 초량동 산복도로 전망대예요.",
+          "1년 뒤에 배달되는 느린 우체통과 유치환 시인 갤러리가 있어요.",
+          "LP 신청곡을 들을 수 있는 공간도 있어요."
+        ],
+        "url": "https://www.bsdonggu.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/3496877_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.1220959,
+        "lng": 129.0338415,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumjeongsanseong-fortress",
+        "kind": "regular",
+        "title": "금정산성",
+        "region": "yeongnam",
+        "regionLabel": "부산 금정",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 부산광역시 금정구 북문로 78-5 (금성동).",
+          "문의: 051-514-5501.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "국내에서 가장 큰 규모의 산성으로 능선을 따라 성벽이 이어져요.",
+          "성 안에 산성마을이 있어 먹거리와 쉼터가 있어요.",
+          "금정산 등산로와 이어지니 어린아이는 아기띠가 편해요."
+        ],
+        "url": "https://www.geumjeong.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/40/3494940_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.2553515,
+        "lng": 129.0524163,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "beomeosa-temple",
+        "kind": "regular",
+        "title": "범어사",
+        "region": "yeongnam",
+        "regionLabel": "부산 금정",
+        "env": "outdoor",
+        "period": "08:00~17:00 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 부산광역시 금정구 범어사로 250 (청룡동).",
+          "문의: 051-508-3122.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "신라 문무왕 때 의상대사가 창건한 남도 3대 사찰이에요.",
+          "금정산 동쪽 기슭 숲길을 따라 걸어 올라가요.",
+          "문화관광해설사 안내를 들을 수 있어요."
+        ],
+        "url": "https://www.beomeo.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/93/3561493_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.2838303,
+        "lng": 129.0702466,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "beomeosa-seongbo-museum",
+        "kind": "regular",
+        "title": "범어사 성보박물관",
+        "region": "yeongnam",
+        "regionLabel": "부산 금정",
+        "env": "indoor",
+        "period": "09:30~17:00 · 매주 월요일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "범어사 주차장 이용",
+        "parkingTips": [
+          "주소: 부산광역시 금정구 범어사로 250 (청룡동).",
+          "문의: 051-508-2200.",
+          "범어사 주차장 이용."
+        ],
+        "kidTips": [
+          "범어사와 말사의 불교문화유산을 전시하는 전문 박물관이에요.",
+          "범어사와 함께 보기 좋고 무료로 관람해요."
+        ],
+        "url": "http://www.beomeomuseum.org",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/38/3429738_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.2784068,
+        "lng": 129.0744002,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "daegu-guam-dong-tumuli",
+        "kind": "regular",
+        "title": "대구 구암동 고분군",
+        "region": "yeongnam",
+        "regionLabel": "대구 북구",
+        "env": "outdoor",
+        "period": "10:00~17:00 (탐방안내소 운영시간 — 현장 확인) · 매주 월요일·1월 1일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (대중교통 이용)",
+        "parkingTips": [
+          "주소: 대구광역시 북구 구암동 456.",
+          "문의: 대구 북구청 관광과 053-665-2355.",
+          "주차 불가 (대중교통 이용)."
+        ],
+        "kidTips": [
+          "함지산 능선에 379기 봉분이 이어지는 대구 최대 고분군이에요.",
+          "팔거평야가 한눈에 내려다보이는 산책 코스예요.",
+          "탐방안내소에서 고분군을 더 자세히 알 수 있어요."
+        ],
+        "url": "https://www.buk.daegu.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/94/3526594_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.9296,
+        "lng": 128.5644,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeongheungdo-simripo-beach",
+        "kind": "regular",
+        "title": "영흥도 십리포해변",
+        "region": "capital",
+        "regionLabel": "인천 옹진",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 인천광역시 옹진군 영흥면 내리 734.",
+          "문의: 032-886-6717.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "길이 1km 왕모래·작은 자갈 해변으로 서쪽에 기암괴석이 이어져요.",
+          "300년 넘은 서어나무 군락이 해변 뒤에 있어요.",
+          "여름엔 물놀이 시설과 야영장, 해양레저 체험을 즐겨요."
+        ],
+        "url": "https://itour.incheon.go.kr/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/10/3306610_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.2682103,
+        "lng": 126.4763483,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "daecheongdo-nongyeo-beach",
+        "kind": "regular",
+        "title": "대청도 농여해변",
+        "region": "capital",
+        "regionLabel": "인천 옹진",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 인천광역시 옹진군 대청면.",
+          "문의: 대청도 문화관광해설사 032-899-3610.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "대청도의 맑은 바다와 백사장이 이어지는 한적한 해변이에요.",
+          "바다낚시 명소로도 알려져 있어요.",
+          "대청도는 여객선으로 들어가니 배편 시간을 확인하세요."
+        ],
+        "url": "https://itour.incheon.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/93/4132493_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.8411075,
+        "lng": 124.7015409,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeongheungdo-mongdol-beach",
+        "kind": "regular",
+        "title": "영흥도 몽돌해변",
+        "region": "capital",
+        "regionLabel": "인천 옹진",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (인근 주차 공간 이용)",
+        "parkingTips": [
+          "주소: 인천광역시 옹진군 영흥면 내리 1212-28.",
+          "문의: 032-899-3814.",
+          "주차 불가 (인근 주차 공간 이용)."
+        ],
+        "kidTips": [
+          "파도에 둥글게 닳은 몽돌이 물가를 덮은 자갈 해변이에요.",
+          "파도가 밀려올 때 몽돌이 부딪히는 소리를 들을 수 있어요.",
+          "영흥도 북쪽 해안의 해변들 사이에 있어요."
+        ],
+        "url": "https://itour.incheon.go.kr/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/94/4117094_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.2841128,
+        "lng": 126.467119,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "baengnyeongdo-kongdol-beach",
+        "kind": "regular",
+        "title": "백령도 콩돌해변",
+        "region": "capital",
+        "regionLabel": "인천 옹진",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 인천광역시 옹진군 백령면 남포리 1764-7.",
+          "문의: 인천종합관광안내소 032-832-3031 백령면사무소 032-899-3510.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "콩알만 한 자갈이 널린 천연기념물 해안이에요.",
+          "규암이 파도에 닳고 닳아 콩돌이 만들어졌어요.",
+          "경사가 급해 아이 손을 꼭 잡고 간조 때 들어가세요."
+        ],
+        "url": "https://itour.incheon.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/93/4188193_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.9233501,
+        "lng": 124.6980808,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumgang-lohas-coral-light-park",
+        "kind": "regular",
+        "title": "금강로하스산호빛공원",
+        "region": "chungcheong",
+        "regionLabel": "대전 대덕",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 대전광역시 대덕구 석봉동 779.",
+          "문의: 대덕구청 문화관광체육과 042-608-6595.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "야외 수영장·배드민턴장·롤러스케이트장이 있는 공원이에요.",
+          "7~8월엔 음악 분수와 바닥분수가 30분씩 뿜어요(일요일·우천 제외).",
+          "가까운 계족산 황톳길·장동산림욕장과 묶어 걷기 좋아요."
+        ],
+        "url": "https://www.daedeok.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/76/4126676_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.4540757,
+        "lng": 127.4207932,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "surisan-provincial-park",
+        "kind": "regular",
+        "title": "수리산도립공원",
+        "region": "capital",
+        "regionLabel": "경기 군포",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴 (기상에 따라 통제될 수 있음)",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경기도 군포시 속달로 347-4 (속달동).",
+          "문의: 031-8008-8265.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "군포를 병풍처럼 둘러싼 수리산은 2009년 경기도 세 번째 도립공원이 됐어요.",
+          "수리사와 등산로가 이어져 가볍게 산행하기 좋아요.",
+          "기상 여건에 따라 입산이 통제될 수 있어요."
+        ],
+        "url": "http://www.gunpo.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/41/3535641_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 37.3479964,
+        "lng": 126.9005248,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gunpo-joseon-white-porcelain-kiln",
+        "kind": "regular",
+        "title": "군포 조선백자 요지",
+        "region": "capital",
+        "regionLabel": "경기 군포",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (대중교통 이용)",
+        "parkingTips": [
+          "주소: 경기도 군포시 산본동 1057-4.",
+          "문의: 군포시 문화예술과 031-390-0984.",
+          "주차 불가 (대중교통 이용)."
+        ],
+        "kidTips": [
+          "조선시대 백자를 굽던 7칸 가마터예요.",
+          "대접·접시와 '복'·'제' 글씨가 새겨진 청화백자 조각이 나왔어요.",
+          "수리산 자락 구릉에 있어 가볍게 둘러보기 좋아요."
+        ],
+        "url": "https://www.gunpo.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/64/4118764_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.3749221,
+        "lng": 126.9285262,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeoncheon-dangposeong",
+        "kind": "regular",
+        "title": "연천 당포성",
+        "region": "capital",
+        "regionLabel": "경기 연천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경기도 연천군 미산면 동이리 778.",
+          "문의: 연천군청 문화체육과 031-839-2565.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "임진강 절벽을 활용해 쌓은 고구려 성곽이에요.",
+          "호로고루·은대리성과 함께 강가 고구려 성곽을 볼 수 있어요.",
+          "동쪽 성벽에 고구려 축성 기술의 수직 홈이 남아 있어요."
+        ],
+        "url": "https://www.yeoncheon.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/3518742_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.023153,
+        "lng": 126.985852,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeoncheon-station-water-tower",
+        "kind": "regular",
+        "title": "연천역 급수탑",
+        "region": "capital",
+        "regionLabel": "경기 연천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경기도 연천군 연천읍 차탄리 34-373.",
+          "문의: 연천군청 문화체육과 031-839-2565.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "1919년 증기기관차에 물을 대던 철도 급수탑이에요.",
+          "한국전쟁 폭격에서도 원형대로 남은 드문 시설이에요.",
+          "연천역 옆이라 기차 여행과 함께 들르기 좋아요."
+        ],
+        "url": "https://www.yeoncheon.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/28/4108428_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.1021,
+        "lng": 127.0742,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeoncheon-horogoru",
+        "kind": "regular",
+        "title": "연천호로고루",
+        "region": "capital",
+        "regionLabel": "경기 연천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 경기도 연천군 장남면 장남로163번길 128.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "사적 제467호로 지정된 삼국시대 성곽이에요.",
+          "둘레 약 400m 강가 언덕에 자리해 임진강을 내려다보기 좋아요.",
+          "토기 조각과 주먹도끼 등 선사 유물도 출토됐어요."
+        ],
+        "url": "https://www.yeoncheon.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/39/3408939_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 37.9854916,
+        "lng": 126.8619808,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yanggu-white-porcelain-museum",
+        "kind": "regular",
+        "title": "양구백자박물관",
+        "region": "chungcheong",
+        "regionLabel": "강원 양구",
+        "env": "indoor",
+        "period": "10:00~18:00 (입장 마감 17:30) · 매주 월요일(공휴일이면 다음 평일)·1월 1일·설·추석 오전 휴관",
+        "fee": "어른·청소년·어린이(8세 이상) 3,000원 · 7세 이하 무료 (일반체험 15,000원~, 물레체험 20,000원~)",
+        "freeChild": "7세 이하 무료",
+        "booking": "예약 없이 관람 (단체는 사전 연락)",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 강원특별자치도 양구군 방산면 평화로 5182.",
+          "문의: 033-480-7238.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "양구의 600년 백자 생산 역사를 전시하는 박물관이에요.",
+          "양구 일대 도요지 40기 가마터에서 나온 백자를 볼 수 있어요.",
+          "일반체험·물레체험 프로그램을 운영해요."
+        ],
+        "url": "http://www.yanggum.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/84/3513084_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.2072702,
+        "lng": 127.9514018,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yanggu-center-of-korea-bellybutton-village",
+        "kind": "regular",
+        "title": "양구 국토정중앙배꼽마을",
+        "region": "chungcheong",
+        "regionLabel": "강원 양구",
+        "env": "outdoor",
+        "period": "08:30~18:00 · 연중무휴 (숙박 14:00 입실~다음 날 11:00)",
+        "fee": "체험 프로그램 별도 — 현장 확인",
+        "freeChild": "현장 확인",
+        "booking": "체험은 현장·전화 확인",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 강원특별자치도 양구군 국토정중앙면 봉화산로 425.",
+          "문의: 033-481-2011.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "국토의 지리적 중심점이 있는 마을이에요.",
+          "봉화산 아래 창리 들판을 품은 전형적인 농촌 마을이에요.",
+          "천연염색 체험 프로그램을 운영해요."
+        ],
+        "url": "https://bellybuttonshigor.qshop.ai",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/69/3533769_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.0717768,
+        "lng": 128.0231786,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "dutayeon-geopark",
+        "kind": "regular",
+        "title": "두타연 (강원평화지역 국가지질공원)",
+        "region": "chungcheong",
+        "regionLabel": "강원 양구",
+        "env": "outdoor",
+        "period": "오전 09:00~10:30 · 오후 13:00~15:00 정시 입장(30분 전까지 안내소 접수) · 매주 월요일 휴무",
+        "fee": "성인 6,000원 · 청소년 3,000원 (단체 성인 3,000원·청소년 1,500원)",
+        "freeChild": "무료 기준은 현장 확인",
+        "booking": "양구안보관광 통합예약 또는 당일 현장접수 (신분증 지참·GPS 착용)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 강원특별자치도 양구군 방산면 두타연로 297.",
+          "문의: 금강산가는길 안내소 033-480-7266 양구군청 관광문화과 033-480-7204.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "민통선 안 강원평화지역 국가지질공원 명소예요.",
+          "폭포와 폭호가 어우러진 감입곡류 지형을 생태탐방로로 약 1시간 둘러요.",
+          "정시에 인솔을 따라 출발하니 30분 전까지 안내소에 도착하세요."
+        ],
+        "url": "https://stour.ticketplay.zone",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/97/4081697_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.2467825,
+        "lng": 127.9816922,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yanggu-county-park",
+        "kind": "regular",
+        "title": "양구군민공원",
+        "region": "chungcheong",
+        "regionLabel": "강원 양구",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 강원특별자치도 양구군 양구읍 상리 278-1.",
+          "문의: 033-481-2191.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "인공폭포와 벤치가 있어 잠깐 쉬기 좋은 공원이에요.",
+          "공원 안 비봉전망타워에 올라 볼 수 있어요."
+        ],
+        "url": "https://www.ygtour.kr/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/44/3557144_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.1061,
+        "lng": 127.9907,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "park-soo-keun-museum",
+        "kind": "regular",
+        "title": "박수근미술관",
+        "region": "chungcheong",
+        "regionLabel": "강원 양구",
+        "env": "indoor",
+        "period": "10:00~18:00 (입장 마감 17:00) · 매주 월요일(공휴일이면 다음 평일)·1월 1일·설·추석 오전 휴관",
+        "fee": "성인 6,000원(양구사랑상품권 3,000원 환급) · 학생(만 7~18세) 3,000원",
+        "freeChild": "만 6세 이하 무료",
+        "booking": "예약 없이 관람 (단체는 전화 예약)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 강원특별자치도 양구군 양구읍 박수근로 265-15.",
+          "문의: 박수근기념전시관 033-480-7226어린이미술관 033-480-7228.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "화가 박수근의 생가 터에 세운 미술관이에요.",
+          "어린이미술관·현대미술관·라키비움까지 전시관 5곳이 있어요.",
+          "성인 관람료 6,000원 중 3,000원은 양구사랑상품권으로 돌려줘요."
+        ],
+        "url": "http://www.parksookeun.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/07/4119607_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.0962413,
+        "lng": 127.9815764,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "inje-naeseorak-museum-of-art",
+        "kind": "regular",
+        "title": "공립인제내설악미술관",
+        "region": "chungcheong",
+        "regionLabel": "강원 인제",
+        "env": "indoor",
+        "period": "09:30~18:00 (입장 마감 17:30) · 매주 월요일·1월 1일·설·추석 당일·공휴일 다음날 휴관 (전시 준비 기간은 홈페이지 확인)",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 강원특별자치도 인제군 북면 예술인촌길 66-12.",
+          "문의: 0507-1323-4081.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "현대미술 중심 공립미술관으로 무료로 관람해요.",
+          "내설악예술인촌 입구에 있어 예술인촌 산책과 함께 둘러보기 좋아요.",
+          "기획전시 준비 기간엔 쉬어요 — 방문 전 홈페이지를 확인하세요."
+        ],
+        "url": "http://www.inama.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/50/3340450_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 38.1454974,
+        "lng": 128.2533049,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "inje-miracle-library",
+        "kind": "regular",
+        "title": "인제기적의도서관",
+        "region": "chungcheong",
+        "regionLabel": "강원 인제",
+        "env": "indoor",
+        "period": "어린이실 09:00~18:00 · 자료실·일반열람실 09:00~22:00 · 매주 금요일·법정공휴일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 강원특별자치도 인제군 인제읍 인제로140번길 52-7.",
+          "문의: 033-460-4321.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "2023년 6월 문을 연 국내 열일곱 번째 기적의 도서관이에요.",
+          "백자 항아리를 닮은 곡선 외벽과 원형 로비 나선 계단이 눈길을 끌어요.",
+          "계단마다 쿠션과 매트가 있어 어디서나 그림책을 펼칠 수 있어요."
+        ],
+        "url": "https://lib.inje.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/49/4074649_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.0619194,
+        "lng": 128.1706867,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "inje-haneulnaerin-center",
+        "kind": "regular",
+        "title": "인제 하늘내린센터",
+        "region": "chungcheong",
+        "regionLabel": "강원 인제",
+        "env": "indoor",
+        "period": "시설별 상이 (수영장·공연장·전시실·영화관) · 홈페이지 확인",
+        "fee": "공연·전시·시설별 상이",
+        "freeChild": "시설별 기준 상이",
+        "booking": "시설별 예매·현장 확인",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 강원특별자치도 인제군 인제읍 비봉로44번길 100.",
+          "문의: 033-460-8900.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "수영장·헬스장·탁구장이 있는 누리채와 공연·전시 공간이 모인 문화센터예요.",
+          "대공연장·전시실·영화관도 운영해요.",
+          "시설별 운영시간이 달라 홈페이지에서 확인하세요."
+        ],
+        "url": "https://www.injeart.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/95/3042495_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 38.0603713,
+        "lng": 128.1662343,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "naerincehon-pothole",
+        "kind": "regular",
+        "title": "내린천 포트홀 (강원평화지역 국가지질공원)",
+        "region": "chungcheong",
+        "regionLabel": "강원 인제",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 불가 (대중교통 이용)",
+        "parkingTips": [
+          "주소: 강원특별자치도 인제군 인제읍 내린천로 6090.",
+          "문의: 인제군청 관광과 033-460-4873.",
+          "주차 불가 (대중교통 이용)."
+        ],
+        "kidTips": [
+          "강원평화지역 국가지질공원 지질명소예요.",
+          "물살에 돌이 소용돌이치며 바위를 깎아 만든 돌개구멍(포트홀)을 볼 수 있어요.",
+          "내린천이 굽이치는 골짜기 풍경이 좋아요."
+        ],
+        "url": "http://koreadmz.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/31/4101931_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.0353123,
+        "lng": 128.2156305,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "goseong-unification-observatory-tower",
+        "kind": "regular",
+        "title": "고성통일전망타워",
+        "region": "chungcheong",
+        "regionLabel": "강원 고성",
+        "env": "outdoor",
+        "period": "춘추기 09:00~16:50 · 하절기 09:00~17:50 · 동절기 09:00~15:50 · 연중무휴",
+        "fee": "어른 3,000원 · 초등~고등학생·경로 1,500원 (단체 할인)",
+        "freeChild": "무료 기준은 현장 확인",
+        "booking": "현장 발권",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 강원특별자치도 고성군 현내면 금강산로 481.",
+          "문의: 033-682-0088.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "휴전선과 맞닿은 해발 70m 고지 전망대에서 금강산 구선봉·해금강이 보여요.",
+          "맑은 날엔 옥녀봉·채하봉·일출봉까지 보여요.",
+          "성모상·미륵불상·전진철탑과 장갑차·탱크 전시가 있어요."
+        ],
+        "url": "http://www.tongiltour.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/96/4180696_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 38.5147109,
+        "lng": 128.4173717,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hwajinpo-lagoon",
+        "kind": "regular",
+        "title": "화진포 (강원평화지역 국가지질공원)",
+        "region": "chungcheong",
+        "regionLabel": "강원 고성",
+        "env": "outdoor",
+        "period": "해변 상시 개방 (여름 06:00~24:00) · 역사안보전시관·생태박물관 하절기 09:00~18:00 / 동절기 09:00~17:30 · 연중무휴",
+        "fee": "화진포 해변 무료 · 역사안보전시관·생태박물관 성인 3,000원 / 어린이·청소년 2,300원",
+        "freeChild": "6세 이하 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료 (소형 약 100대)",
+        "parkingTips": [
+          "주소: 강원특별자치도 고성군 거진읍 현내면.",
+          "문의: 화진포관광안내소 033-680-3677.",
+          "주차 무료 (소형 약 100대)."
+        ],
+        "kidTips": [
+          "남한에서 가장 넓은 석호 화진포해변이에요.",
+          "역사안보전시관과 생태박물관이 함께 있어요.",
+          "고성군민과 6세 이하는 전시관도 무료예요."
+        ],
+        "url": "https://www.gwgs.go.kr/tour/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/4059877_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.4787852,
+        "lng": 128.4390957,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "goseong-wanggok-village",
+        "kind": "regular",
+        "title": "고성 왕곡마을",
+        "region": "chungcheong",
+        "regionLabel": "강원 고성",
+        "env": "outdoor",
+        "period": "09:00~18:00 · 연중무휴 (숙박 14:00 입실~11:00 퇴실)",
+        "fee": "숙박(한옥집) 비수기 40,000원~110,000원 · 관람료는 현장 확인",
+        "freeChild": "현장 확인",
+        "booking": "숙박은 홈페이지·전화 예약",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 강원특별자치도 고성군 왕곡마을길 41.",
+          "문의: 033-631-2120.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "석호 송지호와 오음산에 둘러싸인 골짜기 마을이에요.",
+          "왕곡천을 따라 전통 한옥들이 자리하고 있어요.",
+          "한옥집(백촌집·석문집 등)에서 숙박 체험을 할 수 있어요."
+        ],
+        "url": "http://www.wanggok.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/77/3555577_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.3405403,
+        "lng": 128.4995559,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "goseong-yuksongjeong-honggyo",
+        "kind": "regular",
+        "title": "고성 육송정 홍교",
+        "region": "chungcheong",
+        "regionLabel": "강원 고성",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 강원 고성군 간성읍 해상리.",
+          "문의: 고성군청 문화유산팀 033-680-3366.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "조선시대에 놓은 돌무지개다리(홍교)예요.",
+          "1748년 간성군읍지에도 기록된 오래된 다리예요.",
+          "해상리와 탑현리 경계 하천에 있어 잠깐 들르기 좋아요."
+        ],
+        "url": "https://www.gwgs.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/17/4120717_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 38.386647,
+        "lng": 128.398424,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "okcheon-geumgang-chinsu-park",
+        "kind": "regular",
+        "title": "옥천 금강 친수공원",
+        "region": "chungcheong",
+        "regionLabel": "충북 옥천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 충청북도 옥천군 동이면 금암리 1139.",
+          "문의: 043-730-3114.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "금강 둔치에 산책로·광장·주차장이 조성된 강변 공원이에요.",
+          "4~5월엔 8만여㎡ 둔치에 유채꽃이 만발해요.",
+          "여름 피서지로 좋아요."
+        ],
+        "url": "https://www.oc.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/09/3336309_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.2857,
+        "lng": 127.6444,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "okcheon-gueup-mural-village",
+        "kind": "regular",
+        "title": "옥천 구읍벽화마을",
+        "region": "chungcheong",
+        "regionLabel": "충북 옥천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청북도 옥천군 옥천읍 하계리.",
+          "문의: 옥천군 문화관광과 043-730-3404.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "시인 정지용이 태어난 하계리에 있는 벽화마을이에요.",
+          "담벼락마다 시인의 작품을 그림으로 그려 놨어요.",
+          "골목을 따라 천천히 걸으며 구경하기 좋아요."
+        ],
+        "url": "https://www.oc.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/46/3581946_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.3124984,
+        "lng": 127.5824983,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "okcheon-jangsu-village",
+        "kind": "regular",
+        "title": "옥천 장수마을",
+        "region": "chungcheong",
+        "regionLabel": "충북 옥천",
+        "env": "outdoor",
+        "period": "매일 10:00~16:00 · 연중무휴",
+        "fee": "체험별 5,000~20,000원 (대나무낚시 5,000원·전통떡 5,000원·천연염색 6,000원~)",
+        "freeChild": "체험별 기준 상이",
+        "booking": "체험은 전화 예약·현장 확인 (043-733-9453)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청북도 옥천군 청성면 장수로1길 79-1 (청성면).",
+          "문의: 043-733-9453.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "보청천과 구지봉 아래 산골 체험마을이에요.",
+          "대나무 낚시·전통 떡 만들기·천연염색 체험을 해요.",
+          "마을에 고인돌과 선돌이 있고 냇가에서 다슬기 잡이도 해요."
+        ],
+        "url": "https://tour.chungbuk.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/24/3334824_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.3157398,
+        "lng": 127.7435828,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "eumseong-life-sports-park",
+        "kind": "regular",
+        "title": "음성생활체육공원",
+        "region": "chungcheong",
+        "regionLabel": "충북 음성",
+        "env": "outdoor",
+        "period": "하절기(3~10월) 05:00~22:00 · 동절기(11~2월) 06:00~22:00 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청북도 음성군 음성읍 체육공원길 36.",
+          "문의: 음성군청 체육진흥과 시설운영팀 043-871-5909.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "어린이 놀이터와 농구장·풋살장·운동기구가 있는 체육공원이에요.",
+          "도심 가까워 산책과 운동을 함께 하기 좋아요."
+        ],
+        "url": "https://www.eumseong.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/89/4083789_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.9227426,
+        "lng": 127.6828785,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gyeryong-sagye-old-house",
+        "kind": "regular",
+        "title": "계룡 사계고택",
+        "region": "chungcheong",
+        "regionLabel": "충남 계룡",
+        "env": "outdoor",
+        "period": "하절기 09:00~18:00 · 동절기 09:00~17:00 · 매주 월요일 휴무",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청남도 계룡시 두마면 사계로 122-4.",
+          "문의: 042-840-2863.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "조선 중기 예학자 사계 김장생이 말년에 살던 집이에요.",
+          "충청남도 기념물 제190호로 지정돼 있어요.",
+          "안채 옆 협문을 지나면 연못과 괴목이 있는 안별당이 나와요."
+        ],
+        "url": "https://www.gyeryong.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/54/3333954_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.2655346,
+        "lng": 127.2713904,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumsan-eco-forest",
+        "kind": "regular",
+        "title": "금산생태숲",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료 (주차 30분 이하 무료, 60분 이하 600원, 1일 최대 7,000원)",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능 (유료 · 30분 이하 무료)",
+        "parkingTips": [
+          "주소: 충청남도 금산군 남이면 느티골길 228-17.",
+          "문의: 041-753-5706~7.",
+          "주차 가능 (유료 · 30분 이하 무료)."
+        ],
+        "kidTips": [
+          "금산산림문화타운 안에 있는 생태숲이에요.",
+          "103과 325속 545종의 식물을 동선 따라 학습할 수 있어요.",
+          "생태숲학습관·약이 되는 숲·생태연못이 있어요."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/93/3355793_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.0641901,
+        "lng": 127.3685271,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumsan-ginseng-hall",
+        "kind": "regular",
+        "title": "금산인삼관",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "indoor",
+        "period": "하절기 09:00~18:00 · 동절기 09:00~17:00 · 1월 1일·설·추석 당일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 충청남도 금산군 금산읍 인삼광장로 30.",
+          "문의: 041-750-2934.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "인삼 재배·도구·효능·음식을 전시하는 인삼 종합전시관이에요.",
+          "1층 로비에 금산인삼제 수상 인삼도 전시돼 있어요.",
+          "무료로 보고 주차도 무료예요."
+        ],
+        "url": "https://www.geumsan.go.kr/",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/70/3559770_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.0999669,
+        "lng": 127.5007119,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumsan-daragwon",
+        "kind": "regular",
+        "title": "금산다락원",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "indoor",
+        "period": "09:00~18:00 (시설별 상이) · 연중무휴 (시설별 상이)",
+        "fee": "공연·시설별 상이 · 청산 아트홀 전시 무료",
+        "freeChild": "공연별 기준 상이",
+        "booking": "공연은 예매·현장 확인",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 충청남도 금산군 금산로 1559 다락원.",
+          "문의: 교육 041-750-3505~7공연문의 041-750-3493스포츠센터 041-750-2925.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "704석 대공연장과 205석 소공연장이 있는 문화복합공간이에요.",
+          "청산 아트홀에서 무료 전시를 열어요.",
+          "청소년·어린이를 위한 공간도 마련돼 있어요."
+        ],
+        "url": "https://www.geumsan.go.kr/daragwon",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/96/3338396_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.1128013,
+        "lng": 127.4916652,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "geumsan-history-culture-museum",
+        "kind": "regular",
+        "title": "금산역사문화박물관",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "indoor",
+        "period": "09:00~18:00 · 매주 월요일·1월 1일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 충청남도 금산군 금산읍 금산로 1575.",
+          "문의: 041-750-2297.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "1층 금산 역사관, 2층 금산 생활 민속관으로 나뉘어요.",
+          "구석기부터 근현대까지 금산의 역사를 순서대로 봐요.",
+          "무료로 관람해요."
+        ],
+        "url": "https://www.geumsan.go.kr/site/museum/index.html",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/85/3559585_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.1141067,
+        "lng": 127.4918457,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "national-geumsan-recreation-forest",
+        "kind": "regular",
+        "title": "국립금산자연휴양림",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "outdoor",
+        "period": "숙박 15:00 입실~11:00 퇴실 · 매주 화요일 휴무",
+        "fee": "입장료·숙박료 별도 (숲속의집 4인 비수기 주중 58,000원~)",
+        "freeChild": "무료 기준은 공식 안내 확인",
+        "booking": "숙박은 foresttrip.go.kr 예약",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청남도 금산군 남이면 거북바위길 10-163.",
+          "문의: 041-754-0102.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "국산 원목 향이 감도는 숲속 휴양림이에요.",
+          "숲속의집·연립동 모든 객실에 침대가 있어요.",
+          "방문자안내센터와 평상에서 숲 여가를 즐길 수 있어요."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/89/4086889_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.0042858,
+        "lng": 127.4586028,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jeokbyeokgang-geumsan",
+        "kind": "regular",
+        "title": "적벽강 (금산)",
+        "region": "chungcheong",
+        "regionLabel": "충남 금산",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 충청남도 금산군 부리면 적벽강로 697.",
+          "문의: 041-750-2273.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "금산 10경 중 하나로 30m 넘는 붉은 절벽이 금강을 따라 이어져요.",
+          "수통리 앞 넓은 강변에서 적벽을 바라보기 좋아요.",
+          "물가 풍경을 잠깐 보며 쉬어 가기 좋은 길가 명소예요."
+        ],
+        "url": "http://www.geumsan.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/11/4295511_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.0507633,
+        "lng": 127.5911491,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jinan-scissors-museum",
+        "kind": "regular",
+        "title": "진안 가위박물관",
+        "region": "honam",
+        "regionLabel": "전북 진안",
+        "env": "indoor",
+        "period": "09:00~18:00 (입장 마감 17:30) · 매주 월요일·1월 1일·설·추석 당일 휴관",
+        "fee": "관람료는 현장 확인 (063-430-8744)",
+        "freeChild": "현장 확인",
+        "booking": "예약 없이 관람 (전시설명 전화 예약)",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 전북특별자치도 진안군 진안읍 마이산로 258.",
+          "문의: 063-430-8744~5 / 2324.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "동서양의 희귀 가위 1,500여 점을 모은 전문 박물관이에요.",
+          "용담댐 수몰지역에서 나온 고려 철제 가위가 계기가 됐어요.",
+          "1층에서 로마·중세 서양 가위와 시대별 동양 가위를 봐요."
+        ],
+        "url": "https://www.jinan.go.kr/scissormuseum",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/28/4168028_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.7660726,
+        "lng": 127.4150563,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "maisan-provincial-park",
+        "kind": "regular",
+        "title": "마이산도립공원",
+        "region": "honam",
+        "regionLabel": "전북 진안",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴 (기상에 따라 입산 통제 가능)",
+        "fee": "무료 (탑사 석탑문화재 관람료 성인 3,000원·중·고생 2,000원·초등 1,000원)",
+        "freeChild": "초등 1,000원 · 무료 기준은 현장 확인",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전북특별자치도 진안군 진안읍 마이산로 130.",
+          "문의: 마이산 관리사무소 063-430-8094~5.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "말의 귀를 닮은 암마이봉·수마이봉 두 봉우리가 마이산이에요.",
+          "탑사에는 돌로 쌓은 석탑군이 있어요.",
+          "금강과 섬진강 물길이 갈리는 산태극 수태극 자리예요."
+        ],
+        "url": "https://www.jinan.go.kr/maisan",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/65/3540865_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.7755086,
+        "lng": 127.4178591,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "unilam-banilam-valley",
+        "kind": "regular",
+        "title": "운일암반일암 계곡",
+        "region": "honam",
+        "regionLabel": "전북 진안",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전북특별자치도 진안군 주천면 동상주천로 1926.",
+          "문의: 063-430-8749.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "약 5km 계곡을 따라 기암절벽과 맑은 물이 이어져요.",
+          "용소바위·쪽두리바위·대불바위가 계곡을 따라 자리해요.",
+          "운일암반일암 구름다리도 함께 걸어 볼 수 있어요."
+        ],
+        "url": "https://www.jinan.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/71/4123571_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.9798155,
+        "lng": 127.3963251,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "national-jinan-highland-forest-healing",
+        "kind": "regular",
+        "title": "국립진안고원산림치유원 (국립지덕권산림치유원)",
+        "region": "honam",
+        "regionLabel": "전북 진안",
+        "env": "outdoor",
+        "period": "09:00~18:00 (준비시간 12:00~13:00) · 매월 첫째 주 월요일 휴무",
+        "fee": "프로그램·객실별 이용료 상이 (홈페이지 참조)",
+        "freeChild": "프로그램별 기준 상이",
+        "booking": "프로그램·숙박 예약 (홈페이지)",
+        "parkingShort": "주차 무료 (소형 약 50대)",
+        "parkingTips": [
+          "주소: 전북특별자치도 진안군 백운면 백운동로 473.",
+          "문의: 063-430-0500.",
+          "주차 무료 (소형 약 50대)."
+        ],
+        "kidTips": [
+          "해발 650m 백운동 계곡에 조성된 산림치유원이에요.",
+          "숲속 명상·노르딕워킹·해먹체험·다도 명상 프로그램이 있어요.",
+          "무료 주차장에 소형차 50여 대가 들어가요."
+        ],
+        "url": "https://www.fowi.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/73/3505973_image2_1.jpeg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.6798637,
+        "lng": 127.4397446,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangsu-history-exhibition-hall",
+        "kind": "regular",
+        "title": "장수역사전시관",
+        "region": "honam",
+        "regionLabel": "전북 장수",
+        "env": "indoor",
+        "period": "하절기(3~10월) 09:00~18:00 (입장 마감 17:00) · 동절기(11~2월) 09:00~16:00 (입장 마감 16:00) · 매주 월요일·설·추석 당일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 전북특별자치도 장수군 장계면 방천길 11.",
+          "문의: 063-350-1745.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "2023년 개관한 장수군 공립박물관이에요.",
+          "금강 발원지 장수의 역사와 문화유산을 전시해요.",
+          "어린이들이 역사문화를 쉽게 배우는 어린이전시실이 있어요."
+        ],
+        "url": "https://museum.jangsu.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/03/3338103_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.7304279,
+        "lng": 127.5883438,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "banghwadong-recreation-forest",
+        "kind": "regular",
+        "title": "방화동자연휴양림·가족휴가촌",
+        "region": "honam",
+        "regionLabel": "전북 장수",
+        "env": "outdoor",
+        "period": "휴양림 09:00~18:00 · 숙박 14:00 입실~11:00 퇴실 · 연중무휴",
+        "fee": "입장·숙박 별도 (휴양관 48,000원~ · 오토캠핑 30,000원~)",
+        "freeChild": "현장 확인",
+        "booking": "숙박·캠핑은 foresttrip.go.kr 예약",
+        "parkingShort": "주차 유료 (15인승 이하 3,000원)",
+        "parkingTips": [
+          "주소: 전북특별자치도 장수군 번암면 방화동로 778.",
+          "문의: - 사무실 (숲해설) 063-350-2474 - 목재문화 체험장 063-353-5454.",
+          "주차 유료 (15인승 이하 3,000원)."
+        ],
+        "kidTips": [
+          "장안산 방화동계곡에 조성된 휴양림이에요.",
+          "방화폭포와 산림욕장, 깨끗한 계곡이 이어져요.",
+          "가족휴가촌에는 오토캠핑·카라반·데크 사이트가 있어요."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/04/3555104_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.5897144,
+        "lng": 127.5290868,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangsu-nongae-birthplace-village",
+        "kind": "regular",
+        "title": "장수 논개생가마을",
+        "region": "honam",
+        "regionLabel": "전북 장수",
+        "env": "outdoor",
+        "period": "09:00~18:00 · 연중무휴 (예약제 운영 — 방문 전 전화 예약)",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "전화 예약 필수 (063-352-5465)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전북특별자치도 장수군 장계면 논개생가길 21-5.",
+          "문의: 논개생가마을 063-352-5465 논개생가지관광안내소 063-352-2550.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "임진왜란 때 주논개가 태어난 마을이에요.",
+          "초가집 생가와 의랑루·단아정·연못이 조성돼 있어요.",
+          "방문 전 전화 예약이 꼭 필요해요."
+        ],
+        "url": "https://www.jangsu.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/21/3557421_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.6782972,
+        "lng": 127.6204341,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwangyang-maehwa-culture-hall",
+        "kind": "regular",
+        "title": "광양매화문화관",
+        "region": "honam",
+        "regionLabel": "전남 광양",
+        "env": "indoor",
+        "period": "10:30~17:00 · 매주 월요일 휴무",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 광양시 다압면 지막1길 21.",
+          "문의: 061-772-4066.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "매화마을 안에 있는 매화·매실 전시관이에요.",
+          "매화 꽃잎을 닮은 외관과 작은 정원이 있어요.",
+          "1층 매실판매장·휴게공간, 2층 매화전시관으로 이뤄져요."
+        ],
+        "url": "https://gwangyang.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/05/3345105_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.0767064,
+        "lng": 127.7181019,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwangyang-jangdo-museum",
+        "kind": "regular",
+        "title": "광양장도박물관",
+        "region": "honam",
+        "regionLabel": "전남 광양",
+        "env": "indoor",
+        "period": "09:30~17:30 · 개관기념일(1월 24일)·공휴일 휴무",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 광양시 매천로 771 광양장도전수관.",
+          "문의: 061-762-4853.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "몸에 지니던 작은 칼 '장도'를 전시하는 박물관이에요.",
+          "1층에 옛 공방 모형과 다양한 장도가 있어요.",
+          "장도장의 솜씨를 직접 볼 수 있어요."
+        ],
+        "url": "https://blog.naver.com/jangdojang60",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/87/3345087_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.9768213,
+        "lng": 127.5805535,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "gwangyang-ongnyongsa-camellia-forest",
+        "kind": "regular",
+        "title": "광양 옥룡사 동백나무 숲",
+        "region": "honam",
+        "regionLabel": "전남 광양",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 광양시 옥룡면 백계1길 71.",
+          "문의: 광양시청 문화예술과 061-797-2418.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "선각 국사 도선이 35년간 머문 옥룡사지 주변 동백나무 숲이에요.",
+          "겨울~봄 동백꽃이 필 때 걷기 좋아요.",
+          "천년 불교 성지의 옛 터를 함께 볼 수 있어요."
+        ],
+        "url": "https://gwangyang.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/84/4136984_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.0472884,
+        "lng": 127.6060584,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangheung-dam-water-culture-hall",
+        "kind": "regular",
+        "title": "장흥다목적댐 물 문화관",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "indoor",
+        "period": "10:00~17:00 · 매주 일요일·월요일·법정공휴일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 유치면 지천길 52-227.",
+          "문의: 061-860-3302.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "원통형 전망대가 눈에 띄는 장흥댐 물 문화관이에요.",
+          "워터리움에서 물 정수와 수력 발전 과정을 체험으로 배워요.",
+          "독도 실시간 영상과 장흥 지역 작가 작품도 볼 수 있어요."
+        ],
+        "url": "https://www.kwater.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/34/3592534_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.7533663,
+        "lng": 126.8839275,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangheungdam-sinpung-reed-wetland",
+        "kind": "regular",
+        "title": "장흥댐 신풍갈대습지",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 유치면 신풍리.",
+          "문의: 장흥군청 수도사업소 061-860-6694.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "장흥댐 수질을 지키려 만든 생태 습지 공원이에요.",
+          "전망대와 관찰로를 따라 갈대·억새·연꽃을 봐요.",
+          "가을 풍경이 아름다워 걷기 좋아요."
+        ],
+        "url": "https://www.jangheung.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/65/3081665_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.800643,
+        "lng": 126.840234,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangsu-beetle-village",
+        "kind": "regular",
+        "title": "장수풍뎅이마을",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "outdoor",
+        "period": "상시 개방 (체험 프로그램별 시간 상이)",
+        "fee": "체험 프로그램별 상이 (장수풍뎅이 구입비 별도)",
+        "freeChild": "체험별 기준 상이",
+        "booking": "체험은 전화·현장 확인 (061-863-6341)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 유치면 반월리.",
+          "문의: 061-863-6341.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "장흥댐 최상류 청정 지역의 농촌체험마을이에요.",
+          "표고버섯 학습장·생태체험장·장수풍뎅이 사육장이 있어요.",
+          "여름엔 장수풍뎅이와 장수하늘소, 냇가 다슬기 잡이를 즐겨요."
+        ],
+        "url": "https://www.jangheung.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/66/3054966_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.8115083,
+        "lng": 126.8131772,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jangheung-donghak-memorial-hall",
+        "kind": "regular",
+        "title": "장흥 동학농민혁명기념관",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "indoor",
+        "period": "09:00~17:00 · 매주 월요일·1월 1일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 장흥읍 읍성로 2.",
+          "문의: 061-864-6531.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "동학농민혁명 4대 전적지 중 최후·최대 격전지였던 석대에 있어요.",
+          "동학 농민군과 일본군이 쓰던 무기와 고문서를 전시해요.",
+          "무료로 보고 주차도 무료예요."
+        ],
+        "url": "https://www.jangheung.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/73/3516573_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 34.6691163,
+        "lng": 126.8954499,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "borimsa-temple",
+        "kind": "regular",
+        "title": "보림사 (장흥)",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "outdoor",
+        "period": "06:00~18:00 · 연중무휴 (18시 이후 제한적 이용)",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 유치면 보림사로 224.",
+          "문의: 061-864-2055.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "동양 3대 보림 중 하나로 선종이 처음 자리 잡은 고찰이에요.",
+          "가지산 봉덕계곡에 있어 계곡 산책과 함께 둘러보기 좋아요.",
+          "통일신라 때의 3층석탑과 오래된 불상이 남아 있어요."
+        ],
+        "url": "https://www.jangheung.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/15/4096815_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 34.8079601,
+        "lng": 126.8966277,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongwansan-camellia-eco-forest",
+        "kind": "regular",
+        "title": "천관산동백생태숲",
+        "region": "honam",
+        "regionLabel": "전남 장흥",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능 (천관산 자연휴양림 주차장)",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 장흥군 관산읍 칠관로 842-1150.",
+          "문의: 061-867-6974.",
+          "주차 가능 (천관산 자연휴양림 주차장)."
+        ],
+        "kidTips": [
+          "50~200년 된 동백나무 2만여 그루가 20ha를 이루는 국내 최대 동백 군락이에요.",
+          "숲 가장자리 도로와 계곡을 따라 길이 이어져요.",
+          "겨울~봄 동백꽃 필 때 걷기 좋아요."
+        ],
+        "url": "https://www.jangheung.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/75/3351075_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.5452731,
+        "lng": 126.899656,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeonggwang-bulggap-theme-park",
+        "kind": "regular",
+        "title": "영광불갑테마공원",
+        "region": "honam",
+        "regionLabel": "전남 영광",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 영광군 불갑면 금계리 629-4.",
+          "문의: 영광군청 관광관리과 061-350-4613.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "불갑사 입구에서 차로 5분 거리 수생식물 테마공원이에요.",
+          "직경 16m 천년방아 물레방아가 한눈에 들어와요.",
+          "연못 위 나무데크다리와 수변 데크길을 걸어요."
+        ],
+        "url": "https://tour.yeonggwang.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/25/3025425_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.215948,
+        "lng": 126.5286,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "bulggapsa-temple",
+        "kind": "regular",
+        "title": "불갑사 (영광)",
+        "region": "honam",
+        "regionLabel": "전남 영광",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 영광군 불갑면 불갑사로 450.",
+          "문의: 불갑사 061-352-8097 불갑사 관광안내소 061-350-4889.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "백제 침류왕 때 불교 전래와 함께 세운 첫 법당 자리로 전해져요.",
+          "가을이면 불갑산 기슭 상사화 군락이 장관이에요.",
+          "대웅전과 천왕문 등 조선 중기 이후 건물이 남아 있어요."
+        ],
+        "url": "https://tour.yeonggwang.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/4057242_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.2007327,
+        "lng": 126.5494536,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeonggwang-wind-farm",
+        "kind": "regular",
+        "title": "영광풍력발전단지",
+        "region": "honam",
+        "regionLabel": "전남 영광",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 영광군 염산면 송암리.",
+          "문의: 070-4915-8800.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "백수해안도로를 따라 하얀 풍력발전기 78기가 서 있어요.",
+          "차로 지나며 구경하거나 잠깐 세워 산책하기 좋아요.",
+          "국내 최대 크기 풍력발전기도 연구·시험 중이에요."
+        ],
+        "url": "http://www.ygwindpower.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/61/4057561_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.2443831,
+        "lng": 126.3446488,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "yeonggwang-bridge",
+        "kind": "regular",
+        "title": "영광대교",
+        "region": "honam",
+        "regionLabel": "전남 영광",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 영광군 백수읍.",
+          "문의: 061-350-5114.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "백수읍과 홍농읍을 잇는 2016년 완공 다리예요.",
+          "서해랑길 영광 39길 코스가 이 다리를 지나요.",
+          "주경간장 약 320m 대교가 바다 위에 길게 뻗어 있어요."
+        ],
+        "url": "https://tour.yeonggwang.go.kr/main",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/21/3378921_image2_1.JPG",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.3644388,
+        "lng": 126.419323,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jindogae-theme-park",
+        "kind": "regular",
+        "title": "진도개테마파크",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "outdoor",
+        "period": "09:00~18:00 (진도개 홍보관 09:00~17:00 · 진돌이 하우스·놀이터 09:00~18:00)",
+        "fee": "관람료는 현장 확인",
+        "freeChild": "현장 확인",
+        "booking": "예약 없음",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 진도읍 성죽골길 30.",
+          "문의: 061-540-6308.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "천연기념물 진돗개를 만나는 테마파크예요.",
+          "진돗개 홍보관·경주장·어질리티장과 어린이 썰매장이 있어요.",
+          "매일 진돗개 도그 스포츠를 볼 수 있어요."
+        ],
+        "url": "https://www.jindo.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/45/2732645_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.4823578,
+        "lng": 126.2785633,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jindo-tower",
+        "kind": "regular",
+        "title": "진도타워",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "outdoor",
+        "period": "하절기(3~10월) 09:00~18:00 · 동절기(11~2월) 09:00~17:00 (매표는 30분 전 마감) · 연중무휴",
+        "fee": "1,000원 (어린이·청소년 요금은 현장 확인)",
+        "freeChild": "무료 기준은 현장 확인",
+        "booking": "현장 발권",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 군내면 만금길 112-41.",
+          "문의: 061-542-0990.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "진도대교가 보이는 망금산 정상 전망타워예요.",
+          "카페테리아·레스토랑이 있어 쉬어 가기 좋아요.",
+          "다도해 풍경을 한눈에 볼 수 있어요."
+        ],
+        "url": "https://www.jindo.go.kr/tour/main.cs",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/57/4181857_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 34.5659705,
+        "lng": 126.302498,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "national-jindo-recreation-forest",
+        "kind": "regular",
+        "title": "국립진도자연휴양림",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "outdoor",
+        "period": "시설별 상이 (전화·홈페이지 확인) · 매주 화요일 휴무",
+        "fee": "입장 무료 · 숙박·시설 이용료 별도",
+        "freeChild": "전 연령 무료",
+        "booking": "숙박은 홈페이지 예약 필수",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 임회면 동령개길 1-92.",
+          "문의: 061-542-2346.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "다도해와 진도 명소들이 가까운 국립휴양림이에요.",
+          "숲속의집·산림문화휴양관·목공예 체험관이 있어요.",
+          "잔디광장과 데크로드를 걸으며 쉬기 좋아요."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/82/3592482_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.3575349,
+        "lng": 126.1864361,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jindo-maritime-safety-hall",
+        "kind": "regular",
+        "title": "진도국민해양안전관",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "indoor",
+        "period": "09:00~18:00 · 매주 일요일·공휴일·매월 셋째 월요일 휴관",
+        "fee": "수조체험 개인 4,000원 · 단체 3,000원 · 진도군민 2,000원",
+        "freeChild": "미취학 아동 무료",
+        "booking": "현장 접수",
+        "parkingShort": "주차 가능 (소형 약 75대)",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 임회면 진도항길 161.",
+          "문의: 061-544-3224.",
+          "주차 가능 (소형 약 75대)."
+        ],
+        "kidTips": [
+          "생존수영·선박 대피·익수자 구조를 체험으로 배우는 해양안전 교육관이에요.",
+          "응급처치·소화기·지진·풍수해 대응 체험도 있어요.",
+          "미취학 아동은 무료예요."
+        ],
+        "url": "https://www.jindo.go.kr/safety/index.do",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/77/4123377_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.3703439,
+        "lng": 126.1390701,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jindo-unrimsanbang",
+        "kind": "regular",
+        "title": "진도 운림산방",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "outdoor",
+        "period": "하절기(3~10월) 09:00~18:00 · 동절기(11~2월) 09:00~17:00 (관람 30분 전 매표 마감) · 연중무휴",
+        "fee": "성인 2,000원 · 청소년·군인 1,000원 · 어린이 800원",
+        "freeChild": "만 6세 이하 무료 (진도군민 무료)",
+        "booking": "현장 매표",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 의신면 운림산방로 315.",
+          "문의: 061-540-6262.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "조선 후기 남화 대가 소치 허련이 그림을 그리던 화실이에요.",
+          "'ㄷ'자 기와집과 연못 정원이 남아 있어요.",
+          "진도가 낳은 서화 예술을 느낄 수 있는 곳이에요."
+        ],
+        "url": "https://www.jindo.go.kr/tour/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/16/3469716_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 34.4664129,
+        "lng": 126.3083637,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jindo-museum-of-modern-art",
+        "kind": "regular",
+        "title": "진도 현대미술관",
+        "region": "honam",
+        "regionLabel": "전남 진도",
+        "env": "indoor",
+        "period": "10:00~18:00 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 전남광주통합특별시 진도군 진도읍 교동5길 30.",
+          "문의: 061-541-6711.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "진도 문화원을 리모델링한 미술관이에요.",
+          "1층 체험실에서 미술 체험을 할 수 있어요.",
+          "2층 전시실에서 진도 출신 작가들의 작품을 봐요."
+        ],
+        "url": "https://www.jindo.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/86/3081686_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 34.4848565,
+        "lng": 126.2592679,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongsong-jusanji",
+        "kind": "regular",
+        "title": "주산지 (청송 국가지질공원)",
+        "region": "yeongnam",
+        "regionLabel": "경북 청송",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상북도 청송군 주왕산면 주산지리 73.",
+          "문의: 주왕산국립공원사무소 절골분소 054-873-0019.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "1721년 완공된 저수지로 2013년 명승이 됐어요.",
+          "저수지의 왕버들과 주변 숲이 물에 비쳐 계절마다 풍경이 달라요.",
+          "새벽 물안개 풍경이 유명해요."
+        ],
+        "url": "https://csgeop.cs.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/72/3526072_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.3627197,
+        "lng": 129.1898218,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongsong-solgi-hot-spring",
+        "kind": "regular",
+        "title": "청송솔기온천",
+        "region": "yeongnam",
+        "regionLabel": "경북 청송",
+        "env": "indoor",
+        "period": "06:00~20:00 · 연중무휴",
+        "fee": "대인 10,000원 · 소인 6,000원 (호텔 투숙객 6,000원 · 지역민 대인 8,000원)",
+        "freeChild": "소인 6,000원",
+        "booking": "현장 매표",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상북도 청송군 청송읍 중앙로 315.",
+          "문의: 0507-1316-7024.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "주왕산 관광호텔이 운영하는 온천이에요.",
+          "pH 9.58 알칼리성 중탄산나트륨천이에요.",
+          "지하 710m에서 끌어올린 온천수예요."
+        ],
+        "url": "http://www.juwangspahotel.co.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/66/3407666_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.4361315,
+        "lng": 129.062628,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "sonobel-cheongsong-solsaem-spa",
+        "kind": "regular",
+        "title": "소노벨 청송 솔샘온천",
+        "region": "yeongnam",
+        "regionLabel": "경북 청송",
+        "env": "indoor",
+        "period": "07:00~21:00 (휴게시간 13:00~14:00) · 연중무휴",
+        "fee": "대인 20,000원 · 소인 15,000원 (세부 요금은 홈페이지 확인)",
+        "freeChild": "소인 15,000원",
+        "booking": "현장·홈페이지 요금 확인",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 경상북도 청송군 주왕산면 소노로 38 소노벨 청송 지하3층.",
+          "문의: 1588-4888.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "소노벨 청송 리조트 안 온천이에요.",
+          "히노끼탕과 드림베스, 넥샤워 등 수중 마사지 시설이 있어요.",
+          "두 곳의 온천에서 하루 570톤을 끌어올려요."
+        ],
+        "url": "https://www.sonohotelsresorts.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/01/3407401_image2_1.png",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 36.3766465,
+        "lng": 129.1103768,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongsong-yasong-art-museum",
+        "kind": "regular",
+        "title": "군립청송야송미술관",
+        "region": "yeongnam",
+        "regionLabel": "경북 청송",
+        "env": "indoor",
+        "period": "10:00~18:00 · 매주 월요일·1월 1일·설·추석 연휴 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람 (단체 예약 가능)",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 경상북도 청송군 진보면 경동로 5162.",
+          "문의: 054-870-6536.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "폐교한 신촌초등학교를 고친 미술관이에요.",
+          "한국화가 야송 이원좌 화백이 기증한 작품 350점이 있어요.",
+          "미술도서관·미술교육장·야외조각장이 있어요."
+        ],
+        "url": "https://www.cs.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/45/3520045_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.505857,
+        "lng": 129.1192011,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongsong-deokcheon-village",
+        "kind": "regular",
+        "title": "청송 덕천마을",
+        "region": "yeongnam",
+        "regionLabel": "경북 청송",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴 (체험은 사전 예약)",
+        "fee": "무료 (체험 프로그램 별도)",
+        "freeChild": "전 연령 무료",
+        "booking": "체험은 사전 예약",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상북도 청송군 파천면 덕천길 89.",
+          "문의: 054-873-7686.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "슬로시티 덕천마을은 청송 심씨 집성촌이에요.",
+          "99칸 송소고택 등 고택 7채가 남아 있어요.",
+          "농촌 전통 체험을 하려면 미리 예약하세요."
+        ],
+        "url": "https://www.cs.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/09/3531309_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 36.4407684,
+        "lng": 129.0275265,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "national-cheongdo-forest-center",
+        "kind": "regular",
+        "title": "국립청도숲체원",
+        "region": "yeongnam",
+        "regionLabel": "경북 청도",
+        "env": "outdoor",
+        "period": "숙박 15:00 입실~11:00 퇴실 · 매월 첫째 월요일 휴무",
+        "fee": "입장 무료 · 숙박 비수기 주중 36,000원~ · 주차 무료",
+        "freeChild": "전 연령 무료",
+        "booking": "숙박·프로그램 예약 (sooperang.go.kr)",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 경상북도 청도군 운문면 운문로 755.",
+          "문의: 054-371-7580.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "가지산 아래 국가산림교육센터예요.",
+          "주차장에서 본부까지 1.5km 무장애 나눔길 데크로드가 이어져요.",
+          "숲체험·산림교육 프로그램을 운영해요."
+        ],
+        "url": "https://www.sooperang.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/05/3033005_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.6492804,
+        "lng": 129.0282168,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongdo-bullfight-media-hall",
+        "kind": "regular",
+        "title": "청도소싸움미디어체험관",
+        "region": "yeongnam",
+        "regionLabel": "경북 청도",
+        "env": "indoor",
+        "period": "하절기(3~11월) 09:30~17:30 (입장 마감 17:00) · 동절기(12~2월) 09:30~17:00 (입장 마감 16:30) · 매주 월요일·1월 1일·설·추석 당일 휴관",
+        "fee": "일반 3,000원 · 청소년·어린이(3세~만 18세) 2,000원",
+        "freeChild": "36개월 이하 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상북도 청도군 화양읍 남성현로 346.",
+          "문의: 054-373-9612.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "전통 소싸움을 미디어로 체험하는 전시관이에요.",
+          "4D체험관과 소와 체력단련을 하는 체험장이 있어요.",
+          "유아놀이관이 있어 아이와 보기 좋아요."
+        ],
+        "url": "https://www.cheongdo.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/4119442_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.6852253,
+        "lng": 128.7242012,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "cheongdo-eupseong",
+        "kind": "regular",
+        "title": "청도읍성",
+        "region": "yeongnam",
+        "regionLabel": "경북 청도",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴 (문화해설사 안내)",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상북도 청도군 화양읍 동상리.",
+          "문의: 054-370-6062.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "둘레 약 1.8km의 평산성으로 1590년 돌로 고쳐 쌓았어요.",
+          "동문과 서문 사이 옛 큰길이 지나던 교통 요지였어요.",
+          "성벽을 따라 가볍게 산책하기 좋아요."
+        ],
+        "url": "https://www.cheongdo.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/50/4118450_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.6508091,
+        "lng": 128.7065879,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hadong-songnim-park",
+        "kind": "regular",
+        "title": "하동송림공원",
+        "region": "yeongnam",
+        "regionLabel": "경남 하동",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 무료",
+        "parkingTips": [
+          "주소: 경상남도 하동군 하동읍 광평리 440-5.",
+          "문의: 055-880-2475.",
+          "주차 무료."
+        ],
+        "kidTips": [
+          "1745년 해풍과 모래바람을 막으려 조성한 소나무 숲이에요.",
+          "260년 넘은 노송 약 900그루가 섬진강·백사장과 어우러져요.",
+          "강변 산책로를 따라 걷기 좋아요."
+        ],
+        "url": "https://www.hadong.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource_photo/78/3312678_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.0627,
+        "lng": 127.7445,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hadong-cypress-recreation-forest",
+        "kind": "regular",
+        "title": "하동 편백자연휴양림",
+        "region": "yeongnam",
+        "regionLabel": "경남 하동",
+        "env": "outdoor",
+        "period": "숙박 15:00 입실~11:00 퇴실 · 연중무휴",
+        "fee": "입장 성인 1,000원 · 청소년 600원 · 어린이 300원 (숙박·글램핑 별도)",
+        "freeChild": "어린이 300원",
+        "booking": "숙박은 foresttrip.go.kr 예약",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 하동군 옥종면 돌고지로 1088-51.",
+          "문의: 070-8994-0717.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "2020년 여름 개장한 편백나무 숲 휴양림이에요.",
+          "빽빽한 편백 숲길에서 피톤치드를 마음껏 느껴요.",
+          "숲속의집과 글램핑장이 있어요."
+        ],
+        "url": "https://www.foresttrip.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/55/3530855_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.1861873,
+        "lng": 127.8401681,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hadong-samsin-green-tea-village",
+        "kind": "regular",
+        "title": "하동 삼신녹차마을",
+        "region": "yeongnam",
+        "regionLabel": "경남 하동",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴 (체험 시간은 전화 확인)",
+        "fee": "야생녹차체험 성인 30,000원 · 어린이 20,000원",
+        "freeChild": "어린이 20,000원",
+        "booking": "체험은 전화 예약 (0507-1397-1173)",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 경상남도 하동군 화개면 삼신길 6.",
+          "문의: 삼신녹차마을 녹차체험장 0507-1397-1173.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "지리산과 섬진강 사이에서 지리산 야생 녹차를 키우는 마을이에요.",
+          "녹차 체험 프로그램을 운영해요.",
+          "계절 특산품인 고로쇠·매실·밤도 팔아요."
+        ],
+        "url": "https://www.hadong.go.kr/tour.web",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/24/3530924_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.2101272,
+        "lng": 127.6375065,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hadong-park",
+        "kind": "regular",
+        "title": "하동공원",
+        "region": "yeongnam",
+        "regionLabel": "경남 하동",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 하동군 하동읍 읍내리.",
+          "문의: 055-880-2375.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "섬진강변을 따라 있는 하동공원이에요.",
+          "전망대에서 하동읍과 광양 다압면까지 내려다보여요.",
+          "1870년 옮겨 세운 섬호정과 솔숲광장이 있어요."
+        ],
+        "url": "https://www.hadong.go.kr/tour.web",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/42/3549642_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.0682,
+        "lng": 127.7453,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hadong-mokdo-park",
+        "kind": "regular",
+        "title": "하동목도공원",
+        "region": "yeongnam",
+        "regionLabel": "경남 하동",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 하동군 하동읍 목도리 47-5.",
+          "문의: 하동군청 관광진흥과 055-880-2375.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "옛 하동포구를 기념해 2002년 조성한 공원이에요.",
+          "섬진강변 소나무 숲과 강변 산책로가 이어져요.",
+          "드라마 '허준' 촬영지 안내판과 배 모양 알림판이 있어요."
+        ],
+        "url": "https://www.hadong.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/49/3549749_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.0299,
+        "lng": 127.7769,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "sancheong-donguibogam-village",
+        "kind": "regular",
+        "title": "산청 동의보감촌",
+        "region": "yeongnam",
+        "regionLabel": "경남 산청",
+        "env": "outdoor",
+        "period": "09:00~18:00 (매표 마감 17:00) · 동의보감촌 연중무휴 · 주제관·한의학박물관은 매주 월요일·1월 1일·설·추석 휴관",
+        "fee": "주제관·한의학박물관 어른 2,000원 · 청소년/군인 1,500원 · 어린이 1,000원 (단체 할인)",
+        "freeChild": "어린이 1,000원 · 산청군민 무료",
+        "booking": "현장 매표",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 산청군 금서면 동의보감로555번길 45-6.",
+          "문의: 055-970-7216.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "한방을 테마로 한 건강 체험 관광지예요.",
+          "한방온열체험·약초향 주머니 만들기·어의·의녀복 입기·한방족욕을 해요.",
+          "한의학박물관과 한방기체험장, 한방테마공원이 모여 있어요."
+        ],
+        "url": "https://donguibogam-village.sancheong.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/22/4090422_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.441066,
+        "lng": 127.8293594,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "sancheong-museum",
+        "kind": "regular",
+        "title": "산청박물관",
+        "region": "yeongnam",
+        "regionLabel": "경남 산청",
+        "env": "indoor",
+        "period": "하절기(3~10월) 09:00~18:00 (입장 마감 17:00) · 동절기(11~2월) 09:00~17:00 (입장 마감 16:00) · 매주 월요일·설·추석·1월 1일 휴관",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없이 관람 (어린이·청소년 체험은 전화 예약)",
+        "parkingShort": "주차 정보는 공식 안내 확인",
+        "parkingTips": [
+          "주소: 경상남도 산청군 생초면 산수로 1064.",
+          "문의: 070-8990-2133.",
+          "주차 정보는 공식 안내 확인."
+        ],
+        "kidTips": [
+          "생초국제조각공원 안에 있는 공립박물관이에요.",
+          "어린이박물관학교·학예사 진로체험 같은 교육 프로그램을 운영해요.",
+          "생초고분군과 현대 조각 작품을 함께 볼 수 있어요."
+        ],
+        "url": "https://www.sancheong.go.kr/schmuseum",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/03/4152003_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.4915,
+        "lng": 127.8311,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "jirisan-national-park-sancheong",
+        "kind": "regular",
+        "title": "지리산국립공원 (산청)",
+        "region": "yeongnam",
+        "regionLabel": "경남 산청",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 산청군 시천면 남명로 376.",
+          "문의: 지리산국립공원 경남사무소 055-970-1000.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "국립공원 중 가장 넓은 산악형 국립공원이에요.",
+          "1967년 우리나라 첫 국립공원으로 지정됐어요.",
+          "지리산 둘레길과 탐방로가 이어져 있어요."
+        ],
+        "url": "http://jiri.knps.or.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/76/3532476_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.2694998,
+        "lng": 127.8531617,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hamyang-mullebanga-ricecake-village",
+        "kind": "regular",
+        "title": "함양 물레방아떡마을",
+        "region": "yeongnam",
+        "regionLabel": "경남 함양",
+        "env": "indoor",
+        "period": "09:00~17:00 · 연중무휴",
+        "fee": "체험료 별도 (인절미 만들기 1인 8,000원 · 떡케이크 10,000원 · 피자 10,000원)",
+        "freeChild": "현장 확인",
+        "booking": "체험은 전화 예약 (055-963-6649)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 함양군 안의면 신안길 53.",
+          "문의: 055-963-6649.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "연암 박지원이 처음 물레방아를 설치한 마을이에요.",
+          "인절미·떡케이크·피자·쿠키 만들기 체험을 해요.",
+          "마을 앞 솔숲과 용추계곡이 가까워요."
+        ],
+        "url": "https://www.hygn.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/89/3538289_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.6508212,
+        "lng": 127.7985552,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hamyang-hwarimdong-geoyeonjeong",
+        "kind": "regular",
+        "title": "함양 화림동 거연정 일원",
+        "region": "yeongnam",
+        "regionLabel": "경남 함양",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 함양군 서하면 육십령로 2582.",
+          "문의: 함양군 관광안내소 055-960-5756.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "남강천 암반 위에 세운 정자 거연정이 있는 계곡이에요.",
+          "거연정·농월정·용유담이 이어지는 화림동계곡 절경이에요.",
+          "1640년 처음 억새로 누정을 지은 자리예요."
+        ],
+        "url": "https://www.hygn.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/82/4085382_image2_1.JPG",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.6267554,
+        "lng": 127.7376355,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hapcheon-garden-theme-park",
+        "kind": "regular",
+        "title": "합천 정원테마파크",
+        "region": "yeongnam",
+        "regionLabel": "경남 합천",
+        "env": "outdoor",
+        "period": "하절기(3~10월) 09:00~18:00 · 동절기(11~2월) 09:00~17:00 (폐장 1시간 전 입장 마감) · 매주 월요일(공휴일이면 다음 날) 휴관",
+        "fee": "어른 5,000원 · 학생·군인·어린이 3,000원 (단체 할인)",
+        "freeChild": "어린이 3,000원 · 장애인·국가유공자 무료",
+        "booking": "현장 발권",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 합천군 용주면 합천호수로 777.",
+          "문의: 055-930-8633.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "합천영상테마파크 안에 있는 정원테마파크예요.",
+          "합천의 청와대라 불리는 청와대 모형 건물과 한국정원이 있어요.",
+          "영상테마파크에서 도보 20분 또는 모노레일로 7분이에요."
+        ],
+        "url": "https://hcmoviethemepark.com",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/28/4147428_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.5548,
+        "lng": 128.074,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hapcheon-wood-culture-center",
+        "kind": "regular",
+        "title": "합천목재문화체험장",
+        "region": "yeongnam",
+        "regionLabel": "경남 합천",
+        "env": "indoor",
+        "period": "09:00~17:00 (준비시간 12:00~13:00) · 매주 월요일 휴무",
+        "fee": "입장 무료 · 목공체험 연필통 8,000원 · 자동차 7,000원 · 문패 6,000원",
+        "freeChild": "전 연령 무료 (체험 재료비 별도)",
+        "booking": "현장 접수 (체험 시간 확인)",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 합천군 용주면 합천호수로 757.",
+          "문의: 055-930-8636.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "영상테마파크 안에 있는 목재 체험 공간이에요.",
+          "나무 뿌리·줄기·열매로 숲과 식물을 배우는 우드랜드가 있어요.",
+          "연필통·자동차·문패 만들기 체험을 해요."
+        ],
+        "url": "https://www.hc.go.kr/tour.web",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/27/3573127_image2_1.jpg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+        "lat": 35.5493,
+        "lng": 128.0717,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hapcheon-lake",
+        "kind": "regular",
+        "title": "합천호",
+        "region": "yeongnam",
+        "regionLabel": "경남 합천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 합천군 봉산면 송림리.",
+          "문의: 합천군청 관광진흥과 055-930-4663.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "1988년 합천댐을 만들며 생긴 인공호수예요.",
+          "둘레길에 벚나무가 길게 이어져 봄 벚꽃길이 예뻐요.",
+          "호수 전망을 보며 드라이브하기 좋아요."
+        ],
+        "url": "https://www.hc.go.kr/tour",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/01/4147401_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.5953,
+        "lng": 128.0347,
+        "ages": [
+          "baby",
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
+      },
+      {
+        "id": "hapcheon-meteorite-crater",
+        "kind": "regular",
+        "title": "합천 운석충돌구",
+        "region": "yeongnam",
+        "regionLabel": "경남 합천",
+        "env": "outdoor",
+        "period": "상시 개방 · 연중무휴",
+        "fee": "무료",
+        "freeChild": "전 연령 무료",
+        "booking": "예약 없음",
+        "parkingShort": "주차 가능",
+        "parkingTips": [
+          "주소: 경상남도 합천군 초계면 원당리 산42.",
+          "문의: 055-930-4692.",
+          "주차 가능."
+        ],
+        "kidTips": [
+          "약 5만 년 전 운석이 떨어져 생긴 충돌구예요.",
+          "충돌구 가장자리를 높은 산지가 둘러싸고 있어요.",
+          "호수 퇴적층이 70m 넘게 쌓인 지질 명소예요."
+        ],
+        "url": "https://www.hc.go.kr",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/82/3584982_image2_1.jpg",
+        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "imageLicense": "type1",
+        "lat": 35.5338,
+        "lng": 128.218,
+        "ages": [
+          "toddler",
+          "kid"
+        ],
+        "checkedAt": "2026-12-31"
       }
     ];
 
@@ -28923,7 +32285,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=129";
+    const GALLERY_SRC = "data/gallery.js?v=130";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,

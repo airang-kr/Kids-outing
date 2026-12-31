@@ -68,7 +68,8 @@ SITE = "https://airangpolzzak.kr/"
 # v127: 0곳 시·군 발굴 신규 57곳(수기 651 + TourAPI 32 = 683곳) + 카드 메타 말줄임 CSS — 캐시 판올만 올린다(그림은 v126 JPG와 같음 → og-wide-v127.jpg).
 # v128: 홈 화면에 추가 안내(홈 1줄 바 + 저장 탭 기기별 카드) · 지도·저장·가이드 탭 v200 토큰 통일 — 캐시 판올만 올린다(그림은 v127 JPG와 같음 → og-wide-v128.jpg).
 # v129: 강릉 정동진 해맞이 빠른 추가(수기 652 + TourAPI 32 = 684곳) — 캐시 판올만 올린다(그림은 v128 JPG와 같음 → og-wide-v129.jpg).
-VER = "129"
+# v130: v128 대기 후보 검증 통과 96곳 추가(수기 748 + TourAPI 32 = 780곳) — 캐시 판올만 올린다(그림은 v129 JPG와 같음 → og-wide-v130.jpg).
+VER = "130"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
