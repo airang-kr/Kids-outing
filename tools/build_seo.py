@@ -70,7 +70,9 @@ SITE = "https://airangpolzzak.kr/"
 # v129: 강릉 정동진 해맞이 빠른 추가(수기 652 + TourAPI 32 = 684곳) — 캐시 판올만 올린다(그림은 v128 JPG와 같음 → og-wide-v129.jpg).
 # v130: v128 대기 후보 검증 통과 96곳 추가(수기 748 + TourAPI 32 = 780곳) — 캐시 판올만 올린다(그림은 v129 JPG와 같음 → og-wide-v130.jpg).
 # v131: 네이버 여행 커넥트 숙소 레일(상세 시트) + 제휴 고지 — og-wide-v131.jpg(그림은 v130과 같음)
-VER = "131"
+# v132: 전국 21개 여행 커넥트 숙소 — 장소 좌표 기준 40km 이내 가까운 순 최대 3곳 자동 매칭 — og-wide-v132.jpg(그림은 v131과 같음)
+# v133: 예약 오픈 5건 제한 해제 + 곧 열리는 예약(8~35일) + 공식 확인 bookingOpen 13곳 추가 — 캐시 판올만 올린다(그림은 v132 JPG와 같음 → og-wide-v133.jpg)
+VER = "133"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.

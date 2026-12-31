@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-7D4PMRB6539IS0kLQ62n7sFEvlbbrOLE7Bf3dx2Evvg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-XFoMUcJ8nfRzTyoejVMx82ASXSUmXA64AUvdVHXmK2Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=132" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=132" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=132" />
+  <link rel="icon" href="icons/icon.svg?v=133" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=133" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=133" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v132.jpg?v=132" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v133.jpg?v=133" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v132.jpg?v=132" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v133.jpg?v=133" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4352,7 +4352,17 @@
     .bk-line .bk-sep { flex: 0 0 auto; margin: 0 4px; color: var(--text-muted); }
     .bk-line .bk-when { flex: 0 0 auto; flex-shrink: 0; display: block; color: var(--accent); font-size: inherit; white-space: nowrap; }
     .bk-chev { width: 15px; height: 15px; color: var(--text-muted); }
-    .booking-sheet .bks-list { display: flex; flex-direction: column; gap: 8px; }
+    /* v133: 예약 오픈 시트 — 5건 제한 해제(7일 이내 전부) · 곧 열리는 예약(8~35일) · 시트 안 스크롤 */
+    .booking-sheet { max-height: 75vh; max-height: 75dvh; }
+    .booking-sheet > .sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .booking-sheet .bks-list { display: flex; flex-direction: column; gap: 12px; }
+    .bks-group { display: flex; flex-direction: column; gap: 8px; }
+    .bks-group-title { display: flex; align-items: center; gap: 6px; margin: 0 2px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text-sub); }
+    .bks-group-title .bks-count { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: var(--r-pill); background: var(--warm-soft); color: var(--warm); font-size: 11px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .bks-group-sub { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .bks-group-soon .bks-count { background: var(--surface-2); color: var(--text-sub); }
+    .bks-total { display: inline-flex; align-items: center; height: 20px; margin-left: 6px; padding: 0 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; vertical-align: middle; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .bks-total[hidden] { display: none; }
     .bks-row { display: flex; align-items: center; gap: 8px; }
     .bks-open { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); font-family: inherit; text-align: left; cursor: pointer; }
     .bks-when { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -4607,7 +4617,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=132" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=133" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5244,14 +5254,14 @@
     </div>
   </section>
 
-  <!-- v124: 이번 주 예약 오픈 — 46px 스트립을 누르면 이 시트에서 전체 목록(최대 5건)을 본다 -->
+  <!-- v133: 예약 오픈 — 46px 스트립을 누르면 시트에서 7일 이내 오픈 전부 + 8~35일 '곧 열리는 예약'까지 본다(5건 제한 해제) -->
   <div class="backdrop" id="bookingBackdrop"></div>
   <section class="sheet booking-sheet" id="bookingSheet" aria-modal="true" role="dialog" aria-labelledby="bookingTitle" aria-hidden="true">
     <div class="sheet-handle" id="bookingHandle"></div>
     <div class="sheet-body" id="bookingBody">
       <div class="sheet-head">
         <div>
-          <h3 class="sheet-title" id="bookingTitle">예약 오픈</h3>
+          <h3 class="sheet-title" id="bookingTitle">예약 오픈<span class="bks-total" id="bookingTotal" hidden></span></h3>
           <p class="pick-sub" id="bookingSub">공식 확인된 예약 오픈 일정만 모았어요. 누르면 장소 상세로 가고, 달력 버튼으로 10분 전 알림을 넣을 수 있어요.</p>
         </div>
         <button class="sheet-close" id="bookingClose" type="button" aria-label="닫기">✕</button>
@@ -5301,11 +5311,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=132"></script>
-  <script src="data/tourapi.js?v=132"></script>
-  <script src="data/benefits.js?v=132"></script>
-  <script src="data/facilities.js?v=132"></script>
-  <script src="data/weather.js?v=132"></script>
+  <script src="assets/core.js?v=133"></script>
+  <script src="data/tourapi.js?v=133"></script>
+  <script src="data/benefits.js?v=133"></script>
+  <script src="data/facilities.js?v=133"></script>
+  <script src="data/weather.js?v=133"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -11246,6 +11256,11 @@
         "fee": "오전권·오후권 각 15,000원 (유아·성인 동일)",
         "freeChild": "만 3세 이하 무료 입장 (썰매 탑승 불가)",
         "booking": "네이버 예약 (매일 10:00에 하루치씩 추가) · 현장 발권 선착순",
+        "bookingOpen": {
+        "label": "매일 10:00 (한 달 뒤)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "10:00", "until": "2027-02-28T23:59:59+09:00" },
+        "note": "매일 오전 10:00에 한 달 뒤 이용권이 하루치씩 열려요(네이버 예약·오전권 10:00~12:30, 오후권 13:30~16:00)."
+      },
         "parkingShort": "주차 무료",
         "parkingTips": [
           "주소: 강원특별자치도 평창군 대관령면 차항서녘길 27-22.",
@@ -11573,7 +11588,12 @@
         "env": "indoor",
         "fee": "무료 (예약제, 36개월 미만도 예약)",
         "freeChild": "전 연령 무료",
-        "booking": "온라인 사전예약제 (회차별 2시간)",
+        "booking": "온라인 사전예약제 (매주 금요일 14:00에 7일치 추가 오픈 · 회차별 2시간)",
+        "bookingOpen": {
+        "label": "매주 금 14:00",
+        "repeat": { "freq": "WEEKLY", "byday": ["FR"], "time": "14:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "매주 금요일 14:00에 7일치 예약이 추가로 열려요(4주치 유지·회차 120분·무료·월요일 휴관)."
+      },
         "parkingShort": "무료 주차 219대",
         "parkingTips": [
           "무료 주차 219대 — 예약제로 운영돼요."
@@ -12564,6 +12584,11 @@
         fee: "무료",
         freeChild: "무료",
         booking: "회차별 온라인 사전예약 필수 (관람일 14일 전 0시부터 · 1인 1일 1회 최대 5매) · 현장 발권 없음",
+        "bookingOpen": {
+        "label": "매일 00시 (14일 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "00:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "관람일 14일 전 0시에 온라인 예약이 열려요. 1인 1일 1회 최대 5매, 36개월 미만도 예약해야 하고 현장 발권은 없어요."
+      },
         parkingShort: "박물관 부설 주차장 유료 · 4호선·경의중앙선 이촌역 연결",
         parkingTips: ["주말 오전엔 주차 대기 길어 이촌역 나들길 이용이 빠릅니다."],
         kidTips: ["예약 매진 시에도 본관 상설전시·야외 산책로는 무료 입장 가능, 수유실 쾌적.", "어린이박물관은 5세~9세가 주 대상이고, 36개월 이하 영유아는 '데굴데굴놀이터'를 써요. 36개월 미만도 예약해야 들어가요.", "하루 5회차(1회 09:30~10:50·2회 11:00~12:20·3회 13:00~14:20·4회 14:30~15:50·5회 16:00~17:20), 회차 80분·정원 320명이에요. 관람일 14일 전 0시부터 온라인 예약(1인 1일 1회 최대 5매)이고 현장 발권은 없어요.", "회차 시작 후 20분 안에 입장해야 해요(늦으면 자동 취소, 예약 없이 안 들어오면 60일 관람 제한).", "휴관일은 1월 1일·설날·추석 당일이고, 2026년 정기 휴실일은 6.1·9.7·12.7(월)이었어요. 12.25 크리스마스는 정상 개관이에요. 본관은 수·토 21:00까지(입장 마감 20:30), 다른 날은 17:30까지예요."],
@@ -12589,6 +12614,11 @@
         "discountSource": "https://www.sciencecenter.go.kr/gnsm/",
         "discountCheckedAt": "2026-12-23",
         booking: "유아체험관은 관람일 3일 전 21시 온라인 선착순 예약(계정당 4명·초등학생 이상 입장 불가·하루 1회)",
+        "bookingOpen": {
+        "label": "매일 21시 (3일 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "21:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "관람일 3일 전 21:00에 온라인 선착순 예약이 열려요(1계정 4명·하루 1회·초등학생 이상 입장 불가)."
+      },
         parkingShort: "주차장 기본 3,000원(2시간)·이후 30분당 500원 · 4호선 대공원역 6번 출구",
         parkingTips: [
           "주차요금은 기본 3,000원(2시간), 이후 30분당 500원이에요. 주말 낮엔 만차·정체가 잦아 오전 일찍 오세요.",
@@ -12677,6 +12707,11 @@
         "discountSource": "https://www.science.go.kr/mps/cntnts/1039/moveCntnts.do",
         "discountCheckedAt": "2026-12-23",
         booking: "꿈아띠체험관 관람일 30일 전 0시부터 온라인 예약 · 회차 10:00~11:50 / 13:00~14:50 / 15:40~17:30 (회차당 120명)",
+        "bookingOpen": {
+        "label": "매일 00시 (30일 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "00:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "관람일 30일 전 0시에 온라인 예약이 열려요(회차 10:00·13:00·15:40, 회차당 120명)."
+      },
         parkingShort: "과학관 고객주차장(유료) · 매표 마감 17:00",
         parkingTips: [
           "주말엔 과학관 정문 주차장 만차 전 오전 회차 추천.",
@@ -12948,7 +12983,12 @@
           "period": "매일 09:30~16:50 (1일 5회차·회차 80분 · 1월 1일·설·추석 당일 휴관)",
           "fee": "무료",
           "freeChild": "전 연령 무료",
-          "booking": "회차별 온라인 예약 필수 (1인 1일 1회)",
+          "booking": "회차별 온라인 예약 필수 (매일 오전 9시에 2주 뒤 관람분 오픈 · 1인 1일 1회)",
+          "bookingOpen": {
+        "label": "매일 09시 (2주 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "09:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "매일 오전 9시에 2주 뒤 관람분이 하루씩 열려요(1인 1일 1회·현장·전화 예약 불가)."
+      },
           "parkingShort": "박물관 주차장 없음 · 3호선 경복궁역 5번 출구 도보 약 5분",
           "parkingTips": [
             "경복궁 옆이라 박물관 주차장이 없습니다. 지하철로 오세요."
@@ -13009,7 +13049,13 @@
           "period": "화~일 10:00~18:00 (입장 17:30 · 월요일 휴관)",
           "fee": "전시 관람 무료 · 체험관은 프로그램별 2,000~5,000원",
           "freeChild": "전 연령 무료 (체험 별도)",
-          "booking": "전시는 예약 없음 · 어린이공항 등 체험은 온라인·현장 예약",
+          "booking": "전시는 예약 없음 · 어린이공항체험은 격주 금요일 09:00에 온라인 예약 오픈(+현장 5자리)",
+          "bookingOpen": {
+        "label": "1/8 09:00",
+        "at": "2027-01-08T09:00:00+09:00",
+        "openStart": "2027-01-08T09:00:00+09:00",
+        "note": "어린이공항체험 온라인 예약이 격주 금요일 09:00에 열려요(회차당 온라인 13명+현장 5명). 다음 오픈은 1/22 09:00이에요."
+      },
           "parkingShort": "박물관 주차장 유료(30분까지 무료, 이후 1,000원) · 김포공항역 도보",
           "parkingTips": [
             "주차장이 08~20시만 열고 만차가 잦아 오전 도착을 권합니다."
@@ -15301,7 +15347,12 @@
         "period": "화~일 10:00~17:50 · 1일 4회차(회차 80분) · 월요일 휴관",
         "fee": "무료",
         "freeChild": "전 연령 무료 (온라인 사전예약 필수)",
-        "booking": "온라인 사전예약 필수 (이용 7일 전 15:30부터)",
+        "booking": "온라인 사전예약 필수 (매주 화요일 14:00에 다음 주 화~일 관람분 오픈)",
+        "bookingOpen": {
+        "label": "매주 화 14:00",
+        "repeat": { "freq": "WEEKLY", "byday": ["TU"], "time": "14:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "매주 화요일 14:00에 다음 주 화~일요일 관람분이 열려요(보호자 포함 최대 4명·무료·월요일 휴관)."
+      },
         "parkingShort": "전용 주차 없음(장애인 구역만) · 3호선 안국역 1번 출구 바로 앞",
         "parkingTips": [
           "주차는 장애인 구역만 운영해요. 3호선 안국역 1번 출구에서 바로라 지하철로 가는 편이 확실합니다."
@@ -15388,7 +15439,12 @@
         "period": "10:00~17:50 · 1일 7회(회당 50분) · 월요일 휴관",
         "fee": "무료",
         "freeChild": "전 연령 무료",
-        "booking": "온라인 예약(관람 30일 전~1일 전) · 잔여분 당일 현장 접수",
+        "booking": "온라인 예약(관람 30일 전 0시~1일 전) · 잔여분 당일 현장 접수",
+        "bookingOpen": {
+        "label": "매일 00시 (30일 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "00:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "관람일 30일 전 0시부터 전날까지 온라인 예약이 열려요(회당 60명·잔여분은 당일 현장 접수)."
+      },
         "parkingShort": "박물관 부설 주차장",
         "parkingTips": [
           "박물관 부설 주차장을 이용해요. 주말 오전에는 일찍 도착하는 편이 좋습니다."
@@ -21041,7 +21097,12 @@
         "period": "09:00~18:00(입장 마감 17:30) · 매주 월요일·1월 1일·설·추석 당일 휴관(월요일이 공휴일이면 정상 운영 후 화요일 휴관)",
         "fee": "무료 (기획전시는 유료 가능)",
         "freeChild": "전 연령 무료 (상설전시)",
-        "booking": "어린이체험실 사전 예약 (7일 전부터)",
+        "booking": "어린이체험실 사전 예약 (관람일 7일 전 0시부터 · 회당 30명)",
+        "bookingOpen": {
+        "label": "매일 00시 (7일 전)",
+        "repeat": { "freq": "WEEKLY", "byday": ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], "time": "00:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "관람일 7일 전 0시부터 온라인 예약이 열려요(회당 30명·체험 40분·1인 최대 5명)."
+      },
         "parkingShort": "주차 무료 (전용주차장)",
         "parkingTips": [
           "위치: 충청남도 공주시 관광단지길 34 (웅진동).",
@@ -22473,7 +22534,13 @@
         "period": "주 4회 10:00~17:00 (휴게 11:30~12:30) · 매주 금~일요일·공휴일 휴관",
         "fee": "요금·회차는 공식 홈페이지 예약 안내 확인",
         "freeChild": "연령 기준은 예약 안내 확인",
-        "booking": "인터넷 예약 필수 (매월 1일 11:00부터 다음 달 예약)",
+        "booking": "인터넷 예약 필수 (매월 첫째 주 수요일 11:00에 다음 달 예약 오픈 · 공휴일·휴관일이면 둘째 수요일)",
+        "bookingOpen": {
+        "label": "1/6 11:00 (2월분)",
+        "at": "2027-01-06T11:00:00+09:00",
+        "openStart": "2027-01-06T11:00:00+09:00",
+        "note": "매월 첫째 주 수요일 11:00에 다음 달 예약이 열려요(공휴일·휴관일이면 둘째 수요일). 1/6 11:00에 2월분이 열려요."
+      },
         "parkingShort": "주차 무료 (2시간)",
         "parkingTips": [
           "주소: 서울특별시 강서구 마곡중앙로 201 (마곡동).",
@@ -22508,6 +22575,12 @@
         "fee": "무료",
         "freeChild": "전 연령 무료",
         "booking": "사전예약제 (전월 25일 09:00부터 홈페이지 접수)",
+        "bookingOpen": {
+        "label": "1/25 09:00",
+        "at": "2027-01-25T09:00:00+09:00",
+        "openStart": "2027-01-25T09:00:00+09:00",
+        "note": "매월 25일 09:00부터 3개월치 예약이 열려요. 1/25 09:00에 2~4월분이 열려요."
+      },
         "parkingShort": "주차장 있음",
         "parkingTips": [
           "주소: 경기도 오산시 북삼미로 22 (내삼미동).",
@@ -25146,6 +25219,11 @@
         "fee": "무료 (사전 예약 필수)",
         "freeChild": "전 연령 무료 · 어린이는 보호자 동반",
         "booking": "동해시청소년수련관 홈페이지 사전 예약 — 매주 화요일 10:00부터 회차당 12명 선착순",
+        "bookingOpen": {
+        "label": "매주 화 10:00",
+        "repeat": { "freq": "WEEKLY", "byday": ["TU"], "time": "10:00", "until": "2027-12-31T23:59:59+09:00" },
+        "note": "매주 화요일 10:00에 이번 주 관측 프로그램 예약이 열려요(회차당 12명 선착순·무료)."
+      },
         "parkingShort": "주차 가능",
         "parkingTips": [
           "주소: 강원특별자치도 동해시 승지로 315 (부곡동).",
@@ -32313,7 +32391,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=132";
+    const GALLERY_SRC = "data/gallery.js?v=133";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -34569,7 +34647,7 @@
       if (!window.KidsCore || typeof KidsCore.bookingOpenSchedule !== "function") return [];
       const rows = [];
       ALL_ITEMS.forEach((item) => {
-        if (!hasBookingOpen(item)) return;
+        if (!item.bookingOpen) return; // v133: now 기준 schedule만 본다(hasBookingOpen은 실제 시계를 써서 now와 어긋날 수 있음)
         const sched = KidsCore.bookingOpenSchedule(item, now);
         if (!sched) return;
         const days = typeof KidsCore.bookingOpenInDays === "function" ? KidsCore.bookingOpenInDays(item, now) : null;
@@ -34580,6 +34658,28 @@
       });
       // 날짜가 정해진 한 번·주간 오픈을 먼저(가까운 순), 매일 반복은 그 뒤에.
       rows.sort((a, b) => (a.daily === b.daily ? (a.start - b.start) : (a.daily ? 1 : -1)));
+      return rows;
+    }
+
+    // v133: 8~35일 뒤 예약이 열리는 '날짜 확정' 오픈(예: 고양어린이박물관 1/20 10:00) — 시트 맨 아래 '곧 열리는 예약'에 보여 준다.
+    //      매일 반복은 늘 가까운 날이 7일 안에 있어 여기 오지 않는다. 지난 한 번짜리 오픈은 bookingOpenSchedule이 먼저 걸러 준다.
+    const BOOKING_SOON_MAX_DAYS = 35;
+    function bookingSoonItems(nowMs) {
+      const now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+      if (!window.KidsCore || typeof KidsCore.bookingOpenSchedule !== "function") return [];
+      const rows = [];
+      ALL_ITEMS.forEach((item) => {
+        if (!item.bookingOpen) return; // v133: now 기준 schedule만 본다(hasBookingOpen은 실제 시계를 써서 now와 어긋날 수 있음)
+        const sched = KidsCore.bookingOpenSchedule(item, now);
+        if (!sched) return;
+        const days = typeof KidsCore.bookingOpenInDays === "function" ? KidsCore.bookingOpenInDays(item, now) : null;
+        if (days == null || days <= 7 || days > BOOKING_SOON_MAX_DAYS) return;
+        const repeat = item.bookingOpen && item.bookingOpen.repeat;
+        const dayCount = repeat && repeat.byday ? String(repeat.byday).replace(/[^A-Z]/g, "").length / 2 : 0;
+        if (dayCount >= 7) return;
+        rows.push({ item: item, start: sched.start, days: days, daily: false });
+      });
+      rows.sort((a, b) => a.start - b.start);
       return rows;
     }
 
@@ -34606,7 +34706,6 @@
       box.hidden = false;
     }
 
-    const BOOKING_SHEET_MAX = 5;
     let bookingSheetOpen = false;
 
     function bookingRowHtml(row) {
@@ -34621,11 +34720,49 @@
         </div>`;
     }
 
+    function bookingGroupHtml(key, title, sub, rows) {
+      if (!rows.length) return "";
+      return `<div class="bks-group bks-group-${key}" data-bks-group="${key}">
+          <h4 class="bks-group-title">${escapeHtml(title)}<span class="bks-count">${rows.length}</span>${sub ? `<span class="bks-group-sub">${escapeHtml(sub)}</span>` : ""}</h4>
+          ${rows.map(bookingRowHtml).join("")}
+        </div>`;
+    }
+
+    // v133: 시트 목록 — 7일 이내 오픈은 5건 제한 없이 전부(날짜 확정 먼저 → 매일 반복), 8~35일 확정 오픈은 맨 아래 '곧 열리는 예약'.
+    function bookingSheetGroups(nowMs) {
+      const now = isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+      const week = bookingBandItems(now);
+      return {
+        fixed: week.filter((r) => !r.daily),
+        daily: week.filter((r) => r.daily),
+        soon: bookingSoonItems(now)
+      };
+    }
+
     function renderBookingSheet() {
       const list = document.getElementById("bookingList");
       if (!list) return "";
-      const rows = bookingBandItems(Date.now()).slice(0, BOOKING_SHEET_MAX);
-      list.innerHTML = rows.map(bookingRowHtml).join("");
+      const groups = bookingSheetGroups(Date.now());
+      list.innerHTML = [
+        bookingGroupHtml("week", "이번 주 오픈", "", groups.fixed),
+        bookingGroupHtml("daily", "매일 열리는 예약", "", groups.daily),
+        bookingGroupHtml("soon", "곧 열리는 예약", "다음 달·추후", groups.soon)
+      ].join("");
+      const weekCount = groups.fixed.length + groups.daily.length;
+      const total = document.getElementById("bookingTotal");
+      if (total) {
+        total.textContent = weekCount || groups.soon.length
+          ? "이번 주 " + weekCount + "건" + (groups.soon.length ? " · 곧 " + groups.soon.length + "건" : "")
+          : "";
+        total.hidden = !total.textContent;
+      }
+      const sub = document.getElementById("bookingSub");
+      if (sub) {
+        const head = weekCount || groups.soon.length
+          ? "이번 주 안에 " + weekCount + "건" + (groups.soon.length ? ", 곧 " + groups.soon.length + "건" : "") + "이 열려요. "
+          : "";
+        sub.textContent = head + "공식 확인된 예약 오픈 일정만 모았어요. 누르면 장소 상세로 가고, 달력 버튼으로 10분 전 알림을 넣을 수 있어요.";
+      }
       return list.innerHTML;
     }
 
