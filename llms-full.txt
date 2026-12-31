@@ -4,8 +4,8 @@
 
 ## 요약
 
-- 전국 아이 축제·특별전과 상시 나들이 683곳 (진행 중 145곳 · 개막 예정 27곳 · 상시 511곳)
-- 입장 무료 309곳 · 실내 372곳 · 지역 17개 시·도
+- 전국 아이 축제·특별전과 상시 나들이 684곳 (진행 중 146곳 · 개막 예정 27곳 · 상시 511곳)
+- 입장 무료 310곳 · 실내 372곳 · 지역 17개 시·도
 - 지자체 반값여행·관광주민증·가족 할인 혜택 20건
 - 주요 50곳 공식 확인 시설: 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳 (2026-12-17 기준)
 - 매일 오전 10시 갱신 · 로그인 없이 무료
@@ -102,7 +102,7 @@
 - [세종전통장류박물관](https://airangpolzzak.kr/p/sejong-sejongjeontongjangryubakmulgwan/) — 세종 전동면 · 상시 운영 · 10:30~16:30 · 휴무: 매주 화요일 · 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/sejong/
 
-### 강원 (53곳 · 실내 28 · 무료 15)
+### 강원 (54곳 · 실내 28 · 무료 16)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
@@ -211,7 +211,7 @@
 - [팔색찬란](https://airangpolzzak.kr/p/tourapi-4082595/) — 서울 종로구 · 2026.06.04 ~ 2026.12.31 · 진행 중, 무료, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/indoor/
 
-### 무료 나들이 (309곳)
+### 무료 나들이 (310곳)
 
 - [함평 겨울빛축제](https://airangpolzzak.kr/p/fest-hampyeong-light/) — 전남 함평군 · 2026.12.18(금) ~ 12.31(목) · 16:00~21:00 · 진행 중, 무료
 - [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 진행 중, 무료
@@ -247,7 +247,7 @@
 - [국립부산과학관 특별기획전 '빌드업 프로젝트'](https://airangpolzzak.kr/p/fest-busan-sciport-buildup/) — 부산 기장군 · 2026.10.1~2027.3.1, 09:30~17:20(12:30~13:30 정비), 월요일 휴관 · 진행 중, 실내
 - 전체 목록: https://airangpolzzak.kr/guide/science/
 
-### 0~2세 아기 (456곳)
+### 0~2세 아기 (457곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [경주APEC기념공원 2026 EX-WINTER '천년의 서라벌에 겨울이 찾아왔다'](https://airangpolzzak.kr/p/fest-gyeongju-exwinter/) — 경북 경주 · 2026.12.6~연말(천년빛트리·일루미네이션), 공원 10:00~22:00·전시관 10:00~18:00, 윈터마켓·퍼레이드 12.11~13 · 진행 중
@@ -256,7 +256,7 @@
 - [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/baby/
 
-### 이번 주말 (145곳)
+### 이번 주말 (146곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
@@ -269,7 +269,7 @@
 
 ### Q. 아이랑 무료로 갈 만한 곳 어디 있나요?
 
-A. 전국에서 입장 자체가 무료인 아이 나들이 309곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
+A. 전국에서 입장 자체가 무료인 아이 나들이 310곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요.
 
 ### Q. 수유실·기저귀교환대 있는 실내 나들이를 찾을 수 있나요?
 
@@ -294,7 +294,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [대전 — 23곳](https://airangpolzzak.kr/guide/daejeon/)
 - [울산 — 20곳](https://airangpolzzak.kr/guide/ulsan/)
 - [세종 — 14곳](https://airangpolzzak.kr/guide/sejong/)
-- [강원 — 53곳](https://airangpolzzak.kr/guide/gangwon/)
+- [강원 — 54곳](https://airangpolzzak.kr/guide/gangwon/)
 - [충북 — 31곳](https://airangpolzzak.kr/guide/chungbuk/)
 - [충남 — 37곳](https://airangpolzzak.kr/guide/chungnam/)
 - [전북 — 35곳](https://airangpolzzak.kr/guide/jeonbuk/)
@@ -303,14 +303,14 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [경남 — 42곳](https://airangpolzzak.kr/guide/gyeongnam/)
 - [제주 — 39곳](https://airangpolzzak.kr/guide/jeju/)
 - [실내 나들이 — 372곳](https://airangpolzzak.kr/guide/indoor/)
-- [야외 나들이 — 311곳](https://airangpolzzak.kr/guide/outdoor/)
-- [무료 나들이 — 309곳](https://airangpolzzak.kr/guide/free/)
+- [야외 나들이 — 312곳](https://airangpolzzak.kr/guide/outdoor/)
+- [무료 나들이 — 310곳](https://airangpolzzak.kr/guide/free/)
 - [동물원·수족관 — 41곳](https://airangpolzzak.kr/guide/zoo/)
 - [과학관·박물관 — 235곳](https://airangpolzzak.kr/guide/science/)
-- [0~2세 아기 — 456곳](https://airangpolzzak.kr/guide/baby/)
-- [3~5세 유아 — 669곳](https://airangpolzzak.kr/guide/toddler/)
-- [6세 이상 — 682곳](https://airangpolzzak.kr/guide/kid/)
-- [이번 주말 — 145곳](https://airangpolzzak.kr/guide/weekend/)
+- [0~2세 아기 — 457곳](https://airangpolzzak.kr/guide/baby/)
+- [3~5세 유아 — 670곳](https://airangpolzzak.kr/guide/toddler/)
+- [6세 이상 — 683곳](https://airangpolzzak.kr/guide/kid/)
+- [이번 주말 — 146곳](https://airangpolzzak.kr/guide/weekend/)
 - [개막 예정 — 27곳](https://airangpolzzak.kr/guide/upcoming/)
 - [반값·지원금 — 20건](https://airangpolzzak.kr/guide/benefits/)
 - [크리스마스 — 48곳](https://airangpolzzak.kr/guide/christmas/)
@@ -318,17 +318,17 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [눈썰매장 — 43곳](https://airangpolzzak.kr/guide/sled/)
 - [눈축제·빙어 — 16곳](https://airangpolzzak.kr/guide/snow-festival/)
 - [산타마을 — 6곳](https://airangpolzzak.kr/guide/santa/)
-- [12월 축제 — 188곳](https://airangpolzzak.kr/guide/december/)
-- [1월·겨울방학 — 168곳](https://airangpolzzak.kr/guide/january/)
+- [12월 축제 — 189곳](https://airangpolzzak.kr/guide/december/)
+- [1월·겨울방학 — 169곳](https://airangpolzzak.kr/guide/january/)
 - [무료 실내 — 162곳](https://airangpolzzak.kr/guide/indoor-free/)
 - [영아 실내 — 253곳](https://airangpolzzak.kr/guide/baby-indoor/)
 - [3~5세 체험 — 232곳](https://airangpolzzak.kr/guide/toddler-experience/)
-- [주차 무료 — 193곳](https://airangpolzzak.kr/guide/parking-free/)
+- [주차 무료 — 194곳](https://airangpolzzak.kr/guide/parking-free/)
 - [수유실 — 63곳](https://airangpolzzak.kr/guide/nursing/)
 - [겨울 야간·빛 — 33곳](https://airangpolzzak.kr/guide/night-light/)
 - [놀이·테마파크 — 37곳](https://airangpolzzak.kr/guide/amusement/)
 - [무료 박물관 — 90곳](https://airangpolzzak.kr/guide/free-museum/)
-- [전국 전체 — 683곳](https://airangpolzzak.kr/guide/all/)
+- [전국 전체 — 684곳](https://airangpolzzak.kr/guide/all/)
 - [서울 실내 나들이 — 55곳](https://airangpolzzak.kr/guide/seoul-indoor/)
 - [서울 무료 나들이 — 61곳](https://airangpolzzak.kr/guide/seoul-free/)
 - [경기 실내 나들이 — 52곳](https://airangpolzzak.kr/guide/gyeonggi-indoor/)

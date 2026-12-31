@@ -13,21 +13,21 @@
 
 - 매일 오전 10시에 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI를 교차 확인해 개막·마감·휴관일·요금을 고칩니다.
 - 광고성·홍보성 항목과 확인되지 않은 정보는 넣지 않습니다. 잘못된 정보는 제보를 받아 그 자리에서 고칩니다.
-- 지금 상태: 진행 중 145곳 · 개막 예정 27곳 · 입장 무료 309곳 · 실내 372곳.
+- 지금 상태: 진행 중 146곳 · 개막 예정 27곳 · 입장 무료 310곳 · 실내 372곳.
 - 주요 50곳은 공식 안내에서 시설을 직접 확인했습니다(2026-12-17 기준): 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳.
 
 ## 주요 가이드
 
-- [무료 나들이 309곳](https://airangpolzzak.kr/guide/free/): 입장 자체가 무료인 곳만 골랐어요(유아 면제는 제외)
+- [무료 나들이 310곳](https://airangpolzzak.kr/guide/free/): 입장 자체가 무료인 곳만 골랐어요(유아 면제는 제외)
 - [실내 나들이 372곳](https://airangpolzzak.kr/guide/indoor/): 비·한파에도 갈 수 있는 실내 위주
 - [수유실·기저귀교환대 63곳](https://airangpolzzak.kr/guide/nursing/): 공식 안내로 수유실을 확인한 47곳과 안내문에 수유실이 적힌 곳을 합친 63곳(앱 🍼 수유실 필터와 같은 기준). 주요 50곳 공식 확인 시설은 수유실 47·기저귀교환대 36곳이에요
-- [0~2세 아기 456곳](https://airangpolzzak.kr/guide/baby/): 0~2세와 가기 좋은 곳
-- [3~5세 유아 669곳](https://airangpolzzak.kr/guide/toddler/): 3~5세가 즐길 수 있는 체험·놀이
+- [0~2세 아기 457곳](https://airangpolzzak.kr/guide/baby/): 0~2세와 가기 좋은 곳
+- [3~5세 유아 670곳](https://airangpolzzak.kr/guide/toddler/): 3~5세가 즐길 수 있는 체험·놀이
 - [눈썰매장 43곳](https://airangpolzzak.kr/guide/sled/): 2026~2027 겨울 눈썰매장 개장일·아이 나이 기준
 - [크리스마스 축제·일루미네이션 48곳](https://airangpolzzak.kr/guide/christmas/): 12월 크리스마스 마켓·빛축제
-- [이번 주말 145곳](https://airangpolzzak.kr/guide/weekend/): 이번 주말에 열려 있는 곳
+- [이번 주말 146곳](https://airangpolzzak.kr/guide/weekend/): 이번 주말에 열려 있는 곳
 - [반값여행·지자체 지원금 20건](https://airangpolzzak.kr/guide/benefits/): 관광주민증·가족 할인·반값여행 신청 조건
-- [전국 전체 목록 683곳](https://airangpolzzak.kr/guide/all/): 지역·테마 가이드 전체
+- [전국 전체 목록 684곳](https://airangpolzzak.kr/guide/all/): 지역·테마 가이드 전체
 - [가이드 허브](https://airangpolzzak.kr/guide/): 지역 17개 + 테마·권역 가이드 모음
 
 ## 지역 가이드
@@ -41,7 +41,7 @@
 - [대전 아이랑 가볼만한곳 23곳](https://airangpolzzak.kr/guide/daejeon/) · 실내 12곳 · 무료 14곳
 - [울산 아이랑 가볼만한곳 20곳](https://airangpolzzak.kr/guide/ulsan/) · 실내 8곳 · 무료 9곳
 - [세종 아이랑 가볼만한곳 14곳](https://airangpolzzak.kr/guide/sejong/) · 실내 8곳 · 무료 7곳
-- [강원 아이랑 가볼만한곳 53곳](https://airangpolzzak.kr/guide/gangwon/) · 실내 28곳 · 무료 15곳
+- [강원 아이랑 가볼만한곳 54곳](https://airangpolzzak.kr/guide/gangwon/) · 실내 28곳 · 무료 16곳
 - [충북 아이랑 가볼만한곳 31곳](https://airangpolzzak.kr/guide/chungbuk/) · 실내 17곳 · 무료 18곳
 - [충남 아이랑 가볼만한곳 37곳](https://airangpolzzak.kr/guide/chungnam/) · 실내 17곳 · 무료 14곳
 - [전북 아이랑 가볼만한곳 35곳](https://airangpolzzak.kr/guide/jeonbuk/) · 실내 19곳 · 무료 16곳
