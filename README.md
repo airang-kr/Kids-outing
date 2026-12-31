@@ -42,6 +42,10 @@ webapp/kids-outing/
 └── tests/verify.py       검증 스크립트(브라우저 없이 실행)
 ```
 
+## 데이터 출처
+
+- 지도 행정경계: 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr) 행정구역 경계(공공누리 제1유형)를 기반으로 vuski/admdongkor(https://github.com/vuski/admdongkor, CC BY 4.0)에서 가공한 데이터를 이용하였습니다. (2026-10-01 기준 시·군·구 256개 경계 → 내부 공유 485구간, `work/sigungu-borders/build_lines.py`로 재생성)
+
 ## 로컬에서 보기
 
 `index.html`을 더블클릭해도 화면은 뜨지만, 서비스워커·매니페스트는 `http://`에서만 동작합니다.
