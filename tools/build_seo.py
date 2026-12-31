@@ -73,7 +73,8 @@ SITE = "https://airangpolzzak.kr/"
 # v132: 전국 21개 여행 커넥트 숙소 — 장소 좌표 기준 40km 이내 가까운 순 최대 3곳 자동 매칭 — og-wide-v132.jpg(그림은 v131과 같음)
 # v133: 예약 오픈 5건 제한 해제 + 곧 열리는 예약(8~35일) + 공식 확인 bookingOpen 13곳 추가 — 캐시 판올만 올린다(그림은 v132 JPG와 같음 → og-wide-v133.jpg)
 # v134: 버그 TOP5(신정 휴관 파싱·주말 추천·전시·공연 필터·임시 휴관 배지·장소 수 정리) + 숙소 CTA 문구·색·위치 + place_id 계측 — 캐시 판올만 올린다(그림은 v133 JPG와 같음 → og-wide-v134.jpg)
-VER = "134"
+# v135: 상세 시트 아이콘 점프 버튼 바(#sheetJumpBar, sticky · scroll-spy) + 제목 중복 정리 + detail_jump_click 계측 — 캐시 판올만 올린다(그림은 v134 JPG와 같음 → og-wide-v135.jpg)
+VER = "135"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
