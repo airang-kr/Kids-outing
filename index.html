@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-Ld6spY4T0hHtnHDDJiMXsykcRDDwG0wfC+6LA4CxiVA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-iZBcF3OnqAFVT0tht02+RmZadU9UGX+74ZPFcAmb9W0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=127" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=127" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=127" />
+  <link rel="icon" href="icons/icon.svg?v=128" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=128" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=128" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v127.jpg?v=127" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v128.jpg?v=128" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v127.jpg?v=127" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v128.jpg?v=128" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4379,6 +4379,134 @@
       .rail-card, .bk-strip, .cat-thumb, .card, .tab-icon, .home-kind .kind-btn { transition: none !important; }
       .rail-card:active, .bk-strip:active, .card:active { transform: none !important; }
     }
+    /* ───────── v128 — 홈 화면에 추가 안내 · 지도·저장 탭 v200 통일 ───────── */
+
+    /* 1) 홈 1줄 슬림 바(42px) — 닫으면 이 기기에 기억 */
+    html.install-bar-off #installBar { display: none !important; }
+    .install-bar { display: flex; align-items: center; gap: 8px; height: 42px; margin: 8px 4px 0; padding: 0 4px 0 10px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-e1); }
+    .install-bar-ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: var(--r-xs); background: var(--warm-soft); color: var(--c-affiliate-strong); display: inline-flex; align-items: center; justify-content: center; }
+    .install-bar-ic .ic { width: 16px; height: 16px; stroke-width: 2; }
+    .install-bar-text { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .install-bar-go { flex: 0 0 auto; height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--c-affiliate-strong); color: var(--c-on-affiliate); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation; position: relative; }
+    .install-bar-go::after { content: ""; position: absolute; inset: -7px -2px; border-radius: 999px; }
+    .install-bar-go:active { transform: scale(.97); }
+    .install-bar-x { position: relative; flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+    .install-bar-x::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+    .install-bar-x .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+
+    /* 2) 저장 탭 맨 위 — 기기별 '홈 화면에 추가' 안내 카드 */
+    .install-guide { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--sh-e2); }
+    .ig-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ig-icon { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; background: var(--warm-soft); color: var(--c-affiliate-strong); display: inline-flex; align-items: center; justify-content: center; }
+    .ig-icon .ic { width: 20px; height: 20px; stroke-width: 2; }
+    .ig-texts { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+    .ig-title { display: block; font-size: 15.5px; line-height: 21px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+    .ig-sub { display: block; font-size: 12.5px; line-height: 17px; color: var(--text-sub); overflow-wrap: anywhere; }
+    .ig-steps { display: flex; gap: 6px; margin: 0; }
+    .ig-step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 5px 9px; border-radius: var(--r-md); background: var(--surface-2); text-align: center; }
+    .ig-step-ic { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--surface); color: var(--accent); box-shadow: var(--sh-e1); }
+    .ig-step-ic .ic { width: 18px; height: 18px; }
+    .ig-step-tx { display: block; font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); overflow-wrap: anywhere; word-break: keep-all; }
+    .ig-step-tx b { font-weight: 800; color: var(--accent); }
+    .ig-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--r-md); background: var(--accent-bg); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; touch-action: manipulation; }
+    .ig-btn .ic { width: 18px; height: 18px; }
+    .ig-btn.ghost { background: var(--surface-2); color: var(--text); }
+    .ig-btn:active { transform: scale(.99); }
+    .install-ok { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 800; }
+    .install-ok .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+
+    /* 3) 저장 탭 — 세그먼트 서브 탭 · 기록 카드 · 모던 빈 상태 */
+    .saved-tabs { grid-column: 1 / -1; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-2); }
+    .saved-tab { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; touch-action: manipulation; }
+    .saved-tab .ic { width: 17px; height: 17px; }
+    .saved-tab b { font-weight: 800; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .saved-tab.on { background: var(--surface); color: var(--accent); box-shadow: var(--sh-e1); }
+    .saved-tab.on b { color: var(--accent); }
+    .saved-sec { align-items: center; margin: 10px 2px 2px; font-size: 15px; letter-spacing: -0.01em; color: var(--text); }
+    .saved-sec .cnt { font-size: 12.5px; }
+    .care-card { border: 0; border-radius: var(--r-2xl); background: var(--warm-soft); box-shadow: var(--sh-e1); padding: 14px 16px; gap: 8px; }
+    .care-t { font-size: 13.5px; letter-spacing: -0.01em; }
+    .care-p { font-size: 12.5px; line-height: 1.55; }
+    .care-btn { min-height: 44px; border: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--sh-e1); color: var(--text); font-size: 12.5px; }
+    .diary-row { border: 0; border-radius: var(--r-lg); box-shadow: var(--sh-e1); padding: 12px 14px; }
+    .diary-date { border-radius: 12px; padding: 6px 7px; }
+    .diary-title { font-size: 15px; line-height: 21px; }
+    .diary-meta { font-size: 12.5px; color: var(--text-sub); }
+    .diary-note { font-size: 12.5px; }
+    .diary-thumb { width: 56px; height: 56px; border-radius: 12px; }
+    .empty { border: 0; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--sh-e1); padding: 30px 18px; color: var(--text-sub); font-size: 13px; }
+    .empty-rich { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 18px 24px; }
+    .empty-ic { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 4px; border-radius: 18px; background: var(--accent-soft); color: var(--accent); }
+    .empty-ic .ic { width: 26px; height: 26px; }
+    .empty-title { font-size: 15.5px; line-height: 21px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+    .empty-sub { font-size: 12.5px; line-height: 19px; color: var(--text-sub); word-break: keep-all; }
+    .empty-sub b { color: var(--text); font-weight: 800; }
+    .empty-acts { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin-top: 10px; }
+    .empty-cta { width: 100%; max-width: 260px; min-height: 46px; border: 0; border-radius: var(--r-md); background: var(--accent-bg); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    .empty-cta:active { transform: scale(.99); }
+    .empty-link { width: 100%; max-width: 260px; min-height: 44px; margin-top: 0; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+
+    /* 4) 지도 탭 — 홈과 같은 카드·그림자·터치 크기(44px) */
+    .map-panel { gap: 14px; }
+    .map-stage { border: 0; border-radius: var(--r-2xl); box-shadow: var(--sh-e2); padding: 0; background: var(--map-sea); text-align: center; }
+    .map-stage .map-hint { font-size: 11px; font-weight: 600; padding: 6px 10px; border: 0; background: rgba(255, 255, 255, .92); box-shadow: var(--sh-e1); }
+    @media (prefers-color-scheme: dark) { .map-stage .map-hint { background: rgba(26, 31, 29, .92); } }
+    @media (max-width: 640px) { .map-stage .map-hint { margin: 8px 8px 2px; } }
+    .map-back { height: 36px; padding: 0 12px; border: 0; font-size: 12.5px; box-shadow: var(--sh-e1); }
+    .map-zoom { right: 12px; bottom: 12px; gap: 8px; }
+    .map-zoom-btn { width: 44px; height: 44px; border-radius: 14px; border: 0; font-size: 21px; box-shadow: var(--sh-e1); }
+    .map-loc-btn { right: 12px; bottom: 120px; width: 44px; height: 44px; border-radius: 14px; border: 0; font-size: 18px; box-shadow: var(--sh-e1); }
+    .map-loc-btn.on { border: 0; box-shadow: 0 0 0 2px var(--blue), var(--sh-e1); }
+    .map-legend { left: 12px; bottom: 12px; gap: 8px; padding: 6px 10px; border: 0; border-radius: 12px; box-shadow: var(--sh-e1); font-size: 11px; }
+    @media (max-width: 640px) { .map-legend { left: 10px; bottom: 6px; padding: 5px 7px; gap: 3px; } }
+    .map-jump { max-width: none; min-height: 46px; border: 0; border-radius: var(--r-md); box-shadow: var(--sh-e1); font-size: 13.5px; font-weight: 800; }
+    .map-preview { border: 0; border-radius: var(--r-xl); box-shadow: var(--sh-e2); padding: 10px 12px 10px 10px; gap: 12px; }
+    .map-preview .mp-thumb { width: 62px; height: 62px; border-radius: 12px; }
+    .map-preview .mp-body { overflow: hidden; }
+    .map-preview .mp-title { font-size: 15.5px; line-height: 21px; font-weight: 700; letter-spacing: -0.01em; margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .map-preview .mp-meta { font-size: 12.5px; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .map-preview .mp-go { color: var(--accent); font-size: 12.5px; font-weight: 800; }
+    .map-list { gap: 8px; }
+    .ml-row { border: 0; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-e1); padding: 12px 14px; gap: 10px; min-height: 48px; font-size: 14.5px; }
+    .ml-row .ml-title { font-weight: 700; letter-spacing: -0.01em; }
+    .ml-row .ml-region { font-size: 12.5px; color: var(--text-muted); }
+    .ml-row .ml-caret { margin-left: 2px; font-size: 15px; }
+    .ml-row.sel { border: 0; box-shadow: 0 0 0 2px var(--accent), var(--sh-e1); }
+    .ml-row.open { border: 0; background: var(--surface); box-shadow: 0 0 0 2px var(--accent), var(--sh-e1); }
+    .ml-row.open .ml-title { color: var(--accent); }
+    .ml-more { min-height: 46px; border: 0; background: var(--surface-2); box-shadow: none; color: var(--text-sub); font-size: 13px; }
+    .ml-detail { border: 0; border-radius: var(--r-xl); box-shadow: var(--sh-e2); background: var(--surface); margin: -4px 0 8px; padding: 14px; }
+    .map-panel .map-list-title { font-size: 18px; line-height: 24px; letter-spacing: -0.015em; font-weight: 800; }
+    .map-panel .section-count { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+    /* 5) 지도·저장 화면 제목 위계(홈 섹션 제목과 같은 21px·800) + 필터 칩 */
+    .section-head.is-map, .section-head.is-saved { align-items: center; margin: 2px 0 4px; }
+    .section-head.is-map .section-title, .section-head.is-saved .section-title { font-size: 21px; line-height: 28px; letter-spacing: -0.015em; font-weight: 800; }
+    .section-head.is-map .section-count, .section-head.is-saved .section-count { font-size: 13px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .filter-tools .filter-toggle { box-shadow: var(--sh-e1); font-weight: 700; }
+
+    /* 3b) 저장 탭의 찜 공유·내 코스 상자도 같은 카드로 */
+    .picks-share { border: 0; border-radius: var(--r-2xl); box-shadow: var(--sh-e1); background: var(--surface); padding: 14px 16px; gap: 10px; margin: 4px 0 0; }
+    .picks-share-t b { font-size: 15px; letter-spacing: -0.01em; }
+    .picks-share-t span { font-size: 12.5px; color: var(--text-sub); }
+    .picks-share-btn { height: 44px; border: 0; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+    .courses-box { margin: 6px 0 0; padding: 14px 16px; border: 0; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--sh-e1); }
+    .courses-head b { font-size: 15px; letter-spacing: -0.01em; }
+    .courses-new { height: 36px; padding: 0 13px; border: 0; background: var(--accent-soft); font-size: 12.5px; }
+    .courses-hint { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; }
+    .course-card { margin-top: 10px; padding: 12px; border: 0; border-radius: var(--r-lg); background: var(--surface-2); }
+    .course-form { border: 0; background: var(--surface-2); border-radius: var(--r-lg); padding: 12px; }
+    .course-item { border: 0; border-radius: 12px; box-shadow: var(--sh-e1); padding: 8px 10px; }
+    .course-item-title { font-size: 13px; }
+    .course-btn { height: 36px; border: 0; background: var(--surface); box-shadow: var(--sh-e1); font-size: 12px; color: var(--text-sub); }
+    .course-btn.primary { background: var(--accent-soft); color: var(--accent); }
+    .course-mini { width: 32px; height: 32px; border: 0; background: var(--surface); box-shadow: var(--sh-e1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .install-bar-go, .ig-btn, .empty-cta, .map-jump, .map-zoom-btn { transition: none !important; }
+      .install-bar-go:active, .ig-btn:active, .empty-cta:active, .map-jump:active { transform: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -4443,11 +4571,15 @@
     <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>
     <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="ic-plus-sq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   </svg>
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=127" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=128" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -4490,6 +4622,14 @@
 
     <!-- 오늘·이번 주 날씨·미세먼지에 맞춘 추천 띠 (data/weather.js) — v106: 자리 예약(CLS 제거) -->
     <section class="wx-band" id="wxBand" aria-label="오늘 날씨 추천"></section>
+
+    <!-- v128: 홈 화면에 추가 1줄 슬림 바 — [보기]로 기기별 안내 시트 · [×]로 닫으면 이 기기에 기억 · 홈 화면 앱으로 열면 숨김 -->
+    <div class="install-bar install-only" id="installBar" role="region" aria-label="홈 화면에 추가 안내" hidden>
+      <span class="install-bar-ic" aria-hidden="true"><svg class="ic"><use href="#ic-home"/></svg></span>
+      <span class="install-bar-text">홈 화면에 추가하고 앱처럼 쓰기</span>
+      <button class="install-bar-go" id="installBarOpen" type="button" data-install-guide aria-haspopup="dialog" aria-controls="installSheet">보기</button>
+      <button class="install-bar-x" id="installBarClose" type="button" data-install-bar-close aria-label="홈 화면 추가 안내 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
 
     <!-- v126: 홈 상단 — 단일 카테고리 타일 1줄(전체·축제·행사·상시 나들이·실내·눈썰매·놀이·테마파크·동물원·전시·공연·무료·반값·혜택)
          → 「이번 주말 추천」 → 46px 예약 오픈 1줄 띠 → 「실내·따뜻한 곳」. v125의 별도 전체/축제·상시 스위치는 타일로 합쳤다. -->
@@ -4711,7 +4851,7 @@
       <button class="map-jump" id="mapJump" type="button" aria-controls="mapList">↓ 목록 보기</button>
       <div class="map-preview" id="mapPreview" hidden></div>
       <div class="section-head" id="mapListHead" style="margin:2px 0 0">
-        <h3 class="section-title" style="font-size:13.5px" id="mapListTitle">지도에 보이는 곳</h3>
+        <h3 class="section-title map-list-title" id="mapListTitle">지도에 보이는 곳</h3>
         <span class="section-count" id="mapListCount">0곳</span>
       </div>
       <div class="map-list" id="mapList"></div>
@@ -5133,11 +5273,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=127"></script>
-  <script src="data/tourapi.js?v=127"></script>
-  <script src="data/benefits.js?v=127"></script>
-  <script src="data/facilities.js?v=127"></script>
-  <script src="data/weather.js?v=127"></script>
+  <script src="assets/core.js?v=128"></script>
+  <script src="data/tourapi.js?v=128"></script>
+  <script src="data/benefits.js?v=128"></script>
+  <script src="data/facilities.js?v=128"></script>
+  <script src="data/weather.js?v=128"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -27847,15 +27987,96 @@
       return false;
     }
 
+    // v128: 홈 1줄 슬림 바 — 이 기기에서 닫았으면 다시 띄우지 않는다(localStorage).
+    const INSTALL_BAR_KEY = "kidapp_install_bar_v1";
+
+    function installBarDismissed() {
+      try { return localStorage.getItem(INSTALL_BAR_KEY) === "1"; } catch (err) { return false; }
+    }
+
+    function dismissInstallBar() {
+      try { localStorage.setItem(INSTALL_BAR_KEY, "1"); } catch (err) { /* 저장이 막혀도 이번 화면은 닫는다 */ }
+      const bar = document.getElementById("installBar");
+      if (bar) bar.hidden = true;
+      try {
+        if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("install-bar-off");
+      } catch (err) { /* noop */ }
+      return true;
+    }
+
+    // 홈 첫 화면에서만 켠다 — 홈 화면 앱(standalone)·설치 완료·닫음이면 숨김.
+    function installBarVisible(show) {
+      const bar = document.getElementById("installBar");
+      const allowed = !!show && !installUi.standalone && !installUi.installed && !isStandalonePwa() && !installBarDismissed();
+      if (bar) bar.hidden = !allowed;
+      return allowed;
+    }
+
+    // 안드로이드 크롬·삼성 인터넷 등: 한 번 누르면 바로 설치 창이 뜰 수 있는 상태인지
+    function installPromptReady() {
+      return !!(installUi.deferred && typeof installUi.deferred.prompt === "function");
+    }
+
+    // v128: 저장 탭 맨 위 고정 카드 — 지금 기기·브라우저에 맞는 '홈 화면에 추가' 안내만 골라 보여 준다.
+    //   iOS Safari: 3단계 그림 안내 · 안드로이드(설치 창 가능): 원탭 설치 버튼 · 인앱: 브라우저로 열기 + 주소 복사 · PC: 간단 안내
+    function installGuideStep(icon, text) {
+      return `<span class="ig-step"><span class="ig-step-ic" aria-hidden="true"><svg class="ic"><use href="#${icon}"/></svg></span><span class="ig-step-tx">${text}</span></span>`;
+    }
+
     function installCardHtml() {
       if (installUi.standalone || installUi.installed || isStandalonePwa()) return "";
-      return `<button class="install-card install-only" type="button" data-install-app aria-haspopup="dialog" aria-controls="installSheet">
-        <span class="install-card-text">
-          <span class="install-card-title">📲 홈 화면에 추가하기</span>
-          <span class="install-card-sub">앱처럼 바로 열고 오프라인에서도 봐요</span>
-        </span>
-        <span class="install-card-go" aria-hidden="true">›</span>
-      </button>`;
+      const mode = installGuideMode();
+      const head = (sub) => `<div class="ig-head">
+          <span class="ig-icon" aria-hidden="true"><svg class="ic"><use href="#ic-home"/></svg></span>
+          <span class="ig-texts"><span class="ig-title">홈 화면에 추가하고 앱처럼 쓰기</span><span class="ig-sub">${sub}</span></span>
+        </div>`;
+      if (mode === "ios") {
+        return `<section class="install-guide install-only" data-install-mode="ios" aria-label="홈 화면에 추가하는 법">
+          ${head("Safari에서 아래 3단계면 돼요")}
+          <div class="ig-steps">
+            ${installGuideStep("ic-share", "아래 <b>공유 버튼</b> 누르기")}
+            ${installGuideStep("ic-plus-sq", "목록에서 <b>홈 화면에 추가</b>")}
+            ${installGuideStep("ic-check", "오른쪽 위 <b>추가</b> 누르기")}
+          </div>
+        </section>`;
+      }
+      if (mode === "android") {
+        if (installPromptReady()) {
+          return `<section class="install-guide install-only" data-install-mode="android" aria-label="홈 화면에 추가하는 법">
+            ${head("한 번 누르면 홈 화면에 아이콘이 생겨요")}
+            <button class="ig-btn" type="button" data-install-app>홈 화면에 추가하기</button>
+          </section>`;
+        }
+        return `<section class="install-guide install-only" data-install-mode="android" aria-label="홈 화면에 추가하는 법">
+          ${head("오른쪽 위 메뉴에서 바로 추가할 수 있어요")}
+          <div class="ig-steps">
+            ${installGuideStep("ic-dots", "오른쪽 위 <b>⋮</b> 메뉴 누르기")}
+            ${installGuideStep("ic-plus-sq", "<b>홈 화면에 추가</b> 고르기")}
+          </div>
+        </section>`;
+      }
+      if (mode === "inapp") {
+        const where = escapeHtml(IN_APP_NAME || "이 앱");
+        const openHow = IN_APP_FILE_BLOCKED
+          ? "오른쪽 아래 <b>⋯</b> → <b>Safari로 열기</b>"
+          : "오른쪽 위 <b>⋯</b> → <b>브라우저로 열기</b>";
+        return `<section class="install-guide install-only" data-install-mode="inapp" aria-label="홈 화면에 추가하는 법">
+          ${head(where + " 안에서는 바로 추가가 안 돼요")}
+          <div class="ig-steps">
+            ${installGuideStep("ic-dots", openHow)}
+            ${installGuideStep("ic-external", "<b>다른 브라우저</b>로 열기")}
+          </div>
+          <button class="ig-btn ghost" type="button" data-install-copy><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg>주소 복사</button>
+        </section>`;
+      }
+      return `<section class="install-guide install-only" data-install-mode="desktop" aria-label="홈 화면에 추가하는 법">
+        ${head("PC에서는 주소창 설치 아이콘이나 북마크로 앱처럼 열 수 있어요")}
+        <div class="ig-steps">
+          ${installGuideStep("ic-external", "주소창 오른쪽 <b>설치 아이콘</b>")}
+          ${installGuideStep("ic-check", "북마크에 넣어 두면 바로 열기")}
+        </div>
+        <button class="ig-btn ghost" type="button" data-install-app>📲 홈 화면에 추가 안내 보기</button>
+      </section>`;
     }
 
     function hideInstallButtons() {
@@ -27875,7 +28096,9 @@
       installUi.deferred = null;
       if (installUi.open) closeInstallSheet();
       hideInstallButtons();
+      installBarVisible(false);
       showToast("홈 화면에 추가됐어요!", 3000);
+      try { if (state && state.tab === "saved") render(); } catch (err) { /* 화면 갱신은 다음 렌더에서 */ }
       return true;
     }
 
@@ -27915,6 +28138,11 @@
     }
 
     function installSheetHtml(mode) {
+      if (mode === "android" && installPromptReady()) {
+        return `<button class="install-copy-btn" type="button" data-install-app>홈 화면에 추가하기</button>
+          <p class="install-lead">한 번 누르면 홈 화면에 아이랑폴짝 아이콘이 생겨요.</p>
+          <p class="install-foot-note">버튼이 안 보이면 <b>브라우저 메뉴(⋮)</b>에서 <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 골라 주세요.</p>`;
+      }
       if (mode === "inapp") {
         const where = escapeHtml(IN_APP_NAME || "이 앱");
         const openHow = IN_APP_FILE_BLOCKED
@@ -28029,6 +28257,19 @@
         if (copyBtn) {
           if (typeof e.preventDefault === "function") e.preventDefault();
           copyInstallAppUrl();
+          return;
+        }
+        const barX = node.closest("[data-install-bar-close]");
+        if (barX) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          dismissInstallBar();
+          return;
+        }
+        // 홈 1줄 바의 [보기] — 설치 창을 바로 띄우지 않고 기기별 안내 시트를 연다.
+        const guideBtn = node.closest("[data-install-guide]");
+        if (guideBtn) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          openInstallSheet();
           return;
         }
         const openBtn = node.closest("[data-install-app]");
@@ -28644,7 +28885,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=127";
+    const GALLERY_SRC = "data/gallery.js?v=128";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -33954,11 +34195,27 @@
 
     /* ───────── 찜·기록 화면 (찜한 곳 / 다녀온 곳) ───────── */
     function savedTabsHtml(sub) {
-      const tab = (key, label, count) => `<button class="saved-tab${sub === key ? " on" : ""}" type="button" role="tab" aria-selected="${sub === key}" data-savetab="${key}">${label} <b>${count}</b></button>`;
+      const tab = (key, label, count, icon) => `<button class="saved-tab${sub === key ? " on" : ""}" type="button" role="tab" aria-selected="${sub === key}" data-savetab="${key}"><svg class="ic" aria-hidden="true"><use href="#${icon}"/></svg>${label} <b>${count}</b></button>`;
       return `<div class="saved-tabs" role="tablist" aria-label="찜과 다녀온 기록">
-        ${tab("fav", "❤️ 찜한 곳", countFavs())}
-        ${tab("visited", "👣 다녀온 곳", visitCount())}
+        ${tab("fav", "찜한 곳", countFavs(), sub === "fav" ? "ic-heart-fill" : "ic-heart")}
+        ${tab("visited", "다녀온 곳", visitCount(), "ic-clock")}
       </div>`;
+    }
+
+    // v128: 저장 탭 빈 상태 — 홈 카드와 같은 둥근 카드 + 아이콘 + 다음 행동 버튼
+    function savedEmptyHtml(icon, title, sub, acts) {
+      return `<div class="empty empty-rich">
+          <span class="empty-ic" aria-hidden="true"><svg class="ic"><use href="#${icon}"/></svg></span>
+          <b class="empty-title">${title}</b>
+          <span class="empty-sub">${sub}</span>
+          <div class="empty-acts">${acts || ""}</div>
+        </div>`;
+    }
+
+    // v128: 빈 저장 화면의 '홈에서 둘러보기' — 홈 기본 화면(전체)으로 돌아간다.
+    function openHomeTab() {
+      applyHomeKind("all");
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function diaryRowHtml(row) {
@@ -33980,7 +34237,9 @@
     function diaryHtml() {
       const rows = visitAll();
       if (!rows.length) {
-        return `<div class="empty">아직 다녀온 기록이 없어요.<br/>마음에 드는 곳을 열어 <b>👣 다녀왔어요</b>를 누르면 날짜와 함께 여기에 쌓여요.</div>`;
+        return savedEmptyHtml("ic-clock", "아직 다녀온 기록이 없어요",
+          "마음에 드는 곳을 열어 <b>👣 다녀왔어요</b>를 누르면 날짜와 함께 여기에 쌓여요.",
+          `<button class="empty-cta" type="button" data-go-home>홈에서 둘러보기</button>`);
       }
       return `<div class="diary-head">
           <div class="diary-count">총 <b>${rows.length}</b>곳 다녀왔어요</div>
@@ -33990,11 +34249,14 @@
     }
 
     function savedScreenHtml(sub, bookmarked, favs) {
-      // v100: 내 기록 탭 상단에 '📲 홈 화면에 추가하기' 카드를 함께 그린다(홈 화면 앱으로 열었으면 자동으로 빠진다).
-      const tabs = savedTabsHtml(sub) + installCardHtml();
+      // v128: 저장 탭 맨 위 — 기기별 '홈 화면에 추가' 고정 카드(홈 화면 앱으로 열면 작은 안내만) → 서브 탭 → 내용
+      const installTop = installCardHtml() || (isStandalonePwa()
+        ? `<div class="install-ok" role="status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>앱처럼 잘 쓰고 있어요</span></div>`
+        : "");
+      const tabs = savedTabsHtml(sub);
       const foot = notrackRowHtml(); // 맨 아래 숨은 스위치(평소 hidden)
       if (sub === "visited") {
-        return tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>` + foot;
+        return installTop + tabs + careCardHtml() + `<div class="diary-wrap">${diaryHtml()}</div>` + foot;
       }
       let body = "";
       const shareRow = `<div class="picks-share">
@@ -34010,11 +34272,14 @@
           + favs.map(cardHtml).join("");
       }
       if (!body) {
-        body = `<div class="empty">아직 찜한 곳이 없어요.<br/>나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.<br/><br/><button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button></div>`;
+        body = savedEmptyHtml("ic-heart", "아직 찜한 곳이 없어요",
+          "나들이 카드에서 ❤️를 누르거나, 다녀온 곳에 <b>👣 다녀왔어요</b>를 찍으면 여기와 기록장에 모여요.",
+          `<button class="empty-cta" type="button" data-go-home>홈에서 둘러보기</button>`
+          + `<button class="empty-link" type="button" data-savetab="visited">👣 다녀온 기록 보기</button>`);
       }
       const hasCourses = loadCourses().length > 0;
       const board = (favs.length || hasCourses) ? coursesBoardHtml(favs) : "";
-      return tabs + (favs.length ? shareRow : "") + board + body + careCardHtml() + foot;
+      return installTop + tabs + (favs.length ? shareRow : "") + board + body + careCardHtml() + foot;
     }
 
     function bindSavedScreen(grid) {
@@ -34041,6 +34306,10 @@
             notrackTap();
           }
           else if (el.closest("[data-notrack-toggle]")) toggleNotrack();
+          else if (el.closest("[data-go-home]")) {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            openHomeTab();
+          }
         });
       }
       grid.querySelectorAll("[data-savetab]").forEach((btn) => {
@@ -34225,10 +34494,12 @@
       updateFilterUi(filterAllowed);
       syncNav(isOwnerTab, isListTab);
       document.getElementById("sectionHead").style.display = (isOwnerTab || showBenefits) ? "none" : "flex";
+      document.getElementById("sectionHead").classList.toggle("is-map", !!showMap);
+      document.getElementById("sectionHead").classList.toggle("is-saved", state.tab === "saved");
       document.getElementById("cardGrid").style.display = (isOwnerTab || showMap || showBenefits) ? "none" : "grid";
       document.getElementById("benefitsPanel").hidden = !showBenefits;
-      // 지도·혜택 화면에서는 목록 끝 제보 CTA를 접어 화면을 비운다.
-      document.getElementById("suggestCtaRow").style.display = (showBenefits || showMap) ? "none" : "grid";
+      // 지도·혜택·저장 화면에서는 목록 끝 제보 CTA를 접어 화면을 비운다.
+      document.getElementById("suggestCtaRow").style.display = (showBenefits || showMap || state.tab === "saved" || isOwnerTab) ? "none" : "grid";
 
       // 퀵 테마 타일은 목록 첫 화면에서만(지도·혜택·찜·오너 화면은 그 화면에 집중).
       const themeActive = !!themeInfo(state.theme);
@@ -34262,6 +34533,8 @@
       if (document.documentElement && document.documentElement.classList) {
         document.documentElement.classList.toggle("geo-off", !!(geoBar && geoBar.hidden));
       }
+      // v128: 홈 화면에 추가 1줄 슬림 바 — 홈 첫 화면에서만(닫음·홈 화면 앱·설치 완료면 숨김).
+      installBarVisible(showTop && state.view === "list");
 
       // 공유받은 찜 목록·오늘 날씨·예약 오픈 띠는 목록 첫 화면 위쪽에만(검색 중에는 접는다).
       // v126: 홈 상단 탐색 레일(이번 주말 추천·예약 오픈·실내·따뜻한 곳)은 기본 화면(전체+전체, 검색어·필터 없음)일 때만.
@@ -34306,6 +34579,7 @@
 
       if (isOwnerTab) {
         document.getElementById("mapPanel").hidden = true;
+        renderEndedBox([]);
         renderOwnerTab();
         return;
       }
@@ -34332,6 +34606,14 @@
       if (searchQ && !themeRow && (state.tab === "festival" || state.tab === "regular")) {
         sectionTitleText = `🔎 "${searchQ}" 검색 결과`;
       }
+      // v128: 지도 화면 제목은 짧게 한 줄 — "전국 아이 지도" / 권역 칩을 고르면 "수도권 지도" / 검색 중이면 "🔎 … 지도 검색"
+      if (showMap) {
+        const REGION_TITLE = { capital: "수도권", chungcheong: "충청·강원", honam: "호남·제주", yeongnam: "영남" };
+        const mapBase = mapView.region
+          ? `${REGION_NAME[mapView.region] || "지역"} 지도`
+          : (state.region !== "all" && REGION_TITLE[state.region] ? `${REGION_TITLE[state.region]} 지도` : "전국 아이 지도");
+        sectionTitleText = searchQ ? `🔎 "${searchQ}" 지도 검색` : mapBase;
+      }
       document.getElementById("sectionTitle").textContent = sectionTitleText;
 
       const savedVisited = state.tab === "saved" && state.savedSub === "visited";
@@ -34342,16 +34624,20 @@
         sortNote.textContent = savedVisited
           ? "📅 최근 다녀온 순"
           : ((nearSort && userLoc) ? "📍 거리순" : "🔥 인기·진행중 순");
+        // v128: 지도·저장 화면에서는 정렬 안내가 뜻이 없어 숨긴다.
+        sortNote.style.display = (showMap || state.tab === "saved") ? "none" : "";
       }
 
       document.getElementById("mapPanel").hidden = !showMap;
 
       if (showBenefits) {
+        renderEndedBox([]);
         renderBenefits();
         return;
       }
 
       if (showMap) {
+        renderEndedBox([]);
         renderMap();
         return;
       }
@@ -34362,6 +34648,7 @@
 
       // 찜·기록 화면: 서브 탭(❤️ 찜한 곳 / 👣 다녀온 곳) + 캐시 삭제 안내·백업 카드
       if (state.tab === "saved") {
+        renderEndedBox([]);
         grid.innerHTML = savedScreenHtml(state.savedSub === "visited" ? "visited" : "fav", bookmarked, favs);
         bindSavedScreen(grid);
         return;

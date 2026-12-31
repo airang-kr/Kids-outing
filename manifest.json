@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#f6f7f5",
-  "theme_color": "#1b6b4a",
+  "background_color": "#F3F5F4",
+  "theme_color": "#1F6B4B",
   "categories": ["travel", "lifestyle", "kids"],
   "icons": [
     {

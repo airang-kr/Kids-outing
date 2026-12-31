@@ -66,7 +66,8 @@ SITE = "https://airangpolzzak.kr/"
 # v124: v200 Phase 1 — 홈 재구성(사진 Peek Rail·칩 1줄·예약 오픈 1줄 띠·4탭) + 공개 제목·소개에서 변동 숫자 제거 — 캐시 판올만 올린다(그림은 v123 JPG와 같음 → og-wide-v124.jpg).
 # v125: 카테고리 전수 교정(놀이·테마파크·동물원·눈축제·야간·주차무료·과학관·겨울·눈썰매·무료) + 홈 카테고리 사진 타일·전체/축제/상시 스위치·지도 FAB 제거·예약 스트립 날짜 고정 — 캐시 판올만 올린다(그림은 v124 JPG와 같음 → og-wide-v126.jpg).
 # v127: 0곳 시·군 발굴 신규 57곳(수기 651 + TourAPI 32 = 683곳) + 카드 메타 말줄임 CSS — 캐시 판올만 올린다(그림은 v126 JPG와 같음 → og-wide-v127.jpg).
-VER = "127"
+# v128: 홈 화면에 추가 안내(홈 1줄 바 + 저장 탭 기기별 카드) · 지도·저장·가이드 탭 v200 토큰 통일 — 캐시 판올만 올린다(그림은 v127 JPG와 같음 → og-wide-v128.jpg).
+VER = "128"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -786,7 +787,7 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 <meta name="description" content="{html.escape(desc)}" />
 <link rel="canonical" href="{url}" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<meta name="theme-color" content="#1b6b4a" />
+<meta name="theme-color" content="#1F6B4B" />
 <!-- v79: 이 페이지가 어느 장소인지 — assets/track.js 가 검색 유입을 셀 때 함께 보낸다 -->
 <meta name="kids-place" content="{html.escape(pid)}" />
 <!-- 카톡·SNS 미리보기 -->
@@ -1172,80 +1173,164 @@ def guide_sections(items: list[dict], details: dict, mode: str, utm: str = "") -
 
 GUIDE_CSS = """
   * { box-sizing: border-box; }
-  :root { color-scheme: light dark; }
+  :root {
+    color-scheme: light dark;
+    --g-bg: #F3F5F4; --g-surface: #FFFFFF; --g-surface2: #EEF2F0;
+    --g-ink: #141B17; --g-sub: #525C56; --g-muted: #667068;
+    --g-border: #E6EBE8; --g-accent: #1F6B4B; --g-accent-soft: #E8F4EE;
+    --g-warm: #B34612; --g-warm-soft: #FFF4EC;
+    --g-sh1: 0 1px 2px rgba(20,27,23,.04), 0 6px 14px rgba(20,27,23,.06);
+    --g-sh2: 0 8px 22px rgba(20,27,23,.10);
+    --g-r-lg: 16px; --g-r-xl: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --g-bg: #101412; --g-surface: #1A1F1D; --g-surface2: #242A27;
+      --g-ink: #F2F5F3; --g-sub: #A9B2AC; --g-muted: #96A099;
+      --g-border: #2C3330; --g-accent: #52C08F; --g-accent-soft: #16352A;
+      --g-warm: #F2864D; --g-warm-soft: #372319;
+      --g-sh1: 0 1px 2px rgba(0,0,0,.30), 0 6px 14px rgba(0,0,0,.35);
+      --g-sh2: 0 8px 22px rgba(0,0,0,.45);
+    }
+  }
   body {
     margin: 0; padding: 0;
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background: #f5f6f8; color: #171a18; line-height: 1.6;
+    background: var(--g-bg); color: var(--g-ink); line-height: 1.6;
     -webkit-text-size-adjust: 100%;
     word-break: keep-all;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 44px; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { font-size: 15px; font-weight: 800; color: #1b6b4a; text-decoration: none; }
-  .crumb { margin: 4px 0 0; font-size: 12px; color: #626965; }
-  .crumb a { color: #1b6b4a; text-decoration: none; font-weight: 700; }
-  h1 { margin: 12px 0 8px; font-size: 23px; line-height: 1.32; letter-spacing: -0.02em; overflow-wrap: anywhere; word-break: keep-all; }
-  .lead { margin: 0 0 12px; font-size: 14px; color: #3d443f; }
-  .lead strong { color: #171a18; }
-  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
-  .stats li { font-size: 12px; font-weight: 700; color: #1b6b4a; background: #e7f4ed; border-radius: 8px; padding: 4px 9px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-  .cta {
-    display: inline-block; padding: 11px 16px; border-radius: 12px; background: #1b6b4a; color: #fff;
-    font-size: 13.5px; font-weight: 800; text-decoration: none;
+  /* v128: 앱과 같은 상단 바 — 로고 이미지 워드마크 + 앱 열기 알약 */
+  .gbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(243, 245, 244, .94);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--g-border);
   }
-  .cta.ghost { background: #fff; color: #1b6b4a; border: 1px solid #cfe2d7; }
-  h2 { margin: 26px 0 10px; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
-  h2 .count { font-size: 12.5px; font-weight: 700; color: #6b726e; margin-left: 4px; }
-  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  @media (prefers-color-scheme: dark) { .gbar { background: rgba(16, 20, 18, .94); } }
+  .gbar-in { max-width: 720px; margin: 0 auto; height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gbar-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; color: var(--g-ink); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .gbar-brand img { display: block; width: 30px; height: 30px; border-radius: 9px; }
+  .gbar-app { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--g-accent); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .gbar-app { background: #1F7A55; } }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 44px; }
+  .crumb { margin: 2px 0 8px; font-size: 12.5px; font-weight: 600; color: var(--g-muted); }
+  .crumb a { color: var(--g-accent); text-decoration: none; font-weight: 700; }
+  h1 { margin: 0 0 8px; font-size: 25px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; word-break: keep-all; }
+  .lead { margin: 0 0 14px; font-size: 14px; line-height: 21px; color: var(--g-sub); }
+  .lead strong { color: var(--g-ink); }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .stats li { font-size: 12px; font-weight: 700; color: var(--g-accent); background: var(--g-accent-soft); border-radius: 999px; padding: 5px 10px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--g-accent); color: #fff;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+  }
+  @media (prefers-color-scheme: dark) { .cta { background: #1F7A55; } }
+  .cta.ghost { background: var(--g-surface); color: var(--g-accent); box-shadow: inset 0 0 0 1px var(--g-border), var(--g-sh1); }
+
+  /* v128: 가이드 허브 — 앱으로 가는 큰 카드 · 섹션 카드 · 아이콘 */
+  .hero-cta { display: flex; align-items: center; gap: 12px; margin: 4px 0 6px; padding: 12px 14px; border-radius: 18px; background: var(--g-surface); box-shadow: var(--g-sh1); text-decoration: none; color: var(--g-ink); }
+  .hero-cta-ic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; background: var(--g-accent-soft); color: var(--g-accent); display: inline-flex; align-items: center; justify-content: center; }
+  .hero-cta-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-cta-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .hero-cta-tx b { font-size: 15px; line-height: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--g-ink); }
+  .hero-cta-tx span { font-size: 12.5px; line-height: 18px; color: var(--g-muted); overflow-wrap: anywhere; }
+  .hero-cta-go { flex: 0 0 auto; width: 20px; height: 20px; color: var(--g-muted); }
+  .hero-cta-go svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .gsec { margin-top: 26px; }
+  .gsec-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; }
+  .gsec-ic { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; background: var(--g-accent-soft); color: var(--g-accent); display: inline-flex; align-items: center; justify-content: center; }
+  .gsec-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gsec-head h2 { margin: 0; }
+  .gsec-head .count { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--g-muted); }
+
+  h2 { margin: 26px 0 10px; font-size: 19px; line-height: 26px; font-weight: 800; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  h2 .count { font-size: 12.5px; font-weight: 700; color: var(--g-muted); margin-left: 4px; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
   .card {
     position: relative;
-    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px;
-    background: #fff; border: 1px solid #eceef0; border-radius: 14px; padding: 10px; align-items: start;
-    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px;
+    background: var(--g-surface); border: 0; border-radius: var(--g-r-xl); padding: 10px; align-items: start;
+    box-shadow: var(--g-sh1);
+    transition: box-shadow .15s ease, background-color .15s ease, transform .12s ease;
   }
-  .card:hover { border-color: #cfe2d7; box-shadow: 0 2px 10px rgba(27,107,74,.08); }
-  .card:active { background: #f4f8f6; }
-  .card:focus-within { border-color: #1b6b4a; box-shadow: 0 0 0 2px #cfe2d7; }
+  .card:hover { box-shadow: var(--g-sh2); }
+  .card:active { transform: scale(.99); background: var(--g-surface2); }
+  .card:focus-within { box-shadow: 0 0 0 2px var(--g-accent), var(--g-sh1); }
   .card .thumb { display: block; }
-  .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 9px; background: #eef0ed; }
+  .card img { display: block; width: 100%; height: 78px; object-fit: cover; border-radius: 12px; background: var(--g-surface2); }
   /* v117: 공공누리 제3유형(변경금지) 사진은 원본 비율 그대로 — 자르지 않고(contain) 중립 바탕만 깐다 */
   .card img.lic-type3 { object-fit: contain; background: #f2f5f3; }
   .card .body { min-width: 0; }
-  .card .name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #171a18; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
+  .card .name { display: block; font-size: 15.5px; font-weight: 800; line-height: 21px; letter-spacing: -0.01em; color: var(--g-ink); text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
   /* v57 카드 어디를 눌러도 장소로 — 이름 링크를 카드 전체로 늘린다(stretched link). 사진·설명·여백 모두 눌린다. */
-  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card .name::after { content: ""; position: absolute; inset: 0; border-radius: var(--g-r-xl); }
   .card .name:focus-visible { text-decoration: underline; }
-  .card .meta { margin: 3px 0 0; font-size: 12px; color: #626965; overflow-wrap: anywhere; }
-  .card .tip { margin: 4px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
+  .card .meta { margin: 3px 0 0; font-size: 12.5px; color: var(--g-muted); overflow-wrap: anywhere; }
+  .card .tip { margin: 4px 0 0; font-size: 13px; color: var(--g-sub); overflow-wrap: anywhere; word-break: keep-all; }
   .card .badges { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
-  .card .badge { font-size: 10.5px; font-weight: 800; color: #1b6b4a; background: #e7f4ed; border-radius: 6px; padding: 2px 6px; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
-  .chip-row a { font-size: 12.5px; color: #3d443f; text-decoration: none; border: 1px solid #d9ded9; border-radius: 999px; padding: 5px 10px; background: #fff; }
-  .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .nav-grid a { display: block; height: 100%; background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 9px 10px; text-decoration: none; }
-  .nav-grid b { display: block; font-size: 13px; color: #171a18; font-weight: 800; overflow-wrap: anywhere; }
-  .nav-grid span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b726e; overflow-wrap: anywhere; }
+  .card .badge { font-size: 11px; font-weight: 700; color: var(--g-accent); background: var(--g-accent-soft); border-radius: 999px; padding: 3px 8px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .chip-row a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 700; color: var(--g-sub); text-decoration: none; border: 1px solid var(--g-border); border-radius: 999px; padding: 0 13px; background: var(--g-surface); }
+  /* v128: 지역·테마 목록 — 흰 카드 + 셰브론 아이콘 */
+  .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .nav-grid li { min-width: 0; }
+  .nav-grid a { display: flex; align-items: center; gap: 6px; height: 100%; background: var(--g-surface); border: 0; border-radius: var(--g-r-lg); padding: 12px 10px 12px 14px; text-decoration: none; box-shadow: var(--g-sh1); }
+  .nav-grid a:active { background: var(--g-surface2); }
+  .nav-grid .gt { flex: 1 1 auto; min-width: 0; display: block; margin-top: 0; font-size: inherit; color: inherit; }
+  .nav-grid b { display: block; font-size: 15px; line-height: 20px; color: var(--g-ink); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .nav-grid span { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--g-muted); overflow-wrap: anywhere; }
+  .nav-grid .gchev { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 0; color: var(--g-muted); }
+  .nav-grid .gchev svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   /* v71 — AI 검색용 Q&A 블록(본문에 그대로 읽히는 질문·답) */
-  .qa { display: grid; gap: 8px; margin: 0; }
-  .qa-item { background: #fff; border: 1px solid #eceef0; border-radius: 12px; padding: 11px 13px; }
-  .qa-q { margin: 0; font-size: 13.5px; font-weight: 800; color: #171a18; overflow-wrap: anywhere; word-break: keep-all; }
-  .qa-a { margin: 5px 0 0; font-size: 12.5px; color: #3d443f; overflow-wrap: anywhere; word-break: keep-all; }
-  .note { margin: 22px 0 0; font-size: 12px; color: #6b726e; }
-  .note a { color: #1b6b4a; }
-  .credit { margin: 14px 0 0; font-size: 11.5px; color: #6b726e; text-align: center; }
+  .qa { display: grid; gap: 10px; margin: 0; }
+  .qa-item { background: var(--g-surface); border: 0; border-radius: var(--g-r-lg); padding: 13px 15px; box-shadow: var(--g-sh1); }
+  .qa-q { margin: 0; font-size: 14.5px; line-height: 21px; font-weight: 800; letter-spacing: -0.01em; color: var(--g-ink); overflow-wrap: anywhere; word-break: keep-all; }
+  .qa-a { margin: 5px 0 0; font-size: 13px; line-height: 19px; color: var(--g-sub); overflow-wrap: anywhere; word-break: keep-all; }
+  .note { margin: 22px 0 0; font-size: 12px; color: var(--g-muted); }
+  .note a { color: var(--g-accent); }
+  .credit { margin: 14px 0 0; font-size: 11.5px; color: var(--g-muted); text-align: center; }
   .cta-bottom { margin: 16px 0 0; }
-  footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: 11.5px; color: #6b726e; text-align: center; line-height: 1.7; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 20px 30px; font-size: 11.5px; color: var(--g-muted); text-align: center; line-height: 1.7; }
   footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-bottom: 4px; }
-  footer a { color: #4b524e; font-weight: 700; text-underline-offset: 2px; }
-  footer a:hover, footer a:focus-visible { color: #1b6b4a; }
+  footer a { color: var(--g-sub); font-weight: 700; text-underline-offset: 2px; }
+  footer a:hover, footer a:focus-visible { color: var(--g-accent); }
   @media (min-width: 640px) {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     h1 { font-size: 27px; }
   }
 """
+
+
+# v128: 가이드 허브·하위 페이지가 함께 쓰는 아이콘(앱 탭바와 같은 24 그리드 라인 SVG)
+GUIDE_ICONS = {
+    "chev": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+    "layers": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+    "map": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+}
+
+
+def guide_nav_item(href: str, label: str, sub: str) -> str:
+    return (
+        f'<li><a href="{html.escape(href)}"><span class="gt"><b>{html.escape(label)}</b>'
+        f'<span>{html.escape(sub)}</span></span>'
+        f'<span class="gchev" aria-hidden="true">{GUIDE_ICONS["chev"]}</span></a></li>'
+    )
+
+
+def guide_topbar(brand_href: str, app_href: str, app_label: str, logo_src: str) -> str:
+    return (
+        f'<header class="gbar"><div class="gbar-in">'
+        f'<a class="gbar-brand" href="{html.escape(brand_href)}"><img src="{html.escape(logo_src)}" width="30" height="30" alt="{html.escape(BRAND)}" />'
+        f'<span>{html.escape(BRAND)}</span></a>'
+        f'<a class="gbar-app" href="{html.escape(app_href)}">{html.escape(app_label)}</a>'
+        f'</div></header>'
+    )
 
 
 def guide_meta(guide: dict) -> tuple[str, str]:
@@ -2101,13 +2186,11 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 
     # 다른 가이드(내부 링크 그물망): 지역 17 + 테마/조합.
     region_links = "".join(
-        f'<li><a href="../{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
-        f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
+        guide_nav_item(f'../{g["slug"]}/', g["label"], g["nav_sub"])
         for g in all_guides if g["group"] == "지역" and g["slug"] != slug
     )
     theme_links = "".join(
-        f'<li><a href="../{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
-        f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
+        guide_nav_item(f'../{g["slug"]}/', g["label"], g["nav_sub"])
         for g in all_guides if g["group"] != "지역" and g["slug"] != slug
     )
 
@@ -2161,7 +2244,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <meta name="description" content="{html.escape(desc)}" />
 <link rel="canonical" href="{url}" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<meta name="theme-color" content="#1b6b4a" />
+<meta name="theme-color" content="#1F6B4B" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{BRAND}" />
 <meta property="og:title" content="{html.escape(title)}" />
@@ -2184,11 +2267,8 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
 <style>{GUIDE_CSS}</style>
 </head>
 <body>
+{guide_topbar("../../", "../", "전국 가이드", f"../../icons/icon-192.png?v={VER}")}
 <div class="wrap">
-  <div class="top">
-    <a class="brand" href="../../">{BRAND}</a>
-    <a class="brand" href="../" style="font-weight:700;font-size:12.5px">전국 가이드</a>
-  </div>
   <p class="crumb"><a href="../../">홈</a> · <a href="../">전국 지역·테마 가이드</a> · {html.escape(guide['label'])}</p>
   <h1>{html.escape(guide['h1'])}</h1>
   <p class="lead">{html.escape(guide_lead(guide))}</p>
@@ -2264,10 +2344,15 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
     combos = [g for g in guides if g["group"] == "권역+테마"]
 
     def grid(group):
-        return "".join(
-            f'<li><a href="{html.escape(g["slug"])}/"><b>{html.escape(g["label"])}</b>'
-            f'<span>{html.escape(g["nav_sub"])}</span></a></li>'
-            for g in group
+        return "".join(guide_nav_item(f'{g["slug"]}/', g["label"], g["nav_sub"]) for g in group)
+
+    def section(anchor: str, icon: str, title: str, group: list[dict]) -> str:
+        return (
+            f'  <section class="gsec" aria-labelledby="{anchor}">\n'
+            f'    <div class="gsec-head"><span class="gsec-ic" aria-hidden="true">{GUIDE_ICONS[icon]}</span>'
+            f'<h2 id="{anchor}">{html.escape(title)}</h2><span class="count">{len(group)}개</span></div>\n'
+            f'    <ul class="nav-grid">{grid(group)}</ul>\n'
+            f'  </section>\n'
         )
 
     title = f"전국 아이랑 가이드 — 지역·테마별 나들이 {len(guides)}개"
@@ -2302,7 +2387,7 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <meta name="description" content="{html.escape(desc)}" />
 <link rel="canonical" href="{SITE}guide/" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<meta name="theme-color" content="#1b6b4a" />
+<meta name="theme-color" content="#1F6B4B" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{BRAND}" />
 <meta property="og:title" content="{html.escape(title)} | {BRAND}" />
@@ -2323,24 +2408,17 @@ def render_hub(guides: list[dict], today: str, total_places: int) -> str:
 <style>{GUIDE_CSS}</style>
 </head>
 <body>
+{guide_topbar("../", "../?utm_source=guide_hub&utm_medium=guide", "앱 열기", f"../icons/icon-192.png?v={VER}")}
 <div class="wrap">
-  <div class="top">
-    <a class="brand" href="../">{BRAND}</a>
-    <a class="brand" href="../" style="font-weight:700;font-size:12.5px">앱 열기</a>
-  </div>
   <p class="crumb"><a href="../">홈</a> · 전국 지역·테마 가이드</p>
   <h1>전국 아이랑 가이드 — 지역별·테마별로 찾기</h1>
   <p class="lead">아이랑 갈 만한 곳 {total_places}곳을 지역과 테마로 나눠 정리했어요. 비 오는 날 실내, 무료 나들이, 동물원·수족관, 0~2세처럼 조건이 분명할 때 여기서 먼저 찾으면 빨라요.</p>
-  <div class="cta-row">
-    <a class="cta" href="../?utm_source=guide_hub&amp;utm_medium=guide">아이랑폴짝 앱 열기 — 지도·거리순·한 곳 뽑기</a>
-  </div>
-  <h2>지역별 가이드</h2>
-  <ul class="nav-grid">{grid(regions)}</ul>
-  <h2>테마별 가이드</h2>
-  <ul class="nav-grid">{grid(themes)}</ul>
-  <h2>권역 + 테마</h2>
-  <ul class="nav-grid">{grid(combos)}</ul>
-  <p class="note">목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
+  <a class="hero-cta" href="../?utm_source=guide_hub&amp;utm_medium=guide">
+    <span class="hero-cta-ic" aria-hidden="true">{GUIDE_ICONS["map"]}</span>
+    <span class="hero-cta-tx"><b>아이랑폴짝 앱에서 지도로 찾기</b><span>가까운 곳부터 · 지도 · 한 곳 뽑기</span></span>
+    <span class="hero-cta-go" aria-hidden="true">{GUIDE_ICONS["chev"]}</span>
+  </a>
+{section("hub-region", "pin", "지역별 가이드", regions)}{section("hub-theme", "compass", "테마별 가이드", themes)}{section("hub-combo", "layers", "권역 + 테마", combos)}  <p class="note">목록은 {today} 기준 확인한 정보예요. 방문 전에 공식 안내에서 운영 시간·휴관일을 확인하세요.</p>
 </div>
 <footer>
   <nav aria-label="법적 안내"><a href="../privacy/index.html">개인정보처리방침</a> · <a href="../terms/index.html">이용약관</a> · <a href="../terms/index.html#sources">출처·면책</a> · <a href="../terms/index.html#report">신고·게시중단</a></nav>
