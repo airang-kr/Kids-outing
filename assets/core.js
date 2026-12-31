@@ -1845,27 +1845,193 @@
 
   // 기간에 적힌 휴관 요일이 오늘과 같으면 true. "매주 월요일 휴관", "(월 휴관)", "월·화 휴무".
   // 날짜 숫자에 붙은 '일'(1일)은 요일로 세지 않는다.
+  /* v134: 휴관일 문장을 요일·날짜 토큰으로 읽는다(v133 7개 팀 점검 TOP5-1).
+   *  - 예전 규칙은 "1월 1일" 글자와 "월·화 휴관"처럼 요일이 바로 붙은 짧은 목록만 읽어
+   *    "1/1·1.1·신정"과 "매주 월요일·1월 1일·설·추석 당일 휴관" 같은 나열형, "휴무: 매주 월요일 / …",
+   *    "휴장"을 놓쳤고 "휴무 없음" 같은 부정문도 구분하지 못했다.
+   *  - 휴관/휴무/휴장/휴실 낱말마다 그 앞 목록(또는 "휴무: …" 뒤 목록)을 잘라 오늘이 그 목록의 요일·날짜인지 본다.
+   *    "1.1 정상", "(2.8 제외)", "특별개장 1.1", "첫째·마지막 월요일" 같은 조건도 지킨다. */
   function closedToday(item, today) {
     var text = String(item && item.period ? item.period : "");
-    if (!/휴관|휴무/.test(text)) return false;
+    if (!/휴관|휴무|휴장|휴실/.test(text)) return false;
     var now = today instanceof Date ? today : new Date();
     var names = ["일", "월", "화", "수", "목", "금", "토"];
-    var todayName = names[now.getDay()];
-    // 새해 첫날 휴관은 요일이 아니라 날짜로 적혀 있다(예: "1월 1일·설·추석 당일 휴관").
-    if (now.getMonth() === 0 && now.getDate() === 1 && /1\s*월\s*1\s*일/.test(text)) return true;
-    var re = /[일월화수목금토]\s*(?:요일)?(?:\s*[·,/]\s*[일월화수목금토]\s*(?:요일)?)*\s*(?:휴관|휴무)/g;
+    var wd = now.getDay();
+    var todayName = names[wd];
+    var month = now.getMonth() + 1;
+    var day = now.getDate();
+    var year = now.getFullYear();
+    // 오늘 날짜가 "정상 개장·제외"로 적혀 있으면(예: "1.1 정상", "2.8 제외", "특별개장 1.1", "1월 1일은 13:00 개장") 휴관이 아니다.
+    if (dateIsException(text, month, day)) return false;
+    // "휴관은 4~9월만(겨울에는 월요일도 개관)" — 그 달이 아니면 요일 휴관은 없다.
+    var seasonOnly = false;
+    var sl = /휴관은\s*(\d{1,2})\s*~\s*(\d{1,2})\s*월만/.exec(text);
+    if (sl) seasonOnly = !(month >= Number(sl[1]) && month <= Number(sl[2]));
+
+    var kwRe = /휴관|휴무|휴장|휴실/g;
     var m;
-    while ((m = re.exec(text)) !== null) {
-      var span = m[0];
-      var cut = span.search(/휴관|휴무/);
-      var at = span.indexOf(todayName);
-      while (at >= 0 && at < cut) {
-        var before = text.charAt(m.index + at - 1);
-        // "월요일"의 '일'처럼 요일 이름 안의 글자를 오늘로 읽지 않는다.
-        // v84: "1월 1일·설·추석 당일 휴관"의 '당일'에 있는 '일'도 일요일로 읽지 않는다.
-        if (!/[0-9요당]/.test(before)) return true;
-        at = span.indexOf(todayName, at + 1);
+    while ((m = kwRe.exec(text)) !== null) {
+      var afterWord = text.slice(m.index + m[0].length);
+      var after = afterWord.slice(0, 24);
+      // "휴무 없음", "휴장일 없음" — 쉬는 날이 없다는 말.
+      if (/^\s*일?\s*(?:은|는|이)?\s*없/.test(after)) continue;
+      // "공식 확인", "전화 문의", "안내가 달라요", "상이" — 아직 확정되지 않은 안내는 휴관일로 단정하지 않는다.
+      if (/^\s*일?\s*(?:은|는)?\s*[^·\n]{0,10}(?:확인|문의|달라요|상이)/.test(after)) continue;
+
+      // ① "휴무: 매주 월요일 / 1월 1일" · "휴관일 1월 1일…" 처럼 낱말 뒤에 목록이 오는 꼴
+      var fwd = /^일?\s*[:：]\s*/.exec(afterWord);
+      if (!fwd) {
+        var wm = /^일[ \t]+/.exec(afterWord);
+        if (wm && /^(?:매주|매월|매달|매년|매일|주말|평일|[일월화수목금토](?:요일)?|\d{1,2}\s*(?:월|[./])|설|추석|명절|신정|원단|공휴일|법정)/.test(afterWord.slice(wm[0].length))) fwd = wm;
       }
+      if (fwd) {
+        var rest = afterWord.slice(fwd[0].length);
+        var stop = rest.search(/※|\(|（|\n| · /);
+        var fList = stop >= 0 ? rest.slice(0, stop) : rest;
+        if (listClosesToday(fList, wd, todayName, month, day, year, seasonOnly, true)) return true;
+        continue;
+      }
+      // ② 목록이 낱말 앞에 오는 꼴: 닫힌 괄호 안은 지우고, "둘째, 넷째 월요일"의 쉼표는 붙여 둔다.
+      var list = contextBefore(text, m.index);
+      if (listClosesToday(list, wd, todayName, month, day, year, seasonOnly, false)) return true;
+    }
+    return false;
+  }
+
+  // 오늘 날짜가 "정상·개장·제외"로 적혀 있는가("1.1 정상", "2.8 제외", "특별개장 1.1", "1월 1일은 13:00 개장").
+  function dateIsException(text, month, day) {
+    var forms = [
+      month + "\\s*\\.\\s*" + day + "(?![\\d.])",
+      month + "\\s*\\/\\s*" + day + "(?![\\d\\/])",
+      month + "\\s*월\\s*" + day + "\\s*일"
+    ];
+    for (var i = 0; i < forms.length; i += 1) {
+      var d = "(?:^|[^\\d.\\/])" + forms[i];
+      if (new RegExp(d + "\\s*(?:은|는|도)?\\s*(?:\\d{1,2}\\s*:\\s*\\d{2}\\s*(?:부터\\s*)?)?(?:특별\\s*)?(?:정상|개장|개관|운영|제외)").test(text)) return true;
+      if (new RegExp("(?:특별\\s*개장|정상\\s*운영|정상\\s*개장|정상|개장|개관|제외)\\s*" + forms[i]).test(text)) return true;
+    }
+    return false;
+  }
+
+  // 휴관 낱말 앞의 목록 글자를 모은다. 괄호 안이면 여는 괄호에서 멈추고, 괄호 밖이면 닫힌 괄호 내용은 지운다.
+  function contextBefore(text, k) {
+    var i = k, depth = 0, out = [], n = 0;
+    while (i > 0 && n < 72) {
+      var ch = text.charAt(i - 1);
+      if (ch === ")" || ch === "）") { depth += 1; i -= 1; continue; }
+      if (ch === "(" || ch === "（") {
+        if (depth > 0) { depth -= 1; i -= 1; continue; }
+        break;
+      }
+      if (depth === 0) {
+        if (ch === "※" || ch === "\n" || ch === ";") break;
+        out.push(ch);
+        n += 1;
+      } else if (ch === "·" || ch === "/" || ch === "," || ch === " ") {
+        out.push(" ");
+        n += 1;
+      }
+      i -= 1;
+    }
+    var s = out.reverse().join("");
+    // 쉼표는 보통 앞 문장과 휴관 목록을 가른다("…, 월 휴관"). 다만 "둘째, 넷째 월요일"처럼 몇째 요일 목록 안의 쉼표는 자르지 않는다.
+    var cut = s.lastIndexOf(",");
+    while (cut >= 0) {
+      var head = s.slice(0, cut).replace(/\s+$/, "");
+      if (/(?:첫째|둘째|셋째|넷째|다섯째|마지막)(?:\s*주)?$/.test(head)) cut = s.lastIndexOf(",", cut - 1);
+      else break;
+    }
+    if (cut >= 0) s = s.slice(cut + 1);
+    return s.trim();
+  }
+
+  // 이 글자에 오늘 날짜가 적혀 있는가 — "1월 1일" · "1/1" · "1.1" · (1월 1일이면) 신정·원단.
+  function dateTokenHit(s, month, day) {
+    if (!s) return false;
+    var mm = String(month), dd = String(day);
+    if (new RegExp("(?:^|[^\\d])" + mm + "\\s*월\\s*" + dd + "\\s*일").test(s)) return true;
+    if (new RegExp("(?:^|[^\\d\\/])" + mm + "\\s*\\/\\s*" + dd + "(?![\\d\\/])").test(s)) return true;
+    if (new RegExp("(?:^|[^\\d.])" + mm + "\\s*\\.\\s*" + dd + "(?![\\d.])").test(s)) return true;
+    if (month === 1 && day === 1 && /신정|원단|새해\s*첫\s*날/.test(s)) return true;
+    return false;
+  }
+
+  // 요일 앞에 "매월 마지막·매달 셋째 주·둘째, 넷째·12월 둘째" 같은 조건이 붙으면 오늘의 몇째 주·그 달인지도 본다.
+  function weekdayQualifierOk(s, start, month, day, year) {
+    var pre = s.slice(Math.max(0, start - 18), start);
+    var q = /(?:(\d{1,2})\s*월\s*)?((?:(?:첫째|둘째|셋째|넷째|다섯째|첫|둘|셋|넷|다섯|마지막)(?:\s*주)?\s*,\s*)*(?:첫째|둘째|셋째|넷째|다섯째|첫|둘|셋|넷|다섯|마지막)(?:\s*주)?\s*)?$/.exec(pre);
+    if (!q) return true;
+    if (q[1] && Number(q[1]) !== month) return false;
+    if (!q[2]) return true;
+    var words = q[2].match(/첫째|둘째|셋째|넷째|다섯째|마지막|첫|둘|셋|넷|다섯/g) || [];
+    var nth = Math.floor((day - 1) / 7) + 1;
+    var isLast = day + 7 > daysInMonth(year, month);
+    var map = { "첫째": 1, "첫": 1, "둘째": 2, "둘": 2, "셋째": 3, "셋": 3, "넷째": 4, "넷": 4, "다섯째": 5, "다섯": 5 };
+    for (var i = 0; i < words.length; i += 1) {
+      if (words[i] === "마지막" && isLast) return true;
+      if (map[words[i]] === nth) return true;
+    }
+    return false;
+  }
+
+  // 요일 뒤에 목록 구분자·휴관 낱말이 이어지는가("월·화", "월 휴관"은 맞고 "화~일 10:00", "수요일 연장"은 아니다).
+  function weekdayTailOk(tail) {
+    if (!/^\s*(?:[·,\/)~]|$|및|와|과|또는|휴관|휴무|휴장|휴실|정기\s*휴|임시\s*휴|은\s*휴|는\s*휴|만\s*휴)/.test(tail)) return false;
+    // 뒤에 시간("09:30~17:30")이 이어지면 그 요일은 운영 요일이지 휴관 요일이 아니다("월~금·일 09:30~17:30").
+    if (/\d{1,2}\s*:\s*\d{2}/.test(tail)) return false;
+    return true;
+  }
+
+  // 휴관 목록 글자 하나가 오늘을 휴관일로 만드는가.
+  function listClosesToday(s, wd, todayName, month, day, year, skipWeekday, allowWeekend) {
+    if (!s) return false;
+    if (dateTokenHit(s, month, day)) return true;
+    if (month === 1 && day === 1) {
+      // 1월 1일은 법정 공휴일 — 휴관 목록에 "공휴일"이 있으면 쉬는 날이다("공휴일 다음날"·운영 시간이 뒤에 붙은 목록은 뺀다).
+      var holRe = /(?:법정\s*|국가지정\s*|임시\s*)?공휴일/g, hm;
+      while ((hm = holRe.exec(s)) !== null) {
+        if (weekdayTailOk(s.slice(hm.index + hm[0].length))) return true;
+      }
+    }
+    if (allowWeekend && /주말/.test(s) && (wd === 0 || wd === 6)) return true;
+    if (skipWeekday) return false;
+
+    // 1) 전체 이름(월요일)
+    var fullRe = /([일월화수목금토])요일/g, fm;
+    while ((fm = fullRe.exec(s)) !== null) {
+      if (fm[1] !== todayName) continue;
+      if (!weekdayTailOk(s.slice(fm.index + 3))) continue;
+      if (weekdayQualifierOk(s, fm.index, month, day, year)) return true;
+    }
+    // 2) 짧은 요일 글자(월·화, 월 휴관) — 낱말 속 글자("1월", "당일", "매일")와 운영 시간("화~일 10:00")은 뺀다.
+    var shortRe = /[일월화수목금토]/g, sm;
+    while ((sm = shortRe.exec(s)) !== null) {
+      var at = sm.index;
+      var before = at === 0 ? "" : s.charAt(at - 1);
+      var afterCh = s.charAt(at + 1);
+      if (before && !/[\s·,\/(~]/.test(before)) continue;
+      if (afterCh === "요") continue;
+      // 범위("월~금")는 아래 3)에서 따로 본다.
+      if (afterCh === "~" || afterCh === "-" || afterCh === "–") continue;
+      if (afterCh !== "" && !/[\s·,\/)]/.test(afterCh)) continue;
+      if (!weekdayTailOk(s.slice(at + 1))) continue;
+      if (sm[0] !== todayName) continue;
+      if (weekdayQualifierOk(s, at, month, day, year)) return true;
+    }
+    // 3) 요일 범위("월요일~수요일", "토~일요일", "화~수")
+    var names = ["일", "월", "화", "수", "목", "금", "토"];
+    var rangeRe = /([일월화수목금토])(?:요일)?\s*[~\-–]\s*([일월화수목금토])(?:요일)?/g, rm;
+    while ((rm = rangeRe.exec(s)) !== null) {
+      var st = rm.index;
+      var prevCh = st === 0 ? "" : s.charAt(st - 1);
+      if (prevCh && !/[\s·,\/(~]/.test(prevCh)) continue;
+      if (!weekdayTailOk(s.slice(st + rm[0].length))) continue;
+      var a = names.indexOf(rm[1]), b = names.indexOf(rm[2]);
+      if (a < 0 || b < 0) continue;
+      if (!weekdayQualifierOk(s, st, month, day, year)) continue;
+      var span = (b - a + 7) % 7;
+      var rel = (wd - a + 7) % 7;
+      if (rel <= span) return true;
     }
     return false;
   }

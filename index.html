@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-XFoMUcJ8nfRzTyoejVMx82ASXSUmXA64AUvdVHXmK2Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-mweo1VsBJNI7ZaBya5DB5dG7ISZFWwHqovhTGoeXbQI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=133" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=133" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=133" />
+  <link rel="icon" href="icons/icon.svg?v=134" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=134" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=134" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v133.jpg?v=133" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v134.jpg?v=134" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v133.jpg?v=133" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v134.jpg?v=134" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -840,6 +840,8 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    /* v134: 화면의 장소 수가 무엇을 센 숫자인지 한 줄로 밝힌다(지금 갈 수 있는 곳 vs 전체 등록). */
+    .count-note { margin: -2px 0 10px; font-size: 12px; line-height: 1.4; font-weight: 600; color: var(--text-muted); word-break: keep-all; }
 
     /* 카드 그리드 */
     .grid {
@@ -1265,6 +1267,7 @@
     .badge.live { background: var(--accent-soft); color: var(--accent); }
     .badge.soon { background: var(--purple-soft); color: var(--purple); }
     .badge.ended { background: var(--surface-2); color: var(--text-sub); }
+    .badge.closed { background: var(--warm-soft); color: var(--warm); }
     .badge.indoor { background: var(--blue-soft); color: var(--blue); }
     .badge.free { background: var(--warm-soft); color: var(--warm); }
     .badge.discount { background: var(--warm-soft); color: var(--warm); }
@@ -1826,7 +1829,7 @@
     .sheet-hotel { display: flex; flex-direction: column; margin: 2px 0 0; }
     .sheet-hotel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 46px 0 2px; }
     .sheet-hotel-title { margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .sheet-hotel-disclosure { margin: 3px 2px 7px; padding-right: 44px; font-size: 11.5px; line-height: 1.45; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+    .sheet-hotel-disclosure { margin: 3px 2px 7px; padding-right: 44px; font-size: 12.5px; line-height: 1.45; font-weight: 600; color: var(--text); word-break: keep-all; }
     .hotel-rail { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px 8px; scroll-padding-left: 18px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
     .hotel-rail::-webkit-scrollbar { display: none; }
     .hotel-card { flex: 0 0 264px; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--sh-e2); overflow: hidden; scroll-snap-align: start; }
@@ -1837,7 +1840,9 @@
     .hotel-name { display: block; font-size: 14.5px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--text); word-break: keep-all; }
     .hotel-area { margin: 3px 0 0; font-size: 11.5px; line-height: 1.35; font-weight: 700; color: var(--text-sub); }
     .hotel-note { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--text); word-break: keep-all; }
-    .hotel-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 9px; padding: 0 10px; border-radius: 12px; background: var(--c-affiliate-strong); color: var(--c-on-affiliate); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; touch-action: manipulation; }
+    /* v134: 숙소 CTA는 연그린 틴트(#E8F4EE 바탕 · #1F6B4B 글자 5.7:1 · #C6E0D3 테두리) — 테라코타 주황 #B9551A 제거 */
+    .hotel-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 9px; padding: 0 10px; border: 1px solid #C6E0D3; border-radius: 12px; background: #E8F4EE; color: #1F6B4B; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; touch-action: manipulation; }
+    .hotel-cta:hover, .hotel-cta:active { background: #D9ECE2; }
     .hotel-cta:active { transform: translateY(1px); }
     .hotel-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.35; color: var(--text-muted); word-break: keep-all; }
     .hotel-credit a { color: inherit; text-decoration: underline; text-underline-offset: 1px; }
@@ -2493,6 +2498,8 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    /* v134: 지도 목록은 긴 이름을 2줄까지 — 말줄임이 덜 걸리게 */
+    .ml-row .ml-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.3; word-break: keep-all; }
     .ml-region { margin-left: auto; color: var(--text-muted); font-size: 11.5px; flex-shrink: 0; }
     .ml-more {
       justify-content: center;
@@ -4339,6 +4346,7 @@
     .status-dot.soon { background: var(--purple); }
     .status-dot.regular { background: var(--blue); }
     .status-dot.ended { background: var(--text-muted); }
+    .status-dot.closed { background: var(--warm); }
     .rail-empty { font-size: 13px; color: var(--text-muted); padding: 4px 0 14px; margin: 0; }
 
     /* 예약 오픈 46px 1줄 스트립 + 시트 */
@@ -4364,9 +4372,9 @@
     .bks-total { display: inline-flex; align-items: center; height: 20px; margin-left: 6px; padding: 0 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; vertical-align: middle; letter-spacing: 0; font-variant-numeric: tabular-nums; }
     .bks-total[hidden] { display: none; }
     .bks-row { display: flex; align-items: center; gap: 8px; }
-    .bks-open { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); font-family: inherit; text-align: left; cursor: pointer; }
+    .bks-open { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); font-family: inherit; text-align: left; cursor: pointer; }
     .bks-when { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .bks-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bks-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.28; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; }
     .bks-ics { flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--accent); cursor: pointer; }
     .bks-ics .ic { width: 19px; height: 19px; }
 
@@ -4395,6 +4403,7 @@
     .card-meta .status-dot { margin-right: 5px; vertical-align: middle; }
     .card-meta .sep { margin: 0 5px; }
     .card-meta .cm-status { font-weight: 700; color: var(--text); }
+    .card-meta .cm-status.temp { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); }
     .card-extra { display: none; }
     .card .fav-btn { width: 36px; height: 36px; border-radius: 12px; }
     .fav-btn .ic { width: 18px; height: 18px; }
@@ -4617,7 +4626,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=133" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=134" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -4826,6 +4835,8 @@
       <span class="sort-note" id="sortNote">🔥 인기·진행중 순</span>
       <span class="section-count" id="resultCount">0곳</span>
     </div>
+    <!-- v134: 장소 수 혼선 정리 — 숫자가 "지금 볼 수 있는 곳"인지 "전체 등록"인지 한 줄로 밝힌다 -->
+    <p class="count-note" id="countNote" hidden></p>
 
     <div class="grid" id="cardGrid"></div>
 
@@ -5311,11 +5322,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=133"></script>
-  <script src="data/tourapi.js?v=133"></script>
-  <script src="data/benefits.js?v=133"></script>
-  <script src="data/facilities.js?v=133"></script>
-  <script src="data/weather.js?v=133"></script>
+  <script src="assets/core.js?v=134"></script>
+  <script src="data/tourapi.js?v=134"></script>
+  <script src="data/benefits.js?v=134"></script>
+  <script src="data/facilities.js?v=134"></script>
+  <script src="data/weather.js?v=134"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -31128,6 +31139,18 @@
       sled: { key: "sled", label: "눈썰매", emoji: "🎿", title: "🎿 눈썰매장", banner: "🎿 눈썰매장만 보는 중" }
     };
 
+    // v134: 「전시·공연」 타일 — 축제·행사 173곳이 그대로 나오던 버그를 고쳐 실제 전시·공연·특별전·체험전만 고른다.
+    //   제목에 전시·공연 낱말이 있는 축제·특별전 + 제목에 낱말이 없어도 전시·공연인 6곳은 id로 명시한다.
+    const SHOW_THEME_INFO = { key: "cat", label: "전시·공연", emoji: "🎭", title: "🎭 전시·공연", banner: "🎭 전시·공연만 보는 중" };
+    const SHOW_EXTRA_IDS = ["ddp-babyshark-becoming-shark-2026", "tourapi-2433596", "tourapi-2598331", "tourapi-4082595", "tourapi-4127713", "tourapi-3481597"];
+    const SHOW_TITLE_RE = /특별전|기획전|기획\s*전시|전시|개화전|특별관|체험전|거장전|공연|뮤지컬|연극|오페라|발레|인형극|콘서트|페인터즈|교대의식|파수의식|봉수의식|레이저쇼|드론\s*[×xX]/;
+    function showItemMatch(item) {
+      if (!item || item.kind !== "festival") return false;
+      if (SHOW_EXTRA_IDS.indexOf(item.id) >= 0) return true;
+      const title = String(item.title || "").replace(/공연장/g, " ");
+      return SHOW_TITLE_RE.test(title);
+    }
+
     function themeInfo(key) {
       return THEME_UI.find((t) => t.key === key) || CHIP_THEME_UI[key] || null;
     }
@@ -32212,6 +32235,7 @@
         // v93: 저장(찜)을 새로 담을 때만 익명 집계(favorite)에 남긴다 — 해제는 세지 않는다.
         visitTracker.favorite(id);
       }
+      trackEvent(isFav(id) ? "fav_add" : "fav_remove", { place_id: id });
       render();
     }
 
@@ -32391,7 +32415,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=133";
+    const GALLERY_SRC = "data/gallery.js?v=134";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -33226,6 +33250,7 @@
         showToast("캘린더 일정을 만들지 못했어요. 예매 오픈 날짜를 확인해 주세요.", 2600);
         return false;
       }
+      trackEvent("ics_download", { place_id: item && item.id ? item.id : "" });
       // iOS 카톡·인스타 안에서는 <a download>가 저장되지 않는다 — "받았어요"라고 말하지 않는다.
       if (blockFileDownloadIfInApp()) return false;
       const name = (window.KidsCore && KidsCore.bookingIcsFileName)
@@ -33537,7 +33562,7 @@
         `🍼 수유실: ${facText(nursing)}`,
         `🚼 기저귀교환대: ${facText(diaper)}`,
         `🛒 유모차: ${facText(stroller)}`,
-        `📅 예약: ${bookText[fac.booking] || "확인 필요"}`,
+        `📅 예약: ${info && info.tempClosed ? "임시 휴관 중 (예약 중단 · 재개 일정 공식 확인)" : (bookText[fac.booking] || "확인 필요")}`,
         `🅿️ 주차: ${parkText[fac.parking] || "확인 필요"}`
       ];
       return `<div class="kidfit">
@@ -34243,7 +34268,7 @@
         if (hint) hint.innerHTML = `<b>${quickThemeCount(t.key)}</b>곳`;
       });
       const banner = document.getElementById("themeBanner");
-      const info = themeInfo(state.theme);
+      const info = themeInfo(state.theme) || (state.tab === "festival" && state.cat === "show" ? SHOW_THEME_INFO : null);
       if (banner) banner.hidden = !info;
       const text = document.getElementById("themeBannerText");
       if (text && info) text.textContent = info.banner || `${info.emoji} ${info.label}만 보는 중`;
@@ -34414,10 +34439,23 @@
     /* ───────── v124: 홈 상단 Peek Rail — 「이번 주말 추천」 · 「실내·따뜻한 곳」 ─────────
      * 사진이 주인공인 가로 레일. 지금 갈 수 있는 곳(pickableNow)만 인기·진행중 순으로 고르고,
      * 카드는 사진 → 제목 1줄 → 메타 1줄(상태 점 6px)만 둔다(사진 위 배지 0). */
-    function homeRailItems(kind, max) {
+    // v134: 「이번 주말 추천」·「실내·따뜻한 곳」은 다가오는 주말(일요일)까지 문 여는 곳만 고른다.
+    //   목요일 밤에 "오늘까지"(12/31) 끝나는 축제가 맨 앞에 오던 것을 뺀다(일반 목록·필터에는 그대로 남는다).
+    function railOpenThroughWeekend(item, today) {
+      if (!item) return false;
+      if (item.kind !== "festival") return true; // 상시 운영
+      if (!window.KidsCore || !KidsCore.endInDays) return true;
+      const left = KidsCore.endInDays(item, today);
+      if (left === null) return true; // 종료일 미정
+      const now = today instanceof Date ? today : new Date();
+      const daysToSunday = (7 - now.getDay()) % 7; // 오늘부터 이번 주 일요일까지 남은 날(일=0 · 토=1)
+      return left >= daysToSunday;
+    }
+
+    function homeRailItems(kind, max, today) {
       const core = window.KidsCore;
-      const now = new Date();
-      let pool = ALL_ITEMS.filter((x) => !isClosedToday(x, now));
+      const now = today instanceof Date ? today : new Date();
+      let pool = ALL_ITEMS.filter((x) => !isClosedToday(x, now) && railOpenThroughWeekend(x, now));
       if (core && core.pickableNow) pool = pool.filter((x) => core.pickableNow(x));
       if (kind === "indoor") pool = pool.filter((x) => x.env === "indoor");
       // 사진이 있는 곳을 먼저 — 사진이 주인공인 레일이라 사진 없는 곳은 뒤로 보낸다.
@@ -34534,6 +34572,7 @@
       sessionStorage.setItem("kidapp_sub", state.sub);
       sessionStorage.setItem("kidapp_theme", state.theme);
       sessionStorage.setItem("kidapp_cat", state.cat);
+      trackEvent("cat_tile_click", { cat: key });
       resetMapView();
       render();
       if (key === "benefit" && typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
@@ -34553,7 +34592,7 @@
       // v126: 단일 타일 줄 — 전체(축제+상시) · 축제·행사(festival) · 상시 나들이(regular) · 전시·공연(cat=show 표시)
       if (state.tab === "regular" && state.sub === "all" && state.cat !== "all") return "regular";
       if (state.tab === "festival" && state.cat === "all" && state.sub === "all") return "all";
-      if (state.tab === "festival" && state.cat === "show" && state.sub === "all") return "show";
+      if (state.tab === "festival" && state.cat === "show") return "show";
       if (state.tab === "festival" && state.sub === "all") return "festival";
       return "";
     }
@@ -35545,6 +35584,8 @@
         const t = themeInfo(state.theme);
         if (t) out.push({ key: "theme", label: t.label });
       }
+      // v134: 「전시·공연」 타일 조건도 조건 요약에 보인다.
+      if (state.tab === "festival" && state.cat === "show") out.push({ key: "cat", label: "전시·공연" });
       if (state.tab !== "saved") {
         if (state.sub && state.sub !== "all" && !(state.theme && state.theme !== "all")) {
           out.push({ key: "sub", label: SUB_FILTER_LABELS[state.sub] || state.sub });
@@ -35636,6 +35677,8 @@
         } else if (theme !== "all" && window.KidsCore && KidsCore.themeMatch) {
           if (!KidsCore.themeMatch(item, theme)) return false;
         }
+        // v134: 「전시·공연」 타일 — 축제·행사 중 전시·공연·특별전·체험전만 남긴다.
+        if (state.tab !== "saved" && state.cat === "show" && !showItemMatch(item)) return false;
         if (window.KidsCore && KidsCore.ageMatch && !KidsCore.ageMatch(item, state.age)) return false;
         // 찜 화면에서는 시설 필터를 적용하지 않는다(내가 담은 목록이 사라지면 안 된다).
         if (state.tab !== "saved" && state.fac !== "all" && facilityValue(item, null, state.fac) !== true) return false;
@@ -35933,10 +35976,14 @@
       titleEl.textContent = mapView.region
         ? `${REGION_NAME[mapView.region]} 지도에 보이는 곳`
         : "지도에 보이는 곳";
-      document.getElementById("mapListCount").textContent =
-        `${items.length}곳${hiddenCount > 0 ? ` · 좌표 없음 ${hiddenCount}곳 제외` : ""}`;
+      // v134: 기본 지도에서는 상단 제목 옆 숫자 하나로 충분 — 권역·클러스터로 좁혔을 때만(또는 좌표 없는 곳을 뺐을 때만) 목록 건수를 붙인다.
+      const narrowed = !!(mapView.region || mapClusterSelected || hiddenCount > 0);
+      document.getElementById("mapListCount").textContent = narrowed
+        ? `${items.length}곳${hiddenCount > 0 ? ` · 좌표 없음 ${hiddenCount}곳 제외` : ""}`
+        : "";
       const jumpBtn = document.getElementById("mapJump");
-      if (jumpBtn) jumpBtn.textContent = items.length ? `↓ 목록 ${items.length}곳 보기` : "↓ 목록 보기";
+      // v134: 지도 탭 한 화면에 같은 숫자를 세 번 쓰지 않는다 — 목록 버튼은 숫자 없이.
+      if (jumpBtn) jumpBtn.textContent = "↓ 목록 보기";
 
       if (!items.length) {
         box.innerHTML = `<div class="empty">지도에 표시할 곳이 없어요.<br/>권역이나 조건을 조금 넓혀 보세요.</div>`;
@@ -36233,7 +36280,9 @@
         add("주최", factVal(detail.sponsor));
         add("관람 연령", factVal(detail.agelimit));
       }
-      add("사전 예약", factVal(detail && detail.bookingPlace ? detail.bookingPlace : item.booking));
+      // v134: 임시 휴관이면 옛 예약 안내(예: "사전예약 필수 (1주 전 24시 오픈)") 대신 휴관 안내.
+      const tempClosedFact = !!(facilityInfo(item) && facilityInfo(item).tempClosed);
+      add("사전 예약", tempClosedFact ? "임시 휴관 중 (재개 일정 공식 확인)" : factVal(detail && detail.bookingPlace ? detail.bookingPlace : item.booking));
       return `<div class="sheet-facts" data-detail="${detail ? "api" : "base"}">${rows.join("")}</div>`;
     }
 
@@ -36745,12 +36794,12 @@
               <strong class="hotel-name">${escapeHtml(h.name)}</strong>
               <p class="hotel-area">${escapeHtml(h.area)}</p>
               <p class="hotel-note">${escapeHtml(h.note)}</p>
-              <a class="hotel-cta" href="${escapeHtml(h.url)}" target="_blank" rel="sponsored noopener noreferrer" data-hotel-id="${escapeHtml(h.id)}">최저가 보기 ↗</a>
+              <a class="hotel-cta" href="${escapeHtml(h.url)}" target="_blank" rel="sponsored noopener noreferrer" data-hotel-id="${escapeHtml(h.id)}">네이버에서 가격 비교 ↗</a>
               ${credit}
             </div>
           </article>`;
       }).join("");
-      return `<section class="sheet-hotel" id="hotelRail" aria-label="${escapeHtml(rail.title)} · 가까운 순 · 네이버 여행 커넥트 제휴">
+      return `<section class="sheet-hotel" id="hotelRail" data-hotel-place="${escapeHtml(item.id)}" aria-label="${escapeHtml(rail.title)} · 가까운 순 · 네이버 여행 커넥트 제휴">
           <div class="sheet-hotel-head"><h4 class="sheet-hotel-title">🏨 ${escapeHtml(rail.title)}</h4><span class="sheet-hotel-sub">가까운 순 · 직선 거리</span></div>
           <p class="sheet-hotel-disclosure">${escapeHtml(rail.disclosure)}</p>
           <div class="hotel-rail" aria-label="제휴 숙소 ${rail.hotels.length}곳">${cards}</div>
@@ -36834,12 +36883,13 @@
       // v116: 사진은 시트 맨 위 풀와이드 히어로(#sheetHero)에 먼저 놓고, 그 아래 뱃지·제목(#sheetHead) → 3초 요약 → 꿀팁 → 요금.
       const heroBox = document.getElementById("sheetHero");
       if (heroBox) heroBox.innerHTML = mediaHtml;
+      // v134: 숙소 레일을 운영 일정·입장 요금·사전 예약·주차·동선·아이 동반 체크 아래로 내렸다(정보 먼저, 제휴는 그다음).
       document.getElementById("sheetDetail").innerHTML =
         summaryCardHtml(item, detail)
         + discountBoxHtml(item, detail)
-        + hotelRailHtml(item)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
+        + hotelRailHtml(item)
         + nearbyHtml(item)
         + trustLineHtml(item, detail)
         + `<div id="reviewMount" class="sheet-reviews"></div>`;
@@ -37423,9 +37473,13 @@
 
       const favOn = isFav(item.id);
       // v90: 스티키 헤더는 닫기 버튼(44px)·제목 1줄·핵심 배지만 남긴다(배지 경쟁 제거).
-      const statusShort = item.kind === "regular"
-        ? "상시"
-        : (festivalEnded(item) ? "종료" : (item.status === "live" ? "진행 중" : "개막 예정"));
+      // v134: 임시 휴관(tempClosed)이면 상세 헤더 배지를 "🔧 임시 휴관"으로 덮는다("상시"로 보이지 않게).
+      const tempClosed = !!(facilityInfo(item) && facilityInfo(item).tempClosed);
+      const statusShort = tempClosed
+        ? "🔧 임시 휴관"
+        : (item.kind === "regular"
+          ? "상시"
+          : (festivalEnded(item) ? "종료" : (item.status === "live" ? "진행 중" : "개막 예정")));
       const envBadge = `<span class="badge ${item.env === "indoor" ? "indoor" : ""}">${item.env === "indoor" ? "실내" : "야외"}</span>`;
       const ticketBadge = hasBookingOpen(item)
         ? `<span class="badge ticket">${escapeHtml(bookingBadgeText(item).replace(/ 예매 오픈$/, ""))}</span>`
@@ -37437,7 +37491,7 @@
       document.getElementById("sheetHead").innerHTML = `
         <div class="head-text">
           <div class="head-badges">
-            <span class="badge ${item.kind === "regular" ? "regular" : (festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon"))}">${statusShort}</span>
+            <span class="badge ${tempClosed ? "closed" : (item.kind === "regular" ? "regular" : (festivalEnded(item) ? "ended" : (item.status === "live" ? "live" : "soon")))}">${statusShort}</span>
             ${envBadge}${ticketBadge}${benefitBadgeHtml(item)}${visitBadge}${ratingBadge}
           </div>
           <h3 class="sheet-title">${item.title}</h3>
@@ -37968,6 +38022,9 @@
     // 카드 훅: 수기 hook이 있으면 그 문장, 없으면 사실 2개를 " · "로 이어 만든다.
     function itemHook(item) {
       if (!item) return "";
+      // v134: 임시 휴관 장소는 옛 예약 안내("사전예약 필수")를 쓰지 않는다.
+      const tempInfo = facilityInfo(item);
+      if (tempInfo && tempInfo.tempClosed) return "임시 휴관 중 (재개 일정 공식 확인)";
       if (item.hook) return String(item.hook);
       const bits = [];
       const free = hookFree(item.freeChild);
@@ -38072,7 +38129,10 @@
       // v106: 첫 화면 LCP 후보(그리드 첫 2장)는 loading=eager + fetchpriority=high, 나머지는 지연 로딩.
       const firstCard = idx === 0 || idx === 1;
       const dist = itemDistance(item);
-      const status = cardStatus(item);
+      // v134: 임시 휴관(tempClosed) 장소는 카드 첫 상태 배지부터 "🔧 임시 휴관" — "상시"로 보이지 않게.
+      const facInfo = facilityInfo(item);
+      const tempClosedNow = !!(facInfo && facInfo.tempClosed);
+      const status = tempClosedNow ? { cls: "closed", label: "🔧 임시 휴관" } : cardStatus(item);
       const freeLabel = cardFreeLabel(item.freeChild);
       const envLabel = item.env === "indoor" ? "실내" : "야외";
       const benefit = benefitBadgeHtml(item);
@@ -38098,10 +38158,12 @@
       // '오늘 문 열었나요' — 휴관일을 공식 안내로 확인해 둔 곳만 말한다(미확인은 그냥 생략).
       const openNow = openStatusOf(item);
       const closed = !openNow && closedTodayLabel(item);
-      const openBit = openNow
-        ? `<span class="cm-open ${openNow.cls}">${escapeHtml(openNow.label)}</span>`
-        : (closed ? `<span class="cm-closed">${closed}</span>` : "");
-      const info = facilityInfo(item);
+      const openBit = tempClosedNow
+        ? ""
+        : (openNow
+          ? `<span class="cm-open ${openNow.cls}">${escapeHtml(openNow.label)}</span>`
+          : (closed ? `<span class="cm-closed">${closed}</span>` : ""));
+      const info = facInfo;
       const facIcons = info
         ? [info.nursing === true ? "🍼" : "", info.diaper === true ? "🚼" : "", info.stroller === true ? "🛒" : ""]
           .filter(Boolean).join("")
@@ -38112,8 +38174,8 @@
       const metaBits = [
         visitBit,
         `<span class="cm-env">${envLabel}</span>`,
-        region ? `<span>${escapeHtml(region)}</span>` : "",
-        period ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "",
+        region ? `<span class="sep">·</span><span>${escapeHtml(region)}</span>` : "", // v134: "야외서울" → "야외 · 서울"
+        (period && !tempClosedNow) ? `<span class="sep">·</span><span class="cm-period">${escapeHtml(period)}</span>` : "", // v134: 임시 휴관은 배지 하나만(기간 문구 중복 제거)
         until ? `<span class="sep">·</span><span class="cm-until">${escapeHtml(until)}</span>` : "",
         openBit,
         distHtml,
@@ -38133,7 +38195,7 @@
               <div class="card-main">
                 <div class="card-text">
                   <h3 class="card-title">${escapeHtml(item.title)}</h3>
-                  <div class="card-meta"><span class="status-dot ${status.cls}" aria-hidden="true"></span><span class="cm-status">${escapeHtml(status.label)}</span><span class="sep">·</span>${metaBits}</div>
+                  <div class="card-meta"><span class="status-dot ${status.cls}" aria-hidden="true"></span><span class="cm-status${tempClosedNow ? " temp" : ""}">${escapeHtml(status.label)}</span><span class="sep">·</span>${metaBits}</div>
                   <div class="card-extra">${ticket}${hook ? `<p class="card-hook">${escapeHtml(hook)}</p>` : ""}${chips ? `<div class="badges">${chips}</div>` : ""}</div>
                 </div>
                 <button class="fav-btn ${favOn ? "on" : ""}" type="button" data-fav="${item.id}" aria-pressed="${favOn ? "true" : "false"}" aria-label="${favOn ? "찜 해제" : "찜하기"}">
@@ -38315,7 +38377,8 @@
         else if (data.nav === "map") active = state.view === "map" && !!isListTab;
         else if (data.nav === "saved") active = state.tab === "saved";
         else if (data.nav === "guide") active = false;
-        else if (data.nav === "list") active = state.view === "list" && (state.tab === "festival" || state.tab === "regular");
+        // v134: 반값·혜택 뷰는 홈 탭의 하위 화면 — 하단 탭 "홈"이 켜져 있게.
+        else if (data.nav === "list") active = (state.view === "list" || state.view === "benefits") && (state.tab === "festival" || state.tab === "regular");
         btn.classList.toggle("active", active);
         if (active) btn.setAttribute("aria-current", "page");
         else btn.removeAttribute("aria-current");
@@ -38554,6 +38617,10 @@
       if (state.tab === "festival" && state.cat === "all" && !themeRow && !searchQ) {
         sectionTitleText = "전국 아이랑 갈 만한 곳 — 이번 주 문 연 축제·상시 나들이";
       }
+      // v134: 「전시·공연」 타일 제목 — 축제·행사 제목이 그대로 나오지 않게.
+      if (state.tab === "festival" && state.cat === "show" && !themeRow && !searchQ) {
+        sectionTitleText = "🎭 전시·공연";
+      }
       if (searchQ && !themeRow && (state.tab === "festival" || state.tab === "regular")) {
         sectionTitleText = `🔎 "${searchQ}" 검색 결과`;
       }
@@ -38570,6 +38637,25 @@
       const savedVisited = state.tab === "saved" && state.savedSub === "visited";
       const list = applyNearSort(getFiltered());
       document.getElementById("resultCount").textContent = savedVisited ? `${visitCount()}곳` : `${list.length}곳`;
+      // v134: 장소 수 혼선 정리 — 이 숫자가 "지금 볼 수 있는 곳"인지 "전체 등록"인지 한 줄로 밝힌다(공개 제목에는 숫자를 넣지 않는다).
+      const countNote = document.getElementById("countNote");
+      if (countNote) {
+        let note = "";
+        const allView = state.tab === "festival" && state.cat === "all" && state.theme === "all" && !state.todayOnly
+          && !searchQ && state.region === "all" && state.sub === "all" && state.fac === "all" && state.age === "all";
+        if (!isOwnerTab && !showBenefits && state.tab !== "saved") {
+          if (allView && (state.view === "list" || showMap)) {
+            const endedN = endedItems().length;
+            note = endedN
+              ? `지금 갈 수 있는 ${list.length}곳 · 지난 행사 ${endedN}곳 제외 · 전체 등록 ${ALL_ITEMS.length}곳`
+              : `지금 갈 수 있는 ${list.length}곳 · 전체 등록 ${ALL_ITEMS.length}곳`;
+          } else if (state.todayOnly) {
+            note = `✅ 오늘 문 여는 곳만 센 숫자예요 · 전체 등록 ${ALL_ITEMS.length}곳`;
+          }
+        }
+        countNote.textContent = note;
+        countNote.hidden = !note;
+      }
       const sortNote = document.getElementById("sortNote");
       if (sortNote) {
         sortNote.textContent = savedVisited
@@ -38644,7 +38730,7 @@
 
       // v106: 한 번에 30장씩만 그린다 — 축제 190·상시 241장을 통째로 그리던 것(중저가폰 탭 전환 736ms·검색 1,195ms).
       // 필터·검색·탭이 바뀌면 처음 30장으로 되돌리고, 같은 목록이면(별점 갱신 등) 펼쳐 둔 만큼 유지한다.
-      const listSig = [state.tab, searchQ, state.region, state.sub, state.theme, state.age, state.fac,
+      const listSig = [state.tab, state.cat, searchQ, state.region, state.sub, state.theme, state.age, state.fac,
         state.todayOnly ? "1" : "0", nearSort && userLoc ? "near" : "far"].join("|");
       if (listSig !== lastListSig) {
         lastListSig = listSig;
@@ -38820,7 +38906,16 @@
       if (!tile) return;
       setTheme(tile.dataset.theme);
     });
-    document.getElementById("themeBanner").addEventListener("click", clearTheme);
+    document.getElementById("themeBanner").addEventListener("click", () => {
+      // v134: 「전시·공연」 배너를 누르면 그 조건만 풀고, 일반 테마 배너면 테마를 푼다.
+      if (state.theme === "all" && state.cat === "show") {
+        state.cat = "";
+        sessionStorage.setItem("kidapp_cat", state.cat);
+        render();
+        return;
+      }
+      clearTheme();
+    });
 
     // 아이 나이 빠른 필터
     document.getElementById("ageChips").addEventListener("click", (e) => {
@@ -39342,14 +39437,20 @@
       visitTracker.outboundClick(node.getAttribute("data-outbound"));
     }
     document.addEventListener("click", handleOutboundClick, true);
-    // v131: 제휴 숙소 링크(a[data-hotel-id]) 클릭은 hotel_click 이벤트에 hotel_id만 남긴다.
+    // v134: 제휴 숙소 클릭은 hotel_click에 hotel_id + place_id(어느 장소를 보고 있다가 눌렀는지)를 남긴다.
     //   개인정보·예약 정보는 보내지 않고, page_views(outbound_click) 통계에는 섞지 않는다.
+    function hotelClickParams(node) {
+      const id = node && node.getAttribute ? node.getAttribute("data-hotel-id") : "";
+      if (!id) return null;
+      const rail = node.closest ? node.closest("#hotelRail") : null;
+      const placeId = (rail && rail.getAttribute && rail.getAttribute("data-hotel-place")) || activeDetailId || "";
+      return { hotel_id: id, place_id: String(placeId || "") };
+    }
     function handleHotelClick(e) {
       const node = e && e.target && typeof e.target.closest === "function" ? e.target.closest("a[data-hotel-id]") : null;
       if (!node) return;
-      const id = node.getAttribute("data-hotel-id");
-      if (!id) return;
-      trackEvent("hotel_click", { hotel_id: id });
+      const params = hotelClickParams(node);
+      if (params) trackEvent("hotel_click", params);
     }
     document.addEventListener("click", handleHotelClick, true);
 
