@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-FyThetC16HRo43fFFNv+xVbJAje5xt8Jmom14FZ5Myc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-/Xpm59yl/EfxSxk4sCWI13u9FqtwNLI9ZswF9SuWQc4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=130" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=130" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=130" />
+  <link rel="icon" href="icons/icon.svg?v=131" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=131" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=131" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v130.jpg?v=130" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v131.jpg?v=131" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v130.jpg?v=130" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v131.jpg?v=131" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -1819,6 +1819,28 @@
       line-height: 1.35;
       color: var(--text-sub);
     }
+
+    /* ── v131: 상세 시트 「아이랑 자고 갈 곳」 네이버 여행 커넥트 숙소 Peek Rail ──
+       카드: 16:10 실제 사진 → 숙소명 → 지역 1줄 → 아이 포인트 1줄 → 테라코타 CTA.
+       점·화살표·자동 넘김 없음. 다음 카드가 오른쪽에 살짝 보이는 가로 스와이프. */
+    .sheet-hotel { display: flex; flex-direction: column; margin: 2px 0 0; }
+    .sheet-hotel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
+    .sheet-hotel-title { margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .sheet-hotel-disclosure { margin: 3px 2px 7px; font-size: 11.5px; line-height: 1.45; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+    .hotel-rail { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px 8px; scroll-padding-left: 18px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .hotel-rail::-webkit-scrollbar { display: none; }
+    .hotel-card { flex: 0 0 264px; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--sh-e2); overflow: hidden; scroll-snap-align: start; }
+    .hotel-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #f2f5f3; }
+    .hotel-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hotel-media img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
+    .hotel-body { display: flex; flex-direction: column; min-width: 0; padding: 10px 12px 11px; }
+    .hotel-name { display: block; font-size: 14.5px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--text); word-break: keep-all; }
+    .hotel-area { margin: 3px 0 0; font-size: 11.5px; line-height: 1.35; font-weight: 700; color: var(--text-sub); }
+    .hotel-note { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--text); word-break: keep-all; }
+    .hotel-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 9px; padding: 0 10px; border-radius: 12px; background: var(--c-affiliate-strong); color: var(--c-on-affiliate); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; touch-action: manipulation; }
+    .hotel-cta:active { transform: translateY(1px); }
+    .hotel-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.35; color: var(--text-muted); word-break: keep-all; }
+    .hotel-credit a { color: inherit; text-decoration: underline; text-underline-offset: 1px; }
     .fact-fee .fee-main {
       display: block;
       font-size: 15px;
@@ -4541,8 +4563,8 @@
         <li><a href="p/cheongyang-chilgapsan-ice-fountain/index.html">제19회 칠갑산 얼음분수축제</a><span> · 충남 청양</span></li>
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
-        <li><a href="p/fest-hwacheon-sancheoneo-2027/index.html">2027 얼음나라화천 산천어축제</a><span> · 강원 화천</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
+        <li><a href="p/ansan-winter-light-land-2026/index.html">2026 안산 겨울 빛의 나라</a><span> · 경기 안산 (안산문화광장)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -4579,7 +4601,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=130" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=131" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5273,11 +5295,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=130"></script>
-  <script src="data/tourapi.js?v=130"></script>
-  <script src="data/benefits.js?v=130"></script>
-  <script src="data/facilities.js?v=130"></script>
-  <script src="data/weather.js?v=130"></script>
+  <script src="assets/core.js?v=131"></script>
+  <script src="data/tourapi.js?v=131"></script>
+  <script src="data/benefits.js?v=131"></script>
+  <script src="data/facilities.js?v=131"></script>
+  <script src="data/weather.js?v=131"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -32285,7 +32307,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=130";
+    const GALLERY_SRC = "data/gallery.js?v=131";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -36227,6 +36249,98 @@
         </div>`;
     }
 
+    /* ───────── v131: 네이버 여행 커넥트 제휴 숙소 3곳 — 상세 시트 Peek Rail ─────────
+     * - 링크: 네이버 여행 커넥트에서 발급받은 날짜·인원 없는 고정 naver.me 주소(박님 확정 순서).
+     * - 카드에는 사실만: 실제 사진 · 숙소명 · 지역 1줄 · 아이 포인트 1줄. 가격·할인율·순위·별점 없음.
+     * - 대가성 문구는 레일 제목 바로 아래 한 줄(숙소 버튼 바로 위)에 항상 표시한다.
+     * - 사진: Wikimedia Commons CC BY-SA 4.0(저작자 표기) · 공공누리 제1유형 · TourAPI 제3유형(원본 무편집·contain).
+     */
+    const HOTEL_STAYS = [
+      {
+        id: "inspire",
+        name: "인스파이어 엔터테인먼트 리조트",
+        area: "인천 영종도",
+        note: "영종도 오션뷰 · 실내 물놀이",
+        url: "https://naver.me/x8ku386X",
+        img: "img/opt/hotel-inspire.jpg",
+        alt: "인스파이어 엔터테인먼트 리조트 외관",
+        lic: "type1",
+        credit: "사진: Whoisim · CC BY-SA 4.0 (Wikimedia Commons)",
+        creditHref: ""
+      },
+      {
+        id: "lotte-jeju",
+        name: "롯데호텔 제주",
+        area: "제주 서귀포",
+        note: "사계절 온수풀 · 키즈월드",
+        url: "https://naver.me/F4WTEQiC",
+        img: "img/opt/hotel-lotte-jeju.jpg",
+        alt: "롯데호텔 제주 전경",
+        lic: "type1",
+        credit: "사진: 대한민국역사박물관 현대사아카이브 · 공공누리 제1유형 (Wikimedia Commons)",
+        creditHref: ""
+      },
+      {
+        id: "solbeach-samcheok",
+        name: "쏠비치 삼척",
+        area: "강원 삼척",
+        note: "동해 오션뷰 · 산토리니 광장",
+        url: "https://naver.me/xxoMLdOm",
+        img: "https://tong.visitkorea.or.kr/cms/resource/03/4041803_image2_1.jpg",
+        alt: "쏠비치 삼척 전경",
+        lic: "type3",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)",
+        creditHref: "https://www.data.go.kr/data/15101578/openapi.do"
+      }
+    ];
+    const HOTEL_DISCLOSURE = "이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
+
+    // 권역별 스마트 정렬: 제주→롯데호텔 제주 · 강원→쏠비치 삼척 · 수도권(capital)→인스파이어가 1순위.
+    // 그 밖의 권역은 같은 지역 매칭이 없으므로 전국 추천 3곳 그대로 보여 주고 제목도 사실과 맞춘다.
+    function hotelRailFor(item) {
+      const label = String((item && item.regionLabel) || "");
+      const region = String((item && item.region) || "");
+      let localId = "";
+      if (label.indexOf("제주") >= 0) localId = "lotte-jeju";
+      else if (label.indexOf("강원") >= 0) localId = "solbeach-samcheok";
+      else if (region === "capital") localId = "inspire";
+      const hotels = localId
+        ? HOTEL_STAYS.filter((h) => h.id === localId).concat(HOTEL_STAYS.filter((h) => h.id !== localId))
+        : HOTEL_STAYS.slice();
+      return {
+        local: !!localId,
+        localId: localId,
+        title: localId ? "아이랑 자고 갈 곳" : "전국 가족 숙소 추천",
+        disclosure: HOTEL_DISCLOSURE,
+        hotels: hotels
+      };
+    }
+
+    function hotelRailHtml(item) {
+      const rail = hotelRailFor(item);
+      const cards = rail.hotels.map((h) => {
+        const licCls = h.lic === "type3" ? " class=\"lic-type3\"" : "";
+        const credit = h.creditHref
+          ? `<a href="${escapeHtml(h.creditHref)}" target="_blank" rel="noopener">${escapeHtml(h.credit)}</a>`
+          : escapeHtml(h.credit);
+        return `<article class="hotel-card" data-hotel="${escapeHtml(h.id)}">
+            <div class="hotel-media"><img${licCls} src="${escapeHtml(h.img)}" alt="${escapeHtml(h.alt)}" loading="lazy" decoding="async"></div>
+            <div class="hotel-body">
+              <strong class="hotel-name">${escapeHtml(h.name)}</strong>
+              <p class="hotel-area">${escapeHtml(h.area)}</p>
+              <p class="hotel-note">${escapeHtml(h.note)}</p>
+              <a class="hotel-cta" href="${escapeHtml(h.url)}" target="_blank" rel="sponsored noopener noreferrer" data-hotel-id="${escapeHtml(h.id)}">최저가 보기 ↗</a>
+              <p class="hotel-credit">${credit}</p>
+            </div>
+          </article>`;
+      }).join("");
+      return `<section class="sheet-hotel" id="hotelRail" aria-label="${escapeHtml(rail.title)} · 네이버 여행 커넥트 제휴">
+          <div class="sheet-hotel-head"><h4 class="sheet-hotel-title">🏨 ${escapeHtml(rail.title)}</h4></div>
+          <p class="sheet-hotel-disclosure">${escapeHtml(rail.disclosure)}</p>
+          <div class="hotel-rail" aria-label="제휴 숙소 ${rail.hotels.length}곳">${cards}</div>
+        </section>`;
+    }
+
     function trustLineHtml(item, detail) {
       const checked = itemCheckedAt(item, detail);
       const srcLabel = isTourApiItem(item)
@@ -36307,6 +36421,7 @@
       document.getElementById("sheetDetail").innerHTML =
         summaryCardHtml(item, detail)
         + discountBoxHtml(item, detail)
+        + hotelRailHtml(item)
         + detailFactsHtml(item, detail)
         + detailBoxesHtml(item, detail)
         + nearbyHtml(item)
@@ -38811,6 +38926,16 @@
       visitTracker.outboundClick(node.getAttribute("data-outbound"));
     }
     document.addEventListener("click", handleOutboundClick, true);
+    // v131: 제휴 숙소 링크(a[data-hotel-id]) 클릭은 hotel_click 이벤트에 hotel_id만 남긴다.
+    //   개인정보·예약 정보는 보내지 않고, page_views(outbound_click) 통계에는 섞지 않는다.
+    function handleHotelClick(e) {
+      const node = e && e.target && typeof e.target.closest === "function" ? e.target.closest("a[data-hotel-id]") : null;
+      if (!node) return;
+      const id = node.getAttribute("data-hotel-id");
+      if (!id) return;
+      trackEvent("hotel_click", { hotel_id: id });
+    }
+    document.addEventListener("click", handleHotelClick, true);
 
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
