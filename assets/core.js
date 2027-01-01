@@ -2069,8 +2069,7 @@
   ];
   var HOT_MORE = [
     // 축제·특별전
-    "tourapi-3073454",               // 서울라이트 광화문
-    "tourapi-2640874",               // 서울라이트 DDP 겨울
+    "tourapi-3073454",               // 서울라이트 광화문 (v140: 12.31로 끝난 tourapi-2640874 서울라이트 DDP 겨울 제거)
     "fest-bonghwa-buncheon-santa-2026", // 한겨울 분천 산타마을 축제
     "fest-namwon-winter-fairy-2026",  // 남원겨울동화축제
     "fest-daegu-suseong-light",      // 수성빛예술제

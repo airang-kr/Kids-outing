@@ -78,7 +78,8 @@ SITE = "https://airangpolzzak.kr/"
 # v137: 지도 탭 리디자인 A안 · 컬러 1(시·도 파스텔) — 바다 그라디언트 · 18개 시·도 파스텔 채움 · 전국 12버블(실시간 개수) · 제주 완전 노출 · 안내/범례 지도 밖 한 줄 · 검색+필터 한 줄 — 캐시 판올만 올린다(그림은 v136 JPG와 같음 → og-wide-v137.jpg)
 # v138: 지도 시·군·구 실제 경계선 256개(내부 공유 485구간 · SGIS 공공누리 제1유형·vuski/admdongkor CC BY 4.0) + 지도 행정경계 출처 표기 — 캐시 판올만 올린다(그림은 v137 JPG와 같음 → og-wide-v138.jpg)
 # v139: 씨랄라 워터파크(sealala-waterpark) 1곳 제외 — 캐시 판올만 올린다(그림은 v138 JPG와 같음 → og-wide-v139.jpg)
-VER = "139"
+# v140: 일일 업데이트 — 온천·스파 3곳 최신화 · 축제 상태 정리(ended 17·live 6·soon 1) · 상시 전환 7곳(에버랜드·서울랜드·이월드·경주APEC기념공원·퍼스트가든·비체올린·인천도시역사관) · 신규 41곳 · TourAPI 35건 — 캐시 판올만 올린다(그림은 v139 JPG와 같음 → og-wide-v140.jpg)
+VER = "140"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
