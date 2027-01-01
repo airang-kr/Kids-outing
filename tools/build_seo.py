@@ -79,7 +79,8 @@ SITE = "https://airangpolzzak.kr/"
 # v138: 지도 시·군·구 실제 경계선 256개(내부 공유 485구간 · SGIS 공공누리 제1유형·vuski/admdongkor CC BY 4.0) + 지도 행정경계 출처 표기 — 캐시 판올만 올린다(그림은 v137 JPG와 같음 → og-wide-v138.jpg)
 # v139: 씨랄라 워터파크(sealala-waterpark) 1곳 제외 — 캐시 판올만 올린다(그림은 v138 JPG와 같음 → og-wide-v139.jpg)
 # v140: 일일 업데이트 — 온천·스파 3곳 최신화 · 축제 상태 정리(ended 17·live 6·soon 1) · 상시 전환 7곳(에버랜드·서울랜드·이월드·경주APEC기념공원·퍼스트가든·비체올린·인천도시역사관) · 신규 41곳 · TourAPI 35건 — 캐시 판올만 올린다(그림은 v139 JPG와 같음 → og-wide-v140.jpg)
-VER = "140"
+# v141: 눈썰매 사진 전면 개편 — 실제 한국 실사 6곳(포항·대관령·거창·용인·대전·동대문) · AI 참고 이미지 28곳 · 광주 패밀리랜드 눈썰매장 신규 — 캐시 판올만 올린다(그림은 v140 JPG와 같음 → og-wide-v141.jpg)
+VER = "141"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -222,6 +223,9 @@ def item_image(item: dict, detail: dict) -> str:
         # v121: 사이트 안 경량 사진(img/opt/<id>.jpg — 직접 촬영·앱 대표 사진)은 절대 주소로 올린다.
         #       앱의 normalizeImageUrl과 같은 형식만 허용한다(OG·JSON-LD는 https 절대 주소만 받는다).
         if re.match(r"^img/opt/[A-Za-z0-9._-]+\.jpe?g$", raw):
+            return SITE + raw
+        # v141: AI 생성 참고 이미지(assets/ref-winter/ref-*.jpg)도 절대 주소로 올린다.
+        if re.match(r"^assets/ref-winter/ref-[a-z0-9-]+\.jpe?g$", raw):
             return SITE + raw
         url = https_url(candidate)
         # TourAPI 썸네일 주소가 아닌 엑박·로고 파일은 걸러 낸다.
@@ -2299,7 +2303,7 @@ def render_guide(guide: dict, details: dict, benefits: list[dict], all_guides: l
   <div class="cta-row cta-bottom">
     <a class="cta" href="../../?utm_source={guide_utm}&amp;utm_medium=guide">가까운 곳부터 지도로 보기</a>
   </div>
-  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내 · 일부 장소는 Wikimedia Commons(CC0·CC BY·CC BY-SA, 저작자 표기) · 일부 장소는 Pexels 참고 사진(Pexels License, 실제 장소 사진 아님)</p>
+  <p class="credit">사진: 한국관광공사 TourAPI·포토코리아, 각 기관·지자체 공식 안내 · 일부 장소는 Wikimedia Commons(CC0·CC BY·CC BY-SA, 저작자 표기) · 일부 장소는 Pexels 참고 사진(Pexels License, 실제 장소 사진 아님) · 일부 장소는 AI 생성 참고 이미지(실제 장소와 다를 수 있음)</p>
 </div>
 <footer>
   <nav aria-label="법적 안내"><a href="../../privacy/index.html">개인정보처리방침</a> · <a href="../../terms/index.html">이용약관</a> · <a href="../../terms/index.html#sources">출처·면책</a> · <a href="../../terms/index.html#report">신고·게시중단</a></nav>
@@ -2927,7 +2931,7 @@ def render_llms_full(items: list[dict], guides: list[dict], benefits: list[dict]
         "## 출처·한계",
         "",
         "- 장소 정보는 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI에서 확인한 내용입니다.",
-        "- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 일부 장소는 Wikimedia Commons의 CC0·CC BY·CC BY-SA 사진을 저작자·라이선스 표기와 함께 싣습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다.",
+        "- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 일부 장소는 Wikimedia Commons의 CC0·CC BY·CC BY-SA 사진을 저작자·라이선스 표기와 함께 싣습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다. 실제 장소 사진을 구하지 못한 일부 장소는 AI로 만든 한국형 참고 이미지를 ‘참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)’으로 표시합니다.",
         "- 요금·운영시간·휴관일·개장일은 주최 측 사정과 날씨로 바뀔 수 있습니다. 방문 전 공식 안내를 확인하세요.",
         f"- 문의·정정 요청: onepick_note0@naver.com (또는 앱의 '💬 기타 문의' 탭)",
         "",

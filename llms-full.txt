@@ -4,7 +4,7 @@
 
 ## 요약
 
-- 전국 아이 축제·특별전과 상시 나들이 809곳 (진행 중 127곳 · 개막 예정 18곳 · 상시 664곳)
+- 전국 아이 축제·특별전과 상시 나들이 810곳 (진행 중 128곳 · 개막 예정 18곳 · 상시 664곳)
 - 입장 무료 391곳 · 실내 422곳 · 지역 17개 시·도
 - 지자체 반값여행·관광주민증·가족 할인 혜택 20건
 - 주요 50곳 공식 확인 시설: 수유실 47곳 · 기저귀교환대 36곳 · 유모차 대여 45곳 (2026-12-17 기준)
@@ -62,14 +62,14 @@
 - [국립대구과학관 꿈나무과학관](https://airangpolzzak.kr/p/daegu-science/) — 대구 달성군 · 상시 운영 (화~일 09:30~17:30, 입장·매표 마감 16:30) · 매주 월요일 휴관 · 12.24~27 크리스마스 행사 · 실내
 - 전체 목록: https://airangpolzzak.kr/guide/daegu/
 
-### 광주 (19곳 · 실내 10 · 무료 13)
+### 광주 (20곳 · 실내 10 · 무료 13)
 
+- [광주 패밀리랜드 눈썰매장](https://airangpolzzak.kr/p/gwangju-familyland-sled-2027/) — 광주 북구 (우치공원) · 2026.12.29(화) ~ 겨울 시즌(종료일 미정) · 10:00~17:00 (기상 상황에 따라 변동) · 진행 중
 - [2026 빛고을 성탄문화축제](https://airangpolzzak.kr/p/bitgoeul-christmas-culture-2026/) — 광주 동구 (5·18민주광장) · 2026.11.29(일) 점등 ~ 2027.1.31(일) · 캐럴 버스킹은 연말까지 · 진행 중, 무료
 - [포켓몬 화석 박물관 특별전](https://airangpolzzak.kr/p/fest-gwangju-pokemon/) — 광주 북구 (국립광주과학관) · 2026.12.19(토) ~ 2027.8.31 · 09:30~18:00 (월 휴관) · 진행 중, 실내
 - [2026 양림&크리스마스 문화축제](https://airangpolzzak.kr/p/fest-gwangju-yangnim-christmas/) — 광주 남구 · 2026.11.28~2027.1.15(대형트리·빛의거리), 크리스마스 행사 12.24 17:00~ / 12.25 11:00~ · 진행 중, 무료
 - [12월 가장 예쁜 역 — 광산의 시간을 빛으로 잇다](https://airangpolzzak.kr/p/gwangju-songjeong-xmas-2026/) — 광주 광산 (광주송정역 광장) · 2026.12.1(화) ~ 2027.1.3(일) · 광주송정역 광장 및 송정미술관·옛 창고 · 대형 성탄트리·빛 조형물·포토존(12.5 점화식) · 송정미술관 실감미디어전 12.5~12.31 · 진행 중, 무료
 - [ACC 윈터 페스타](https://airangpolzzak.kr/p/fest-acc-winter/) — 광주 동구 · 2026.12.18(금) ~ 12.27(일) · 17:00~21:00 · 무료
-- [2026 빛고을 겨울축제](https://airangpolzzak.kr/p/fest-gwangju-bitgoeul-winter/) — 광주 남구 · 2026.12.4(금) ~ 12.31(목) · 청사초롱·눈사람 조명과 겨울 간식 부스, 시민 무대는 매주 토요일 16:00(12.19 마지막) · 무료
 - 전체 목록: https://airangpolzzak.kr/guide/gwangju/
 
 ### 대전 (24곳 · 실내 12 · 무료 15)
@@ -184,13 +184,13 @@
 
 ## 테마별 대표 장소
 
-### 눈썰매장 (43곳)
+### 눈썰매장 (44곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
 - [대관령 눈꽃마을 봅슬레이 눈썰매](https://airangpolzzak.kr/p/daegwallyeong-snowvillage-sled-2026/) — 강원 평창 · 2026.12.25 개장 ~ 종료일 미정 (눈 상태에 따라 변동) · 오전권 10:00~12:30 / 오후권 13:30~16:00 (휴게 12:30~13:30) · 진행 중
+- [광주 패밀리랜드 눈썰매장](https://airangpolzzak.kr/p/gwangju-familyland-sled-2027/) — 광주 북구 (우치공원) · 2026.12.29(화) ~ 겨울 시즌(종료일 미정) · 10:00~17:00 (기상 상황에 따라 변동) · 진행 중
 - [화랑대 철도공원 썰매장(노원기차마을)](https://airangpolzzak.kr/p/nowon-hwarangdae-sled-2026/) — 서울 노원 · 2026.12.23~2027.1.31, 10:00~17:00(45분 운영·15분 휴식), 매주 월요일 휴장 · 진행 중
-- [꿈돌이 야외스케이트장 (엑스포시민광장)](https://airangpolzzak.kr/p/daejeon-ggumdori-skate-2026/) — 대전 서구 (엑스포시민광장) · 2026.12.18(금) ~ 2027.1.31(일) · 화~목 10:00~18:30, 금~일·공휴일 10:00~20:30, 매주 월요일 휴장(공휴일이면 정상 운영) · 진행 중
 - 전체 목록: https://airangpolzzak.kr/guide/sled/
 
 ### 크리스마스 (45곳)
@@ -256,13 +256,13 @@
 - [호미곶한민족해맞이축전](https://airangpolzzak.kr/p/homigot-newyear-festival-2026/) — 경북 포항 (호미곶) · 2026.12.31(목) ~ 2027.1.1(금) · 호미곶 해맞이광장 일원 (일출 1.1 07:32 전후) · 진행 중, 무료
 - 전체 목록: https://airangpolzzak.kr/guide/baby/
 
-### 이번 주말 (127곳)
+### 이번 주말 (128곳)
 
 - [휘닉스파크 스노우빌리지 (눈썰매장)](https://airangpolzzak.kr/p/phoenix-snow-village-2026/) — 강원 평창 봉평면 · 2026.11.20 ~ 폐장 시까지 · 10:00~17:00 (발권은 15:30까지) · 진행 중
 - [알펜시아 슬라이딩파크 눈썰매장](https://airangpolzzak.kr/p/alpensia-slidingpark-2026/) — 강원 평창 대관령면 · 2026.12.4 ~ 동계시즌 · 10:00~17:30 (발권 마감 17:00) · 진행 중
 - [레고랜드 코리아 크리스마스](https://airangpolzzak.kr/p/fest-legoland-xmas/) — 강원 춘천시 · 2026.12.11~13 · 18~20 · 12.24~1.3 매일 (10:00~17:00) · 진행 중
 - [대관령 눈꽃마을 봅슬레이 눈썰매](https://airangpolzzak.kr/p/daegwallyeong-snowvillage-sled-2026/) — 강원 평창 · 2026.12.25 개장 ~ 종료일 미정 (눈 상태에 따라 변동) · 오전권 10:00~12:30 / 오후권 13:30~16:00 (휴게 12:30~13:30) · 진행 중
-- [2027 카운트다운 부산 (광안리해수욕장)](https://airangpolzzak.kr/p/countdown-busan-2027/) — 부산 수영구 (광안리해수욕장) · 2026.12.31(목) ~ 2027.1.1(금) · 22:00~00:20 (입장 19:00부터, 선착순 1,200명) · 진행 중, 무료
+- [광주 패밀리랜드 눈썰매장](https://airangpolzzak.kr/p/gwangju-familyland-sled-2027/) — 광주 북구 (우치공원) · 2026.12.29(화) ~ 겨울 시즌(종료일 미정) · 10:00~17:00 (기상 상황에 따라 변동) · 진행 중
 - 전체 목록: https://airangpolzzak.kr/guide/weekend/
 
 ## 자주 묻는 질문
@@ -277,7 +277,7 @@ A. 네. 앱의 편의시설 필터로 수유실·기저귀교환대·유모차 �
 
 ### Q. 눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?
 
-A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-01)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 43곳이고 운영 중 40곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
+A. 장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-01)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 44곳이고 운영 중 41곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요.
 
 ### Q. 로그인이나 앱 설치가 필요한가요?
 
@@ -290,7 +290,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [인천 — 34곳](https://airangpolzzak.kr/guide/incheon/)
 - [부산 — 40곳](https://airangpolzzak.kr/guide/busan/)
 - [대구 — 27곳](https://airangpolzzak.kr/guide/daegu/)
-- [광주 — 19곳](https://airangpolzzak.kr/guide/gwangju/)
+- [광주 — 20곳](https://airangpolzzak.kr/guide/gwangju/)
 - [대전 — 24곳](https://airangpolzzak.kr/guide/daejeon/)
 - [울산 — 21곳](https://airangpolzzak.kr/guide/ulsan/)
 - [세종 — 14곳](https://airangpolzzak.kr/guide/sejong/)
@@ -303,22 +303,22 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [경남 — 62곳](https://airangpolzzak.kr/guide/gyeongnam/)
 - [제주 — 39곳](https://airangpolzzak.kr/guide/jeju/)
 - [실내 나들이 — 422곳](https://airangpolzzak.kr/guide/indoor/)
-- [야외 나들이 — 387곳](https://airangpolzzak.kr/guide/outdoor/)
+- [야외 나들이 — 388곳](https://airangpolzzak.kr/guide/outdoor/)
 - [무료 나들이 — 391곳](https://airangpolzzak.kr/guide/free/)
 - [동물원·수족관 — 41곳](https://airangpolzzak.kr/guide/zoo/)
 - [과학관·박물관 — 271곳](https://airangpolzzak.kr/guide/science/)
 - [0~2세 아기 — 533곳](https://airangpolzzak.kr/guide/baby/)
-- [3~5세 유아 — 796곳](https://airangpolzzak.kr/guide/toddler/)
-- [6세 이상 — 808곳](https://airangpolzzak.kr/guide/kid/)
-- [이번 주말 — 127곳](https://airangpolzzak.kr/guide/weekend/)
+- [3~5세 유아 — 797곳](https://airangpolzzak.kr/guide/toddler/)
+- [6세 이상 — 809곳](https://airangpolzzak.kr/guide/kid/)
+- [이번 주말 — 128곳](https://airangpolzzak.kr/guide/weekend/)
 - [개막 예정 — 18곳](https://airangpolzzak.kr/guide/upcoming/)
 - [반값·지원금 — 20건](https://airangpolzzak.kr/guide/benefits/)
 - [크리스마스 — 45곳](https://airangpolzzak.kr/guide/christmas/)
-- [겨울 나들이 — 73곳](https://airangpolzzak.kr/guide/winter/)
-- [눈썰매장 — 43곳](https://airangpolzzak.kr/guide/sled/)
+- [겨울 나들이 — 74곳](https://airangpolzzak.kr/guide/winter/)
+- [눈썰매장 — 44곳](https://airangpolzzak.kr/guide/sled/)
 - [눈축제·빙어 — 16곳](https://airangpolzzak.kr/guide/snow-festival/)
 - [산타마을 — 6곳](https://airangpolzzak.kr/guide/santa/)
-- [12월 축제 — 160곳](https://airangpolzzak.kr/guide/december/)
+- [12월 축제 — 161곳](https://airangpolzzak.kr/guide/december/)
 - [1월·겨울방학 — 170곳](https://airangpolzzak.kr/guide/january/)
 - [무료 실내 — 190곳](https://airangpolzzak.kr/guide/indoor-free/)
 - [영아 실내 — 277곳](https://airangpolzzak.kr/guide/baby-indoor/)
@@ -328,7 +328,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [겨울 야간·빛 — 32곳](https://airangpolzzak.kr/guide/night-light/)
 - [놀이·테마파크 — 36곳](https://airangpolzzak.kr/guide/amusement/)
 - [무료 박물관 — 108곳](https://airangpolzzak.kr/guide/free-museum/)
-- [전국 전체 — 809곳](https://airangpolzzak.kr/guide/all/)
+- [전국 전체 — 810곳](https://airangpolzzak.kr/guide/all/)
 - [서울 실내 나들이 — 61곳](https://airangpolzzak.kr/guide/seoul-indoor/)
 - [서울 무료 나들이 — 66곳](https://airangpolzzak.kr/guide/seoul-free/)
 - [경기 실내 나들이 — 54곳](https://airangpolzzak.kr/guide/gyeonggi-indoor/)
@@ -342,7 +342,7 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 - [수도권 눈썰매장 — 18곳](https://airangpolzzak.kr/guide/capital-sled/)
 - [수도권 겨울 나들이 — 171곳](https://airangpolzzak.kr/guide/capital-winter/)
 - [강원 겨울 여행 — 54곳](https://airangpolzzak.kr/guide/gangwon-winter/)
-- [전라·광주 겨울 나들이 — 85곳](https://airangpolzzak.kr/guide/honam-winter/)
+- [전라·광주 겨울 나들이 — 86곳](https://airangpolzzak.kr/guide/honam-winter/)
 - [경상·부산 겨울 나들이 — 132곳](https://airangpolzzak.kr/guide/yeongnam-winter/)
 - [충청·대전 겨울 나들이 — 84곳](https://airangpolzzak.kr/guide/chungcheong-winter/)
 - [제주 겨울 나들이 — 24곳](https://airangpolzzak.kr/guide/jeju-winter/)
@@ -350,6 +350,6 @@ A. 아니요. 로그인도 회원가입도 없이 무료로 열리는 웹앱이�
 ## 출처·한계
 
 - 장소 정보는 지자체·주최 기관 공식 공지, 공식 홈페이지, 한국관광공사 TourAPI에서 확인한 내용입니다.
-- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 일부 장소는 Wikimedia Commons의 CC0·CC BY·CC BY-SA 사진을 저작자·라이선스 표기와 함께 싣습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다.
+- 사진 일부는 한국관광공사 TourAPI(공공누리 제1유형)에서 받았습니다. 일부 장소는 Wikimedia Commons의 CC0·CC BY·CC BY-SA 사진을 저작자·라이선스 표기와 함께 싣습니다. 공공누리 사진이 없는 민간 시설·축제는 Pexels License 일반 분위기 사진을 저작자와 함께 ‘참고 사진 — 실제 장소 사진 아님’으로 표시합니다. 실제 장소 사진을 구하지 못한 일부 장소는 AI로 만든 한국형 참고 이미지를 ‘참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)’으로 표시합니다.
 - 요금·운영시간·휴관일·개장일은 주최 측 사정과 날씨로 바뀔 수 있습니다. 방문 전 공식 안내를 확인하세요.
 - 문의·정정 요청: onepick_note0@naver.com (또는 앱의 '💬 기타 문의' 탭)

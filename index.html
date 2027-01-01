@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-mXmwxsnJaKmCT9sekZJ9KAt3w3dFJOabFItZfrq3UnI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-pNvnYosqy+ApBeaFBQaRIwds15pFDXZ91YnoNRlwBLw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=140" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=140" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=140" />
+  <link rel="icon" href="icons/icon.svg?v=141" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=141" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=141" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v140.jpg?v=140" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v141.jpg?v=141" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v140.jpg?v=140" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v141.jpg?v=141" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -127,7 +127,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airangpolzzak.kr/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 809곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 810곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -147,7 +147,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 809곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 810곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -191,7 +191,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-01)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 43곳이고 운영 중 40곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-01)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 44곳이고 운영 중 41곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -4793,7 +4793,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=140" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=141" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5509,16 +5509,17 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=140"></script>
-  <script src="data/tourapi.js?v=140"></script>
-  <script src="data/benefits.js?v=140"></script>
-  <script src="data/facilities.js?v=140"></script>
-  <script src="data/weather.js?v=140"></script>
+  <script src="assets/core.js?v=141"></script>
+  <script src="data/tourapi.js?v=141"></script>
+  <script src="data/benefits.js?v=141"></script>
+  <script src="data/facilities.js?v=141"></script>
+  <script src="data/weather.js?v=141"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
     const OPT_IMG = {
       "https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/guNyXuLuXjoRJcyaSldIgvpXINbDyJOz.jpg": "img/opt/seoul-gallery-santa-2026.jpg",
+      "https://www.ddm.go.kr/DATA/bbs/38/20261221091315358_W38tIlEQj8puppDir3ba.png": "img/opt/dongdaemun-jangan-sled-2026.jpg",
       "https://news.bucheon.go.kr/resource/attach/202612080941335046.jpg": "img/opt/bucheon-iceworld-2026.jpg",
       "https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg": "img/opt/lotteworld-cookierun-winter-2026.jpg",
       "https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png": "img/opt/tourapi-3481597.jpg",
@@ -5794,8 +5795,8 @@
       },
 {
             "id": "daegu-sincheon-sled-2026",
-            "image": "https://images.pexels.com/photos/6617709/pexels-photo-6617709.jpeg?auto=compress&cs=tinysrgb&w=1200",
-            "image_credit": "참고 사진 · Yan Krukau / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-sled-1.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "checkedAt": "2026-12-15",
             "lat": 35.84944,
             "lng": 128.60739,
@@ -6074,8 +6075,8 @@
 {
             "id": "nowon-hwarangdae-sled-2026",
             "checkedAt": "2026-12-23",
-            "image": "https://images.pexels.com/photos/27642770/pexels-photo-27642770.jpeg?auto=compress&cs=tinysrgb&w=1440",
-            "image_credit": "참고 사진 · Polesie Toys / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-sled-2.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 37.624622,
             "lng": 127.0933843,
             "kind": "festival",
@@ -6151,8 +6152,8 @@
 {
             "id": "paju-chorigol-sled-2026",
             "checkedAt": "2026-12-25",
-            "image": "https://images.pexels.com/photos/35612153/pexels-photo-35612153.jpeg?auto=compress&cs=tinysrgb&w=1200",
-            "image_credit": "참고 사진 · Zsolt Bodnár / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-sled-3.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 37.854764,
             "lng": 126.891768,
             "kind": "festival",
@@ -6187,8 +6188,8 @@
       },
 {
         "id": "siheung-geobukseom-skate-2026",
-        "image": "https://images.pexels.com/photos/10556555/pexels-photo-10556555.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-skate-2.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "checkedAt": "2026-12-24",
         "lat": 37.320814,
         "lng": 126.678806,
@@ -6459,8 +6460,8 @@
 {
             "id": "cheongju-nangchugol-sled-2026",
             "checkedAt": "2026-12-26",
-            "image": "https://images.pexels.com/photos/5643205/pexels-photo-5643205.jpeg?auto=compress&cs=tinysrgb&w=1440",
-            "image_credit": "참고 사진 · Bulat Khamitov / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-tube-1.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 36.5982415,
             "lng": 127.6173879,
             "kind": "festival",
@@ -6497,8 +6498,8 @@
 {
         "id": "cheongju-saengmyeongnuri-sled-2026",
         "checkedAt": "2026-12-30",
-        "image": "https://images.pexels.com/photos/41597426/pexels-photo-41597426.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Sergei Starostin / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-tube-2.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 36.6810168,
         "lng": 127.4803107,
         "kind": "festival",
@@ -6546,8 +6547,8 @@
 {
             "id": "cheonan-sonobel-snow-adventure",
             "checkedAt": "2026-12-25",
-            "image": "https://images.pexels.com/photos/41531687/pexels-photo-41531687.jpeg?auto=compress&cs=tinysrgb&w=1200",
-            "image_credit": "참고 사진 · Sergei Starostin / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-tube-3.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 36.7570364,
             "lng": 127.2235369,
             "kind": "festival",
@@ -6829,8 +6830,8 @@
 {
             "id": "fest-namwon-baraebong-sled",
             "checkedAt": "2026-12-26",
-            "image": "https://images.pexels.com/photos/6791574/pexels-photo-6791574.jpeg?auto=compress&cs=tinysrgb&w=1440",
-            "image_credit": "참고 사진 · Omar Ramadan / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "image": "assets/ref-winter/ref-sled-1.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 35.433858,
             "lng": 127.5486393,
             "kind": "festival",
@@ -7843,9 +7844,11 @@
       },
 {
             "id": "yongin-youth-sled-2026",
-            "checkedAt": "2026-12-13",
-            "image": "https://images.pexels.com/photos/35612156/pexels-photo-35612156.jpeg?auto=compress&cs=tinysrgb&w=1440",
-            "image_credit": "참고 사진 · Zsolt Bodnár / Pexels (Pexels License) — 실제 장소 사진 아님",
+            "checkedAt": "2027-01-01",
+            "image": "https://tong.visitkorea.or.kr/cms/resource/49/2751849_image2_1.jpg",
+            "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+            "imageLicense": "type3",
+            "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
             "lat": 37.2156401,
             "lng": 127.3112164,
             "kind": "festival",
@@ -7882,8 +7885,8 @@
 {
             "id": "wellihilli-snow-sled-2026",
             "checkedAt": "2026-12-13",
-            "image": "https://tong.visitkorea.or.kr/cms/resource/91/2778391_image2_1.jpg",
-            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+            "image": "assets/ref-winter/ref-sled-2.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "lat": 37.4855487,
             "lng": 128.2477863,
             "kind": "festival",
@@ -7918,8 +7921,8 @@
       },
 {
             "id": "phoenix-snow-village-2026",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Bogwang_Phoenix_Park_02.jpg/1280px-Bogwang_Phoenix_Park_02.jpg",
-            "image_credit": "Steven Williams / Wikimedia Commons (CC BY-SA 3.0)",
+            "image": "assets/ref-winter/ref-tube-1.jpg",
+            "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
             "checkedAt": "2026-12-13",
             "lat": 37.5844398,
             "lng": 128.3238866,
@@ -8159,9 +8162,11 @@
             },
 {
         "id": "geochang-suseungdae-sled-2026",
-        "checkedAt": "2026-12-30",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/68/3584068_image2_1.jpg",
-        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+        "checkedAt": "2027-01-01",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/71/3584071_image2_1.jpeg",
+        "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+        "imageLicense": "type3",
+        "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
         "lat": 35.7587747,
         "lng": 127.8316341,
         "kind": "festival",
@@ -8543,8 +8548,8 @@
             },
 {
               "id": "dalseong-winter-wonder-lake-2026",
-              "image": "https://images.pexels.com/photos/36688912/pexels-photo-36688912.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Lam N / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-tube-2.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-17",
               "lat": 35.7803864,
               "lng": 128.4806796,
@@ -8608,8 +8613,8 @@
             },
 {
               "id": "oakvalley-cookierun-sweetland-2026",
-              "image": "https://images.pexels.com/photos/6617714/pexels-photo-6617714.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "image_credit": "참고 사진 · Yan Krukau / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-sled-3.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-17",
               "lat": 37.406926,
               "lng": 127.801942,
@@ -8857,8 +8862,8 @@
             },
 {
               "id": "seongnam-winter-skate-sled-2026",
-              "image": "https://images.pexels.com/photos/10556560/pexels-photo-10556560.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-ice-sled-1.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-18",
               "lat": 37.4329983,
               "lng": 127.1378466,
@@ -9062,9 +9067,11 @@
       },
 {
               "id": "daejeon-ggumdori-skate-2026",
-              "image": "https://images.pexels.com/photos/10519441/pexels-photo-10519441.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Мария Ельникова / Pexels (Pexels License) — 실제 장소 사진 아님",
-              "checkedAt": "2026-12-18",
+              "image": "https://tong.visitkorea.or.kr/cms/resource/94/3513194_image2_1.jpg",
+              "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+              "imageLicense": "type3",
+              "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
+              "checkedAt": "2027-01-01",
               "lat": 36.3682354,
               "lng": 127.3880152,
               "kind": "festival",
@@ -9174,8 +9181,8 @@
             },
 {
               "id": "high1-snowworld-2026",
-              "image": "https://images.pexels.com/photos/26110240/pexels-photo-26110240.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Amjed  wani / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-tube-3.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-24",
               "lat": 37.2074566,
               "lng": 128.8253198,
@@ -10150,8 +10157,8 @@
       },
 {
               "id": "ansan-sled-2026",
-              "image": "https://images.pexels.com/photos/30180513/pexels-photo-30180513.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-sled-1.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-24",
               "lat": 37.3191288,
               "lng": 126.8045678,
@@ -10188,8 +10195,8 @@
             },
 {
         "id": "gumi-snowpark-2027",
-        "image": "https://images.pexels.com/photos/30206810/pexels-photo-30206810.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Christina & Peter / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-sled-2.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "checkedAt": "2026-12-30",
         "lat": 36.1445123,
         "lng": 128.3731378,
@@ -10231,8 +10238,8 @@
       },
 {
               "id": "dobong-winterpark-2026",
-              "image": "https://images.pexels.com/photos/11176260/pexels-photo-11176260.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "image_credit": "참고 사진 · Muhammed  Eratilgan / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-sled-3.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-24",
               "lat": 37.691013,
               "lng": 127.049164,
@@ -10268,8 +10275,8 @@
             },
 {
         "id": "songpa-hahahoho-sled-2026",
-        "image": "https://images.pexels.com/photos/12932967/pexels-photo-12932967.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "image_credit": "참고 사진 · Atlantic Ambience / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-tube-1.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "checkedAt": "2026-12-30",
         "lat": 37.4776495,
         "lng": 127.1249941,
@@ -10341,8 +10348,8 @@
             },
 {
               "id": "gimhae-gaya-sled-2026",
-              "image": "https://images.pexels.com/photos/5997592/pexels-photo-5997592.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Polesie Toys / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-tube-2.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-28",
               "lat": 35.252231,
               "lng": 128.89204,
@@ -10524,8 +10531,8 @@
             },
 {
               "id": "nami-winter-wonder-2026",
-              "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Winter_Sonata_Nami_Island.jpg/1280px-Winter_Sonata_Nami_Island.jpg",
-              "image_credit": "Penmerahpenbiru / Wikimedia Commons (CC BY 3.0)",
+              "image": "assets/ref-winter/ref-tube-3.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-24",
               "lat": 37.7917285,
               "lng": 127.525144,
@@ -10563,9 +10570,9 @@
             },
 {
         "id": "dongdaemun-jangan-sled-2026",
-        "image": "https://images.pexels.com/photos/30180528/pexels-photo-30180528.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
-        "checkedAt": "2026-12-29",
+        "image": "https://www.ddm.go.kr/DATA/bbs/38/20261221091315358_W38tIlEQj8puppDir3ba.png",
+        "image_credit": "동대문구청 공식 누리집 (공공누리 제1유형)",
+        "checkedAt": "2027-01-01",
         "lat": 37.568775,
         "lng": 127.07653,
         "kind": "festival",
@@ -10706,8 +10713,8 @@
             },
 {
               "id": "gimpo-sled-2026",
-              "image": "https://images.pexels.com/photos/30180518/pexels-photo-30180518.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Kelly / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-sled-1.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-25",
               "lat": 37.7210995,
               "lng": 126.5534951,
@@ -10749,8 +10756,8 @@
             },
 {
               "id": "gwangju-waterpark-ice-2026",
-              "image": "https://images.pexels.com/photos/10626642/pexels-photo-10626642.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Nikita Vinogradov / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-ice-sled-2.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-25",
               "lat": 37.3968919,
               "lng": 127.2608718,
@@ -10792,8 +10799,8 @@
             },
 {
               "id": "ulsan-munsu-ice-rink-2026",
-              "image": "https://images.pexels.com/photos/10556559/pexels-photo-10556559.jpeg?auto=compress&cs=tinysrgb&w=1440",
-              "image_credit": "참고 사진 · Anton Belitskiy / Pexels (Pexels License) — 실제 장소 사진 아님",
+              "image": "assets/ref-winter/ref-skate-1.jpg",
+              "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
               "checkedAt": "2026-12-25",
               "lat": 35.535201,
               "lng": 129.2619469,
@@ -11083,8 +11090,8 @@
           "물고기 뜨기·전통놀이 등 부대 체험도 있어요."
         ],
         "url": "https://www.ncuc.or.kr/children",
-        "image": "https://images.pexels.com/photos/35817889/pexels-photo-35817889.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Igor Photography / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-sled-2.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 37.7170905,
         "lng": 127.1910488,
         "ages": [
@@ -11117,8 +11124,8 @@
           "온라인 예약 없이 현장 발권이고, 기상 상황과 제설·정설 작업에 따라 운영이 중단될 수 있어요."
         ],
         "url": "https://www.sangnokresort.co.kr",
-        "image": "https://images.pexels.com/photos/29895302/pexels-photo-29895302.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · ozlem / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-tube-3.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 36.7366138,
         "lng": 127.2841419,
         "ages": [
@@ -11151,8 +11158,8 @@
           "빙어 뜰채 체험과 모닥불 간식 굽기도 있어요."
         ],
         "url": "https://pinnacleland.co.kr/",
-        "image": "https://images.pexels.com/photos/35836482/pexels-photo-35836482.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Cara Denison / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-sled-3.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 36.8724692,
         "lng": 126.9263293,
         "ages": [
@@ -11185,9 +11192,8 @@
           "정비 시간 17:00~18:00에는 이용할 수 없어요."
         ],
         "url": "https://www.yongpyong.co.kr/kor/convenience/leports/extreme02.do",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/26/4064126_image2_1.jpg",
-        "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
-        "imageLicense": "type1",
+        "image": "assets/ref-winter/ref-tube-1.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 37.6509445,
         "lng": 128.7055568,
         "ages": [
@@ -11224,7 +11230,7 @@
           "주말 온라인 판매는 회차당 50매뿐이니 미리 예약하세요."
         ],
         "url": "http://snowtown.infotown.kr/",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/55/4118755_image2_1.jpg",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/28/4068828_image2_1.jpg",
         "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
         "imageLicense": "type3",
         "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
@@ -11233,7 +11239,7 @@
         "ages": [
           "kid"
         ],
-        "checkedAt": "2026-12-29",
+        "checkedAt": "2027-01-01",
         "status": "live",
         "statusLabel": "진행 중(12.25 개장) · 15,000원"
       },
@@ -11463,6 +11469,42 @@
         "checkedAt": "2026-12-30",
         "status": "live",
         "statusLabel": "진행 중(~2.9) · 월요일 휴장"
+      },
+      {
+        "id": "gwangju-familyland-sled-2027",
+        "checkedAt": "2027-01-01",
+        "image": "assets/ref-winter/ref-tube-3.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
+        "lat": 35.2226915,
+        "lng": 126.8935926,
+        "kind": "festival",
+        "region": "honam",
+        "regionLabel": "광주 북구 (우치공원)",
+        "title": "광주 패밀리랜드 눈썰매장",
+        "status": "live",
+        "statusLabel": "진행 중(12.29 개장) · 13,000원",
+        "env": "outdoor",
+        "period": "2026.12.29(화) ~ 겨울 시즌(종료일 미정) · 10:00~17:00 (기상 상황에 따라 변동)",
+        "fee": "성인 13,000원 / 청소년 12,000원 / 어린이 11,000원",
+        "freeChild": "36개월 미만 이용 불가 · 노약자·임산부·음주자·신체부적격자 이용 불가",
+        "booking": "현장 발권 · 문의 062-607-8000",
+        "parkingShort": "패밀리랜드 주차장 (소형 5시간 1,000원)",
+        "parkingTips": [
+          "광주광역시 북구 우치로 677 (우치공원 안 패밀리랜드, 카오스 옆).",
+          "문의 062-607-8000 · 공식 누리집(gjfamilyland.com) 공지 확인.",
+          "소형 5시간 이하 1,000원(초과 1시간 400원) · 경차·장애인·유공자 50% 감면."
+        ],
+        "kidTips": [
+          "공식 공지(2026.12.28) 기준 2026.12.29(화) 개장, 운영시간은 10:00~17:00이에요.",
+          "튜브는 1개당 한 사람만 이용하고, 36개월 미만은 탈 수 없어요(동반 탑승 불가).",
+          "지난 시즌 안내 기준 슬로프 약 120m·6개 라인, 튜브는 현장 무료 대여예요. 슬로프는 무빙워크를 타고 올라가니 뛰거나 장난치지 마세요.",
+          "종료일은 아직 공지되지 않았어요. 기상 상황에 따라 운영이 바뀔 수 있으니 방문 전 062-607-8000으로 확인하세요."
+        ],
+        "url": "https://www.gjfamilyland.com/sub.php?PID=879315",
+        "ages": [
+          "toddler",
+          "kid"
+        ]
       }
     ];
 
@@ -15657,7 +15699,7 @@
                   "kid"
                 ]
               },
-      {
+{
         "id": "sejong-dotorisupkijeupakeu",
         "checkedAt": "2027-01-01",
         "image": "https://tong.visitkorea.or.kr/cms/resource/04/3522704_image2_1.jpg",
@@ -16249,7 +16291,7 @@
           "kid"
         ]
       },
-      {
+{
         "id": "ulsan-ulsananjeoncheheomgwan",
         "checkedAt": "2027-01-01",
         "image": "https://tong.visitkorea.or.kr/cms/resource/07/3534607_image2_1.jpg",
@@ -16513,7 +16555,7 @@
           "kid"
         ]
       },
-      {
+{
         "id": "incheon-gukribincheonhaeyangbakmulgwan",
         "checkedAt": "2027-01-01",
         "image": "https://tong.visitkorea.or.kr/cms/resource/38/4144738_image2_1.jpg",
@@ -23285,8 +23327,8 @@
         "region": "capital",
         "regionLabel": "경기 고양",
         "env": "indoor",
-        "period": "연중무휴 · 실내 워터파크(루프탑풀) 10:00~19:00 · 찜질스파 10:00~22:00 · 실외 루프탑풀은 겨울철 미운영(2026.10.12~별도 공지 시까지)",
-        "fee": "2027.1.1 요금 조정 — 찜질스파(6시간) 대인 28,000원·소인 23,000원 / 루프탑풀(워터파크·6시간) 대인 50,000원·소인 40,000원 / 멀티패스(9시간) 대인 60,000원·소인 50,000원",
+        "period": "연중무휴 · 실내 워터파크 10:00~19:00 · 찜질스파 10:00~22:00 · 실외 루프탑풀은 겨울철 미운영(2026.10.12~별도 공지 시까지)",
+        "fee": "2027.1.1 요금 조정 — 찜질스파(6시간) 대인 28,000원·소인 23,000원 / 워터파크(6시간) 대인 50,000원·소인 40,000원 / 멀티패스(9시간) 대인 60,000원·소인 50,000원",
         "freeChild": "36개월 미만 무료 (증빙서류 지참) · 대인은 중학생 이상, 소인은 36개월~초등학생",
         "booking": "현장·온라인 발권",
         "parkingShort": "주차 무료",
@@ -23294,7 +23336,7 @@
           "주소: 경기도 고양시 덕양구 고양대로 1955 (동산동).",
           "문의 031-5173-4500."
         ],
-        "kidTips": ["36개월 미만은 증빙서류를 가져가면 무료예요.", "찜질스파·루프탑풀은 6시간, 멀티패스는 9시간까지 이용할 수 있고 넘으면 시간당 5,000원이에요.", "2027년 1월 1일부터 요금이 올랐어요 — 찜질스파 대인 28,000원, 워터파크(루프탑풀) 대인 50,000원, 멀티패스 대인 60,000원.", "겨울에는 실외 루프탑풀을 운영하지 않아요(실내 워터파크만 10:00~19:00).", "2027년 1월 한 달 양띠 본인과 동반 1명은 찜질스파 또는 워터파크(택1)를 최대 40% 할인받을 수 있어요.", "주차가 무료예요."],
+        "kidTips": ["36개월 미만은 증빙서류를 가져가면 무료예요.", "찜질스파·워터파크는 6시간, 멀티패스는 9시간까지 이용할 수 있고 넘으면 시간당 5,000원이에요.", "2027년 1월 1일부터 요금이 올랐어요 — 찜질스파 대인 28,000원, 워터파크 대인 50,000원, 멀티패스 대인 60,000원.", "겨울에는 실외 루프탑풀을 운영하지 않아요(실내 워터파크만 10:00~19:00).", "2027년 1월 한 달 양띠 본인과 동반 1명은 찜질스파 또는 워터파크(택1)를 최대 40% 할인받을 수 있어요.", "주차가 무료예요."],
         "url": "https://www.aquafield.co.kr",
         "image": "https://tong.visitkorea.or.kr/cms/resource/44/3500244_image2_1.png",
         "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
@@ -23904,8 +23946,8 @@
           "월·화요일은 쉬어요."
         ],
         "url": "https://www.kra.co.kr/letsrunPlay/detail/detail-sled-hill.html",
-        "image": "https://images.pexels.com/photos/30206732/pexels-photo-30206732.jpeg?auto=compress&cs=tinysrgb&w=1440",
-        "image_credit": "참고 사진 · Vladimir Srajber / Pexels (Pexels License) — 실제 장소 사진 아님",
+        "image": "assets/ref-winter/ref-tube-2.jpg",
+        "image_credit": "참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)",
         "lat": 35.1546044,
         "lng": 128.8818963,
         "ages": [
@@ -24174,7 +24216,7 @@
           "상시 개방이라 시간에 구애 없이 들러요."
         ],
         "url": "https://www.pohang.go.kr/phtour/wmap/tourInformation/view.do?menu_idx=104&tour_info_idx=50",
-        "image": "https://tong.visitkorea.or.kr/cms/resource/97/3586597_image2_1.jpg",
+        "image": "https://tong.visitkorea.or.kr/cms/resource/95/3586595_image2_1.jpg",
         "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
         "imageLicense": "type1",
         "lat": 36.038,
@@ -30828,7 +30870,7 @@
         ],
         "checkedAt": "2026-12-31"
       },
-            {
+{
         "id": "everland-christmas-wish-2026",
         "kind": "regular",
         "title": "에버랜드",
@@ -30873,7 +30915,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-            {
+{
         "id": "seoulland-christmas-2026",
         "kind": "regular",
         "title": "서울랜드",
@@ -30916,7 +30958,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-            {
+{
         "id": "fest-daegu-eworld-lightsup",
         "kind": "regular",
         "title": "이월드",
@@ -30959,7 +31001,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-            {
+{
         "id": "fest-gyeongju-exwinter",
         "kind": "regular",
         "title": "경주APEC기념공원",
@@ -31002,7 +31044,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "incheon-city-museum-tidalflat-2025",
         "kind": "regular",
         "title": "인천도시역사관",
@@ -31036,7 +31078,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "jeju-bicheollin-winter-flower-2026",
         "kind": "regular",
         "title": "비체올린",
@@ -31070,7 +31112,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-            {
+{
         "id": "first-garden-christmas-2026",
         "kind": "regular",
         "title": "퍼스트가든",
@@ -31112,7 +31154,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "boramae-safety-center",
         "kind": "regular",
         "title": "보라매안전체험관",
@@ -31148,7 +31190,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "yangcheon-kids-traffic-safety",
         "kind": "regular",
         "title": "양천구어린이교통안전교육장",
@@ -31183,7 +31225,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "ttegul-ttegul-playground",
         "kind": "regular",
         "title": "신기한놀이터 떼굴떼굴",
@@ -31218,7 +31260,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "amsa-prehistoric-museum",
         "kind": "regular",
         "title": "암사동 선사유적박물관",
@@ -31253,7 +31295,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "sejong-king-museum",
         "kind": "regular",
         "title": "세종대왕박물관",
@@ -31287,7 +31329,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "national-park-mountain-museum",
         "kind": "regular",
         "title": "국립공원 산악박물관",
@@ -31320,7 +31362,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "waterworks-museum",
         "kind": "regular",
         "title": "수도박물관",
@@ -31356,7 +31398,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "incheon-grand-park-kids-zoo",
         "kind": "regular",
         "title": "인천대공원 어린이동물원",
@@ -31392,7 +31434,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "gupo-kids-traffic-park",
         "kind": "regular",
         "title": "구포 어린이교통공원",
@@ -31427,7 +31469,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "daegu-yakryeongsi-museum",
         "kind": "regular",
         "title": "대구 약령시 한의약박물관",
@@ -31461,7 +31503,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "ulsan-junggu-kids-history-science",
         "kind": "regular",
         "title": "울산중구어린이역사과학체험관",
@@ -31496,7 +31538,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "mahan-relics-experience-hall",
         "kind": "regular",
         "title": "마한유적체험관",
@@ -31531,7 +31573,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "gyeonggi-marine-safety-center",
         "kind": "regular",
         "title": "경기해양안전체험관",
@@ -31566,7 +31608,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "siheung-marine-eco-science",
         "kind": "regular",
         "title": "시흥 해양생태과학관",
@@ -31601,7 +31643,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "siheung-gaetgol-eco-park",
         "kind": "regular",
         "title": "시흥 갯골생태공원",
@@ -31636,7 +31678,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "mulhyanggi-arboretum",
         "kind": "regular",
         "title": "물향기수목원",
@@ -31671,7 +31713,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "deokpyeong-dinosaur-arboretum",
         "kind": "regular",
         "title": "덕평공룡수목원",
@@ -31705,7 +31747,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "hwanghaksan-arboretum",
         "kind": "regular",
         "title": "황학산수목원",
@@ -31741,7 +31783,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "achimgoyo-family-zoo",
         "kind": "regular",
         "title": "아침고요가족동물원",
@@ -31777,7 +31819,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "samcheok-ocean-railbike",
         "kind": "regular",
         "title": "삼척 해양레일바이크",
@@ -31811,7 +31853,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "yeongwol-insect-museum",
         "kind": "regular",
         "title": "영월곤충박물관",
@@ -31847,7 +31889,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "rainbow-botanical-garden",
         "kind": "regular",
         "title": "레인보우식물원",
@@ -31882,7 +31924,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "samseonsan-arboretum",
         "kind": "regular",
         "title": "삼선산수목원",
@@ -31917,7 +31959,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "boryeong-coal-museum",
         "kind": "regular",
         "title": "보령석탄박물관",
@@ -31951,7 +31993,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "chilgapsan-star-park",
         "kind": "regular",
         "title": "칠갑산천문대 스타파크",
@@ -31986,7 +32028,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "gunsan-kids-traffic-park",
         "kind": "regular",
         "title": "군산어린이교통공원",
@@ -32021,7 +32063,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "national-jeonbuk-weather-science",
         "kind": "regular",
         "title": "국립전북기상과학관",
@@ -32056,7 +32098,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "namwon-aviation-space-observatory",
         "kind": "regular",
         "title": "남원항공우주천문대",
@@ -32091,7 +32133,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "gokseong-childrens-library",
         "kind": "regular",
         "title": "곡성어린이도서관",
@@ -32126,7 +32168,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "wando-arboretum",
         "kind": "regular",
         "title": "완도수목원",
@@ -32161,7 +32203,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "andong-city-museum",
         "kind": "regular",
         "title": "안동시립박물관",
@@ -32196,7 +32238,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "hahoe-world-mask-museum",
         "kind": "regular",
         "title": "하회세계탈박물관",
@@ -32231,7 +32273,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "uiseong-jomunguk-museum",
         "kind": "regular",
         "title": "의성조문국박물관",
@@ -32266,7 +32308,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "daegaya-museum",
         "kind": "regular",
         "title": "대가야박물관",
@@ -32302,7 +32344,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "national-baekdudaegan-arboretum",
         "kind": "regular",
         "title": "국립백두대간수목원",
@@ -32337,7 +32379,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "miryang-arirang-space-observatory",
         "kind": "regular",
         "title": "밀양아리랑 우주천문대",
@@ -32371,7 +32413,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "miryang-mind-forest-playground",
         "kind": "regular",
         "title": "밀양 우리아이마음숲놀이터",
@@ -32405,7 +32447,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "geoje-botanical-garden",
         "kind": "regular",
         "title": "거제식물원",
@@ -32439,7 +32481,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "goseong-dinosaur-museum",
         "kind": "regular",
         "title": "고성공룡박물관",
@@ -32475,7 +32517,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "uiryeong-subtropical-garden",
         "kind": "regular",
         "title": "아열대식물원",
@@ -32510,7 +32552,7 @@
         ],
         "checkedAt": "2027-01-01"
       },
-      {
+{
         "id": "tongyeong-city-museum",
         "kind": "regular",
         "title": "통영시립박물관",
@@ -33894,6 +33936,8 @@
       if (url.slice(0, 8).toLowerCase() === "https://") return optimizedImageUrl(url);
       // v106: 우리 사이트 안의 경량 사진(img/opt/…)만 상대 주소로 허용한다. javascript:·data: 등은 그대로 거른다.
       if (/^img\/opt\/[A-Za-z0-9._-]+\.jpe?g$/.test(url)) return url;
+      // v141: AI 생성 참고 이미지(assets/ref-winter/ref-*.jpg)만 추가로 상대 주소 허용
+      if (/^assets\/ref-winter\/ref-[a-z0-9-]+\.jpe?g$/.test(url)) return url;
       return "";
     }
 
@@ -34031,7 +34075,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=140";
+    const GALLERY_SRC = "data/gallery.js?v=141";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
