@@ -81,7 +81,7 @@ SITE = "https://airangpolzzak.kr/"
 # v140: 일일 업데이트 — 온천·스파 3곳 최신화 · 축제 상태 정리(ended 17·live 6·soon 1) · 상시 전환 7곳(에버랜드·서울랜드·이월드·경주APEC기념공원·퍼스트가든·비체올린·인천도시역사관) · 신규 41곳 · TourAPI 35건 — 캐시 판올만 올린다(그림은 v139 JPG와 같음 → og-wide-v140.jpg)
 # v141: 눈썰매 사진 전면 개편 — 실제 한국 실사 6곳(포항·대관령·거창·용인·대전·동대문) · AI 참고 이미지 28곳 · 광주 패밀리랜드 눈썰매장 신규 — 캐시 판올만 올린다(그림은 v140 JPG와 같음 → og-wide-v141.jpg)
 # v142: 광주시 워터파크 공공누리 실사 교체 + 겨울 28곳 대표 사진(assets/snap-winter/*.jpg · AI 참고 이미지) + 운영 정보 요약 포스터(assets/posters-winter/*.jpg) 갤러리 2번째 장 — 캐시 판올만 올린다(그림은 v141 JPG와 같음 → og-wide-v142.jpg)
-VER = "142"
+VER = "143"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -622,12 +622,26 @@ def p_fee_short(item: dict, detail: dict) -> str:
 
 def p_period_short(item: dict) -> str:
     label = plain(item.get("statusLabel"))
-    m = re.search(r"~(\d{1,2})\.(\d{1,2})", label)
+    # v143: 상태 라벨의 "~2027.2.18 예정" 같은 연도 네 자리 종료일도 읽는다(앱 periodChipText와 같은 규칙).
+    m = re.search(r"~(?:20\d{2}\.)?(\d{1,2})\.(\d{1,2})", label)
     if m:
         return f"~{int(m.group(1))}.{int(m.group(2))}"
     if plain(item.get("kind")) == "regular":
         return "상시"
-    _start, end = period_dates(item.get("period"))
+    start, end = period_dates(item.get("period"))
+    if end and start == end:
+        # v143: 날짜가 하나뿐인 기간 — 시작일을 종료일 자리에 거꾸로 넣지 않는다(앱 periodChipForSingleDate와 같은 규칙).
+        #   "~ 겨울 시즌(종료일 미정)"처럼 열린 기간 → "12.29~" · "2027.1.1 07:00~09:00" 하루짜리 → "1.1"
+        #   "2027.01.01 ~ 2027.01.01"처럼 종료일이 적혀 있으면 그대로 "~1.1"
+        text = plain(item.get("period"))
+        first = re.search(r"(?:20\d{2}\s*[.\-\/]\s*)?\d{1,2}\s*[.\-\/]\s*\d{1,2}", text)
+        after = text[first.end():] if first else ""
+        sep = re.match(r"^\s*(?:\([^)]*\))?\s*(?:개장|개막|오픈)?\s*[~\-–]\s*(.?)", after)
+        _sy, smo, sda = start.split("-")
+        if sep and not (sep.group(1) or "").isdigit():
+            return f"{int(smo)}.{int(sda)}~"
+        if not sep:
+            return f"{int(smo)}.{int(sda)}"
     if end:
         _y, mo, da = end.split("-")
         return f"~{int(mo)}.{int(da)}"
