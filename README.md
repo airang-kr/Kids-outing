@@ -45,7 +45,7 @@ webapp/kids-outing/
 ## 데이터 출처
 
 - 지도 행정경계: 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr) 행정구역 경계(공공누리 제1유형)를 기반으로 vuski/admdongkor(https://github.com/vuski/admdongkor, CC BY 4.0)에서 가공한 데이터를 이용하였습니다. (2026-10-01 기준 시·군·구 256개 경계 → 내부 공유 485구간, `work/sigungu-borders/build_lines.py`로 재생성)
-- 사진: 한국관광공사 TourAPI·포토코리아(공공누리 제1·3유형), 지자체·공공기관 제공 사진, Wikimedia Commons(CC), Pexels 참고 사진을 출처와 함께 싣습니다. v141부터 실제 장소 사진을 구하지 못한 눈썰매 29곳은 AI로 만든 한국형 참고 이미지 10종(`assets/ref-winter/ref-*.jpg`)을 테마(플라스틱 눈썰매·튜브·얼음썰매·야외 스케이트)에 맞게 배정하고, 모든 화면에 ‘참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)’을 표시합니다. 한국 아이·한국 겨울 풍경만 담고 외국인 얼굴·외국어·건물/산 배경 등 장소를 특정할 요소는 넣지 않습니다.
+- 사진: 한국관광공사 TourAPI·포토코리아(공공누리 제1·3유형), 지자체·공공기관 제공 사진, Wikimedia Commons(CC), Pexels 참고 사진을 출처와 함께 싣습니다. v142부터 실제 장소 사진을 구하지 못한 겨울 눈썰매·스케이트 28곳은 대표 사진으로 AI로 만든 한국형 스마트폰 스냅풍 참고 이미지(`assets/snap-winter/{id}.jpg`, 960×720 JPEG · 하늘·산·울타리·건물 없이 눈 슬로프와 작은 한국 아이·가족만)를 쓰고 모든 화면에 ‘참고 이미지 (AI 생성 · 실제 장소와 다를 수 있음)’을 표시합니다. 같은 장소의 상세 갤러리 2번째 사진으로는 코드(PIL)로 그린 운영 정보 요약 포스터(`assets/posters-winter/{id}.jpg` · 지역·종목·검증 기간만 · ‘아이랑폴짝 제작 · 운영 정보 요약 포스터’)를 함께 둡니다. 광주시 워터파크 아이스링크·얼음썰매장은 광주시 보도자료 공공누리 제1유형 실사 3장(`img/opt/gwangju-waterpark-ice-2026*.jpg`)으로 교체했습니다. 생성기: `work/v142-posters/build_posters.py` · `work/v142-snap/run_gen.py`.
 
 ## 로컬에서 보기
 
