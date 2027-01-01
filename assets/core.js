@@ -1379,7 +1379,7 @@
   /* ───────── v125: 카테고리 전수 교정 — 명시 목록(앱·가이드 공용) ─────────
    * 2026-12-31 전수 감사에서 제목 낱말 규칙(PARK_RE·ZOO_RE 등)이 엉뚱한 곳을 끌어들여 오분류가 컸다.
    * 성격 테마는 장소 ID 명시 목록으로 바꾸고, tools/build_seo.py의 THEMES도 같은 목록을 쓴다.
-   *   amusement(놀이·테마파크) = 테마파크 10 + 워터파크 4 + 키즈파크 4 + 신규 19 = 37곳
+   *   amusement(놀이·테마파크) = 테마파크 10 + 워터파크 3 + 키즈파크 4 + 신규 19 = 36곳
    *   zoo(동물원·수족관) = 동물원·아쿠아리움·목장·자연생태관 41곳
    *   scienceExtra = 제목 규칙에 안 걸리는 과학관·박물관·체험관 30곳
    *   freeExtra = '입장 무료 … 일부 유료' 등으로 빠졌던 12곳
@@ -1392,7 +1392,7 @@
       "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
       "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
       "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
-      "sealala-waterpark", "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
+      "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
       "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
       "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
       "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",

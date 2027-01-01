@@ -77,7 +77,8 @@ SITE = "https://airangpolzzak.kr/"
 # v136: 상세 점프 바 '후기' 버튼(#sheetJumpBar 5버튼) + 후기 입력 중 아이폰 키보드 가림(review-typing) — 캐시 판올만 올린다(그림은 v135 JPG와 같음 → og-wide-v136.jpg)
 # v137: 지도 탭 리디자인 A안 · 컬러 1(시·도 파스텔) — 바다 그라디언트 · 18개 시·도 파스텔 채움 · 전국 12버블(실시간 개수) · 제주 완전 노출 · 안내/범례 지도 밖 한 줄 · 검색+필터 한 줄 — 캐시 판올만 올린다(그림은 v136 JPG와 같음 → og-wide-v137.jpg)
 # v138: 지도 시·군·구 실제 경계선 256개(내부 공유 485구간 · SGIS 공공누리 제1유형·vuski/admdongkor CC BY 4.0) + 지도 행정경계 출처 표기 — 캐시 판올만 올린다(그림은 v137 JPG와 같음 → og-wide-v138.jpg)
-VER = "138"
+# v139: 씨랄라 워터파크(sealala-waterpark) 1곳 제외 — 캐시 판올만 올린다(그림은 v138 JPG와 같음 → og-wide-v139.jpg)
+VER = "139"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -916,7 +917,7 @@ AMUSEMENT_IDS = frozenset([
     "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
     "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
     "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
-    "sealala-waterpark", "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
+    "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
     "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
     "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
     "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",
