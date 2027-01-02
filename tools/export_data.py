@@ -99,6 +99,16 @@ def build_bundle():
             row["image_credit"] = TONG_CREDIT
         if checked_at and not row.get("checkedAt"):
             row["checkedAt"] = checked_at
+    # v145: TourAPI detailImage2 실제 라이선스가 제3유형(Type3·변경금지)인 2건을 바르게 표시한다.
+    #   (해운대 빛축제 2048902 · 광복로 겨울빛 트리축제 3576410 — 2027-01-02 cpyrhtDivCd 확인)
+    TYPE3_OVERRIDE_IDS = {"2048902", "3576410"}
+    TYPE3_CREDIT = "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)"
+    TYPE3_URL = "https://www.data.go.kr/data/15101578/openapi.do"
+    for row in items:
+        if _cid(row) in TYPE3_OVERRIDE_IDS:
+            row["image_credit"] = TYPE3_CREDIT
+            row["imageLicense"] = "type3"
+            row["image_credit_url"] = TYPE3_URL
     missing = [
         str(row.get("id", "")).replace("tourapi-", "")
         for row in items

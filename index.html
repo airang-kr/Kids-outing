@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-X3gdF/rjgXWLYI0gzxjrqPmTfdz3eG/yDOgVTFPbWr8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-1P34d/bp/k3+c9LIFChbURZtwe9KNM+E8odaGo0oDCA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=144" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=144" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=144" />
+  <link rel="icon" href="icons/icon.svg?v=145" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=145" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=145" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v144.jpg?v=144" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v145.jpg?v=145" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v144.jpg?v=144" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v145.jpg?v=145" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -127,7 +127,7 @@
     "아이랑 폴짝"
    ],
    "url": "https://airangpolzzak.kr/",
-   "description": "전국 아이 축제·특별전과 상시 나들이 810곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
+   "description": "전국 아이 축제·특별전과 상시 나들이 800곳, 수유실·기저귀교환대·주차·휴관일, 반값여행 혜택까지 한 화면에 모은 아이 나들이 웹앱",
    "inLanguage": "ko-KR",
    "publisher": {
     "@type": "Organization",
@@ -147,7 +147,7 @@
    "browserRequirements": "최신 브라우저(JavaScript 필요)",
    "isAccessibleForFree": true,
    "inLanguage": "ko-KR",
-   "description": "전국 아이 축제·특별전과 상시 나들이 810곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
+   "description": "전국 아이 축제·특별전과 상시 나들이 800곳, 지자체 반값여행·관광주민증 혜택 20건. 요금·주차·유아 조건·휴관일·최종 확인일과 지도·거리순·한 곳 뽑기를 무료로 제공하며, 로그인과 앱 설치가 필요 없다.",
    "featureList": [
     "전국 아이 축제·특별전·상시 나들이 목록",
     "실내·무료·0~2세·이번 주말 조건별 가이드",
@@ -161,7 +161,7 @@
     "price": "0",
     "priceCurrency": "KRW"
    },
-   "dateModified": "2027-01-01",
+   "dateModified": "2027-01-02",
    "publisher": {
     "@id": "https://airangpolzzak.kr/#website"
    }
@@ -175,7 +175,7 @@
      "name": "아이랑 무료로 갈 만한 곳 어디 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "전국에서 입장 자체가 무료인 아이 나들이 391곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
+      "text": "전국에서 입장 자체가 무료인 아이 나들이 386곳을 모았어요. 무료 가이드(https://airangpolzzak.kr/guide/free/)에서 지역별로 볼 수 있고, 박물관·도서관·공원처럼 돈을 안 내고 다녀올 곳이 많아요. 주차비·체험비는 따로 들 수 있어 장소마다 요금 표시를 함께 봐 주세요."
      }
     },
     {
@@ -191,7 +191,7 @@
      "name": "눈썰매장·크리스마스 축제 개장일이나 휴관일도 확인되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-01)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 44곳이고 운영 중 41곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
+      "text": "장소마다 개막·마감일, 휴관일, 마지막 확인일(2027-01-02)과 공식 안내 링크를 같이 보여 줘요. 지금 눈썰매장은 44곳이고 운영 중 41곳·개막 예정 1곳이에요. 이상 고온이나 한파로 개장이 밀리는 곳이 있어 출발 전에 공식 공지를 한 번 더 확인하세요."
      }
     },
     {
@@ -4878,13 +4878,13 @@
         <li><a href="p/fest-bonghwa-buncheon-santa-2026/index.html">한겨울 분천 산타마을 축제</a><span> · 경북 봉화군</span></li>
         <li><a href="p/slp-childrens-hall-sled-2026/index.html">SLP 어린이회관 눈썰매장 (어린이대공원 옆)</a><span> · 서울 광진</span></li>
         <li><a href="p/tourapi-3073454/index.html">서울라이트 광화문</a><span> · 서울 종로구</span></li>
+        <li><a href="p/goheung-haechangman-oyster-2027/index.html">제2회 해창만 고흥 굴축제</a><span> · 전남 고흥</span></li>
         <li><a href="p/seoul-plaza-on-ice-2026/index.html">서울광장 스케이트장 &#x27;SEOUL ON ICE&#x27;</a><span> · 서울 중구 (서울광장)</span></li>
         <li><a href="p/seongnam-winter-skate-sled-2026/index.html">성남 야외 스케이트장·얼음썰매장</a><span> · 경기 성남 (성남종합운동장·탄천)</span></li>
         <li><a href="p/jinju-ice-rink-2026/index.html">진주시 겨울철 야외스케이트장</a><span> · 경남 진주 (진주실내체육관 남측광장)</span></li>
         <li><a href="p/daegwallyeong-snowvillage-sled-2026/index.html">대관령 눈꽃마을 봅슬레이 눈썰매</a><span> · 강원 평창</span></li>
         <li><a href="p/gwangju-songjeong-xmas-2026/index.html">12월 가장 예쁜 역 — 광산의 시간을 빛으로 잇다</a><span> · 광주 광산 (광주송정역 광장)</span></li>
         <li><a href="p/lotte-town-christmas-market-2026/index.html">2026 롯데타운 크리스마스 마켓</a><span> · 서울 송파 (롯데월드타워 월드파크)</span></li>
-        <li><a href="p/fest-ludensia-christmas/index.html">2026 루덴시아 크리스마스 &#x27;CHRISTMAS FANTASY&#x27;</a><span> · 경기 여주시 (산북면)</span></li>
 <!-- SEO:NOSCRIPT_LIST end -->
       </ul>
       <p><a href="guide/index.html">전국 지역·테마별 가이드 전체 보기</a></p>
@@ -4929,7 +4929,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" id="appbarBrand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=144" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=145" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5339,7 +5339,7 @@
         <a href="guide/upcoming/index.html">이번 주 개막</a>
         <a href="guide/all/index.html">전국 전체</a>
       </nav>
-      <p class="home-intro-meta">2027년 1월 1일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
+      <p class="home-intro-meta">2027년 1월 2일 기준 · 로그인 없이 무료 · 위치정보는 서버로 보내지 않습니다</p>
 <!-- SEO:HOME_INTRO end -->
     </section>
 
@@ -5677,11 +5677,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=144"></script>
-  <script src="data/tourapi.js?v=144"></script>
-  <script src="data/benefits.js?v=144"></script>
-  <script src="data/facilities.js?v=144"></script>
-  <script src="data/weather.js?v=144"></script>
+  <script src="assets/core.js?v=145"></script>
+  <script src="data/tourapi.js?v=145"></script>
+  <script src="data/benefits.js?v=145"></script>
+  <script src="data/facilities.js?v=145"></script>
+  <script src="data/weather.js?v=145"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -7215,9 +7215,11 @@
       },
 {
             "id": "fest-busan-haeundae-light",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2027-01-02",
             "image": "https://tong.visitkorea.or.kr/cms/resource/41/4155841_image2_1.jpg",
-            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+            "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+            "imageLicense": "type3",
+            "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
             "lat": 35.1586975,
             "lng": 129.1603842,
             "kind": "festival",
@@ -7283,9 +7285,11 @@
       },
 {
             "id": "fest-busan-gwangbokro-tree",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2027-01-02",
             "image": "https://tong.visitkorea.or.kr/cms/resource/83/4182583_image2_1.JPG",
-            "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
+            "image_credit": "출처: ⓒ한국관광공사 · 공공데이터포털 (공공누리 제3유형 · 변경금지)",
+            "imageLicense": "type3",
+            "image_credit_url": "https://www.data.go.kr/data/15101578/openapi.do",
             "lat": 35.099256293461,
             "lng": 129.030438486926,
             "kind": "festival",
@@ -7561,7 +7565,7 @@
       },
 {
             "id": "fest-daegwallyeong-snow-2027",
-            "checkedAt": "2026-12-23",
+            "checkedAt": "2027-01-02",
             "image": "https://tong.visitkorea.or.kr/cms/resource/89/3588789_image2_1.JPG",
             "image_credit": "한국관광공사 포토코리아 (공공누리 제1유형)",
             "lat": 37.67332469999999,
@@ -7571,9 +7575,9 @@
             "regionLabel": "강원 평창",
             "title": "제35회 대관령눈꽃축제",
             "status": "soon",
-            "statusLabel": "1.30 개막 예정",
+            "statusLabel": "1.29 개막 예정",
             "env": "outdoor",
-            "period": "2027.1.30(토)~2.9(화) 11일(주최 공지 '예정'), 09:30~17:30(매표 마감 16:30). 대관령면 송천 일원",
+            "period": "2027.1.29(금)~2.9(화) 12일, 09:30~17:30(매표 마감 16:30). 대관령면 송천 일원",
             "fee": "입장 대인 10,000원 / 소인(초등 이하) 8,000원. 눈썰매 5회권 5,000원 별도(입장권 필수). 사전예매 시 1.1~1.18 30% 할인 7,000원",
             "freeChild": "24개월 미만 무료. 24개월 이상은 소인 8,000원 대상",
             "discountTips": ["24개월 미만은 무료입장 — 24개월 이상~초등학생은 소인 8,000원이에요.", "평창군민·경로·장애인·국가유공자는 증빙 제시 시 5,000원. 평창군에서 발행한 영수증은 사용금액 1만 원당 성인 1명 8,000원 할인(중복 불가).", "사전예매 할인은 1월 1~18일 30%(7,000원), 1월 19~31일 20%(8,000원), 2월 1~12일 10%(9,000원) — 지난 회차 기준 날짜라 2027년 판매 일정·금액은 개막 전 공지로 확인하세요.", "눈썰매장은 입장권과 별도 5회권 5,000원이고, 입장권 없이 썰매장만 이용할 수 없어요. 썰매권은 할인 대상이 아니에요."],
@@ -9005,8 +9009,8 @@
               "region": "yeongnam",
               "regionLabel": "부산 수영구 (광안리해수욕장)",
               "title": "2027 카운트다운 부산 (광안리해수욕장)",
-              "status": "live",
-              "statusLabel": "진행 중(~1.1) · 무료",
+              "status": "ended",
+              "statusLabel": "종료(1.1) · 무료",
               "env": "outdoor",
               "period": "2026.12.31(목) ~ 2027.1.1(금) · 22:00~00:20 (입장 19:00부터, 선착순 1,200명)",
               "fee": "무료",
@@ -9432,8 +9436,8 @@
         "region": "chungcheong",
         "regionLabel": "강원 양양 (낙산해변 알바트로스 광장)",
         "title": "2026 낙산 크리스마스 마켓&축제 + 새해맞이 불꽃쇼",
-        "status": "live",
-        "statusLabel": "카운트다운 불꽃쇼 12.31 · 마켓 종료(12.26)",
+        "status": "ended",
+        "statusLabel": "종료(1.1) · 무료",
         "env": "outdoor",
         "period": "2026.12.24(목)~26(토) 매일 14:00~22:00 · 낙산해변 알바트로스 광장 · 12.31(목) 20:30 ~ 2027.1.1 00:30 카운트다운 불꽃쇼",
         "fee": "무료",
@@ -9570,8 +9574,8 @@
               "region": "honam",
               "regionLabel": "전남 해남 (땅끝마을)",
               "title": "땅끝 해넘이·해맞이 축제",
-              "status": "live",
-              "statusLabel": "진행 중(~1.1) · 땅끝마을",
+              "status": "ended",
+              "statusLabel": "종료(1.1) · 땅끝마을",
               "env": "outdoor",
               "period": "2026.12.31(목) ~ 2027.1.1(금) · 땅끝마을 일원(일출 1.1 07:40 전후, 일몰 12.31 17:34 전후)",
               "fee": "무료 (프로그램별 확인)",
@@ -9640,8 +9644,8 @@
               "region": "honam",
               "regionLabel": "제주 서귀포 (성산일출봉 일원)",
               "title": "제34회 성산일출축제",
-              "status": "live",
-              "statusLabel": "진행 중(~1.1) · 무료",
+              "status": "ended",
+              "statusLabel": "종료(1.1) · 무료",
               "env": "outdoor",
               "period": "2026.12.31(목) ~ 2027.1.1(금) · 전야제 13:00~, 자정 불꽃·레이저쇼, 1.1 일출 07:36·등반 06:10~",
               "fee": "무료 (성산일출봉 정상 탐방은 별도 성인 5,000원)",
@@ -10230,8 +10234,8 @@
               "region": "chungcheong",
               "regionLabel": "충북 괴산 (충북아쿠아리움)",
               "title": "충북아쿠아리움 '메리 충북아쿠아리스마스' 크리스마스 테마전시",
-              "status": "soon",
-              "statusLabel": "1.31까지 · 09:00~17:00",
+              "status": "live",
+              "statusLabel": "진행 중(~1.31) · 무료",
               "env": "indoor",
               "period": "2027.1.31(일)까지 · 관람 10:00~17:00, 매주 월요일·1월 1일·명절 당일 휴관 · 크리스마스 테마전시·포토존 · 12.20·25·26 무료 체험(사전 신청), 12.24~27 수조 이벤트, 12.25 마술·수중공연",
               "fee": "관람료 무료 — 상설 전시·크리스마스 테마전시·참여 이벤트 모두 무료",
@@ -11020,8 +11024,8 @@
               "region": "yeongnam",
               "regionLabel": "경북 포항 (호미곶)",
               "title": "호미곶한민족해맞이축전",
-              "status": "live",
-              "statusLabel": "진행 중(~1.1) · 무료",
+              "status": "ended",
+              "statusLabel": "종료(1.1) · 무료",
               "env": "outdoor",
               "period": "2026.12.31(목) ~ 2027.1.1(금) · 호미곶 해맞이광장 일원 (일출 1.1 07:32 전후)",
               "fee": "무료",
@@ -11481,8 +11485,8 @@
           "kid"
         ],
         "checkedAt": "2026-12-31",
-        "status": "live",
-        "statusLabel": "진행 중(~1.1) · 무료"
+        "status": "ended",
+        "statusLabel": "종료(1.1) · 무료"
       },
 {
         "id": "hwasun-manyonsan-sunrise-2027",
@@ -11518,8 +11522,8 @@
           "kid"
         ],
         "checkedAt": "2026-12-30",
-        "status": "live",
-        "statusLabel": "1.1 해맞이 · 무료"
+        "status": "ended",
+        "statusLabel": "종료(1.1) · 무료"
       },
 {
         "id": "goheung-haechangman-oyster-2027",
@@ -11556,8 +11560,8 @@
           "kid"
         ],
         "checkedAt": "2026-12-30",
-        "status": "soon",
-        "statusLabel": "1.2 개막 · 무료"
+        "status": "live",
+        "statusLabel": "오늘(1.2) 진행 · 10:00~17:00"
       },
 {
         "id": "fest-andong-amsan-ice-2027",
@@ -11639,7 +11643,7 @@
         "status": "live",
         "statusLabel": "진행 중(~2.9) · 월요일 휴장"
       },
-      {
+{
         "id": "gwangju-familyland-sled-2027",
         "checkedAt": "2027-01-01",
         "image": "assets/snap-winter/gwangju-familyland-sled-2027.jpg",
@@ -34245,7 +34249,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=144";
+    const GALLERY_SRC = "data/gallery.js?v=145";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
