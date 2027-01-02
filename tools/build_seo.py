@@ -83,7 +83,8 @@ SITE = "https://airangpolzzak.kr/"
 # v142: 광주시 워터파크 공공누리 실사 교체 + 겨울 28곳 대표 사진(assets/snap-winter/*.jpg · AI 참고 이미지) + 운영 정보 요약 포스터(assets/posters-winter/*.jpg) 갤러리 2번째 장 — 캐시 판올만 올린다(그림은 v141 JPG와 같음 → og-wide-v142.jpg)
 # v144: 상세·필터·반값여행 UI 개편(히어로 275px·점프 바 5버튼 40px·혜택 바텀시트·필터 섹션/아이콘 통일·로고 홈 복귀) — 캐시 판올만 올린다(그림은 v142 JPG와 같음 → og-wide-v144.jpg)
 # v145: 1/2 일일 업데이트(TourAPI 24건·수기 상태 9건·대관령 날짜 정정·혜택 문구·해운대 빛축제·광복로 트리축제 제3유형 정정) — 캐시 판올만 올린다(그림은 v144 JPG와 같음 → og-wide-v145.jpg)
-VER = "145"
+# v146: 네이버 여행 커넥트 숙소 21→108곳 + 호텔 카드 다중 사진(점 인디케이터·‹ › 버튼·사진 탭 넘김) · 최대 5곳 — 캐시 판올만 올린다(그림은 v145 JPG와 같음 → og-wide-v146.jpg)
+VER = "146"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
