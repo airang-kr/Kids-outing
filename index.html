@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-jZ2SFXY5xlfGlhvmi/fhCjoBvYsSaw0WmcYFkoHJ70U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-U4HxhpR8qRxim3EY6Ug9cS0SAgBwYwi0OAI+iDz9o10='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=148" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=148" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=148" />
+  <link rel="icon" href="icons/icon.svg?v=149" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=149" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=149" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v148.jpg?v=148" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v149.jpg?v=149" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v148.jpg?v=148" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v149.jpg?v=149" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4864,6 +4864,117 @@
       .map-mapline .map-hint { font-size: 10px; }
     }
 
+    /* ───────── v149: 🏨 아이랑 호캉스 (역방향 — 숙소 먼저 → 네이버 가격 비교 + 근처 아이랑 갈 곳) ─────────
+       시안 downloads/hokang-mockup-20270102 (01 홈 진입 배너 · 02 목록 · 03 숙소 상세) 그대로.
+       홈 배너는 하단 4탭을 늘리지 않고 검색창 아래·카테고리 타일 위에 딥그린 카드 1장으로 둔다. */
+    .hk-entry-wrap { padding: 14px 20px 0; }
+    .hk-entry { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 12px 12px 16px; border: 0; border-radius: 20px; background: linear-gradient(118deg, #1A5C41 0%, #1F6B4B 46%, #2E8060 100%); box-shadow: 0 8px 20px rgba(23, 82, 58, 0.28); color: #fff; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; touch-action: manipulation; }
+    .hk-entry::after { content: ""; position: absolute; right: -30px; top: -62px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
+    .hk-tx { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+    .hk-title { font-size: 17.5px; line-height: 23px; font-weight: 800; letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
+    .hk-sub { font-size: 11.5px; line-height: 15px; font-weight: 600; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
+    .hk-thumb { position: relative; z-index: 1; flex: 0 0 auto; width: 84px; height: 47px; border-radius: 10px; overflow: hidden; background: #f2f5f3; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.18); }
+    .hk-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .hk-go { position: relative; z-index: 1; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+    .hk-go .ic { width: 13px; height: 13px; stroke-width: 2.4; }
+
+    /* 02 아이랑 호캉스 목록 — 전체 화면 오버레이(하단 탭바 z 40 아래, 앱바 z 31 위 → 탭바는 그대로 보인다) */
+    .hk-view { position: fixed; inset: 0; z-index: 35; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--bg); padding-bottom: 96px; }
+    .hk-view[hidden] { display: none !important; }
+    .hk-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: calc(6px + env(safe-area-inset-top)) 14px 8px 12px; background: rgba(243, 245, 244, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; }
+    @media (prefers-color-scheme: dark) { .hk-top { background: rgba(16, 20, 18, 0.94); } }
+    .hk-back { flex: 0 0 auto; width: 40px; height: 40px; padding: 0; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--sh-e1); font-family: inherit; cursor: pointer; touch-action: manipulation; }
+    .hk-back .ic { width: 20px; height: 20px; stroke-width: 2.1; }
+    .hk-top-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .hk-top-title { margin: 0; font-size: 19px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+    .hk-top-sub { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-sub); white-space: nowrap; }
+    .hk-disc { display: flex; align-items: flex-start; gap: 5px; margin: 4px 16px 0; padding: 8px 11px; border-radius: 12px; background: var(--surface-2); font-size: 11px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; color: var(--text-sub); word-break: keep-all; }
+    .hk-disc-ic { flex: 0 0 auto; font-size: 11.5px; line-height: 1.3; color: var(--text-muted); }
+    .hk-filters { padding: 10px 0 0; }
+    .hk-chiprow { display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .hk-chiprow::-webkit-scrollbar { display: none; }
+    .hk-chiprow + .hk-chiprow { margin-top: 6px; }
+    .hk-chip { flex: 0 0 auto; display: inline-flex; align-items: center; height: 33px; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+    .hk-chip.on { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 800; }
+    .hk-list { display: flex; flex-direction: column; gap: 13px; padding: 12px 16px 0; }
+    .hk-empty { padding: 36px 8px; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--text-sub); }
+    .hk-card { background: var(--surface); border-radius: 20px; box-shadow: var(--sh-e2); overflow: hidden; }
+    /* 카드 미디어 — 대표 사진의 실제 비율에 맞춘다(16:9 · 3:2 · 세로 사진 4:5). 제3유형(변경금지)은 자르지 않고 contain. */
+    .hk-media { position: relative; display: block; overflow: hidden; background: #f2f5f3; aspect-ratio: 3 / 2; }
+    .hk-media.r169 { aspect-ratio: 16 / 9; }
+    .hk-media.r32 { aspect-ratio: 3 / 2; }
+    .hk-media.r45 { aspect-ratio: 4 / 5; }
+    .hk-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hk-media img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
+    .hk-media img.hotel-photo { display: none; }
+    .hk-media img.hotel-photo.on { display: block; }
+    .hk-cbody { padding: 11px 14px 12px; }
+    .hk-name { margin: 0; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hk-meta { margin: 3px 0 0; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em; }
+    .hk-meta b { font-weight: 800; color: var(--accent); }
+    .hk-meta .sep { color: var(--text-muted); margin: 0 3px; }
+    .hk-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .hk-tag { display: inline-flex; align-items: center; height: 25px; padding: 0 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .hk-acts { display: flex; gap: 7px; margin-top: 10px; }
+    .hk-btn-near { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 42px; padding: 0 8px; border: 0; border-radius: 12px; background: var(--accent-bg); color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; box-shadow: var(--sh-cta); cursor: pointer; touch-action: manipulation; }
+    .hk-btn-near .ic { width: 14px; height: 14px; stroke-width: 2.4; }
+    .hk-btn-price { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 42px; padding: 0 11px; border: 1px solid #C6E0D3; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; touch-action: manipulation; }
+    .hk-credit { margin: 7px 0 0; font-size: 10px; line-height: 1.35; color: var(--text-muted); letter-spacing: -0.01em; word-break: keep-all; }
+    .hk-credit.off { display: none; }
+    .hk-credit a { color: inherit; text-decoration: none; }
+
+    /* 03 숙소 상세(역방향) — 히어로 사진 · 네이버 가격 비교 · 이 숙소 근처 아이랑 갈 만한 곳 5곳 */
+    .hk-detail { position: fixed; inset: 0; z-index: 55; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--surface); padding-bottom: 86px; }
+    .hk-detail[hidden] { display: none !important; }
+    .hkd-hero-wrap { position: relative; }
+    .hkd-hero { position: relative; width: 100%; aspect-ratio: 3 / 2; background: #f2f5f3; overflow: hidden; }
+    .hkd-hero.ar169 { aspect-ratio: 16 / 9; }
+    .hkd-hero.ar32 { aspect-ratio: 3 / 2; }
+    .hkd-hero.ar45 { aspect-ratio: 4 / 5; }
+    .hkd-hero img { display: none; width: 100%; height: 100%; object-fit: cover; }
+    .hkd-hero img.on { display: block; }
+    .hkd-hero img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
+    .hkd-hero::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 92px; background: linear-gradient(180deg, rgba(12, 18, 15, 0.4) 0%, rgba(12, 18, 15, 0) 100%); pointer-events: none; }
+    .hk-roundbtn { position: absolute; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(20, 22, 20, 0.52); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22); font-family: inherit; cursor: pointer; touch-action: manipulation; }
+    .hk-roundbtn .ic { width: 19px; height: 19px; stroke-width: 2.2; }
+    .hkd-back { top: calc(12px + env(safe-area-inset-top)); left: 12px; }
+    .hkd-nav { top: 50%; width: 34px; height: 34px; margin-top: -17px; font-size: 20px; font-weight: 800; line-height: 1; }
+    .hkd-prev { left: 8px; padding-right: 1px; }
+    .hkd-next { right: 8px; padding-left: 1px; }
+    .hkd-dots { position: absolute; left: 50%; bottom: 10px; z-index: 3; transform: translateX(-50%); display: inline-flex; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(17, 24, 22, 0.5); }
+    .hkd-dot { display: block; width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.5); }
+    .hkd-dot.on { background: #fff; }
+    .hkd-credit { margin: 5px 18px 0; font-size: 10.5px; line-height: 15px; color: var(--text-muted); letter-spacing: -0.01em; word-break: keep-all; }
+    .hkd-credit.off { display: none; }
+    .hkd-credit a { color: inherit; text-decoration: none; }
+    .hkd-body { padding: 6px 18px 0; }
+    .hkd-title-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .hkd-name { margin: 0; min-width: 0; font-size: 23px; line-height: 30px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hkd-area { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; letter-spacing: -0.01em; }
+    .hkd-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .hkd-tag { display: inline-flex; align-items: center; gap: 3px; height: 27px; padding: 0 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .hkd-cta { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 50px; margin-top: 8px; border: 0; border-radius: 14px; background: var(--accent-bg); color: #fff; font-family: inherit; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; box-shadow: var(--sh-cta); cursor: pointer; touch-action: manipulation; }
+    .hkd-cta .ext { font-size: 15px; line-height: 1; }
+    .hkd-disc { margin: 5px 2px 0; font-size: 10.5px; line-height: 1.45; font-weight: 600; color: var(--text-muted); letter-spacing: -0.01em; word-break: keep-all; }
+    .hkd-near { margin-top: 10px; }
+    .hkd-near-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .hkd-near-title { margin: 0; font-size: 16.5px; line-height: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+    .hkd-near-sub { font-size: 11px; font-weight: 700; color: var(--text-muted); white-space: nowrap; letter-spacing: -0.01em; }
+    .hkd-near-box { list-style: none; margin: 7px 0 0; padding: 2px 10px; border-radius: 16px; background: var(--surface-2); }
+    .hkd-near-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; }
+    .hkd-near-row + .hkd-near-row { border-top: 1px solid #DFE7E3; }
+    .hkd-thumb { flex: 0 0 auto; width: 76px; height: 56px; border-radius: 10px; overflow: hidden; background: #f2f5f3; box-shadow: 0 0 0 1px rgba(20, 27, 23, 0.05); }
+    .hkd-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hkd-thumb.lic3 img { object-fit: contain; background: #f2f5f3; }
+    .hkd-place { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .hkd-place-name { font-size: 14.5px; line-height: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; }
+    .hkd-place-meta { display: flex; align-items: center; gap: 4px; font-size: 11.5px; line-height: 16px; font-weight: 700; color: var(--text-sub); white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
+    .hkd-place-meta .status-dot { width: 7px; height: 7px; margin-right: 1px; }
+    .hkd-place-meta .sep { color: #9AA59F; }
+    .hkd-dist { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
+    .hkd-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 1px 2px rgba(20, 27, 23, 0.05); cursor: pointer; }
+    .hkd-near-empty { margin: 0; padding: 14px 2px; font-size: 12.5px; color: var(--text-sub); }
+    .hkd-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-width: 680px; margin: 0 auto; }
   </style>
 </head>
 <body>
@@ -4944,7 +5055,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" id="appbarBrand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=148" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=149" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -4999,6 +5110,17 @@
     <!-- v126: 홈 상단 — 단일 카테고리 타일 1줄(전체·축제·행사·상시 나들이·실내·눈썰매·놀이·테마파크·동물원·전시·공연·무료·반값·혜택)
          → 「이번 주말 추천」 → 46px 예약 오픈 1줄 띠 → 「실내·따뜻한 곳」. v125의 별도 전체/축제·상시 스위치는 타일로 합쳤다. -->
     <div class="home-hero" id="homeHero">
+      <!-- v149: 🏨 아이랑 호캉스 진입 배너 — 하단 4탭은 그대로, 검색창 아래·카테고리 타일 위에 딥그린 카드 1장 -->
+      <div class="hk-entry-wrap" id="hokangEntryWrap">
+        <button class="hk-entry" id="hokangEntry" type="button" aria-label="아이랑 호캉스 — 아이랑 자고 갈 곳과 근처 나들이 보기">
+          <span class="hk-tx">
+            <span class="hk-title">🏨 아이랑 호캉스</span>
+            <span class="hk-sub">아이랑 자고 갈 곳 · 근처 나들이</span>
+          </span>
+          <span class="hk-thumb"><img src="https://tong.visitkorea.or.kr/cms/resource/57/4061257_image2_1.jpg" alt="소노캄 여수 노을 전경" decoding="async" /></span>
+          <span class="hk-go" aria-hidden="true"><svg class="ic"><use href="#ic-chev-r"/></svg></span>
+        </button>
+      </div>
       <div class="cat-tiles" id="catChips" role="group" aria-label="빠른 카테고리">
         <button class="cat-tile active" type="button" data-cat="all" aria-pressed="true">
           <span class="cat-thumb"><span class="cat-mosaic"><img src="img/opt/seoul-lotteworld-aquarium.jpg" alt="실내" width="23" height="23" /><img src="img/opt/fest-cheongju-sled.jpg" alt="눈썰매" width="23" height="23" /><img src="img/opt/fest-daegu-eworld-lightsup.jpg" alt="놀이·테마파크" width="23" height="23" /><img src="img/opt/cheongju-zoo.jpg" alt="동물원" width="23" height="23" /></span></span>
@@ -5382,6 +5504,26 @@
     </footer>
   </main>
 
+  <!-- v149: 🏨 아이랑 호캉스 목록(전체 화면) — 홈 배너로 열고 뒤로가기 레이어 "hokang"으로 닫는다 -->
+  <section class="hk-view" id="hokangView" hidden aria-label="아이랑 호캉스">
+    <header class="hk-top">
+      <button class="hk-back" id="hokangBack" type="button" aria-label="뒤로 가기"><svg class="ic" aria-hidden="true"><use href="#ic-chev-l"/></svg></button>
+      <div class="hk-top-tx">
+        <h1 class="hk-top-title">아이랑 호캉스</h1>
+        <p class="hk-top-sub">아이랑 자고 갈 곳 · 전국 검증 숙소</p>
+      </div>
+    </header>
+    <p class="hk-disc"><span class="hk-disc-ic" aria-hidden="true">ⓘ</span><span>이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</span></p>
+    <div class="hk-filters">
+      <div class="hk-chiprow" role="group" aria-label="지역" id="hokangRegionChips"></div>
+      <div class="hk-chiprow" role="group" aria-label="특징" id="hokangFeatChips"></div>
+    </div>
+    <div class="hk-list" id="hokangList"></div>
+  </section>
+
+  <!-- v149: 🏨 숙소 상세(역방향) — 히어로 사진 · 네이버에서 가격 비교 · 근처 아이랑 갈 만한 곳 5곳 -->
+  <section class="hk-detail" id="hokangDetail" hidden aria-label="숙소 상세"></section>
+
   <nav class="tabbar" aria-label="하단 메뉴">
     <div class="tabbar-inner" id="tabbarInner">
       <button class="tab-btn active" data-nav="list" data-tab="festival" id="tabHome" type="button" aria-label="홈">
@@ -5692,11 +5834,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=148"></script>
-  <script src="data/tourapi.js?v=148"></script>
-  <script src="data/benefits.js?v=148"></script>
-  <script src="data/facilities.js?v=148"></script>
-  <script src="data/weather.js?v=148"></script>
+  <script src="assets/core.js?v=149"></script>
+  <script src="data/tourapi.js?v=149"></script>
+  <script src="data/benefits.js?v=149"></script>
+  <script src="data/facilities.js?v=149"></script>
+  <script src="data/weather.js?v=149"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -32611,7 +32753,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=148";
+    const GALLERY_SRC = "data/gallery.js?v=149";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -36887,6 +37029,7 @@
         name: "인스파이어 엔터테인먼트 리조트",
         area: "인천 영종도",
         note: "영종도 오션뷰 · 실내 물놀이",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/x8ku386X",
         img: "img/opt/hotel-inspire.jpg",
         alt: "인스파이어 엔터테인먼트 리조트 외관",
@@ -36907,6 +37050,7 @@
         name: "롯데호텔 제주",
         area: "제주 서귀포",
         note: "사계절 온수풀 · 키즈월드",
+        tags: ["kids", "pool"],
         url: "https://naver.me/F4WTEQiC",
         img: "img/opt/hotel-lotte-jeju.jpg",
         alt: "롯데호텔 제주 전경",
@@ -36927,6 +37071,7 @@
         name: "쏠비치 삼척",
         area: "강원 삼척",
         note: "동해 오션뷰 · 산토리니 광장",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/xxoMLdOm",
         img: "https://tong.visitkorea.or.kr/cms/resource/03/4041803_image2_1.jpg",
         alt: "쏠비치 삼척 전경",
@@ -36947,6 +37092,7 @@
         name: "롯데호텔 월드",
         area: "서울 잠실",
         note: "롯데월드·석촌호수 도보권",
+        tags: ["kids", "pool"],
         url: "https://naver.me/5QsmyOO7",
         img: "https://tong.visitkorea.or.kr/cms/resource/41/3566641_image2_1.jpg",
         alt: "롯데호텔 월드 키즈 라운지",
@@ -36967,6 +37113,7 @@
         name: "노보텔 앰배서더 서울 용산",
         area: "서울 용산",
         note: "용산역 연결 · 한강·남산 뷰",
+        tags: [],
         url: "https://naver.me/Fdq5b1k8",
         img: "img/opt/hotel-novotel-yongsan.jpg",
         alt: "서울 용산 한강 야경",
@@ -36984,6 +37131,7 @@
         name: "그랜드 워커힐 서울",
         area: "서울 광진",
         note: "한강 뷰 · 야외수영장",
+        tags: ["pool"],
         url: "https://naver.me/xSBTxwTF",
         img: "https://tong.visitkorea.or.kr/cms/resource/02/4185602_image2_1.jpg",
         alt: "그랜드 워커힐 서울 전경",
@@ -37004,6 +37152,7 @@
         name: "소노캄 고양",
         area: "경기 고양",
         note: "킨텍스 옆 · 원마운트 인근",
+        tags: ["pool"],
         url: "https://naver.me/GNJ1Vp4t",
         img: "https://tong.visitkorea.or.kr/cms/resource/61/4070461_image2_1.JPG",
         alt: "소노캄 고양 루프탑 수영장",
@@ -37024,6 +37173,7 @@
         name: "파라다이스시티",
         area: "인천 영종도",
         note: "실내 테마파크·스파 한곳에",
+        tags: ["pool", "spa"],
         url: "https://naver.me/x8ku3Hyd",
         img: "https://tong.visitkorea.or.kr/cms/resource/47/3545847_image2_1.jpg",
         alt: "파라다이스시티 야경",
@@ -37044,6 +37194,7 @@
         name: "소노벨 비발디파크",
         area: "강원 홍천",
         note: "스키장·오션월드 한 리조트",
+        tags: ["pool"],
         url: "https://naver.me/5T0Ptc6M",
         img: "https://tong.visitkorea.or.kr/cms/resource/18/4071118_image2_1.jpg",
         alt: "소노벨 비발디파크 겨울 전경",
@@ -37064,6 +37215,7 @@
         name: "롯데리조트 속초",
         area: "강원 속초",
         note: "동해 오션뷰 · 워터슬라이드",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/xLNyGhBW",
         img: "https://tong.visitkorea.or.kr/cms/resource/62/3573762_image2_1.jpg",
         alt: "롯데리조트 속초 워터슬라이드",
@@ -37084,6 +37236,7 @@
         name: "세인트존스 호텔",
         area: "강원 강릉",
         note: "인피니티풀 · 강문해변 앞",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/GO67v341",
         img: "https://tong.visitkorea.or.kr/cms/resource/03/2603303_image2_1.jpg",
         alt: "세인트존스 호텔 인피니티풀",
@@ -37104,6 +37257,7 @@
         name: "모나용평",
         area: "강원 평창",
         note: "스키장·발왕산 스카이워크",
+        tags: ["pool"],
         url: "https://naver.me/5o0n3LEu",
         img: "img/opt/hotel-mona-yongpyong.jpg",
         alt: "모나용평 용평타워콘도 외관",
@@ -37124,6 +37278,7 @@
         name: "소노벨 천안",
         area: "충남 천안",
         note: "오션어드벤처 물놀이 호텔",
+        tags: ["pool"],
         url: "https://naver.me/FIcHBaqd",
         img: "https://tong.visitkorea.or.kr/cms/resource/35/4060635_image2_1.jpg",
         alt: "소노벨 천안 오션어드벤처",
@@ -37143,6 +37298,7 @@
         name: "롯데리조트 부여",
         area: "충남 부여",
         note: "아쿠아가든 · 백제문화단지 옆",
+        tags: ["pool"],
         url: "https://naver.me/FnsOQ3bc",
         img: "https://tong.visitkorea.or.kr/cms/resource/33/3036733_image2_1.jpg",
         alt: "롯데리조트 부여 아쿠아가든",
@@ -37160,6 +37316,7 @@
         name: "아일랜드 리솜",
         area: "충남 태안 안면도",
         note: "꽃지해변 오션뷰 · 스파·키즈플레이",
+        tags: ["kids", "spa", "ocean"],
         url: "https://naver.me/FP840kc4",
         img: "https://tong.visitkorea.or.kr/cms/resource/54/4073654_image2_1.jpg",
         alt: "아일랜드 리솜 바다 노을 테라스",
@@ -37178,6 +37335,7 @@
         name: "소노캄 여수",
         area: "전남 여수",
         note: "여수 바다 전망 · 오동도 인근",
+        tags: ["ocean"],
         url: "https://naver.me/5xgR1Xmj",
         img: "https://tong.visitkorea.or.kr/cms/resource/57/4061257_image2_1.jpg",
         alt: "소노캄 여수 전경",
@@ -37198,6 +37356,7 @@
         name: "소노벨 변산",
         area: "전북 부안",
         note: "바다 전망 · 워터파크·키즈카페",
+        tags: ["kids", "pool", "ocean"],
         url: "https://naver.me/5c8RcBiD",
         img: "https://tong.visitkorea.or.kr/cms/resource/66/4060966_image2_1.jpg",
         alt: "소노벨 변산 바다 노을 테라스",
@@ -37218,6 +37377,7 @@
         name: "파라다이스 호텔 부산",
         area: "부산 해운대",
         note: "해운대 오션뷰 · 씨메르 스파",
+        tags: ["pool", "spa", "ocean"],
         url: "https://naver.me/5NeGIP78",
         img: "https://tong.visitkorea.or.kr/cms/resource/58/3510358_image2_1.jpg",
         alt: "파라다이스 호텔 부산 오션풀",
@@ -37238,6 +37398,7 @@
         name: "제주신화월드 랜딩관",
         area: "제주 서귀포",
         note: "테마파크·워터파크 있는 리조트",
+        tags: ["pool"],
         url: "https://naver.me/xhPSVit8",
         img: "img/opt/hotel-jeju-shinhwa-landing.jpg",
         alt: "제주신화월드 랜딩관 외관",
@@ -37258,6 +37419,7 @@
         name: "홀리데이 인 광주 바이 IHG",
         area: "광주 서구",
         note: "상무지구 · 실내 수영장·사우나",
+        tags: ["pool", "spa"],
         url: "https://naver.me/Gahojj0j",
         img: "https://tong.visitkorea.or.kr/cms/resource/60/4063660_image2_1.jpg",
         alt: "홀리데이 인 광주 실내 수영장",
@@ -37277,6 +37439,7 @@
         name: "호텔 인터불고 대구",
         area: "대구 수성",
         note: "수성구 대형 호텔 · 사우나·아트리움 로비",
+        tags: ["pool", "spa"],
         url: "https://naver.me/5LQIPPu5",
         img: "https://tong.visitkorea.or.kr/cms/resource/63/4093463_image2_1.jpg",
         alt: "호텔 인터불고 대구 아트리움 로비",
@@ -37296,6 +37459,7 @@
         name: "신라스테이 울산",
         area: "울산 남구",
         note: "삼산로 · 디럭스 패밀리 트윈",
+        tags: [],
         url: "https://naver.me/FwGbzz3O",
         img: "https://tong.visitkorea.or.kr/cms/resource/55/4128855_image2_1.jpg",
         alt: "신라스테이 울산 라운지",
@@ -37315,6 +37479,7 @@
         name: "무주덕유산리조트",
         area: "전북 무주",
         note: "덕유산 자락 · 패밀리 객실",
+        tags: [],
         url: "https://naver.me/G8fKjj6L",
         img: "https://tong.visitkorea.or.kr/cms/resource/16/4143816_image2_1.jpg",
         alt: "무주덕유산리조트 티롤호텔 로비",
@@ -37334,6 +37499,7 @@
         name: "라마다 바이 윈덤 구미",
         area: "경북 구미",
         note: "패밀리 트윈·스위트 · 깨끗한 객실",
+        tags: [],
         url: "https://naver.me/5K6IaTcL",
         img: "https://tong.visitkorea.or.kr/cms/resource/18/4271918_image2_1.jpg",
         alt: "라마다 바이 윈덤 구미 외관",
@@ -37353,6 +37519,7 @@
         name: "라한셀렉트 경주",
         area: "경북 경주 보문",
         note: "보문단지 · 키즈라운지·패밀리 온돌룸",
+        tags: ["kids"],
         url: "https://naver.me/5vJL7olA",
         img: "https://tong.visitkorea.or.kr/cms/resource/07/3337707_image2_1.jpg",
         alt: "라한셀렉트 경주 도서 라운지",
@@ -37372,6 +37539,7 @@
         name: "브리브 광주 바이 롯데호텔",
         area: "광주 서구",
         note: "상무지구 · 롯데호텔 브랜드 호텔",
+        tags: [],
         url: "https://naver.me/5wrpoKJu",
         img: "https://tong.visitkorea.or.kr/cms/resource/46/3591846_image2_1.jpg",
         alt: "브리브 광주 로비 라운지",
@@ -37391,6 +37559,7 @@
         name: "단양관광호텔 에델바이스",
         area: "충북 단양",
         note: "남한강변 온돌룸 · 스카이워크 도보",
+        tags: [],
         url: "https://naver.me/Fx2nQZOl",
         img: "https://tong.visitkorea.or.kr/cms/resource/35/3077335_image2_1.jpg",
         alt: "단양관광호텔 입구",
@@ -37410,6 +37579,7 @@
         name: "진주 골든튤립호텔",
         area: "경남 진주",
         note: "남강·진주성뷰 · 패밀리 트윈",
+        tags: [],
         url: "https://naver.me/FqIPRDkM",
         img: "https://tong.visitkorea.or.kr/cms/resource/04/4297304_image2_1.jpg",
         alt: "골든튤립 호텔 남강 트윈 객실",
@@ -37429,6 +37599,7 @@
         name: "신라스테이 제주",
         area: "제주 제주시",
         note: "신제주 · 패밀리 트윈 다수",
+        tags: [],
         url: "https://naver.me/GEda825r",
         img: "https://tong.visitkorea.or.kr/cms/resource/99/4129299_image2_1.jpg",
         alt: "신라스테이 제주 외관",
@@ -37448,6 +37619,7 @@
         name: "쏠비치 진도 호텔",
         area: "전남 진도",
         note: "진도 오션뷰 · 인피니티풀·패밀리 트윈",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/GKIQFG3h",
         img: "https://tong.visitkorea.or.kr/cms/resource/56/4062456_image2_1.jpg",
         alt: "쏠비치 진도 오션풀 노을",
@@ -37467,6 +37639,7 @@
         name: "한화리조트 산정호수 안시",
         area: "경기 포천",
         note: "산정호수 · 온천·사우나",
+        tags: ["spa"],
         url: "https://naver.me/xUZ3zK2l",
         img: "https://tong.visitkorea.or.kr/cms/resource/20/4006320_image2_1.jpg",
         alt: "한화리조트 산정호수 안시 외관",
@@ -37486,6 +37659,7 @@
         name: "라한호텔 전주",
         area: "전북 전주",
         note: "한옥마을 후문 옆 · 한옥뷰 패밀리 트윈",
+        tags: ["pool"],
         url: "https://naver.me/x0O5JKv7",
         img: "https://tong.visitkorea.or.kr/cms/resource/56/4131156_image2_1.jpg",
         alt: "라한호텔 전주 야외 수영장",
@@ -37505,6 +37679,7 @@
         name: "포레스트 리솜 제천",
         area: "충북 제천",
         note: "숲속 리조트 · 스파·아쿠아플레이존",
+        tags: ["pool", "spa"],
         url: "https://naver.me/xpjtc8Rl",
         img: "https://tong.visitkorea.or.kr/cms/resource/81/4090581_image2_1.jpg",
         alt: "포레스트 리솜 인피니티풀",
@@ -37524,6 +37699,7 @@
         name: "롯데호텔 울산",
         area: "울산 남구",
         note: "패밀리 트윈·수영장 · 백화점 연결",
+        tags: ["pool"],
         url: "https://naver.me/FBMNvgdk",
         img: "https://tong.visitkorea.or.kr/cms/resource/11/3579011_image2_1.jpg",
         alt: "롯데호텔 울산 실내 수영장",
@@ -37543,6 +37719,7 @@
         name: "하이원 그랜드 호텔 컨벤션타워",
         area: "강원 정선",
         note: "하이원 · 온돌룸·워터월드",
+        tags: [],
         url: "https://naver.me/FwGbz0NV",
         img: "https://tong.visitkorea.or.kr/cms/resource/93/3588693_image2_1.jpg",
         alt: "하이원 리조트 전경",
@@ -37562,6 +37739,7 @@
         name: "그랜드 조선 부산",
         area: "부산 해운대",
         note: "해운대 · 키즈 전용층·키즈풀",
+        tags: ["kids", "pool"],
         url: "https://naver.me/5Ifr2Usb",
         img: "https://tong.visitkorea.or.kr/cms/resource/07/3529807_image2_1.jpg",
         alt: "그랜드 조선 부산 외관",
@@ -37579,6 +37757,7 @@
         name: "호텔 라움 순천",
         area: "전남 순천",
         note: "패밀리 스위트 · 루프탑 라운지",
+        tags: [],
         url: "https://naver.me/xQJMsmdH",
         img: "https://tong.visitkorea.or.kr/cms/resource/92/4156092_image2_1.jpg",
         alt: "호텔 라움 순천 외관",
@@ -37598,6 +37777,7 @@
         name: "켄싱턴리조트 지리산남원",
         area: "전북 남원",
         note: "광한루 도보권 · 리버뷰 객실",
+        tags: [],
         url: "https://naver.me/F05sXM4u",
         img: "https://tong.visitkorea.or.kr/cms/resource/90/2950290_image2_1.jpg",
         alt: "켄싱턴리조트 지리산남원 외관",
@@ -37617,6 +37797,7 @@
         name: "소노벨 청송",
         area: "경북 청송",
         note: "주왕산 인접 · 온천 리조트",
+        tags: ["spa"],
         url: "https://naver.me/GYDLtyl7",
         img: "https://tong.visitkorea.or.kr/cms/resource/13/4071313_image2_1.jpg",
         alt: "소노벨 청송 노천 온천",
@@ -37636,6 +37817,7 @@
         name: "켄싱턴리조트 설악비치",
         area: "강원 고성 토성",
         note: "토성 해변 앞 · 키즈카페·오션뷰",
+        tags: ["kids", "ocean"],
         url: "https://naver.me/5yhSgcDx",
         img: "https://tong.visitkorea.or.kr/cms/resource/55/3330555_image2_1.jpg",
         alt: "켄싱턴리조트 설악비치 숲 산책로",
@@ -37655,6 +37837,7 @@
         name: "거제 삼성호텔",
         area: "경남 거제 장평",
         note: "장평 · 실내수영장·패밀리룸",
+        tags: ["pool"],
         url: "https://naver.me/FuNXL7mQ",
         img: "https://tong.visitkorea.or.kr/cms/resource/79/1609979_image2_1.jpg",
         alt: "거제 삼성호텔 외관",
@@ -37675,6 +37858,7 @@
         name: "해비치호텔&리조트",
         area: "제주 서귀포",
         note: "표선 리조트 · 온돌 스위트",
+        tags: ["pool"],
         url: "https://naver.me/FRozGVZC",
         img: "https://tong.visitkorea.or.kr/cms/resource/55/3520855_image2_1.jpg",
         alt: "해비치호텔&리조트 야외 수영장",
@@ -37694,6 +37878,7 @@
         name: "오크밸리 리조트",
         area: "강원 원주",
         note: "리모델링 객실 · 캐릭터룸·아이 놀거리",
+        tags: ["kids"],
         url: "https://naver.me/xZKch1ff",
         img: "https://tong.visitkorea.or.kr/cms/resource/22/3513022_image2_1.jpg",
         alt: "오크밸리 리조트 로비",
@@ -37713,6 +37898,7 @@
         name: "엔포드호텔",
         area: "충북 청주 청원",
         note: "실내외 수영장 · 패밀리 스위트",
+        tags: ["pool"],
         url: "https://naver.me/5aj2OFBO",
         img: "https://tong.visitkorea.or.kr/cms/resource/04/3547204_image2_1.jpg",
         alt: "엔포드호텔 루프탑 수영장",
@@ -37733,6 +37919,7 @@
         name: "신라모노그램 강릉",
         area: "강원 강릉 송정",
         note: "송정 오션뷰 · 키즈층·온돌룸",
+        tags: ["kids", "ocean"],
         url: "https://naver.me/x6Jts1kE",
         img: "https://tong.visitkorea.or.kr/cms/resource/59/4091459_image2_1.jpg",
         alt: "신라모노그램 강릉 야경",
@@ -37752,6 +37939,7 @@
         name: "신라모노그램 강릉 레지던스",
         area: "강원 강릉",
         note: "신축 레지던스 · 키즈카페·해변 도보",
+        tags: ["kids", "pool", "ocean"],
         url: "https://naver.me/GcA8mbSt",
         img: "https://tong.visitkorea.or.kr/cms/resource/74/4091474_image2_1.jpg",
         alt: "신라모노그램 강릉 레지던스 야외 수영장",
@@ -37771,6 +37959,7 @@
         name: "롯데시티호텔 대전",
         area: "대전 유성",
         note: "엑스포로 · 패밀리 트윈",
+        tags: [],
         url: "https://naver.me/G3vuUau9",
         img: "https://tong.visitkorea.or.kr/cms/resource/88/3578988_image2_1.jpg",
         alt: "롯데시티호텔 대전 야경",
@@ -37790,6 +37979,7 @@
         name: "휘닉스 아일랜드 제주",
         area: "제주 서귀포",
         note: "섭지코지 · 온수풀·키즈라운지",
+        tags: ["kids", "pool"],
         url: "https://naver.me/5CCOUlsP",
         img: "https://tong.visitkorea.or.kr/cms/resource/57/4146857_image2_1.jpg",
         alt: "휘닉스 아일랜드 제주 전경",
@@ -37809,6 +37999,7 @@
         name: "아난티 앳 부산 코브",
         area: "부산 기장",
         note: "해동용궁사 인근 · 인피니티풀·오션뷰",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/G9Uw7bYp",
         img: "https://tong.visitkorea.or.kr/cms/resource/54/3512554_image2_1.jpg",
         alt: "아난티 앳 부산 코브 테라스",
@@ -37828,6 +38019,7 @@
         name: "쏠비치 양양 호텔",
         area: "강원 양양 손양",
         note: "오션뷰 패밀리 트윈 · 실내 워터파크",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/GIIp1zjE",
         img: "https://tong.visitkorea.or.kr/cms/resource/92/4071192_image2_1.jpg",
         alt: "쏠비치 양양 야외 수영장",
@@ -37847,6 +38039,7 @@
         name: "한화리조트 용인 베잔송",
         area: "경기 용인",
         note: "에버랜드·민속촌 가까운 자연 속 리조트",
+        tags: [],
         url: "https://naver.me/GkIdFDqC",
         img: "https://tong.visitkorea.or.kr/cms/resource/44/4011344_image2_1.jpg",
         alt: "한화리조트 용인 베잔송 야경",
@@ -37866,6 +38059,7 @@
         name: "오크우드 프리미어 인천",
         area: "인천 송도",
         note: "송도 레지던스 · 실내풀·세탁기",
+        tags: ["pool"],
         url: "https://naver.me/FNtdxu7Z",
         img: "https://tong.visitkorea.or.kr/cms/resource/36/2720036_image2_1.jpg",
         alt: "오크우드 프리미어 인천 라운지",
@@ -37885,6 +38079,7 @@
         name: "여수예술랜드 풀빌라 앤 리조트",
         area: "전남 여수",
         note: "돌산도 바다뷰 · 체험·구경거리",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/5wrpoHDD",
         img: "https://tong.visitkorea.or.kr/cms/resource/57/3422957_image2_1.png",
         alt: "여수예술랜드 바다뷰 정원",
@@ -37904,6 +38099,7 @@
         name: "그랜드 조선 제주",
         area: "제주 서귀포 중문",
         note: "중문 · 키즈디럭스·수영장",
+        tags: ["kids", "pool"],
         url: "https://naver.me/5vJL7YcK",
         img: "https://tong.visitkorea.or.kr/cms/resource/56/4072556_image2_1.jpg",
         alt: "그랜드 조선 제주 인피니티풀",
@@ -37923,6 +38119,7 @@
         name: "제주신라호텔",
         area: "제주 서귀포 중문",
         note: "중문 · 정원·수영장·플레이존",
+        tags: ["pool"],
         url: "https://naver.me/5xgEbnJi",
         img: "https://tong.visitkorea.or.kr/cms/resource/85/3538885_image2_1.jpg",
         alt: "제주신라호텔 수영장",
@@ -37942,6 +38139,7 @@
         name: "파르나스 호텔 제주",
         area: "제주 서귀포 중문",
         note: "중문 · 인피니티풀·패밀리 트윈",
+        tags: ["pool"],
         url: "https://naver.me/GdTzs1ky",
         img: "https://tong.visitkorea.or.kr/cms/resource/72/4081272_image2_1.jpg",
         alt: "파르나스 호텔 제주 수영장 노을",
@@ -37961,6 +38159,7 @@
         name: "그랜드 하얏트 제주",
         area: "제주 제주시",
         note: "제주시내 · 야외수영장·한라산뷰",
+        tags: ["kids", "pool"],
         url: "https://naver.me/5yhSgqsi",
         img: "https://tong.visitkorea.or.kr/cms/resource/74/2876774_image2_1.jpg",
         alt: "그랜드 하얏트 제주 루프탑 수영장",
@@ -37980,6 +38179,7 @@
         name: "에코랜드 호텔",
         area: "제주 제주시",
         note: "에코랜드 옆 · 레이크뷰·유아풀",
+        tags: ["kids", "pool"],
         url: "https://naver.me/IDkwWoqm",
         img: "https://tong.visitkorea.or.kr/cms/resource/49/2948149_image2_1.jpg",
         alt: "에코랜드 호텔 인피니티풀",
@@ -37999,6 +38199,7 @@
         name: "메리어트관 제주신화월드 호텔 앤 리조트",
         area: "제주 서귀포",
         note: "제주신화월드 · 테마파크·워터파크",
+        tags: ["pool"],
         url: "https://naver.me/xLN0oJU2",
         img: "https://tong.visitkorea.or.kr/cms/resource/15/2648515_image2_1.jpg",
         alt: "제주신화월드 메리어트관 전경",
@@ -38018,6 +38219,7 @@
         name: "소노캄 경주",
         area: "경북 경주",
         note: "보문호 리조트 · 리모델링·풀앤스파",
+        tags: ["pool", "spa"],
         url: "https://naver.me/GSQldDTU",
         img: "https://tong.visitkorea.or.kr/cms/resource/83/3583883_image2_1.jpg",
         alt: "소노캄 경주 리조트 전경",
@@ -38037,6 +38239,7 @@
         name: "파크 하얏트 부산",
         area: "부산 해운대",
         note: "마린시티 · 광안대교뷰·실내풀",
+        tags: ["pool"],
         url: "https://naver.me/Fx2nQF6a",
         img: "https://tong.visitkorea.or.kr/cms/resource/46/4154946_image2_1.jpg",
         alt: "파크 하얏트 부산 실내 수영장",
@@ -38056,6 +38259,7 @@
         name: "태백호텔",
         area: "강원 태백 소도동",
         note: "태백산 입구 · 실내수영장·사우나",
+        tags: ["pool", "spa"],
         url: "https://naver.me/GowSvwvn",
         img: "https://tong.visitkorea.or.kr/cms/resource/91/3414891_image2_1.jpeg",
         alt: "태백호텔 외관",
@@ -38075,6 +38279,7 @@
         name: "스탠포드 호텔앤리조트 통영",
         area: "경남 통영 도남",
         note: "도남항 오션뷰 · 패밀리 객실",
+        tags: ["pool", "spa", "ocean"],
         url: "https://naver.me/FCZWnZxl",
         img: "https://tong.visitkorea.or.kr/cms/resource/80/3527580_image2_1.jpg",
         alt: "스탠포드 호텔앤리조트 통영 야외 수영장",
@@ -38095,6 +38300,7 @@
         name: "금호통영마리나리조트",
         area: "경남 통영 도남",
         note: "도남마리나 · 패밀리 디럭스",
+        tags: [],
         url: "https://naver.me/GRDH7Dxr",
         img: "https://tong.visitkorea.or.kr/cms/resource/06/4125006_image2_1.jpg",
         alt: "금호통영마리나리조트 마리나",
@@ -38113,6 +38319,7 @@
         name: "쏠비치 남해 호텔",
         area: "경남 남해 미조",
         note: "미조 오션뷰 · 신축 리조트",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/FvTmBTrs",
         img: "https://tong.visitkorea.or.kr/cms/resource/15/3567815_image2_1.jpg",
         alt: "쏠비치 남해 일몰 전경",
@@ -38132,6 +38339,7 @@
         name: "블룸비스타호텔앤컨퍼런스",
         area: "경기 양평 강하",
         note: "캐릭터룸·키즈놀이 · 남한강 리버뷰",
+        tags: ["kids"],
         url: "https://naver.me/GcA8mA7v",
         img: "https://tong.visitkorea.or.kr/cms/resource/40/4168840_image2_1.jpg",
         alt: "블룸비스타 캐릭터룸",
@@ -38151,6 +38359,7 @@
         name: "유탑 부티크 호텔 & 레지던스",
         area: "광주 서구",
         note: "상무지구 · 패밀리 트윈·온돌룸",
+        tags: [],
         url: "https://naver.me/xF4SJ4iZ",
         img: "https://tong.visitkorea.or.kr/cms/resource/62/4063962_image2_1.jpg",
         alt: "유탑 부티크 호텔 야경",
@@ -38168,6 +38377,7 @@
         name: "문경 STX리조트",
         area: "경북 문경 농암",
         note: "패밀리 스위트 · 스파·아기욕조",
+        tags: ["kids", "pool", "spa"],
         url: "https://naver.me/5mvmAvPs",
         img: "https://tong.visitkorea.or.kr/cms/resource/37/4168337_image2_1.jpg",
         alt: "문경 STX리조트 야외 수영장",
@@ -38187,6 +38397,7 @@
         name: "아난티 남해",
         area: "경남 남해 남면",
         note: "해안 리조트 · 인피니티풀·테라스",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/GFstQAHk",
         img: "https://tong.visitkorea.or.kr/cms/resource/97/206197_image2_1.jpg",
         alt: "아난티 남해 야경",
@@ -38204,6 +38415,7 @@
         name: "소피텔 앰배서더 서울 호텔 & 서비스드 레지던스",
         area: "서울 송파",
         note: "잠실 인접 · 레지던스·실내풀",
+        tags: ["kids", "pool"],
         url: "https://naver.me/IMZFUEEh",
         img: "https://tong.visitkorea.or.kr/cms/resource/50/3337550_image2_1.jpg",
         alt: "소피텔 앰배서더 서울 키즈 라운지",
@@ -38223,6 +38435,7 @@
         name: "쉐라톤 그랜드 인천 호텔",
         area: "인천 송도",
         note: "송도 · 더블침대 두 개 룸",
+        tags: [],
         url: "https://naver.me/G5kS5tKa",
         img: "https://tong.visitkorea.or.kr/cms/resource/61/1867961_image2_1.jpg",
         alt: "쉐라톤 그랜드 인천 외관",
@@ -38242,6 +38455,7 @@
         name: "씨마크 호텔",
         area: "강원 강릉 강문",
         note: "강문해변 · 인피니티풀·노천탕",
+        tags: ["pool", "spa", "ocean"],
         url: "https://naver.me/FjmKL26g",
         img: "https://tong.visitkorea.or.kr/cms/resource/93/4010893_image2_1.jpg",
         alt: "씨마크 호텔 외관",
@@ -38261,6 +38475,7 @@
         name: "신라스테이 플러스 이호테우",
         area: "제주 제주시 이호",
         note: "이호테우해변 · 벙커룸·야외풀",
+        tags: ["pool", "ocean"],
         url: "https://naver.me/FP8yfFDW",
         img: "https://tong.visitkorea.or.kr/cms/resource/76/4058376_image2_1.jpg",
         alt: "신라스테이 플러스 이호테우 전경",
@@ -39030,6 +39245,8 @@
     // 어떤 겹을 어떻게 닫을지. popstate로 닫을 때는 히스토리를 건드리지 않는다.
     const BACK_CLOSERS = {
       detail: () => closeDetail({ stay: true, fromBack: true }),
+      hokang: () => closeHokang({ fromBack: true }),
+      hokangDetail: () => closeHokangDetail({ fromBack: true }),
       photo: () => closePhotoViewer(),
       suggest: () => closeSuggestSheet({ fromBack: true }),
       depart: () => closeDepartSheet({ fromBack: true }),
@@ -40613,6 +40830,9 @@
       btn.addEventListener("click", () => {
         const nav = btn.dataset.nav || "";
         hideToast();
+        // v149: 아이랑 호캉스 화면이 열려 있으면 탭을 누르는 순간 닫고 그 탭으로 간다.
+        if (hokangState.open) closeHokang();
+        if (hokangState.detailId) closeHokangDetail();
         // v124: 가이드 탭 — 지역·테마 가이드 허브(정적 페이지)로 이동한다.
         if (nav === "guide") {
           try { location.href = "guide/index.html"; } catch (err) { /* 이동이 막힌 화면은 그대로 둔다 */ }
@@ -42484,6 +42704,9 @@
       if (pickUi.viewer) { try { closePickViewer(); } catch (err) { /* */ } }
       if (bookingSheetOpen) closeBookingSheet();
       if (installUi.open) closeInstallSheet();
+      // v149: 아이랑 호캉스 목록·숙소 상세가 열려 있으면 함께 닫는다
+      if (hokangState.open) { try { closeHokang(); } catch (err) { /* */ } }
+      if (hokangState.detailId) { try { closeHokangDetail(); } catch (err) { /* */ } }
       // 2) 필터 패널 접기
       filterOpen = false;
       // 3) 검색어·선택 조건·테마·지역·카테고리·뷰 초기화
@@ -42557,6 +42780,490 @@
         if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
         goHomeClean();
       });
+    })();
+
+    /* ═════════ v149: 🏨 아이랑 호캉스 (역방향 — 숙소 먼저 → 네이버 가격 비교 + 근처 아이랑 갈 곳) ═════════
+     * 홈의 딥그린 배너 → '아이랑 호캉스' 목록(지역·특징 필터 · 근처 갈 곳 N곳) → 숙소 상세(히어로 사진 ·
+     * 네이버에서 가격 비교 · 이 숙소 근처 아이랑 갈 만한 곳 5곳 → 누르면 그 장소의 평소 상세 시트).
+     *
+     * · 특징 배지(키즈·수영장·스파/온천·오션뷰)는 HOTEL_STAYS 각 항목의 tags 에 적힌 것만 보여 준다.
+     *   tags 는 그 숙소의 note·alt·사진 설명에서 확인된 근거가 있는 것만 달았다(시내 비즈니스 호텔을
+     *   키즈·수영장으로 잘못 달지 않는다 — verify.py test_v149_hokang_reverse 가 근거를 다시 댄다).
+     * · 기본 정렬(전체): 키즈·수영장·스파/온천이 많은 가족 숙소 → 맘맘·여행앱 인기 → 나머지.
+     *   같은 점수면 40km 안 '근처 갈 곳'이 많은 순 → 사진이 많은 순.
+     * · 뒤로가기는 기존 레이어(detail·photo …)와 같은 자리에 "hokang"·"hokangDetail"을 쌓는다.
+     * · 공유 링크는 ?hotel=<숙소 id> — 열면 그 숙소 상세(역방향)가 바로 열린다. */
+    const HOKANG_REGIONS = [
+      { key: "all", label: "전체" },
+      { key: "seoul", label: "서울/경기" },
+      { key: "gangwon", label: "강원" },
+      { key: "chungcheong", label: "충청" },
+      { key: "jeolla", label: "전라" },
+      { key: "gyeongsang", label: "경상" },
+      { key: "jeju", label: "제주" }
+    ];
+    const HOKANG_FEATURES = [
+      { key: "all", label: "전체" },
+      { key: "kids", label: "키즈" },
+      { key: "pool", label: "수영장" },
+      { key: "spa", label: "스파/온천" },
+      { key: "ocean", label: "오션뷰" }
+    ];
+    const HOKANG_TAGS = ["kids", "pool", "spa", "ocean"];
+    const HOKANG_TAG_LABEL = { kids: "키즈", pool: "수영장", spa: "스파/온천", ocean: "오션뷰" };
+    const HOKANG_TAG_ICON = { kids: "🧸", pool: "🏊", spa: "♨️", ocean: "🌊" };
+    // 가족·아이 숙소다운 특징에 큰 점수 — 키즈 > 수영장 > 스파/온천 > 오션뷰.
+    const HOKANG_TAG_WEIGHT = { kids: 4, pool: 3, spa: 2, ocean: 1 };
+    // 맘맘·트립닷컴·호텔핑 등 여행앱·커뮤니티 인기 목록에서 실제로 이름이 확인된 23곳
+    // (reports/2027-01-02/mommom-travelapp-hotels.json → alreadyHave.where = active73).
+    const HOKANG_POPULAR = ["jeju-shilla-hotel", "inspire", "parnas-hotel-jeju", "paradise-city", "paradise-busan",
+      "grand-josun-busan", "grand-josun-jeju", "lotte-world", "solbeach-samcheok", "lotte-sokcho", "st-johns",
+      "lahan-hotel-jeonju", "vivaldi", "lahan-select-gyeongju", "hanwha-resort-yongin-bejansong",
+      "bloomvista-hotel-conference", "kensington-resort-seorak-beach", "sono-calm-goyang", "ecoland-hotel",
+      "haevichi-hotel-resort-jeju", "mona-yongpyong", "oakvalley-resort-valley-village", "sono-bell-buan"];
+    // 카드·히어로 미디어 비율 — 대표 사진(photos[0])의 실제 가로세로 비율을 실측(2027-01-02)해서 맞춘다.
+    //   HOKANG_AR169: 16:9 (가로/세로 1.75 이상) · HOKANG_AR45: 세로 사진(4:5) · 나머지는 3:2.
+    const HOKANG_AR169 = ["solbeach-samcheok", "sono-calm-goyang", "vivaldi", "sono-calm-yeosu", "sono-bell-buan",
+      "breev-gwangju-by-lotte-hotel", "solbeach-jindo-hotel", "sono-calm-gyeongju", "solbeach-namhae"];
+    const HOKANG_AR45 = ["hanwha-resort-sanjeonghosu-ansi", "hotel-raum-suncheon", "kensington-resort-seorak-beach",
+      "lotte-city-hotel-daejeon"];
+    const HOKANG_NEAR_SHOW = 5;
+    // v146 테스트가 템플릿 리터럴 개수를 세므로 제휴 rel 문자열은 상수로 한 번만 적는다.
+    const HOKANG_REL = "sponsored noopener noreferrer";
+    const HOKANG_FAV_KEY = "kidapp_hokang_favs";
+    const hokangState = { open: false, region: "all", feat: "all", detailId: null };
+    const hokangNearCache = {};
+    const hokangTouch = { x: 0, y: 0, on: false };
+
+    // 숙소 area 첫 도시를 7개 권역 칩으로 묶는다(인천→서울/경기 · 대전·세종→충청 · 광주→전라 · 부산·대구·울산→경상).
+    function hokangRegionOf(hotel) {
+      const area = String((hotel && hotel.area) || "").trim();
+      if (/^(서울|경기|인천)/.test(area)) return "seoul";
+      if (/^강원/.test(area)) return "gangwon";
+      if (/^(충남|충북|대전|세종)/.test(area)) return "chungcheong";
+      if (/^(전남|전북|광주)/.test(area)) return "jeolla";
+      if (/^(경남|경북|부산|대구|울산)/.test(area)) return "gyeongsang";
+      if (/^제주/.test(area)) return "jeju";
+      return "";
+    }
+
+    function hokangTagsOf(hotel) {
+      const tags = (hotel && Array.isArray(hotel.tags)) ? hotel.tags : [];
+      return HOKANG_TAGS.filter((t) => tags.indexOf(t) >= 0);
+    }
+
+    // 직선 거리 표기(숙소 상세) — 1km 미만은 10m 단위 "800m" · 그 밖은 소수 한 자리 "1.3km"·"10.4km".
+    function hokangDistText(km) {
+      if (!(km >= 0)) return "";
+      if (km < 1) return Math.max(50, Math.round(km * 100) * 10) + "m";
+      if (km < 100) return km.toFixed(1) + "km";
+      return Math.round(km) + "km";
+    }
+
+    function hokangPhotosOf(hotel) {
+      if (!hotel) return [];
+      const list = Array.isArray(hotel.photos) && hotel.photos.length
+        ? hotel.photos
+        : (hotel.img ? [{ img: hotel.img, alt: hotel.alt, lic: hotel.lic, credit: hotel.credit, creditHref: hotel.creditHref }] : []);
+      return list.filter((p) => p && p.img);
+    }
+
+    function hokangArClass(hotel) {
+      const id = hotel && hotel.id;
+      if (HOKANG_AR169.indexOf(id) >= 0) return "r169";
+      if (HOKANG_AR45.indexOf(id) >= 0) return "r45";
+      return "r32";
+    }
+
+    // 숙소 좌표 기준 40km 안 publicItems()를 가까운 순으로 — '근처 갈 곳 N곳'·상세의 근처 5곳이 같은 목록을 쓴다.
+    function hokangNearbyFor(hotel) {
+      if (!hotel || typeof hotel.lat !== "number" || typeof hotel.lng !== "number") return [];
+      const cached = hokangNearCache[hotel.id];
+      if (cached) return cached;
+      const pool = (typeof publicItems === "function") ? publicItems() : ALL_ITEMS;
+      const out = [];
+      pool.forEach((it) => {
+        if (!hasCoord(it)) return;
+        const km = distanceKm(hotel.lat, hotel.lng, Number(it.lat), Number(it.lng));
+        if (km <= HOTEL_NEAR_KM) out.push({ item: it, km: km });
+      });
+      out.sort((a, b) => a.km - b.km);
+      hokangNearCache[hotel.id] = out;
+      return out;
+    }
+
+    // 점수 — 1순위) 키즈·수영장·스파/온천이 하나라도 있는 가족 숙소(+100) → 그 안에서는 특징 점수·인기 점수 순.
+    //        2순위) 오션뷰·맘맘 인기 숙소 → 3순위) 나머지. (동점은 근처 갈 곳↑ → 사진↑ 로 가린다)
+    function hokangScore(hotel) {
+      let score = 0;
+      let family = false;
+      hokangTagsOf(hotel).forEach((t) => {
+        score += (HOKANG_TAG_WEIGHT[t] || 0);
+        if (t !== "ocean") family = true;
+      });
+      if (HOKANG_POPULAR.indexOf(hotel.id) >= 0) score += 2;
+      if (family) score += 100;
+      return score;
+    }
+
+    // 목록 순서 — 점수(특징+인기) 큰 순 → 40km 안 근처 갈 곳 많은 순 → 사진 많은 순 → 이름순.
+    function hokangListFor(regionKey, featKey) {
+      const region = regionKey || "all";
+      const feat = featKey || "all";
+      const list = HOTEL_STAYS.filter((h) => (region === "all" || hokangRegionOf(h) === region)
+        && (feat === "all" || hokangTagsOf(h).indexOf(feat) >= 0));
+      list.sort((a, b) => {
+        const ds = hokangScore(b) - hokangScore(a);
+        if (ds) return ds;
+        const dn = hokangNearbyFor(b).length - hokangNearbyFor(a).length;
+        if (dn) return dn;
+        const dp = hokangPhotosOf(b).length - hokangPhotosOf(a).length;
+        if (dp) return dp;
+        return String(a.name).localeCompare(String(b.name));
+      });
+      return list;
+    }
+
+    function hokangTagPillsHtml(hotel, cls) {
+      const tags = hokangTagsOf(hotel);
+      if (!tags.length) return "";
+      return `<div class="${cls || "hk-tags"}">${tags.map((k) => `<span class="${cls === "hkd-tags" ? "hkd-tag" : "hk-tag"}">${HOKANG_TAG_ICON[k]} ${HOKANG_TAG_LABEL[k]}</span>`).join("")}</div>`;
+    }
+
+    // 목록 카드 1장 — 큰 사진(점·‹ ›·사진 탭으로 한 장씩, 제3유형은 자르지 않음) · 이름 · 지역·한 줄 · 근거 있는 배지 ·
+    // [📍 근처 갈 곳 N곳 ›] [네이버 가격 비교 ↗] · 사진 출처(사진마다 한 줄, 지금 사진 것만 보임).
+    function hokangCardHtml(h) {
+      const photos = hokangPhotosOf(h);
+      const nearCount = hokangNearbyFor(h).length;
+      const ar = hokangArClass(h);
+      const multi = photos.length > 1;
+      const slides = photos.map((p, i) => `<img class="hotel-photo${i === 0 ? " on" : ""}${p.lic === "type3" ? " lic-type3" : ""}" src="${escapeHtml(p.img)}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async">`).join("");
+      const dots = photos.map((_, i) => `<span class="hotel-dot${i === 0 ? " on" : ""}"></span>`).join("");
+      const media = multi
+        ? `<div class="hk-media hotel-media-multi${ar ? " " + ar : ""}" data-photo-count="${photos.length}" data-photo-cur="0">${slides}<button type="button" class="hotel-photo-hit" aria-label="다음 사진 보기"></button><button type="button" class="hotel-photo-nav hotel-photo-prev" aria-label="이전 사진">‹</button><button type="button" class="hotel-photo-nav hotel-photo-next" aria-label="다음 사진">›</button><span class="hotel-dots" aria-hidden="true">${dots}</span></div>`
+        : `<div class="hk-media${ar ? " " + ar : ""}">${slides}</div>`;
+      const credits = photos.map((p, i) => `<p class="hk-credit${i === 0 ? "" : " off"}">${p.creditHref
+        ? `<a href="${escapeHtml(p.creditHref)}" target="_blank" rel="noopener">${escapeHtml(p.credit || "")}</a>`
+        : escapeHtml(p.credit || "")}</p>`).join("");
+      return `<article class="hk-card" data-hk-card="${escapeHtml(h.id)}">
+          ${media}
+          <div class="hk-cbody">
+            <h2 class="hk-name">${escapeHtml(h.name)}</h2>
+            <p class="hk-meta"><b>${escapeHtml(h.area)}</b><span class="sep">·</span>${escapeHtml(h.note)}</p>
+            ${hokangTagPillsHtml(h, "hk-tags")}
+            <div class="hk-acts">
+              <button class="hk-btn-near" type="button" data-hk-open="${escapeHtml(h.id)}">📍 근처 갈 곳 ${nearCount}곳 <svg class="ic" aria-hidden="true"><use href="#ic-chev-r"/></svg></button>
+              <a class="hk-btn-price" href="${escapeHtml(h.url)}" target="_blank" rel="${HOKANG_REL}" data-hotel-id="${escapeHtml(h.id)}">네이버 가격 비교 ↗</a>
+            </div>
+            ${credits}
+          </div>
+        </article>`;
+    }
+
+    function hokangRenderChips() {
+      const rc = document.getElementById("hokangRegionChips");
+      if (rc) {
+        rc.innerHTML = HOKANG_REGIONS.map((r) => `<button class="hk-chip${hokangState.region === r.key ? " on" : ""}" type="button" data-hk-region="${r.key}" aria-pressed="${hokangState.region === r.key ? "true" : "false"}">${escapeHtml(r.label)}</button>`).join("");
+      }
+      const fc = document.getElementById("hokangFeatChips");
+      if (fc) {
+        fc.innerHTML = HOKANG_FEATURES.map((f) => `<button class="hk-chip${hokangState.feat === f.key ? " on" : ""}" type="button" data-hk-feat="${f.key}" aria-pressed="${hokangState.feat === f.key ? "true" : "false"}">${escapeHtml(f.label)}</button>`).join("");
+      }
+    }
+
+    function hokangRenderList() {
+      const box = document.getElementById("hokangList");
+      if (!box) return 0;
+      const list = hokangListFor(hokangState.region, hokangState.feat);
+      box.innerHTML = list.length
+        ? list.map((h) => hokangCardHtml(h)).join("")
+        : `<div class="hk-empty">조건에 맞는 숙소가 없어요.<br/>지역이나 특징을 바꿔 보세요.</div>`;
+      return list.length;
+    }
+
+    function openHokang() {
+      if (hokangState.open) return true;
+      const view = document.getElementById("hokangView");
+      if (!view) return false;
+      hokangState.open = true;
+      hokangState.region = "all";
+      hokangState.feat = "all";
+      view.hidden = false;
+      try { view.scrollTop = 0; } catch (err) { /* */ }
+      if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("hokang-open");
+      hokangRenderChips();
+      hokangRenderList();
+      backLayerOpen("hokang");
+      return true;
+    }
+
+    // opts.fromBack: 뒤로가기(popstate)가 닫은 경우 — 브라우저가 이미 한 칸 되돌렸다.
+    function closeHokang(opts) {
+      const options = opts || {};
+      const wasOpen = hokangState.open;
+      hokangState.open = false;
+      const view = document.getElementById("hokangView");
+      if (view) view.hidden = true;
+      if (document.documentElement && document.documentElement.classList) document.documentElement.classList.remove("hokang-open");
+      if (!options.fromBack) backLayerClose("hokang");
+      return wasOpen;
+    }
+
+    // 근처 장소 한 줄 — 상태 점(상시=파랑 · 진행 중=초록) · 실내/실외 · 직선 거리 · [보기 ›]
+    function hokangPlaceMeta(it, km) {
+      const st = cardStatus(it);
+      let label = st.label;
+      if (it.kind !== "regular" && it.status === "live") {
+        const end = (window.KidsCore && KidsCore.endDate) ? KidsCore.endDate(it) : null;
+        if (end) label += "(~" + end.month + "." + end.day + ")";
+      }
+      const env = it.env === "indoor" ? "실내" : (it.env === "outdoor" ? "실외" : "");
+      return { cls: st.cls, label: label, env: env, dist: hokangDistText(km) };
+    }
+
+    function hokangNearRowHtml(x) {
+      const it = x.item;
+      const meta = hokangPlaceMeta(it, x.km);
+      const img = itemImage(it);
+      const lic = imageLicenseOf(it);
+      const thumb = img
+        ? `<span class="hkd-thumb${lic === "type3" ? " lic3" : ""}"><img src="${escapeHtml(normalizeImageUrl(img))}" alt="${escapeHtml(it.title)}" loading="lazy" decoding="async"></span>`
+        : `<span class="hkd-thumb" aria-hidden="true"></span>`;
+      const envPart = meta.env ? ` ${escapeHtml(meta.env)}` : "";
+      return `<li class="hkd-near-row" data-hk-place="${escapeHtml(it.id)}">
+          ${thumb}
+          <span class="hkd-place">
+            <strong class="hkd-place-name">${escapeHtml(it.title)}</strong>
+            <span class="hkd-place-meta"><i class="status-dot ${meta.cls}" aria-hidden="true"></i>${escapeHtml(meta.label)} ·${envPart}<span class="sep">·</span><b class="hkd-dist">${escapeHtml(meta.dist)}</b></span>
+          </span>
+          <button class="hkd-go" type="button" aria-label="${escapeHtml(it.title)} 상세 보기">보기 ›</button>
+        </li>`;
+    }
+
+    function hokangFavIds() {
+      try {
+        const raw = lsGet(HOKANG_FAV_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (err) { return []; }
+    }
+    function isHokangFav(id) { return hokangFavIds().indexOf(id) >= 0; }
+    function toggleHokangFav(id) {
+      const list = hokangFavIds();
+      const at = list.indexOf(id);
+      if (at >= 0) list.splice(at, 1); else list.push(id);
+      lsSet(HOKANG_FAV_KEY, JSON.stringify(list));
+      return at < 0;
+    }
+
+    function hokangShareUrl(hotel) {
+      const base = String(location.origin || "") + String(location.pathname || "/");
+      return base + "?hotel=" + encodeURIComponent(hotel.id);
+    }
+
+    // 숙소 상세(역방향) — 히어로 사진(점·‹ ›·옆으로 넘기기) · 이름·지역 · 근거 있는 특징 알약 ·
+    // [네이버에서 가격 비교] 버튼 + 제휴 고지 · 📍 이 숙소 근처 아이랑 갈 만한 곳 5곳 · 하단 바.
+    function hokangDetailHtml(h) {
+      const photos = hokangPhotosOf(h);
+      const near = hokangNearbyFor(h).slice(0, HOKANG_NEAR_SHOW);
+      const ar = hokangArClass(h);
+      const heroCls = ar === "r169" ? " ar169" : (ar === "r45" ? " ar45" : " ar32");
+      const multi = photos.length > 1;
+      const slides = photos.map((p, i) => `<img class="hkd-photo${i === 0 ? " on" : ""}${p.lic === "type3" ? " lic-type3" : ""}" src="${escapeHtml(p.img)}" alt="${escapeHtml(p.alt)}" decoding="async">`).join("");
+      const dots = photos.map((_, i) => `<i class="hkd-dot${i === 0 ? " on" : ""}"></i>`).join("");
+      const credits = photos.map((p, i) => `<p class="hkd-credit${i === 0 ? "" : " off"}">${p.creditHref
+        ? `<a href="${escapeHtml(p.creditHref)}" target="_blank" rel="noopener">${escapeHtml(p.credit || "")}</a>`
+        : escapeHtml(p.credit || "")}</p>`).join("");
+      const routes = (window.KidsCore && KidsCore.routeLinks)
+        ? KidsCore.routeLinks({ title: h.name, lat: h.lat, lng: h.lng }, userLoc) : null;
+      const kakao = (routes && routes.kakao) || ("https://map.kakao.com/link/search/" + encodeURIComponent(h.name));
+      const naver = (routes && routes.naver) || ("https://map.naver.com/p/search/" + encodeURIComponent(h.name));
+      const favOn = isHokangFav(h.id);
+      const rows = near.map((x) => hokangNearRowHtml(x)).join("");
+      return `<div class="hkd-hero-wrap">
+          <div class="hkd-hero${heroCls}${multi ? " hkd-multi" : ""}" data-photo-count="${photos.length}" data-photo-cur="0">
+            ${slides}
+            <button class="hk-roundbtn hkd-back" type="button" data-hk-back aria-label="숙소 상세 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-chev-l"/></svg></button>
+            ${multi ? `<button class="hk-roundbtn hkd-nav hkd-prev" type="button" aria-label="이전 사진">‹</button><button class="hk-roundbtn hkd-nav hkd-next" type="button" aria-label="다음 사진">›</button><span class="hkd-dots" aria-hidden="true">${dots}</span>` : ""}
+          </div>
+          ${credits}
+        </div>
+        <div class="hkd-body">
+          <div class="hkd-title-row"><h1 class="hkd-name">${escapeHtml(h.name)}</h1><span class="hkd-area">${escapeHtml(h.area)}</span></div>
+          ${hokangTagPillsHtml(h, "hkd-tags")}
+          <a class="hkd-cta" href="${escapeHtml(h.url)}" target="_blank" rel="${HOKANG_REL}" data-hotel-id="${escapeHtml(h.id)}">네이버에서 가격 비교 <span class="ext" aria-hidden="true">↗</span></a>
+          <p class="hkd-disc">${HOTEL_DISCLOSURE}</p>
+          <section class="hkd-near" aria-label="이 숙소 근처 아이랑 갈 만한 곳">
+            <div class="hkd-near-head"><h2 class="hkd-near-title">📍 이 숙소 근처 아이랑 갈 만한 곳</h2><span class="hkd-near-sub">가까운 순 · 직선 거리</span></div>
+            <ul class="hkd-near-box">${rows || `<li class="hkd-near-empty">40km 안에 등록된 아이랑 갈 곳이 아직 없어요.</li>`}</ul>
+          </section>
+        </div>
+        <div class="sheet-bottom hkd-bottom">
+          <div class="route-row">
+            <a class="sb-btn" id="hokangKakao" href="${escapeHtml(kakao)}" target="_blank" rel="noopener">🧭 카카오맵</a>
+            <a class="sb-btn" id="hokangNaver" href="${escapeHtml(naver)}" target="_blank" rel="noopener">🗺️ 네이버지도</a>
+          </div>
+          <button class="sb-btn" id="hokangFav" type="button" data-hk-fav aria-pressed="${favOn ? "true" : "false"}">${favOn ? "❤️ 저장됨" : "🤍 저장"}</button>
+          <button class="sb-btn sb-primary" id="hokangShare" type="button" data-hk-share>🔗 공유</button>
+        </div>`;
+    }
+
+    function openHokangDetail(hotelId, opts) {
+      const h = HOTEL_STAYS.find((x) => x.id === hotelId);
+      const el = document.getElementById("hokangDetail");
+      if (!h || !el) return false;
+      const options = opts || {};
+      el.innerHTML = hokangDetailHtml(h);
+      el.hidden = false;
+      try { el.scrollTop = 0; } catch (err) { /* */ }
+      hokangState.detailId = h.id;
+      if (!options.fromBack) backLayerOpen("hokangDetail");
+      return true;
+    }
+
+    function closeHokangDetail(opts) {
+      const options = opts || {};
+      const el = document.getElementById("hokangDetail");
+      if (el) { el.hidden = true; el.innerHTML = ""; }
+      hokangState.detailId = null;
+      if (!options.fromBack) backLayerClose("hokangDetail");
+      if (!hokangState.open) hokangCleanQuery();
+    }
+
+    // 상세를 공유 링크(?hotel=…)로 연 뒤 닫으면 주소에서 hotel 파라미터만 뺀다(새로고침해도 다시 안 열리게).
+    function hokangCleanQuery() {
+      try {
+        const search = String(location.search || "");
+        if (search.indexOf("hotel=") < 0) return;
+        const rest = search.replace(/^\?/, "").split("&").filter((kv) => kv && kv.indexOf("hotel=") !== 0);
+        const url = String(location.pathname || "/") + (rest.length ? "?" + rest.join("&") : "") + String(location.hash || "");
+        if (history && typeof history.replaceState === "function") history.replaceState(null, "", url);
+      } catch (err) { /* 주소를 못 바꿔도 화면은 그대로 */ }
+    }
+
+    // 근처 장소를 누르면 숙소 상세를 닫고 그 장소의 평소 상세 시트를 바로 연다(뒤로가기 → 숙소 목록).
+    function hokangOpenPlace(placeId) {
+      if (!placeId || !ALL_ITEMS.some((x) => x.id === placeId)) return false;
+      closeHokangDetail();
+      openDetail(placeId);
+      return true;
+    }
+
+    // 히어로 사진 넘기기 — hotelSetPhoto 와 같은 방식(점·사진·출처를 한 장씩 맞춘다).
+    function hokangSetPhoto(hero, next) {
+      if (!hero) return 0;
+      const total = parseInt(hero.getAttribute("data-photo-count") || "1", 10);
+      if (!(total > 1)) return 0;
+      const cur = parseInt(hero.getAttribute("data-photo-cur") || "0", 10);
+      const n = ((next % total) + total) % total;
+      hero.setAttribute("data-photo-cur", String(n));
+      hero.querySelectorAll(".hkd-photo").forEach((img, i) => img.classList.toggle("on", i === n));
+      hero.querySelectorAll(".hkd-dot").forEach((dot, i) => dot.classList.toggle("on", i === n));
+      const wrap = hero.parentNode;
+      if (wrap && typeof wrap.querySelectorAll === "function") wrap.querySelectorAll(".hkd-credit").forEach((c, i) => c.classList.toggle("off", i !== n));
+      return n;
+    }
+
+    function hokangShareCurrent() {
+      const h = HOTEL_STAYS.find((x) => x.id === hokangState.detailId);
+      if (!h) return false;
+      const url = hokangShareUrl(h);
+      if (typeof shareTarget === "function") {
+        shareTarget(h.name + " — 아이랑폴짝", url, "아이랑 자고 갈 곳 · 근처 나들이", "hotel:" + h.id);
+        return true;
+      }
+      return false;
+    }
+
+    function hokangListClick(e) {
+      const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+      if (!t) return;
+      const regionBtn = t.closest("[data-hk-region]");
+      if (regionBtn) {
+        hokangState.region = regionBtn.getAttribute("data-hk-region") || "all";
+        hokangRenderChips();
+        hokangRenderList();
+        return;
+      }
+      const featBtn = t.closest("[data-hk-feat]");
+      if (featBtn) {
+        hokangState.feat = featBtn.getAttribute("data-hk-feat") || "all";
+        hokangRenderChips();
+        hokangRenderList();
+        return;
+      }
+      const openBtn = t.closest("[data-hk-open]");
+      if (openBtn) openHokangDetail(openBtn.getAttribute("data-hk-open"));
+    }
+
+    function hokangDetailClick(e) {
+      const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+      if (!t) return;
+      if (t.closest("[data-hk-back]")) { closeHokangDetail(); return; }
+      if (t.closest(".hkd-prev")) { hokangSetPhoto(document.querySelector("#hokangDetail .hkd-hero"), -1); return; }
+      if (t.closest(".hkd-next")) { hokangSetPhoto(document.querySelector("#hokangDetail .hkd-hero"), 1); return; }
+      const fav = t.closest("[data-hk-fav]");
+      if (fav) {
+        const on = toggleHokangFav(hokangState.detailId || "");
+        fav.textContent = on ? "❤️ 저장됨" : "🤍 저장";
+        fav.setAttribute("aria-pressed", on ? "true" : "false");
+        return;
+      }
+      if (t.closest("[data-hk-share]")) { hokangShareCurrent(); return; }
+      const place = t.closest("[data-hk-place]");
+      if (place) hokangOpenPlace(place.getAttribute("data-hk-place"));
+    }
+
+    // 목록 카드 사진을 넘기면 그 사진의 출처 줄만 보이게 맞춘다(카드 사진 전환은 기존 handleHotelPhotoClick 이 한다).
+    function hokangSyncCardCredit(e) {
+      const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+      if (!t || !t.closest(".hotel-photo-prev, .hotel-photo-next, .hotel-photo-hit")) return;
+      const media = t.closest(".hk-media");
+      const card = media && media.closest ? media.closest(".hk-card") : null;
+      if (!media || !card) return;
+      const cur = parseInt(media.getAttribute("data-photo-cur") || "0", 10);
+      card.querySelectorAll(".hk-credit").forEach((c, i) => c.classList.toggle("off", i !== cur));
+    }
+
+    // 숙소 상세 히어로 사진 — 옆으로 밀어 넘기기(‹ › 버튼은 hokangDetailClick 이 받는다).
+    function hokangHeroTouchStart(e) {
+      const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+      if (!t || !t.closest(".hkd-hero")) return;
+      const p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+      if (!p) return;
+      hokangTouch.x = p.clientX; hokangTouch.y = p.clientY; hokangTouch.on = true;
+    }
+    function hokangHeroTouchEnd(e) {
+      if (!hokangTouch.on) return;
+      hokangTouch.on = false;
+      const p = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+      if (!p) return;
+      const dx = p.clientX - hokangTouch.x, dy = p.clientY - hokangTouch.y;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      const hero = document.querySelector ? document.querySelector("#hokangDetail .hkd-hero") : null;
+      if (hero) hokangSetPhoto(hero, dx < 0 ? 1 : -1);
+    }
+
+    (function initHokang() {
+      const entry = document.getElementById("hokangEntry");
+      if (entry && entry.addEventListener) entry.addEventListener("click", () => openHokang());
+      const back = document.getElementById("hokangBack");
+      if (back && back.addEventListener) back.addEventListener("click", () => closeHokang());
+      const view = document.getElementById("hokangView");
+      if (view && view.addEventListener) view.addEventListener("click", hokangListClick);
+      const detail = document.getElementById("hokangDetail");
+      if (detail && detail.addEventListener) {
+        detail.addEventListener("click", hokangDetailClick);
+        detail.addEventListener("touchstart", hokangHeroTouchStart, { passive: true });
+        detail.addEventListener("touchend", hokangHeroTouchEnd, { passive: true });
+      }
+      if (document.addEventListener) document.addEventListener("click", hokangSyncCardCredit, false);
+    })();
+
+    // ?hotel=<숙소 id> 딥링크 — 공유 링크로 들어오면 그 숙소 상세(역방향)를 바로 연다. 없는 id 면 조용히 일반 화면.
+    (function openHokangFromQuery() {
+      const id = String(queryParam.get("hotel") || "").trim();
+      if (id) openHokangDetail(id);
     })();
 
     // 바텀시트 네 개에 '손잡이·맨 위에서 아래로 밀어 닫기'를 건다(이미 열린 시트는 건너뜀).
