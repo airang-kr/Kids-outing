@@ -84,7 +84,8 @@ SITE = "https://airangpolzzak.kr/"
 # v144: 상세·필터·반값여행 UI 개편(히어로 275px·점프 바 5버튼 40px·혜택 바텀시트·필터 섹션/아이콘 통일·로고 홈 복귀) — 캐시 판올만 올린다(그림은 v142 JPG와 같음 → og-wide-v144.jpg)
 # v145: 1/2 일일 업데이트(TourAPI 24건·수기 상태 9건·대관령 날짜 정정·혜택 문구·해운대 빛축제·광복로 트리축제 제3유형 정정) — 캐시 판올만 올린다(그림은 v144 JPG와 같음 → og-wide-v145.jpg)
 # v146: 네이버 여행 커넥트 숙소 21→108곳 + 호텔 카드 다중 사진(점 인디케이터·‹ › 버튼·사진 탭 넘김) · 최대 5곳 — 캐시 판올만 올린다(그림은 v145 JPG와 같음 → og-wide-v146.jpg)
-VER = "146"
+# v147: 종료 행사 완전 숨김·1회성 데이터 삭제 — 캐시 판올만 올린다(그림은 v146 JPG와 같음 → og-wide-v147.jpg)
+VER = "147"
 DEFAULT_OG = SITE + "icons/og-wide-v" + VER + ".jpg?v=" + VER
 
 # v106: 180KB가 넘는 외부 사진은 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 쓴다 — 앱(index.html OPT_IMG)과 같은 표.
@@ -157,11 +158,11 @@ def load_items() -> tuple[list[dict], dict, list[dict], str, list[dict]]:
     ctx.eval(
         script
         + "\n;globalThis.__seo = JSON.stringify({"
-        + "items: ALL_ITEMS,"
+        + "items: (typeof publicItems === 'function' ? publicItems() : ALL_ITEMS),"
         + "details: (window.KIDS_TOURAPI && window.KIDS_TOURAPI.details) || {},"
         + "benefits: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.benefits) || [],"
         + "benefitsCheckedAt: (window.KIDS_BENEFITS && window.KIDS_BENEFITS.checked_at) || '',"
-        + "top: (window.KidsCore && KidsCore.sortByHotness ? KidsCore.sortByHotness(ALL_ITEMS) : ALL_ITEMS)"
+        + "top: (window.KidsCore && KidsCore.sortByHotness ? KidsCore.sortByHotness(typeof publicItems === 'function' ? publicItems() : ALL_ITEMS) : ALL_ITEMS)"
         + ".slice(0, 20).map(function (x) { return {id: x.id, title: x.title, kind: x.kind, region: x.regionLabel || ''}; })"
         + "});"
     )
@@ -942,15 +943,14 @@ def render_page(item: dict, detail: dict, items: list[dict] | None = None,
 # isParkingFree와 같은 목록·같은 규칙을 쓴다(앱 숫자 = 가이드 숫자).
 AMUSEMENT_IDS = frozenset([
     "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
-    "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
-    "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
-    "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
-    "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
-    "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
-    "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",
-    "gumi-geumoland", "daegu-spavalley-waterpark", "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld",
-    "jeju-ecoland-themepark", "jeju-soingook-themepark", "jeju-surprise-themepark", "jeju-waterworld",
-    "jeju-centralpark",
+    "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju", "daejeon-oworld",
+    "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark", "lotte-waterpark-gimhae",
+    "taebaek-365-safetown-kids", "ulsan-children-theme-park", "gwacheon-wonderpark", "jeju-arte-kids-park",
+    "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark", "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park",
+    "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark", "gwangju-familyland", "yeosu-uworld-luge-themepark",
+    "iksan-dino-kids-world", "asan-dinosaur-world", "gumi-geumoland", "daegu-spavalley-waterpark",
+    "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld", "jeju-ecoland-themepark", "jeju-soingook-themepark",
+    "jeju-surprise-themepark", "jeju-waterworld", "jeju-centralpark"
 ])
 ZOO_IDS = frozenset([
     "chungbuk-aquarium-christmas-2026", "chungju-aquarium", "gwacheon-grandpark-zoo", "seocheon-nie-ecorium",
@@ -963,7 +963,7 @@ ZOO_IDS = frozenset([
     "daejeon-daejeongonchungsaengtaegwan", "chungbuk-chungjujayensaengtaecheheomgwan", "chungnam-ageuroraendeutaesinmokjang", "gangwon-gangreungsaengtaecheheombakmulgwanjayenanolja",
     "gyeongnam-haeyangsaengmultemapakeu", "gyeongnam-namhaesangsangyangttemokjangpyenbaeksup", "jeju-jejuyangttemokjang", "jeju-dochidolalpakamokjang",
     "seoul-forest-insect-garden", "changwon-junam-eco-center", "gyeongju-birdpark", "anseong-farmland-merry-winter-farm-2026",
-    "imsil-cheese-park",
+    "imsil-cheese-park"
 ])
 SCIENCE_EXTRA_IDS = frozenset([
     "incheon-nibr", "seoul-sangsang", "gwangju-acc-children", "incheon-oktokkiujusenteo",
@@ -973,50 +973,48 @@ SCIENCE_EXTRA_IDS = frozenset([
     "yongin-climate-change-center", "seonbisesang", "gwangju-energy-park", "daegu-gunwisamgukyusatemapakeu",
     "danyang-pops-world", "daegu-daegusiminanjeontemapakeu", "jeonbuk-sunchangbalhyotemapakeu", "suncheonman-jobworld",
     "jeonbuk-sinjaesaengeneojitemapakeu", "fest-kintex-boardgame-family-2027", "haslla-art-world", "gyeonggi-jobworld",
-    "jeonnam-honggildongtemapakeu", "geoje-shipbuilding-marine-museum",
+    "jeonnam-honggildongtemapakeu", "geoje-shipbuilding-marine-museum"
 ])
 FREE_EXTRA_IDS = frozenset([
-    "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "fest-hangang-christmas-market-2026", "natl-science-museum-yangsim",
-    "chungbuk-aquarium-christmas-2026", "ngcm-christmas-growing-forest-2026", "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo",
-    "seoul-energy-dream", "sejong-national-children", "mmca-gwacheon", "gwacheon-science",
+    "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "natl-science-museum-yangsim", "chungbuk-aquarium-christmas-2026",
+    "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo", "seoul-energy-dream", "sejong-national-children",
+    "mmca-gwacheon", "gwacheon-science"
 ])
 NIGHT_LIGHT_IDS = frozenset([
-    "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-hampyeong-light",
-    "fest-gwangju-yangnim-christmas", "fest-gwangju-bitgoeul-winter", "fest-suncheon-garden-christmas", "fest-daegu-suseong-light",
-    "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light", "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter",
-    "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026", "fest-cheonggyecheon-light-2026", "yuseong-winter-light-street-2026",
-    "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026", "bitgoeul-christmas-culture-2026",
-    "sejong-arboretum-night-2026", "jinju-chamlight-2026", "gwangju-songjeong-xmas-2026", "ansan-winter-light-land-2026",
-    "seoul-botanic-night-dec-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026", "goseong-light-culture-2026",
-    "yangpyeong-winter-2026", "first-garden-christmas-2026", "sokcho-sokroro-winter-glow-2026", "tourapi-2640874",
-    "tourapi-3073454",
+    "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-gwangju-yangnim-christmas",
+    "fest-suncheon-garden-christmas", "fest-daegu-suseong-light", "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light",
+    "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter", "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026",
+    "yuseong-winter-light-street-2026", "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026",
+    "bitgoeul-christmas-culture-2026", "gwangju-songjeong-xmas-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026",
+    "goseong-light-culture-2026", "yangpyeong-winter-2026", "first-garden-christmas-2026", "tourapi-2640874",
+    "tourapi-3073454"
 ])
 SNOW_FESTIVAL_IDS = frozenset([
-    "cheongyang-chilgapsan-ice-fountain", "fest-ulsan-seongnam-snow", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027",
-    "fest-hongcheon-kkongkkong-2027", "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027",
-    "fest-jecheon-winter-kingdom-2026", "fest-childrens-park-santa-2026", "yangju-snow-festival-sled-2027", "changdong-snowflower-2026",
-    "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027", "tourapi-1762432",
+    "cheongyang-chilgapsan-ice-fountain", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027", "fest-hongcheon-kkongkkong-2027",
+    "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027", "fest-jecheon-winter-kingdom-2026",
+    "yangju-snow-festival-sled-2027", "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027",
+    "tourapi-1762432"
 ])
 SLED_EXTRA_IDS = frozenset([
     "letsrun-park-busan-sledhill", "dobong-winterpark-2026", "dalseong-winter-wonder-lake-2026", "nami-winter-wonder-2026",
-    "daejeon-ggumdori-skate-2026",
+    "daejeon-ggumdori-skate-2026"
 ])
 WINTER_EXTRA_IDS = frozenset([
-    "bucheon-iceworld-2026",
+    "bucheon-iceworld-2026"
 ])
 PARKING_FREE_DROP_IDS = frozenset([
     "fest-legoland-xmas", "nowon-hwarangdae-sled-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
-    "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "fest-ulsan-christmas-market", "seongnam-winter-skate-sled-2026",
-    "asan-jihae-xmas-treestop-2026", "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo",
-    "gwangju-science", "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum",
-    "gyeongju-museum-kids", "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo",
-    "iksan-modern-history-museum", "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan",
-    "daejeon-daejeonekseupoakuarium", "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city",
-    "shinsegae-daegu", "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids",
-    "anyang-ice-rink", "thehyundai-seoul", "hyundai-outlet-space1",
+    "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "seongnam-winter-skate-sled-2026", "asan-jihae-xmas-treestop-2026",
+    "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo", "gwangju-science",
+    "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum", "gyeongju-museum-kids",
+    "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo", "iksan-modern-history-museum",
+    "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan", "daejeon-daejeonekseupoakuarium",
+    "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city", "shinsegae-daegu",
+    "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids", "anyang-ice-rink",
+    "thehyundai-seoul", "hyundai-outlet-space1"
 ])
 PARKING_FREE_KEEP_IDS = frozenset([
-    "incheon-wolmibadayelcha", "taebaek-365-safetown-kids",
+    "incheon-wolmibadayelcha", "taebaek-365-safetown-kids"
 ])
 
 

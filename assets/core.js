@@ -1390,15 +1390,14 @@
   var CATEGORY_IDS = {
     "amusement": [
       "fest-legoland-xmas", "everland-christmas-wish-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
-      "daejeon-oworld-redmagic", "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju",
-      "daejeon-oworld", "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark",
-      "lotte-waterpark-gimhae", "taebaek-365-safetown-kids", "ulsan-children-theme-park",
-      "gwacheon-wonderpark", "jeju-arte-kids-park", "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark",
-      "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park", "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark",
-      "gwangju-familyland", "yeosu-uworld-luge-themepark", "iksan-dino-kids-world", "asan-dinosaur-world",
-      "gumi-geumoland", "daegu-spavalley-waterpark", "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld",
-      "jeju-ecoland-themepark", "jeju-soingook-themepark", "jeju-surprise-themepark", "jeju-waterworld",
-      "jeju-centralpark"
+      "fest-daegu-eworld-lightsup", "masan-robot-land", "pororo-tayo-theme-park-jeju", "daejeon-oworld",
+      "gyeongju-world", "ocean-world-vivaldi", "shinhwa-waterpark", "lotte-waterpark-gimhae",
+      "taebaek-365-safetown-kids", "ulsan-children-theme-park", "gwacheon-wonderpark", "jeju-arte-kids-park",
+      "seoul-childrens-grand-park-rides", "jeju-shinhwa-themepark", "chuncheon-yuklimland", "seocheon-geumgang-hagutdok-amusement-park",
+      "pohang-haesang-park-character-themepark", "jeju-wind1947-cart-themepark", "gwangju-familyland", "yeosu-uworld-luge-themepark",
+      "iksan-dino-kids-world", "asan-dinosaur-world", "gumi-geumoland", "daegu-spavalley-waterpark",
+      "pyeongchang-yongpyong-dino-ocean-land", "jeongseon-high1-waterworld", "jeju-ecoland-themepark", "jeju-soingook-themepark",
+      "jeju-surprise-themepark", "jeju-waterworld", "jeju-centralpark"
     ],
     "zoo": [
       "chungbuk-aquarium-christmas-2026", "chungju-aquarium", "gwacheon-grandpark-zoo", "seocheon-nie-ecorium",
@@ -1424,26 +1423,24 @@
       "jeonnam-honggildongtemapakeu", "geoje-shipbuilding-marine-museum"
     ],
     "freeExtra": [
-      "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "fest-hangang-christmas-market-2026", "natl-science-museum-yangsim",
-      "chungbuk-aquarium-christmas-2026", "ngcm-christmas-growing-forest-2026", "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo",
-      "seoul-energy-dream", "sejong-national-children", "mmca-gwacheon", "gwacheon-science"
+      "fest-gongju-gunbam-2027", "fest-boryeong-winter-sea-2026", "natl-science-museum-yangsim", "chungbuk-aquarium-christmas-2026",
+      "jeju-bainacht-xmas-market-2026", "seoul-childrens-grand-park-zoo", "seoul-energy-dream", "sejong-national-children",
+      "mmca-gwacheon", "gwacheon-science"
     ],
     "nightLight": [
-      "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-hampyeong-light",
-      "fest-gwangju-yangnim-christmas", "fest-gwangju-bitgoeul-winter", "fest-suncheon-garden-christmas", "fest-daegu-suseong-light",
-      "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light", "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter",
-      "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026", "fest-cheonggyecheon-light-2026", "yuseong-winter-light-street-2026",
-      "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026", "bitgoeul-christmas-culture-2026",
-      "sejong-arboretum-night-2026", "jinju-chamlight-2026", "gwangju-songjeong-xmas-2026", "ansan-winter-light-land-2026",
-      "seoul-botanic-night-dec-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026", "goseong-light-culture-2026",
-      "yangpyeong-winter-2026", "first-garden-christmas-2026", "sokcho-sokroro-winter-glow-2026", "tourapi-2640874",
+      "herb-island-light-festival-2026", "hwangsan-park-light-garden-2026", "fest-seoul-lantern", "fest-gwangju-yangnim-christmas",
+      "fest-suncheon-garden-christmas", "fest-daegu-suseong-light", "fest-daegu-eworld-lightsup", "fest-busan-haeundae-light",
+      "fest-busan-gwangbokro-tree", "fest-gyeongju-exwinter", "fest-boryeong-winter-sea-2026", "fest-busan-oncheoncheon-light-2026",
+      "yuseong-winter-light-street-2026", "changwon-light-street-2026", "beartreepark-christmas-fantasy-2026", "morningcalm-light-festival-2026",
+      "bitgoeul-christmas-culture-2026", "gwangju-songjeong-xmas-2026", "taean-light-festival-2026", "daegu-dongseongro-light-2026",
+      "goseong-light-culture-2026", "yangpyeong-winter-2026", "first-garden-christmas-2026", "tourapi-2640874",
       "tourapi-3073454"
     ],
     "snowFestival": [
-      "cheongyang-chilgapsan-ice-fountain", "fest-ulsan-seongnam-snow", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027",
-      "fest-hongcheon-kkongkkong-2027", "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027",
-      "fest-jecheon-winter-kingdom-2026", "fest-childrens-park-santa-2026", "yangju-snow-festival-sled-2027", "changdong-snowflower-2026",
-      "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027", "tourapi-1762432"
+      "cheongyang-chilgapsan-ice-fountain", "fest-hwacheon-sancheoneo-2027", "fest-pyeongchang-trout-2027", "fest-hongcheon-kkongkkong-2027",
+      "fest-cheorwon-hantangang-ice-2027", "fest-taebaeksan-snow-2027", "fest-daegwallyeong-snow-2027", "fest-jecheon-winter-kingdom-2026",
+      "yangju-snow-festival-sled-2027", "danyang-winter-play-2027", "anseong-farmland-merry-winter-farm-2026", "fest-andong-amsan-ice-2027",
+      "tourapi-1762432"
     ],
     "sledExtra": [
       "letsrun-park-busan-sledhill", "dobong-winterpark-2026", "dalseong-winter-wonder-lake-2026", "nami-winter-wonder-2026",
@@ -1454,14 +1451,14 @@
     ],
     "parkingFreeDrop": [
       "fest-legoland-xmas", "nowon-hwarangdae-sled-2026", "seoulland-christmas-2026", "lotteworld-cookierun-winter-2026",
-      "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "fest-ulsan-christmas-market", "seongnam-winter-skate-sled-2026",
-      "asan-jihae-xmas-treestop-2026", "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo",
-      "gwangju-science", "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum",
-      "gyeongju-museum-kids", "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo",
-      "iksan-modern-history-museum", "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan",
-      "daejeon-daejeonekseupoakuarium", "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city",
-      "shinsegae-daegu", "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids",
-      "anyang-ice-rink", "thehyundai-seoul", "hyundai-outlet-space1"
+      "siheung-geobukseom-skate-2026", "fest-busan-sciport-buildup", "seongnam-winter-skate-sled-2026", "asan-jihae-xmas-treestop-2026",
+      "onemount-snowpark-2026", "namyangju-vision-center-sled-2026", "hmoka-pangyo", "gwangju-science",
+      "gwangju-museum", "seoul-aviation-museum", "daejeon-hanbat-arboretum", "gyeongju-museum-kids",
+      "danyang-aquarium", "sejong-national-children", "gyeonggi-aquaplanet-gwanggyo", "iksan-modern-history-museum",
+      "daegu-daeguakuarium", "daegu-areuttesuseongraendeuaiseuringkeu", "ulsan-jangsaengpogoraesaengtaecheheomgwan", "daejeon-daejeonekseupoakuarium",
+      "starfield-suwon", "times-square-yeongdeungpo", "shinsegae-centum-city", "shinsegae-daegu",
+      "ikea-gwangmyeong", "gyeonggi-library", "sweetpark-lotte-kids", "anyang-ice-rink",
+      "thehyundai-seoul", "hyundai-outlet-space1"
     ],
     "parkingFreeKeep": [
       "incheon-wolmibadayelcha", "taebaek-365-safetown-kids"
@@ -2058,7 +2055,6 @@
     "fest-busan-haeundae-light",     // 해운대 빛축제
     "fest-suncheon-garden-christmas",// 순천만국가정원
     "fest-gwanghwamun-market-2026",   // 광화문 마켓
-    "fest-cheonggyecheon-light-2026", // 청계천의 빛
     "fest-gwangju-pokemon",          // 포켓몬 화석 박물관 특별전
     "fest-hwacheon-sancheoneo-2027", // 화천 산천어축제
     "seoul-nat-museum",              // 국립중앙박물관 어린이박물관
@@ -2071,12 +2067,10 @@
     // 축제·특별전
     "tourapi-3073454",               // 서울라이트 광화문 (v140: 12.31로 끝난 tourapi-2640874 서울라이트 DDP 겨울 제거)
     "fest-bonghwa-buncheon-santa-2026", // 한겨울 분천 산타마을 축제
-    "fest-namwon-winter-fairy-2026",  // 남원겨울동화축제
     "fest-daegu-suseong-light",      // 수성빛예술제
     "fest-daegu-eworld-lightsup",    // 이월드 라이츠업
     "fest-busan-oncheoncheon-light-2026", // 온천천 빛축제
     "seoulland-christmas-2026",      // 서울랜드 겨울축제
-    "fest-acc-winter",               // ACC 윈터 페스타
     "hangang-snow-sled-2026",        // 한강공원 눈썰매장
     "slp-childrens-hall-sled-2026",  // SLP 어린이회관 눈썰매장
     "fest-pyeongchang-trout-2027",   // 평창송어축제
@@ -2084,7 +2078,6 @@
     "fest-daegwallyeong-snow-2027",  // 대관령눈꽃축제
     "cheongyang-chilgapsan-ice-fountain", // 칠갑산 얼음분수축제
     "fest-kintex-boardgame-family-2027", // 코리아보드게임즈 패밀리 파크
-    "countdown-busan-2027",        // 카운트다운 부산(수기 이관)
     // 상시 명소
     "seoul-nfm-kids",                // 국립민속박물관 어린이박물관
     "seoul-nat-childrens-science",   // 국립어린이과학관
