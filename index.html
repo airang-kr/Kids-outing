@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-4uBSFG7uKcAa5GPKtpGeuTaRCyUtAhZYZvyDEARNWZ4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-jZ2SFXY5xlfGlhvmi/fhCjoBvYsSaw0WmcYFkoHJ70U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=147" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=147" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=147" />
+  <link rel="icon" href="icons/icon.svg?v=148" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=148" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=148" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v147.jpg?v=147" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v148.jpg?v=148" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v147.jpg?v=147" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v148.jpg?v=148" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4944,7 +4944,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" id="appbarBrand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=147" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=148" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5692,11 +5692,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=147"></script>
-  <script src="data/tourapi.js?v=147"></script>
-  <script src="data/benefits.js?v=147"></script>
-  <script src="data/facilities.js?v=147"></script>
-  <script src="data/weather.js?v=147"></script>
+  <script src="assets/core.js?v=148"></script>
+  <script src="data/tourapi.js?v=148"></script>
+  <script src="data/benefits.js?v=148"></script>
+  <script src="data/facilities.js?v=148"></script>
+  <script src="data/weather.js?v=148"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -32611,7 +32611,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=147";
+    const GALLERY_SRC = "data/gallery.js?v=148";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -36869,7 +36869,7 @@
         </div>`;
     }
 
-    /* ───────── v132 · v146: 네이버 여행 커넥트 제휴 숙소 108곳 — 상세 시트 「아이랑 자고 갈 곳」 ─────────
+    /* ───────── v132 · v146 · v148: 네이버 여행 커넥트 제휴 숙소 73곳(실사 사진 확인분만) — 상세 시트 「아이랑 자고 갈 곳」 ─────────
      * - 링크: 네이버 여행 커넥트에서 발급받은 날짜·인원 없는 고정 naver.me 주소.
      * - 거리: 장소 (lat, lng) ↔ 숙소 (lat, lng) Haversine 직선 거리(distanceKm)로 정렬해
      *   **40km 이내 숙소만 가까운 순 최대 5곳** 노출. 0곳이면 섹션 자체를 렌더하지 않는다.
@@ -36877,7 +36877,9 @@
      * - 대가성 문구는 레일 제목 바로 아래 한 줄(숙소 버튼 바로 위)에 항상 표시한다.
      * - 사진: Wikimedia Commons CC BY-SA 4.0(저작자 표기) · 공공누리 제1유형 · TourAPI 실사(공공누리 제1·3유형, 제3유형은 원본 무편집·contain).
      *   카드마다 `photos` 배열(대표 컷 → 키즈프렌들리 컷 → 엄마 감성 컷 순, 사진별 출처·라이선스).
-     *   사진이 없는 숙소는 브랜드 컬러 카드(brandMark·brandA·brandB).
+     *   v148: 실사 사진이 확인된 숙소만 활성화한다 — 73곳 모두 photos 1장 이상(사진 없는 35곳은
+     *   reports/2027-01-02/hotels-no-photo-parked-35.json 에 원본 그대로 보관, 사진 확보 시 재등록).
+     *   브랜드 컬러 카드(brandMark·brandA·brandB) 렌더 경로는 다시 쓸 때를 위해 남겨 둔다(현재 해당 0곳).
      */
     const HOTEL_STAYS = [
       {
@@ -36998,19 +37000,6 @@
         lng: 127.1107728
       },
       {
-        id: "ramada-yongin",
-        name: "라마다 용인 호텔",
-        area: "경기 용인",
-        note: "에버랜드 가까운 호텔",
-        url: "https://naver.me/FfsPhkF4",
-        lic: "brand",
-        brandMark: "RAMADA",
-        brandA: "#8E1B2C",
-        brandB: "#C8432F",
-        lat: 37.2865375,
-        lng: 127.2165073
-      },
-      {
         id: "sono-calm-goyang",
         name: "소노캄 고양",
         area: "경기 고양",
@@ -37029,19 +37018,6 @@
         ],
         lat: 37.6619258,
         lng: 126.7508077
-      },
-      {
-        id: "rolling-hills",
-        name: "롤링힐스 호텔",
-        area: "경기 화성",
-        note: "실내 수영장·키즈존 가족 호텔",
-        url: "https://naver.me/xm0AXniV",
-        lic: "brand",
-        brandMark: "ROLLING HILLS",
-        brandA: "#1F4D3A",
-        brandB: "#4F8A63",
-        lat: 37.1899667,
-        lng: 126.838452
       },
       {
         id: "paradise-city",
@@ -37278,19 +37254,6 @@
         lng: 126.3175385
       },
       {
-        id: "onoma-daejeon",
-        name: "호텔 오노마 대전",
-        area: "대전 유성",
-        note: "리버뷰 수영장 · 신세계백화점 연결",
-        url: "https://naver.me/GSQldxoK",
-        lic: "brand",
-        brandMark: "ONOMA",
-        brandA: "#1F3A5F",
-        brandB: "#2F5D8A",
-        lat: 36.374888,
-        lng: 127.383444
-      },
-      {
         id: "holiday-inn-gwangju",
         name: "홀리데이 인 광주 바이 IHG",
         area: "광주 서구",
@@ -37327,32 +37290,6 @@
         ],
         lat: 35.8745962,
         lng: 128.6596154
-      },
-      {
-        id: "grand-city-hotel-changwon",
-        name: "그랜드시티호텔 창원",
-        area: "경남 창원 상남",
-        note: "패밀리 트윈·온돌 침대 · 상남 번화가",
-        url: "https://naver.me/FmG4xxMW",
-        lic: "brand",
-        brandMark: "GRAND CITY",
-        brandA: "#1F3A5F",
-        brandB: "#2F5D8A",
-        lat: 35.221463,
-        lng: 128.6790967
-      },
-      {
-        id: "gloucester-hotel-cheongju",
-        name: "글로스터호텔 청주",
-        area: "충북 청주 흥덕",
-        note: "주니어 스위트 취사 · 백화점 인접",
-        url: "https://naver.me/FAAdLLkI",
-        lic: "brand",
-        brandMark: "GLOUCESTER",
-        brandA: "#3E2B4F",
-        brandB: "#6A4C8C",
-        lat: 36.6442486,
-        lng: 127.4277367
       },
       {
         id: "shilla-stay-ulsan",
@@ -37412,32 +37349,6 @@
         lng: 128.418422
       },
       {
-        id: "kensington-resort-jirisan-hadong",
-        name: "켄싱턴리조트 지리산하동",
-        area: "경남 하동 화개",
-        note: "화개·쌍계사권 · 스튜디오~스위트",
-        url: "https://naver.me/Gy351Iuw",
-        lic: "brand",
-        brandMark: "KENSINGTON",
-        brandA: "#1F4D3A",
-        brandB: "#4F8A63",
-        lat: 35.226351,
-        lng: 127.6446946
-      },
-      {
-        id: "shilla-stay-jeonju-hanokmaeul",
-        name: "신라스테이 전주 한옥마을",
-        area: "전북 전주",
-        note: "한옥마을 도보 · 패밀리 트윈·온돌룸",
-        url: "https://naver.me/FWT1YXJR",
-        lic: "brand",
-        brandMark: "SHILLA STAY",
-        brandA: "#2C3E50",
-        brandB: "#4A6B8A",
-        lat: 35.8197807,
-        lng: 127.1489409
-      },
-      {
         id: "lahan-select-gyeongju",
         name: "라한셀렉트 경주",
         area: "경북 경주 보문",
@@ -37455,19 +37366,6 @@
         ],
         lat: 35.8503198,
         lng: 129.2770225
-      },
-      {
-        id: "hanwha-geoje-belvedere",
-        name: "한화리조트 거제 벨버디어",
-        area: "경남 거제",
-        note: "베베룸·뽀로로룸 · 아기풀",
-        url: "https://naver.me/G7NgJBqx",
-        lic: "brand",
-        brandMark: "HANWHA",
-        brandA: "#1F3A5F",
-        brandB: "#2F5D8A",
-        lat: 35.007704,
-        lng: 128.711862
       },
       {
         id: "breev-gwangju-by-lotte-hotel",
@@ -37513,10 +37411,16 @@
         area: "경남 진주",
         note: "남강·진주성뷰 · 패밀리 트윈",
         url: "https://naver.me/FqIPRDkM",
-        lic: "brand",
-        brandMark: "GOLDEN TULIP",
-        brandA: "#5A2A27",
-        brandB: "#8E3B36",
+        img: "https://tong.visitkorea.or.kr/cms/resource/04/4297304_image2_1.jpg",
+        alt: "골든튤립 호텔 남강 트윈 객실",
+        lic: "type1",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형",
+        creditHref: "",
+        photos: [
+          { img: "https://tong.visitkorea.or.kr/cms/resource/04/4297304_image2_1.jpg", alt: "골든튤립 호텔 남강 트윈 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/07/4297307_image2_1.jpg", alt: "골든튤립 호텔 남강 로비 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/06/4297306_image2_1.jpg", alt: "골든튤립 호텔 남강 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
+        ],
         lat: 35.191656,
         lng: 128.086556
       },
@@ -37538,19 +37442,6 @@
         ],
         lat: 33.4855434,
         lng: 126.4908994
-      },
-      {
-        id: "courtyard-by-marriott-sejong",
-        name: "코트야드 바이 메리어트 세종",
-        area: "세종",
-        note: "어진동 호수뷰 · 발코니룸",
-        url: "https://naver.me/574S7vk8",
-        lic: "brand",
-        brandMark: "COURTYARD",
-        brandA: "#2C3E50",
-        brandB: "#4A6B8A",
-        lat: 36.496046,
-        lng: 127.266667
       },
       {
         id: "solbeach-jindo-hotel",
@@ -37667,45 +37558,6 @@
         lng: 128.8227
       },
       {
-        id: "hotel-geumosan",
-        name: "호텔 금오산",
-        area: "경북 구미",
-        note: "금오산 아래 · 뷰·청결 후기",
-        url: "https://naver.me/xONg6ayk",
-        lic: "brand",
-        brandMark: "GEUMOSAN",
-        brandA: "#1E3F2F",
-        brandB: "#3C7A5A",
-        lat: 36.110122,
-        lng: 128.309833
-      },
-      {
-        id: "cloud-in-hotel-mokpo",
-        name: "클라우드인호텔 목포평화광장점",
-        area: "전남 목포",
-        note: "평화광장권 · 스타일러·조식",
-        url: "https://naver.me/FgEj4MGX",
-        lic: "brand",
-        brandMark: "CLOUD IN",
-        brandA: "#20444B",
-        brandB: "#3C7A85",
-        lat: 34.800581,
-        lng: 126.430286
-      },
-      {
-        id: "splas-resom",
-        name: "스플라스 리솜",
-        area: "충남 예산 덕산",
-        note: "사계절 워터파크 · 덕산 온천수",
-        url: "https://naver.me/5reNOQVt",
-        lic: "brand",
-        brandMark: "SPLAS",
-        brandA: "#1F3A5F",
-        brandB: "#3B6E9E",
-        lat: 36.693852,
-        lng: 126.6566607
-      },
-      {
         id: "grand-josun-busan",
         name: "그랜드 조선 부산",
         area: "부산 해운대",
@@ -37728,25 +37580,18 @@
         area: "전남 순천",
         note: "패밀리 스위트 · 루프탑 라운지",
         url: "https://naver.me/xQJMsmdH",
-        lic: "brand",
-        brandMark: "RAUM",
-        brandA: "#20444B",
-        brandB: "#3C7A85",
+        img: "https://tong.visitkorea.or.kr/cms/resource/92/4156092_image2_1.jpg",
+        alt: "호텔 라움 순천 외관",
+        lic: "type3",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)",
+        creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
+        photos: [
+          { img: "https://tong.visitkorea.or.kr/cms/resource/92/4156092_image2_1.jpg", alt: "호텔 라움 순천 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/90/4156090_image2_1.jpg", alt: "호텔 라움 순천 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/88/4156088_image2_1.jpg", alt: "호텔 라움 순천 루프탑 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
+        ],
         lat: 34.941076,
         lng: 127.508504
-      },
-      {
-        id: "ramada-by-wyndham-gunsan",
-        name: "라마다 바이 윈덤 군산",
-        area: "전북 군산",
-        note: "디럭스 온돌·패밀리 트윈",
-        url: "https://naver.me/xVRC9m71",
-        lic: "brand",
-        brandMark: "RAMADA",
-        brandA: "#8E1B2C",
-        brandB: "#C8432F",
-        lat: 35.960056,
-        lng: 126.69122
       },
       {
         id: "kensington-resort-jirisan-namwon",
@@ -37806,28 +37651,22 @@
         lng: 128.5722375
       },
       {
-        id: "sobaeksan-punggi-onsen-resort",
-        name: "소백산 풍기 온천 리조트",
-        area: "경북 영주 풍기",
-        note: "풍기 온천 · 온돌룸",
-        url: "https://naver.me/x8kCzTgQ",
-        lic: "brand",
-        brandMark: "SOBAEKSAN",
-        brandA: "#1E3F2F",
-        brandB: "#3C7A5A",
-        lat: 36.8882,
-        lng: 128.479
-      },
-      {
         id: "geoje-samsung-hotel",
         name: "거제 삼성호텔",
         area: "경남 거제 장평",
         note: "장평 · 실내수영장·패밀리룸",
         url: "https://naver.me/FuNXL7mQ",
-        lic: "brand",
-        brandMark: "SAMSUNG HOTEL",
-        brandA: "#2E3B4E",
-        brandB: "#57708F",
+        img: "https://tong.visitkorea.or.kr/cms/resource/79/1609979_image2_1.jpg",
+        alt: "거제 삼성호텔 외관",
+        lic: "type3",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)",
+        creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
+        photos: [
+          { img: "https://tong.visitkorea.or.kr/cms/resource/79/1609979_image2_1.jpg", alt: "거제 삼성호텔 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/76/1609976_image2_1.jpg", alt: "거제 삼성호텔 프런트", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/77/1609977_image2_1.jpg", alt: "거제 삼성호텔 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "img/opt/hotel-geoje-samsung.jpg", alt: "거제 삼성호텔 외관 (Wikimedia Commons)", lic: "type1", credit: "사진: Lbking · CC BY-SA 3.0 (Wikimedia Commons)", creditHref: "https://commons.wikimedia.org/wiki/File:Geoje_Samsung_Hotel_korea.JPG" }
+        ],
         lat: 34.8961574,
         lng: 128.6123224
       },
@@ -37875,25 +37714,19 @@
         area: "충북 청주 청원",
         note: "실내외 수영장 · 패밀리 스위트",
         url: "https://naver.me/5aj2OFBO",
-        lic: "brand",
-        brandMark: "ENFORD",
-        brandA: "#4A3B1F",
-        brandB: "#8A6D33",
+        img: "https://tong.visitkorea.or.kr/cms/resource/04/3547204_image2_1.jpg",
+        alt: "엔포드호텔 루프탑 수영장",
+        lic: "type3",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)",
+        creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
+        photos: [
+          { img: "https://tong.visitkorea.or.kr/cms/resource/04/3547204_image2_1.jpg", alt: "엔포드호텔 루프탑 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/07/3547207_image2_1.jpg", alt: "엔포드호텔 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/09/3547209_image2_1.jpg", alt: "엔포드호텔 뷔페 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/08/3547208_image2_1.jpg", alt: "엔포드호텔 라운지 바", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
+        ],
         lat: 36.6667172,
         lng: 127.4950373
-      },
-      {
-        id: "wooyeon-flora-boryeong",
-        name: "호텔 우연플로라 보령",
-        area: "충남 보령 대천",
-        note: "대천해수욕장 · 전 객실 오션뷰·온돌룸",
-        url: "https://naver.me/xAfpxZVf",
-        lic: "brand",
-        brandMark: "FLORA",
-        brandA: "#4B2E4E",
-        brandB: "#7D4E82",
-        lat: 36.313125,
-        lng: 126.512589
       },
       {
         id: "shilla-monogram-gangneung",
@@ -37951,71 +37784,6 @@
         ],
         lat: 36.3762072,
         lng: 127.3926662
-      },
-      {
-        id: "shilla-stay-yeosu",
-        name: "신라스테이 여수",
-        area: "전남 여수",
-        note: "패밀리 트윈·온돌룸 · 깨끗한 신축",
-        url: "https://naver.me/5t7FUsm1",
-        lic: "brand",
-        brandMark: "SHILLA STAY",
-        brandA: "#2C3E50",
-        brandB: "#4A6B8A",
-        lat: 34.7442687,
-        lng: 127.7485525
-      },
-      {
-        id: "elafonisi-gyeongju",
-        name: "엘라포니시 호텔 경주",
-        area: "경북 경주 감포",
-        note: "감포 오션뷰 · 야외 수영장",
-        url: "https://naver.me/5reNOLu7",
-        lic: "brand",
-        brandMark: "ELAFONISI",
-        brandA: "#1F3A5F",
-        brandB: "#3B6E9E",
-        lat: 35.7522414,
-        lng: 129.4929229
-      },
-      {
-        id: "midas-gapyeong",
-        name: "마이다스 호텔&리조트 가평",
-        area: "경기 가평 청평",
-        note: "청평 리버뷰 · 트니빌리지",
-        url: "https://naver.me/F93KTnLH",
-        lic: "brand",
-        brandMark: "MIDAS",
-        brandA: "#3B4A2A",
-        brandB: "#6B8348",
-        lat: 37.7138751,
-        lng: 127.4034379
-      },
-      {
-        id: "shilla-stay-haeundae",
-        name: "신라스테이 해운대",
-        area: "부산 해운대",
-        note: "해운대 · 패밀리 트윈 다수",
-        url: "https://naver.me/FdqDhFG0",
-        lic: "brand",
-        brandMark: "SHILLA STAY",
-        brandA: "#1F3A5F",
-        brandB: "#2F5D8A",
-        lat: 35.1598028,
-        lng: 129.1587368
-      },
-      {
-        id: "stanford-andong",
-        name: "스탠포드 호텔 안동",
-        area: "경북 안동",
-        note: "호수 전망 패밀리 트윈 · 전 객실 욕조",
-        url: "https://naver.me/5hoHh7K6",
-        lic: "brand",
-        brandMark: "STANFORD",
-        brandA: "#5A2A27",
-        brandB: "#8E3B36",
-        lat: 36.569357,
-        lng: 128.50895
       },
       {
         id: "phoenix-island-jeju",
@@ -38113,32 +37881,6 @@
         lng: 126.644542
       },
       {
-        id: "camptree-hotel-resort",
-        name: "캠퍼트리 호텔앤리조트",
-        area: "제주 제주시",
-        note: "해안동 리조트 · 실내외 수영장·캐릭터룸",
-        url: "https://naver.me/xy7EcuBA",
-        lic: "brand",
-        brandMark: "CAMPTREE",
-        brandA: "#3B4A2A",
-        brandB: "#6B8348",
-        lat: 33.4537783,
-        lng: 126.4505575
-      },
-      {
-        id: "artvillas-jeju",
-        name: "아트빌라스 제주",
-        area: "제주 서귀포",
-        note: "중문 단독 빌라 · 야외 자쿠지",
-        url: "https://naver.me/x3cu8b2O",
-        lic: "brand",
-        brandMark: "ART VILLAS",
-        brandA: "#4B2E4E",
-        brandB: "#7D4E82",
-        lat: 33.2893348,
-        lng: 126.4152061
-      },
-      {
         id: "yeosu-artland-poolvilla-resort",
         name: "여수예술랜드 풀빌라 앤 리조트",
         area: "전남 여수",
@@ -38234,19 +37976,6 @@
         lng: 126.481469
       },
       {
-        id: "shinhwa-world-shinhwagwan",
-        name: "신화관 제주신화월드 호텔 앤 리조트",
-        area: "제주 서귀포",
-        note: "테마파크·워터파크 한 리조트",
-        url: "https://naver.me/xTyPkStp",
-        lic: "brand",
-        brandMark: "SHINHWA",
-        brandA: "#3E2B4F",
-        brandB: "#6A4C8C",
-        lat: 33.30718,
-        lng: 126.3174379
-      },
-      {
         id: "ecoland-hotel",
         name: "에코랜드 호텔",
         area: "제주 제주시",
@@ -38283,58 +38012,6 @@
         ],
         lat: 33.30718,
         lng: 126.3174379
-      },
-      {
-        id: "the-cienna-resort",
-        name: "더 시에나 리조트",
-        area: "제주 서귀포",
-        note: "강정 바다 전망 · 키즈 스위트",
-        url: "https://naver.me/GJZDjEhM",
-        lic: "brand",
-        brandMark: "THE CIENNA",
-        brandA: "#1F3A5F",
-        brandB: "#3B6E9E",
-        lat: 33.2650556,
-        lng: 126.4845961
-      },
-      {
-        id: "bellfore-resort",
-        name: "벨포레리조트",
-        area: "충북 증평",
-        note: "목장·놀이동산·미디어아트 리조트",
-        url: "https://naver.me/5PW9hsgp",
-        lic: "brand",
-        brandMark: "BELLE FORET",
-        brandA: "#3B4A2A",
-        brandB: "#6B8348",
-        lat: 36.8477471,
-        lng: 127.5834181
-      },
-      {
-        id: "home-marina-sokcho",
-        name: "홈 마리나 속초 호텔",
-        area: "강원 속초",
-        note: "바니얀 그룹 · 키즈룸·온수풀",
-        url: "https://naver.me/GB3ERFVC",
-        lic: "brand",
-        brandMark: "HOME MARINA",
-        brandA: "#4A3B1F",
-        brandB: "#8A6D33",
-        lat: 38.1902508,
-        lng: 128.5957387
-      },
-      {
-        id: "ellis-stay-boryeong",
-        name: "엘리스테이 보령",
-        area: "충남 보령",
-        note: "웅천 풀빌라 · 개별 스위밍스파",
-        url: "https://naver.me/xllAJ0KE",
-        lic: "brand",
-        brandMark: "ELYSTAY",
-        brandA: "#2E3B4E",
-        brandB: "#57708F",
-        lat: 36.2338142,
-        lng: 126.535965
       },
       {
         id: "sono-calm-gyeongju",
@@ -38375,45 +38052,6 @@
         lng: 129.1419018
       },
       {
-        id: "hotel-southernhill",
-        name: "호텔 써던힐",
-        area: "전남 해남읍",
-        note: "해남읍 신축 · 패밀리 트윈",
-        url: "https://naver.me/5FDfFEnu",
-        lic: "brand",
-        brandMark: "SOUTHERN HILL",
-        brandA: "#5A2A27",
-        brandB: "#8E3B36",
-        lat: 34.568038,
-        lng: 126.608601
-      },
-      {
-        id: "gangjin-the-one-business-hotel",
-        name: "강진 더원 비즈니스 호텔",
-        area: "전남 강진읍",
-        note: "패밀리 스파·디럭스 트윈",
-        url: "https://naver.me/GSQldcqd",
-        lic: "brand",
-        brandMark: "THE ONE",
-        brandA: "#20444B",
-        brandB: "#3C7A85",
-        lat: 34.637111,
-        lng: 126.768665
-      },
-      {
-        id: "hotel-arina-miryang",
-        name: "호텔 아리나",
-        area: "경남 밀양",
-        note: "밀양강변 온천 · 전 객실 온천수",
-        url: "https://naver.me/5K6IaqgL",
-        lic: "brand",
-        brandMark: "ARINA",
-        brandA: "#1E3F2F",
-        brandB: "#3C7A5A",
-        lat: 35.478891,
-        lng: 128.753823
-      },
-      {
         id: "taebaek-hotel",
         name: "태백호텔",
         area: "강원 태백 소도동",
@@ -38438,10 +38076,17 @@
         area: "경남 통영 도남",
         note: "도남항 오션뷰 · 패밀리 객실",
         url: "https://naver.me/FCZWnZxl",
-        lic: "brand",
-        brandMark: "STANFORD",
-        brandA: "#2C3E50",
-        brandB: "#4A6B8A",
+        img: "https://tong.visitkorea.or.kr/cms/resource/80/3527580_image2_1.jpg",
+        alt: "스탠포드 호텔앤리조트 통영 야외 수영장",
+        lic: "type3",
+        credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)",
+        creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
+        photos: [
+          { img: "https://tong.visitkorea.or.kr/cms/resource/80/3527580_image2_1.jpg", alt: "스탠포드 호텔앤리조트 통영 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/81/3527581_image2_1.jpg", alt: "스탠포드 호텔앤리조트 통영 오션뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/83/3527583_image2_1.jpg", alt: "스탠포드 호텔앤리조트 통영 오션뷰 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/86/3527586_image2_1.jpg", alt: "스탠포드 호텔앤리조트 통영 스파", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
+        ],
         lat: 34.824859,
         lng: 128.439468
       },
@@ -38555,19 +38200,6 @@
         lng: 127.851883
       },
       {
-        id: "cassia-sokcho",
-        name: "카시아 속초",
-        area: "강원 속초 대포항",
-        note: "대포항 · 패밀리 클럽·실내풀",
-        url: "https://naver.me/xllAJvzv",
-        lic: "brand",
-        brandMark: "CASSIA",
-        brandA: "#20444B",
-        brandB: "#3C7A85",
-        lat: 38.1725015,
-        lng: 128.6079767
-      },
-      {
         id: "sofitel-ambassador-seoul",
         name: "소피텔 앰배서더 서울 호텔 & 서비스드 레지던스",
         area: "서울 송파",
@@ -38606,32 +38238,6 @@
         lng: 126.64506
       },
       {
-        id: "gloucester-hotel-hamdeok",
-        name: "글로스터호텔 함덕",
-        area: "제주 제주시 조천",
-        note: "함덕해변 도보 · 오션 디럭스 온돌",
-        url: "https://naver.me/xxoSyqZr",
-        lic: "brand",
-        brandMark: "GLOUCESTER",
-        brandA: "#1F4D3A",
-        brandB: "#4F8A63",
-        lat: 33.5424438,
-        lng: 126.6637219
-      },
-      {
-        id: "ninetree-rokkaus-yongsan",
-        name: "나인트리 프리미어 로카우스 호텔 서울 용산",
-        area: "서울 용산",
-        note: "용산 아이파크몰 옆 · 패밀리 트윈",
-        url: "https://naver.me/5wrpoEMq",
-        lic: "brand",
-        brandMark: "NINE TREE",
-        brandA: "#2E3B4E",
-        brandB: "#57708F",
-        lat: 37.527613,
-        lng: 126.964499
-      },
-      {
         id: "sea-mark-hotel",
         name: "씨마크 호텔",
         area: "강원 강릉 강문",
@@ -38651,19 +38257,6 @@
         lng: 128.9144009
       },
       {
-        id: "l7-haeundae",
-        name: "L7 해운대 바이 롯데호텔",
-        area: "부산 해운대",
-        note: "해운대 해변 앞 · 루프탑 수영장",
-        url: "https://naver.me/xaTuwVEl",
-        lic: "brand",
-        brandMark: "L7",
-        brandA: "#3E2B4F",
-        brandB: "#6A4C8C",
-        lat: 35.1600959,
-        lng: 129.1600932
-      },
-      {
         id: "shilla-stay-plus-ihoteoo",
         name: "신라스테이 플러스 이호테우",
         area: "제주 제주시 이호",
@@ -38681,21 +38274,9 @@
         ],
         lat: 33.4936313,
         lng: 126.4256068
-      },
-      {
-        id: "kensington-resort-jeju-hallim",
-        name: "켄싱턴리조트 제주한림",
-        area: "제주 제주시 한림",
-        note: "한림해안로 · 오션뷰 로열스위트",
-        url: "https://naver.me/G1pBRzeW",
-        lic: "brand",
-        brandMark: "KENSINGTON",
-        brandA: "#1F4D3A",
-        brandB: "#4F8A63",
-        lat: 33.435455,
-        lng: 126.2745484
       }
     ];
+
     const HOTEL_DISCLOSURE = "이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
     const HOTEL_NEAR_KM = 40;
     const HOTEL_MAX_CARDS = 5;
