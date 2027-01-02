@@ -7,7 +7,7 @@
        script-src는 인라인 스크립트 4개의 sha256 해시만 허용하고, 인라인 onerror는 전역 error 리스너로 대체했다.
        tools/build_seo.py를 돌릴 때마다 인라인 스크립트 해시를 자동으로 다시 계산한다(refresh_csp).
        connect-src는 Supabase·GA4, img-src는 https 사진(관광공사·지자체)까지 허용하고 frame-src는 막는다(지도 임베드 제거). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-feJorB2Jpsm5sryHMMIEx2L7d8VWdSSvdFlRq+fcMBI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-uIW8JT6Bku4KQxbI7YgTyAdzEqVN7jBrj0mhwGwt0C4=' 'sha256-LrX2iZip5DcU2QyKM4EaiGkDS1JVayh0k4eubINU2kc=' 'sha256-5MMfN6e80eL5cZabMekp4QHMWYM0w7HkaILqeTBDaBI=' 'sha256-Kth2oKN/Euv+wghXZKzE/COVk6kA+nfwoChNA6+O5+E=' 'sha256-kMyxUceZkNIMp4x8oO3/6nOJ2dWk5+ku5Cad+Ldpxlg=' 'sha256-4H31B7dDvQYS4WiiY7dnKT0+Rza1YRHaTncrPXWvdyY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://gpxcvmvhkkdyeuxyfyxm.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- 외부 이미지(관광공사 등)에 주소 전체가 새지 않게: 넘어온 곳은 사이트까지만 알린다. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
@@ -83,9 +83,9 @@
   <meta name="naver-site-verification" content="68243f0f2be8f96059b2c9e44dde4359b09b82c0" />
   <!-- 옛 깃허브 페이지 도메인용 값 — 지금은 주석 처리해 보존: <meta name="naver-site-verification" content="aa3866d9550ebf4a55711930471d9701530b8e4f" /> -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg?v=149" type="image/svg+xml" />
-  <link rel="icon" href="icons/favicon-32.png?v=149" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=149" />
+  <link rel="icon" href="icons/icon.svg?v=150" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=150" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=150" />
   <!-- v106: 첫 카드 사진이 빨리 뜨도록 외부 이미지 호스트와 미리 연결한다(콜드 로드 기준 tong TTFB 0.4~0.5초). -->
   <link rel="preconnect" href="https://tong.visitkorea.or.kr" />
   <link rel="preconnect" href="https://images.pexels.com" />
@@ -102,13 +102,13 @@
   <meta property="og:title" content="아이랑폴짝 — 전국 아이 축제·나들이" />
   <meta property="og:site_name" content="아이랑폴짝" />
   <meta property="og:description" content="아이와 갈 곳, 오늘 열리는지·주차는 되는지까지 한 번에 확인하세요." />
-  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v149.jpg?v=149" />
+  <meta property="og:image" content="https://airangpolzzak.kr/icons/og-wide-v150.jpg?v=150" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="아이랑폴짝 — 이번 주말 아이랑 어디 가지? 전국 아이 나들이 지도" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v149.jpg?v=149" />
+  <meta name="twitter:image" content="https://airangpolzzak.kr/icons/og-wide-v150.jpg?v=150" />
   <meta property="og:url" content="https://airangpolzzak.kr/" />
   <!-- 배포 주소: https://airangpolzzak.kr/ (GitHub Pages + 커스텀 도메인). og 미리보기용 절대 주소 반영됨. -->
   <!-- 🤖 AI 검색용 구조화 데이터(v72) — WebSite · WebApplication · FAQPage.
@@ -4908,6 +4908,9 @@
     .hk-media img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
     .hk-media img.hotel-photo { display: none; }
     .hk-media img.hotel-photo.on { display: block; }
+    /* v150: 사진 터치 스와이프 — 가로 밀기는 앱이 받고 세로 스크롤은 브라우저에 맡긴다(touch-action: pan-y). */
+    .hk-media { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+    .hk-media img.hotel-photo.on { transition: transform 0.16s ease-out; will-change: transform; }
     .hk-cbody { padding: 11px 14px 12px; }
     .hk-name { margin: 0; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hk-meta { margin: 3px 0 0; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em; }
@@ -4934,6 +4937,8 @@
     .hkd-hero img { display: none; width: 100%; height: 100%; object-fit: cover; }
     .hkd-hero img.on { display: block; }
     .hkd-hero img.lic-type3 { object-fit: contain !important; background: #f2f5f3; }
+    .hkd-hero { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+    .hkd-hero img.hkd-photo.on { transition: transform 0.16s ease-out; will-change: transform; }
     .hkd-hero::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 92px; background: linear-gradient(180deg, rgba(12, 18, 15, 0.4) 0%, rgba(12, 18, 15, 0) 100%); pointer-events: none; }
     .hk-roundbtn { position: absolute; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(20, 22, 20, 0.52); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22); font-family: inherit; cursor: pointer; touch-action: manipulation; }
     .hk-roundbtn .ic { width: 19px; height: 19px; stroke-width: 2.2; }
@@ -5055,7 +5060,7 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-brand" id="appbarBrand" href="index.html" aria-label="아이랑폴짝 첫 화면">
-        <img class="brand-logo" src="icons/icon-192.png?v=149" width="32" height="32" alt="아이랑폴짝" decoding="async" />
+        <img class="brand-logo" src="icons/icon-192.png?v=150" width="32" height="32" alt="아이랑폴짝" decoding="async" />
         <span class="brand-text">
           <span class="brand-title">아이랑폴짝</span>
         </span>
@@ -5834,11 +5839,11 @@
     window.KIDS_SUPABASE_ANON_KEY = "sb_publishable_e1x3isffpPO9sUNwUhZmyg_AcW66Xcm";
   </script>
   <!-- 파일 이름에 판올 붙인다: 예전 서비스워커 캐심이 남아 있는 폰에서도 새 화면은 새 core.js를 받는다. -->
-  <script src="assets/core.js?v=149"></script>
-  <script src="data/tourapi.js?v=149"></script>
-  <script src="data/benefits.js?v=149"></script>
-  <script src="data/facilities.js?v=149"></script>
-  <script src="data/weather.js?v=149"></script>
+  <script src="assets/core.js?v=150"></script>
+  <script src="data/tourapi.js?v=150"></script>
+  <script src="data/benefits.js?v=150"></script>
+  <script src="data/facilities.js?v=150"></script>
+  <script src="data/weather.js?v=150"></script>
   <script>
     /* v106: 180KB가 넘는 외부 사진은 원본 출처 표기를 유지한 채 로컬 경량 JPG(img/opt/, 긴 변 960px)로 바꿔 내려받는다.
      * 원본 URL → 로컬 경로 표는 data/opt-images.json(tools/opt_images 가 만들고 tools/build_seo.py 도 함께 읽는다). */
@@ -32753,7 +32758,7 @@
      *   사진이 1장인 곳은 예전 .sheet-media(120px) 그대로 → 화면·속도 변화 0.
      * - 사진 목록은 data/gallery.js(window.KIDS_GALLERY)에 따로 두고 첫 openDetail 때 한 번만 동적으로 읽는다.
      * - 사진을 누르면 전체 화면 뷰어(.photo-viewer)가 열리고, 뒤로가기 레이어 "photo"로 뷰어만 닫힌다. */
-    const GALLERY_SRC = "data/gallery.js?v=149";
+    const GALLERY_SRC = "data/gallery.js?v=150";
     // v119: 갤러리 사진은 제1유형(공공누리 제1유형)과 제3유형(출처표시·변경금지)이 섞여 있다.
     //   · gallery.js의 각 사진은 {u} 또는 {u, l:"type3"} — 제3유형 표기는 라이선스로 판단한다.
     //   · 제3유형 사진은 원본 URL(tong.visitkorea.or.kr) 그대로, object-fit: contain(#f2f5f3), 출처 링크·비후원 고지,
@@ -37038,6 +37043,8 @@
         creditHref: "",
         photos: [
           { img: "img/opt/hotel-inspire.jpg", alt: "인스파이어 엔터테인먼트 리조트 외관", lic: "type1", credit: "사진: Whoisim · CC BY-SA 4.0 (Wikimedia Commons)", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/94/4066594_image2_1.jpg", alt: "인스파이어 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/95/4066595_image2_1.jpg", alt: "인스파이어 캐릭터 포토존", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/98/4066598_image2_1.jpg", alt: "인스파이어 실내 테마 거리", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/93/4066593_image2_1.jpg", alt: "인스파이어 로비 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/02/4066602_image2_1.jpg", alt: "인스파이어 중앙 광장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
@@ -37050,7 +37057,7 @@
         name: "롯데호텔 제주",
         area: "제주 서귀포",
         note: "사계절 온수풀 · 키즈월드",
-        tags: ["kids", "pool"],
+        tags: ["kids", "pool", "ocean"],
         url: "https://naver.me/F4WTEQiC",
         img: "img/opt/hotel-lotte-jeju.jpg",
         alt: "롯데호텔 제주 전경",
@@ -37059,6 +37066,10 @@
         creditHref: "",
         photos: [
           { img: "img/opt/hotel-lotte-jeju.jpg", alt: "롯데호텔 제주 전경", lic: "type1", credit: "사진: 대한민국역사박물관 현대사아카이브 · 공공누리 제1유형 (Wikimedia Commons)", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/58/3538958_image2_1.jpg", alt: "롯데호텔 제주 오션뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/56/3538956_image2_1.jpg", alt: "롯데호텔 제주 야외 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/53/3538953_image2_1.jpg", alt: "롯데호텔 제주 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/48/3538948_image2_1.jpg", alt: "롯데호텔 제주 리조트 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/45/3538945_image2_1.jpg", alt: "롯데호텔 제주 스플래시 물놀이", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/44/3538944_image2_1.jpg", alt: "롯데호텔 제주 야외 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/50/3538950_image2_1.JPG", alt: "롯데호텔 제주 리조트 풀 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37080,6 +37091,9 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/03/4041803_image2_1.jpg", alt: "쏠비치 삼척 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/99/4041799_image2_1.jpg", alt: "쏠비치 삼척 산토리니 광장 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/02/4041802_image2_1.jpg", alt: "쏠비치 삼척 오션뷰 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/97/4041797_image2_1.jpg", alt: "쏠비치 삼척 해변 카바나", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/05/4041805_image2_1.jpg", alt: "쏠비치 삼척 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/01/4041801_image2_1.jpg", alt: "쏠비치 삼척 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/96/4041796_image2_1.jpg", alt: "쏠비치 삼척 해변 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37092,7 +37106,7 @@
         name: "롯데호텔 월드",
         area: "서울 잠실",
         note: "롯데월드·석촌호수 도보권",
-        tags: ["kids", "pool"],
+        tags: ["kids", "pool", "spa"],
         url: "https://naver.me/5QsmyOO7",
         img: "https://tong.visitkorea.or.kr/cms/resource/41/3566641_image2_1.jpg",
         alt: "롯데호텔 월드 키즈 라운지",
@@ -37101,6 +37115,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/41/3566641_image2_1.jpg", alt: "롯데호텔 월드 키즈 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/37/3566637_image2_1.jpg", alt: "롯데호텔 월드 수유실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/35/3566635_image2_1.jpg", alt: "롯데호텔 월드 사우나", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/40/3566640_image2_1.jpg", alt: "롯데호텔 월드 클럽 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/34/3566634_image2_1.jpg", alt: "롯데호텔 월드 뷔페 다이닝", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/27/3566627_image2_1.jpg", alt: "롯데호텔 월드 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/36/3566636_image2_1.jpg", alt: "롯데호텔 월드 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/31/3566631_image2_1.jpg", alt: "롯데호텔 월드 다이닝", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37140,6 +37158,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/02/4185602_image2_1.jpg", alt: "그랜드 워커힐 서울 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/03/4185603_image2_1.jpg", alt: "그랜드 워커힐 한강뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/00/4185600_image2_1.jpg", alt: "그랜드 워커힐 한강 뷰", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/98/4185598_image2_1.jpg", alt: "그랜드 워커힐 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/06/4185606_image2_1.jpg", alt: "그랜드 워커힐 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/95/4185595_image2_1.jpg", alt: "그랜드 워커힐 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/92/4185592_image2_1.jpg", alt: "그랜드 워커힐 잔디 정원 텐트", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/94/4185594_image2_1.jpg", alt: "그랜드 워커힐 외관과 정원", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37182,6 +37204,9 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/47/3545847_image2_1.jpg", alt: "파라다이스시티 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/48/3545848_image2_1.jpg", alt: "파라다이스시티 야외 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/44/3545844_image2_1.jpg", alt: "파라다이스시티 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/42/3545842_image2_1.jpg", alt: "파라다이스시티 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/45/3545845_image2_1.jpg", alt: "파라다이스시티 회전목마", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/43/3545843_image2_1.jpg", alt: "파라다이스시티 실내 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/41/3545841_image2_1.jpg", alt: "파라다이스시티 원더박스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37203,6 +37228,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/18/4071118_image2_1.jpg", alt: "소노벨 비발디파크 겨울 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/21/4071121_image2_1.jpg", alt: "소노벨 비발디파크 베이커리 카페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/19/4071119_image2_1.jpg", alt: "소노벨 비발디파크 푸드코트", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/20/4071120_image2_1.jpg", alt: "소노벨 비발디파크 카트 체험장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/15/4071115_image2_1.jpg", alt: "소노벨 비발디파크 드림코트", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/14/4071114_image2_1.jpg", alt: "소노벨 비발디파크 뷔페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37224,6 +37251,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/62/3573762_image2_1.jpg", alt: "롯데리조트 속초 워터슬라이드", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/57/3573757_image2_1.jpg", alt: "롯데리조트 속초 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/58/3573758_image2_1.jpg", alt: "롯데리조트 속초 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/59/3573759_image2_1.jpg", alt: "롯데리조트 속초 오션뷰 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/61/3573761_image2_1.jpg", alt: "롯데리조트 속초 야외 수영장 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/60/3573760_image2_1.jpg", alt: "롯데리조트 속초 선베드 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37236,7 +37265,7 @@
         name: "세인트존스 호텔",
         area: "강원 강릉",
         note: "인피니티풀 · 강문해변 앞",
-        tags: ["pool", "ocean"],
+        tags: ["pool", "spa", "ocean"],
         url: "https://naver.me/GO67v341",
         img: "https://tong.visitkorea.or.kr/cms/resource/03/2603303_image2_1.jpg",
         alt: "세인트존스 호텔 인피니티풀",
@@ -37245,6 +37274,9 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/03/2603303_image2_1.jpg", alt: "세인트존스 호텔 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/42/2603342_image2_1.jpg", alt: "세인트존스 호텔 사우나 찜질방 휴게실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/02/2603302_image2_1.jpg", alt: "세인트존스 호텔 뷔페 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/93/2921093_image2_1.jpg", alt: "세인트존스 호텔 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/97/2921097_image2_1.jpg", alt: "세인트존스 호텔 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/04/2603304_image2_1.jpg", alt: "세인트존스 호텔 오션타워 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/55/2603355_image2_1.jpg", alt: "세인트존스 호텔 오션 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37266,6 +37298,7 @@
         creditHref: "",
         photos: [
           { img: "img/opt/hotel-mona-yongpyong.jpg", alt: "모나용평 용평타워콘도 외관", lic: "type1", credit: "사진: 한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/84/4096884_image2_1.jpg", alt: "모나용평 발왕산 케이블카", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/81/4096881_image2_1.jpg", alt: "모나용평 실내 물놀이장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/89/4096889_image2_1.jpg", alt: "모나용평 발왕산 스카이워크 산책로", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/93/4096893_image2_1.jpg", alt: "모나용평 리조트 전경", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
@@ -37377,7 +37410,7 @@
         name: "파라다이스 호텔 부산",
         area: "부산 해운대",
         note: "해운대 오션뷰 · 씨메르 스파",
-        tags: ["pool", "spa", "ocean"],
+        tags: ["kids", "pool", "spa", "ocean"],
         url: "https://naver.me/5NeGIP78",
         img: "https://tong.visitkorea.or.kr/cms/resource/58/3510358_image2_1.jpg",
         alt: "파라다이스 호텔 부산 오션풀",
@@ -37386,6 +37419,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/58/3510358_image2_1.jpg", alt: "파라다이스 호텔 부산 오션풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/60/3510360_image2_1.jpg", alt: "파라다이스 호텔 부산 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/63/3510363_image2_1.jpg", alt: "파라다이스 호텔 부산 오션뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/69/3510369_image2_1.jpg", alt: "파라다이스 호텔 부산 키즈 플레이존", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/70/3510370_image2_1.jpg", alt: "파라다이스 호텔 부산 키즈 플레이룸", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/57/3510357_image2_1.jpg", alt: "파라다이스 호텔 부산 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/56/3510356_image2_1.JPG", alt: "파라다이스 호텔 부산 야외 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/62/3510362_image2_1.jpg", alt: "파라다이스 호텔 부산 다이닝", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37448,6 +37485,10 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/63/4093463_image2_1.jpg", alt: "호텔 인터불고 대구 아트리움 로비", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/67/4093467_image2_1.jpg", alt: "호텔 인터불고 대구 스파 온천탕", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/49/4093449_image2_1.jpg", alt: "호텔 인터불고 대구 뷔페 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/48/4093448_image2_1.jpg", alt: "호텔 인터불고 대구 북 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/55/4093455_image2_1.jpg", alt: "호텔 인터불고 대구 외관", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/46/4093446_image2_1.jpg", alt: "호텔 인터불고 대구 실내 수영장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/47/4093447_image2_1.jpg", alt: "호텔 인터불고 대구 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -37468,6 +37509,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/55/4128855_image2_1.jpg", alt: "신라스테이 울산 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/53/4128853_image2_1.jpg", alt: "신라스테이 울산 더블룸", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/61/4128861_image2_1.jpg", alt: "신라스테이 울산 다이닝", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/58/4128858_image2_1.jpg", alt: "신라스테이 울산 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37488,6 +37530,7 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/16/4143816_image2_1.jpg", alt: "무주덕유산리조트 티롤호텔 로비", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/14/4143814_image2_1.jpg", alt: "무주덕유산리조트 외관", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/19/4143819_image2_1.jpg", alt: "무주덕유산리조트 객실 거실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/17/4143817_image2_1.jpg", alt: "무주덕유산리조트 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -37508,6 +37551,8 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/18/4271918_image2_1.jpg", alt: "라마다 바이 윈덤 구미 외관", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/29/4271929_image2_1.jpg", alt: "라마다 바이 윈덤 구미 로비", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/28/4271928_image2_1.jpg", alt: "라마다 바이 윈덤 구미 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/20/4271920_image2_1.jpg", alt: "라마다 바이 윈덤 구미 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/24/4271924_image2_1.jpg", alt: "라마다 바이 윈덤 구미 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -37519,7 +37564,7 @@
         name: "라한셀렉트 경주",
         area: "경북 경주 보문",
         note: "보문단지 · 키즈라운지·패밀리 온돌룸",
-        tags: ["kids"],
+        tags: ["kids", "pool"],
         url: "https://naver.me/5vJL7olA",
         img: "https://tong.visitkorea.or.kr/cms/resource/07/3337707_image2_1.jpg",
         alt: "라한셀렉트 경주 도서 라운지",
@@ -37528,6 +37573,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/07/3337707_image2_1.jpg", alt: "라한셀렉트 경주 도서 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/12/3337712_image2_1.jpg", alt: "라한셀렉트 경주 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/09/3337709_image2_1.jpg", alt: "라한셀렉트 경주 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/13/3337713_image2_1.jpg", alt: "라한셀렉트 경주 키즈 놀이공간", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/14/3337714_image2_1.jpg", alt: "라한셀렉트 경주 키즈 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/96/4126796_image2_1.jpg", alt: "라한셀렉트 경주 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/10/3337710_image2_1.jpg", alt: "라한셀렉트 경주 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37568,6 +37617,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/35/3077335_image2_1.jpg", alt: "단양관광호텔 입구", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/38/1595338_image2_1.jpg", alt: "단양관광호텔 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/99/4125099_image2_1.jpg", alt: "단양관광호텔 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/00/4125100_image2_1.jpg", alt: "단양관광호텔 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37608,6 +37658,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/99/4129299_image2_1.jpg", alt: "신라스테이 제주 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/00/4129300_image2_1.jpg", alt: "신라스테이 제주 패밀리 트윈", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/03/4129303_image2_1.jpg", alt: "신라스테이 제주 패밀리 더블 룸", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/95/4129295_image2_1.jpg", alt: "신라스테이 제주 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37628,6 +37679,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/56/4062456_image2_1.jpg", alt: "쏠비치 진도 오션풀 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/59/4062459_image2_1.jpg", alt: "쏠비치 진도 리조트 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/57/4062457_image2_1.jpg", alt: "쏠비치 진도 수영장과 바다", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/58/4062458_image2_1.jpg", alt: "쏠비치 진도 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37668,6 +37720,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/56/4131156_image2_1.jpg", alt: "라한호텔 전주 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/72/3347372_image2_1.jpg", alt: "라한호텔 전주 도서 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/78/3347378_image2_1.jpg", alt: "라한호텔 전주 한옥뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/69/3347369_image2_1.jpeg", alt: "라한호텔 전주 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/70/3347370_image2_1.jpg", alt: "라한호텔 전주 다이닝 한옥뷰", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37688,6 +37742,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/81/4090581_image2_1.jpg", alt: "포레스트 리솜 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/99/2769499_image2_1.jpg", alt: "포레스트 리솜 뷔페 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/95/2769495_image2_1.jpg", alt: "포레스트 리솜 도서 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/09/2769509_image2_1.jpg", alt: "포레스트 리솜 야외 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/90/2769490_image2_1.jpg", alt: "포레스트 리솜 리조트 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/78/4090578_image2_1.jpg", alt: "포레스트 리솜 노천 스파", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/82/4090582_image2_1.jpg", alt: "포레스트 리솜 숲 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37867,6 +37925,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/55/3520855_image2_1.jpg", alt: "해비치호텔&리조트 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/56/3520856_image2_1.jpg", alt: "해비치호텔&리조트 야외 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/51/3520851_image2_1.jpg", alt: "해비치호텔&리조트 산책로", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/53/3520853_image2_1.jpg", alt: "해비치호텔&리조트 조식 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37878,7 +37937,7 @@
         name: "오크밸리 리조트",
         area: "강원 원주",
         note: "리모델링 객실 · 캐릭터룸·아이 놀거리",
-        tags: ["kids"],
+        tags: ["kids", "pool"],
         url: "https://naver.me/xZKch1ff",
         img: "https://tong.visitkorea.or.kr/cms/resource/22/3513022_image2_1.jpg",
         alt: "오크밸리 리조트 로비",
@@ -37887,6 +37946,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/22/3513022_image2_1.jpg", alt: "오크밸리 리조트 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/15/3513015_image2_1.jpg", alt: "오크밸리 리조트 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/17/3513017_image2_1.jpg", alt: "오크밸리 카페 WOONCH", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/16/3513016_image2_1.jpg", alt: "오크밸리 리조트 테라스 조식", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/21/3513021_image2_1.jpg", alt: "오크밸리 리조트 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37907,6 +37968,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/04/3547204_image2_1.jpg", alt: "엔포드호텔 루프탑 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/01/3547201_image2_1.jpg", alt: "엔포드호텔 중식당", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/07/3547207_image2_1.jpg", alt: "엔포드호텔 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/09/3547209_image2_1.jpg", alt: "엔포드호텔 뷔페 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/08/3547208_image2_1.jpg", alt: "엔포드호텔 라운지 바", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
@@ -37919,7 +37981,7 @@
         name: "신라모노그램 강릉",
         area: "강원 강릉 송정",
         note: "송정 오션뷰 · 키즈층·온돌룸",
-        tags: ["kids", "ocean"],
+        tags: ["kids", "pool", "ocean"],
         url: "https://naver.me/x6Jts1kE",
         img: "https://tong.visitkorea.or.kr/cms/resource/59/4091459_image2_1.jpg",
         alt: "신라모노그램 강릉 야경",
@@ -37928,6 +37990,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/59/4091459_image2_1.jpg", alt: "신라모노그램 강릉 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/67/4091467_image2_1.jpg", alt: "신라모노그램 강릉 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/56/4091456_image2_1.jpg", alt: "신라모노그램 강릉 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/70/4091470_image2_1.jpg", alt: "신라모노그램 강릉 조식 뷔페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/78/4091478_image2_1.jpg", alt: "신라모노그램 강릉 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/53/4091453_image2_1.jpg", alt: "신라모노그램 강릉 카페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/54/4091454_image2_1.jpg", alt: "신라모노그램 강릉 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37948,6 +38014,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/74/4091474_image2_1.jpg", alt: "신라모노그램 강릉 레지던스 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/60/4091460_image2_1.jpg", alt: "신라모노그램 강릉 레지던스 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/75/4091475_image2_1.jpg", alt: "신라모노그램 강릉 풀 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/73/4091473_image2_1.jpg", alt: "신라모노그램 강릉 도서 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/76/4091476_image2_1.jpg", alt: "신라모노그램 강릉 스크린골프", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/79/4091479_image2_1.jpg", alt: "신라모노그램 강릉 레지던스 키즈 놀이터", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/72/4091472_image2_1.jpg", alt: "신라모노그램 강릉 레지던스 키즈카페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -37988,6 +38058,8 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/57/4146857_image2_1.jpg", alt: "휘닉스 아일랜드 제주 전경", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/41/4146841_image2_1.jpg", alt: "휘닉스 아일랜드 제주 잔디 정원", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/52/4146852_image2_1.jpg", alt: "휘닉스 아일랜드 제주 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/44/4146844_image2_1.jpg", alt: "휘닉스 아일랜드 제주 게임 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/42/4146842_image2_1.jpg", alt: "휘닉스 아일랜드 제주 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -38008,6 +38080,9 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/54/3512554_image2_1.jpg", alt: "아난티 앳 부산 코브 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/56/3512556_image2_1.jpg", alt: "아난티 앳 부산 코브 리조트 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/57/3512557_image2_1.jpg", alt: "아난티 앳 부산 코브 도서 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/20/3512520_image2_1.JPG", alt: "아난티 앳 부산 코브 아트 갤러리", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/17/3512517_image2_1.jpg", alt: "아난티 앳 부산 코브 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/16/3512516_image2_1.jpg", alt: "아난티 앳 부산 코브 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38028,6 +38103,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/92/4071192_image2_1.jpg", alt: "쏠비치 양양 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/99/4071199_image2_1.jpg", alt: "쏠비치 양양 바다 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/97/4071197_image2_1.jpg", alt: "쏠비치 양양 호텔 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/98/4071198_image2_1.jpg", alt: "쏠비치 양양 해변 비치베드", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38108,6 +38184,9 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/56/4072556_image2_1.jpg", alt: "그랜드 조선 제주 인피니티풀", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/47/4072547_image2_1.jpg", alt: "그랜드 조선 제주 아트리움 로비", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/43/4072543_image2_1.jpg", alt: "그랜드 조선 제주 키즈 아쿠아풀", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/44/4072544_image2_1.jpg", alt: "그랜드 조선 제주 야외 수영장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/48/4072548_image2_1.jpg", alt: "그랜드 조선 제주 키즈풀", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/42/4072542_image2_1.jpg", alt: "그랜드 조선 제주 정원", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -38119,7 +38198,7 @@
         name: "제주신라호텔",
         area: "제주 서귀포 중문",
         note: "중문 · 정원·수영장·플레이존",
-        tags: ["pool"],
+        tags: ["pool", "ocean"],
         url: "https://naver.me/5xgEbnJi",
         img: "https://tong.visitkorea.or.kr/cms/resource/85/3538885_image2_1.jpg",
         alt: "제주신라호텔 수영장",
@@ -38128,6 +38207,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/85/3538885_image2_1.jpg", alt: "제주신라호텔 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/82/3538882_image2_1.jpg", alt: "제주신라호텔 오션뷰 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/96/3538896_image2_1.jpg", alt: "제주신라호텔 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/81/3538881_image2_1.jpg", alt: "제주신라호텔 야외 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/97/3538897_image2_1.jpg", alt: "제주신라호텔 소나무 정원 산책로", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/88/3538888_image2_1.jpg", alt: "제주신라호텔 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/87/3538887_image2_1.jpg", alt: "제주신라호텔 글램핑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38139,7 +38222,7 @@
         name: "파르나스 호텔 제주",
         area: "제주 서귀포 중문",
         note: "중문 · 인피니티풀·패밀리 트윈",
-        tags: ["pool"],
+        tags: ["pool", "ocean"],
         url: "https://naver.me/GdTzs1ky",
         img: "https://tong.visitkorea.or.kr/cms/resource/72/4081272_image2_1.jpg",
         alt: "파르나스 호텔 제주 수영장 노을",
@@ -38148,6 +38231,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/72/4081272_image2_1.jpg", alt: "파르나스 호텔 제주 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/82/4081282_image2_1.jpg", alt: "파르나스 호텔 제주 인피니티 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/81/4081281_image2_1.jpg", alt: "파르나스 호텔 제주 오션뷰 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/88/4081288_image2_1.jpg", alt: "파르나스 호텔 제주 오션뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/85/4081285_image2_1.jpg", alt: "파르나스 호텔 제주 리조트 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/76/4081276_image2_1.jpg", alt: "파르나스 호텔 제주 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/78/4081278_image2_1.jpg", alt: "파르나스 호텔 제주 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38168,6 +38255,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/74/2876774_image2_1.jpg", alt: "그랜드 하얏트 제주 루프탑 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/73/2876773_image2_1.jpg", alt: "그랜드 하얏트 제주 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/87/2876787_image2_1.jpg", alt: "그랜드 하얏트 제주 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/82/2876782_image2_1.jpg", alt: "그랜드 하얏트 제주 키즈 게임 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/81/2876781_image2_1.jpg", alt: "그랜드 하얏트 제주 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38188,6 +38277,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/49/2948149_image2_1.jpg", alt: "에코랜드 호텔 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/56/2948156_image2_1.jpg", alt: "에코랜드 호텔 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/52/2948152_image2_1.jpg", alt: "에코랜드 호텔 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/51/2948151_image2_1.jpg", alt: "에코랜드 호텔 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/27/2948127_image2_1.jpg", alt: "에코랜드 호텔 키즈 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/48/2948148_image2_1.jpg", alt: "에코랜드 호텔 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/53/2948153_image2_1.jpg", alt: "에코랜드 호텔 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38208,6 +38301,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/15/2648515_image2_1.jpg", alt: "제주신화월드 메리어트관 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/05/2561905_image2_1.jpg", alt: "제주신화월드 메리어트관 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/18/2648518_image2_1.jpg", alt: "제주신화월드 메리어트관 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/26/2648526_image2_1.jpg", alt: "제주신화월드 메리어트관 야경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38228,6 +38322,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/83/3583883_image2_1.jpg", alt: "소노캄 경주 리조트 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/84/3583884_image2_1.jpg", alt: "소노캄 경주 웰니스 풀앤스파", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/85/3583885_image2_1.jpg", alt: "소노캄 경주 야외 수영장 노을", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/78/3583878_image2_1.jpg", alt: "소노캄 경주 호수뷰 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/87/3583887_image2_1.jpg", alt: "소노캄 경주 카페 오롯", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/72/3583872_image2_1.jpg", alt: "소노캄 경주 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/71/3583871_image2_1.jpg", alt: "소노캄 경주 객실", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38248,6 +38346,8 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/46/4154946_image2_1.jpg", alt: "파크 하얏트 부산 실내 수영장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/43/4154943_image2_1.jpg", alt: "파크 하얏트 부산 레스토랑·바", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/44/4154944_image2_1.jpg", alt: "파크 하얏트 부산 광안대교 야경 뷰", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/42/4154942_image2_1.jpg", alt: "파크 하얏트 부산 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/48/4154948_image2_1.jpg", alt: "파크 하얏트 부산 객실 뷰", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -38259,7 +38359,7 @@
         name: "태백호텔",
         area: "강원 태백 소도동",
         note: "태백산 입구 · 실내수영장·사우나",
-        tags: ["pool", "spa"],
+        tags: ["kids", "pool", "spa"],
         url: "https://naver.me/GowSvwvn",
         img: "https://tong.visitkorea.or.kr/cms/resource/91/3414891_image2_1.jpeg",
         alt: "태백호텔 외관",
@@ -38268,6 +38368,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/91/3414891_image2_1.jpeg", alt: "태백호텔 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/44/3414944_image2_1.jpg", alt: "태백호텔 실내 워터풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/47/3414947_image2_1.jpg", alt: "태백호텔 워터풀 키즈 슬라이드", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/07/3414907_image2_1.jpg", alt: "태백호텔 뷔페식당", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/97/3414897_image2_1.jpg", alt: "태백호텔 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/42/3414942_image2_1.jpg", alt: "태백호텔 사우나 온천탕", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/06/3414906_image2_1.jpg", alt: "태백호텔 베이커리 카페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38328,6 +38432,8 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/15/3567815_image2_1.jpg", alt: "쏠비치 남해 일몰 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/16/3567816_image2_1.jpg", alt: "쏠비치 남해 수영장 데크", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/14/3567814_image2_1.JPG", alt: "쏠비치 남해 야간 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/26/3567826_image2_1.jpg", alt: "쏠비치 남해 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/24/3567824_image2_1.jpg", alt: "쏠비치 남해 야외 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38348,6 +38454,10 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/40/4168840_image2_1.jpg", alt: "블룸비스타 캐릭터룸", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/41/4168841_image2_1.jpg", alt: "블룸비스타 로비", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/47/4168847_image2_1.jpg", alt: "블룸비스타 패밀리 룸", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/43/4168843_image2_1.jpg", alt: "블룸비스타 레스토랑", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/45/4168845_image2_1.jpg", alt: "블룸비스타 호텔 외관", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/42/4168842_image2_1.jpg", alt: "블룸비스타 키즈 놀이방", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/39/4168839_image2_1.jpg", alt: "블룸비스타 레이크뷰 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -38386,6 +38496,7 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/37/4168337_image2_1.jpg", alt: "문경 STX리조트 야외 수영장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/45/4168345_image2_1.jpg", alt: "문경 STX리조트 전경", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/36/4168336_image2_1.jpg", alt: "문경 STX리조트 노천 스파", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/33/4168333_image2_1.jpg", alt: "문경 STX리조트 객실", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -38424,6 +38535,10 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/50/3337550_image2_1.jpg", alt: "소피텔 앰배서더 서울 키즈 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/49/3337549_image2_1.jpg", alt: "소피텔 앰배서더 서울 실내 수영장", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/48/3337548_image2_1.jpg", alt: "소피텔 앰배서더 서울 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/47/3337547_image2_1.jpg", alt: "소피텔 앰배서더 서울 카페", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/46/3337546_image2_1.jpg", alt: "소피텔 앰배서더 서울 6층 로비", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/52/3337552_image2_1.JPG", alt: "소피텔 앰배서더 서울 석촌호수 뷰", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/51/3337551_image2_1.jpg", alt: "소피텔 앰배서더 서울 테라스", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38444,6 +38559,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/61/1867961_image2_1.jpg", alt: "쉐라톤 그랜드 인천 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/62/1867962_image2_1.jpg", alt: "쉐라톤 그랜드 인천 로비 라운지", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/71/1867971_image2_1.jpg", alt: "쉐라톤 그랜드 인천 간판", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/63/1867963_image2_1.jpg", alt: "쉐라톤 그랜드 인천 정원", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38464,6 +38580,7 @@
         creditHref: "https://www.data.go.kr/data/15101578/openapi.do",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/93/4010893_image2_1.jpg", alt: "씨마크 호텔 외관", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/09/2708609_image2_1.jpg", alt: "씨마크 호텔 노을 전경", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/79/4010879_image2_1.jpg", alt: "씨마크 호텔 인피니티풀", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/85/4010885_image2_1.jpg", alt: "씨마크 호텔 레스토랑", lic: "type3", credit: "사진: ⓒ한국관광공사 · 공공누리 제3유형(변경금지)", creditHref: "https://www.data.go.kr/data/15101578/openapi.do" }
         ],
@@ -38484,6 +38601,9 @@
         creditHref: "",
         photos: [
           { img: "https://tong.visitkorea.or.kr/cms/resource/76/4058376_image2_1.jpg", alt: "신라스테이 플러스 이호테우 전경", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/85/4058385_image2_1.jpg", alt: "신라스테이 플러스 이호테우 야외 수영장", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/74/4058374_image2_1.jpg", alt: "신라스테이 플러스 이호테우 정원 산책로", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
+          { img: "https://tong.visitkorea.or.kr/cms/resource/89/4058389_image2_1.jpg", alt: "신라스테이 플러스 이호테우 로비 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/77/4058377_image2_1.jpg", alt: "신라스테이 플러스 이호테우 라운지", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" },
           { img: "https://tong.visitkorea.or.kr/cms/resource/71/4058371_image2_1.jpg", alt: "신라스테이 플러스 이호테우 루프탑 테라사", lic: "type1", credit: "사진: ⓒ한국관광공사 · 공공누리 제1유형", creditHref: "" }
         ],
@@ -42833,7 +42953,8 @@
     const HOKANG_FAV_KEY = "kidapp_hokang_favs";
     const hokangState = { open: false, region: "all", feat: "all", detailId: null };
     const hokangNearCache = {};
-    const hokangTouch = { x: 0, y: 0, on: false };
+    // v150: 사진 터치 스와이프 상태(목록 카드·숙소 상세 히어로 공용).
+    const hokangSwipe = { on: false, x: 0, y: 0, dx: 0, axis: "", el: null, kind: "", cur: null, lastAt: 0 };
 
     // 숙소 area 첫 도시를 7개 권역 칩으로 묶는다(인천→서울/경기 · 대전·세종→충청 · 광주→전라 · 부산·대구·울산→경상).
     function hokangRegionOf(hotel) {
@@ -43200,8 +43321,9 @@
       const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
       if (!t) return;
       if (t.closest("[data-hk-back]")) { closeHokangDetail(); return; }
-      if (t.closest(".hkd-prev")) { hokangSetPhoto(document.querySelector("#hokangDetail .hkd-hero"), -1); return; }
-      if (t.closest(".hkd-next")) { hokangSetPhoto(document.querySelector("#hokangDetail .hkd-hero"), 1); return; }
+      // v150: 지금 사진에서 한 장씩 앞·뒤로(예전엔 항상 0→2 / 3→1 로만 가서, 4장 넘으면 ‹ › 가 제자리였다).
+      if (t.closest(".hkd-prev")) { const hero = document.querySelector("#hokangDetail .hkd-hero"); hokangSetPhoto(hero, hokangCurPhoto(hero) - 1); return; }
+      if (t.closest(".hkd-next")) { const hero = document.querySelector("#hokangDetail .hkd-hero"); hokangSetPhoto(hero, hokangCurPhoto(hero) + 1); return; }
       const fav = t.closest("[data-hk-fav]");
       if (fav) {
         const on = toggleHokangFav(hokangState.detailId || "");
@@ -43225,23 +43347,111 @@
       card.querySelectorAll(".hk-credit").forEach((c, i) => c.classList.toggle("off", i !== cur));
     }
 
-    // 숙소 상세 히어로 사진 — 옆으로 밀어 넘기기(‹ › 버튼은 hokangDetailClick 이 받는다).
-    function hokangHeroTouchStart(e) {
+    // v150: 사진 터치 스와이프 — 호캉스 목록 카드(.hk-media)와 숙소 상세 히어로(.hkd-hero)에서 옆으로 밀어 넘긴다.
+    //   · |dx| > 36px 이고 |dx| > |dy| * 1.2 일 때만 넘긴다 — 세로 스크롤은 절대 가로채지 않는다.
+    //   · 손가락을 따라 사진이 살짝 따라오고(0.42배), 놓으면 넘어가거나 제자리로 돌아온다.
+    //   · 넘긴 직후의 탭(click)은 한 번 무시한다 — 스와이프가 '다음 사진' 탭·버튼 클릭으로 새지 않게.
+    //   · 장소 상세 시트의 숙소 레일(.hotel-media)은 건드리지 않는다(레일 가로 스크롤과 충돌 0).
+    // 스와이프로 넘겨도 되는 가로 이동인가 — 36px 초과 + 세로보다 1.2배 초과일 때만.
+    function hokangSwipeDecide(dx, dy) {
+      return Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2;
+    }
+
+    // 목록 카드 사진 넘기기 — 사진·점·KOGL 출처 줄(.hk-credit)을 한 장씩 맞춘다.
+    function hokangCardSetPhoto(media, next) {
+      if (!media) return 0;
+      const total = parseInt(media.getAttribute("data-photo-count") || "1", 10);
+      if (!(total > 1)) return 0;
+      const cur = parseInt(media.getAttribute("data-photo-cur") || "0", 10);
+      const n = ((next % total) + total) % total;
+      media.setAttribute("data-photo-cur", String(n));
+      media.querySelectorAll(".hotel-photo").forEach((img, i) => img.classList.toggle("on", i === n));
+      media.querySelectorAll(".hotel-dot").forEach((dot, i) => dot.classList.toggle("on", i === n));
+      const card = media.closest ? media.closest(".hk-card") : null;
+      if (card) card.querySelectorAll(".hk-credit").forEach((c, i) => c.classList.toggle("off", i !== n));
+      return n;
+    }
+
+    // 스와이프 대상 — 호캉스 목록 카드 사진(.hk-media · 사진 2장 이상) 또는 숙소 상세 히어로(.hkd-hero)만.
+    function hokangSwipeTarget(node) {
+      if (!node || typeof node.closest !== "function") return null;
+      const hero = node.closest(".hkd-hero");
+      if (hero) return { el: hero, kind: "hero" };
+      const media = node.closest(".hk-media");
+      if (media && typeof media.getAttribute === "function"
+          && parseInt(media.getAttribute("data-photo-count") || "1", 10) > 1) return { el: media, kind: "card" };
+      return null;
+    }
+
+    function hokangSwipePhoto(el, kind) {
+      try {
+        return el.querySelector(kind === "hero" ? ".hkd-photo.on" : ".hotel-photo.on");
+      } catch (err) { return null; }
+    }
+
+    function hokangSwipeStart(e) {
+      hokangSwipe.on = false;
       const t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
-      if (!t || !t.closest(".hkd-hero")) return;
+      const target = hokangSwipeTarget(t);
+      if (!target) return;
       const p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
       if (!p) return;
-      hokangTouch.x = p.clientX; hokangTouch.y = p.clientY; hokangTouch.on = true;
+      hokangSwipe.on = true;
+      hokangSwipe.x = p.clientX; hokangSwipe.y = p.clientY; hokangSwipe.dx = 0;
+      hokangSwipe.axis = ""; hokangSwipe.el = target.el; hokangSwipe.kind = target.kind;
+      hokangSwipe.cur = hokangSwipePhoto(target.el, target.kind);
     }
-    function hokangHeroTouchEnd(e) {
-      if (!hokangTouch.on) return;
-      hokangTouch.on = false;
-      const p = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+
+    function hokangSwipeMove(e) {
+      if (!hokangSwipe.on) return;
+      const p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
       if (!p) return;
-      const dx = p.clientX - hokangTouch.x, dy = p.clientY - hokangTouch.y;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-      const hero = document.querySelector ? document.querySelector("#hokangDetail .hkd-hero") : null;
-      if (hero) hokangSetPhoto(hero, dx < 0 ? 1 : -1);
+      const dx = p.clientX - hokangSwipe.x, dy = p.clientY - hokangSwipe.y;
+      if (!hokangSwipe.axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;             // 아직 방향을 모른다
+        if (Math.abs(dx) > Math.abs(dy) * 1.2) hokangSwipe.axis = "x";
+        else { hokangSwipe.axis = "y"; return; }                      // 세로 스크롤 — 손대지 않는다
+      }
+      if (hokangSwipe.axis !== "x") return;
+      hokangSwipe.dx = dx;
+      if (e.cancelable && typeof e.preventDefault === "function") e.preventDefault();
+      if (hokangSwipe.cur && hokangSwipe.cur.style) hokangSwipe.cur.style.transform = "translateX(" + Math.round(dx * 0.42) + "px)";
+    }
+
+    function hokangSwipeFinish(e, cancelled) {
+      if (!hokangSwipe.on) return;
+      hokangSwipe.on = false;
+      const p = (e && ((e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]))) || null;
+      const dx = p ? p.clientX - hokangSwipe.x : hokangSwipe.dx;
+      const dy = p ? p.clientY - hokangSwipe.y : 0;
+      const el = hokangSwipe.el, kind = hokangSwipe.kind, cur = hokangSwipe.cur;
+      hokangSwipe.el = null; hokangSwipe.cur = null; hokangSwipe.axis = ""; hokangSwipe.dx = 0;
+      if (cur && cur.style) cur.style.transform = "";
+      if (cancelled || !el) return;
+      if (!hokangSwipeDecide(dx, dy)) return;                         // 짧거나 세로로 더 움직였으면 넘기지 않는다
+      hokangSwipe.lastAt = Date.now();
+      const step = dx < 0 ? 1 : -1;                                    // 왼쪽으로 밀면 다음 사진 · 오른쪽으로 밀면 이전 사진
+      const now = hokangCurPhoto(el);
+      if (kind === "hero") hokangSetPhoto(el, now + step);
+      else hokangCardSetPhoto(el, now + step);
+    }
+    function hokangSwipeEnd(e) { hokangSwipeFinish(e, false); }
+    function hokangSwipeCancel(e) { hokangSwipeFinish(e, true); }
+
+    // 지금 보고 있는 사진 번호(data-photo-cur) — ‹ › 버튼과 스와이프가 같은 규칙으로 한 장씩 움직인다.
+    function hokangCurPhoto(el) {
+      return el && typeof el.getAttribute === "function" ? parseInt(el.getAttribute("data-photo-cur") || "0", 10) : 0;
+    }
+
+    // 스와이프 직후 0.4초 안에 들어오는 탭(click)은 한 번 무시 — 사진 넘김이 '다음 사진' 탭으로 두 번 넘어가지 않게.
+    function hokangSwipeClickGuard(e) {
+      if (!hokangSwipe.lastAt) return;
+      const dt = Date.now() - hokangSwipe.lastAt;
+      hokangSwipe.lastAt = 0;
+      if (dt > 400) return;
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+      if (e && typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
     }
 
     (function initHokang() {
@@ -43250,14 +43460,26 @@
       const back = document.getElementById("hokangBack");
       if (back && back.addEventListener) back.addEventListener("click", () => closeHokang());
       const view = document.getElementById("hokangView");
-      if (view && view.addEventListener) view.addEventListener("click", hokangListClick);
+      if (view && view.addEventListener) {
+        view.addEventListener("click", hokangListClick);
+        // v150: 목록 카드 사진 터치 스와이프(세로 스크롤은 touchmove에서 가로일 때만 preventDefault).
+        view.addEventListener("touchstart", hokangSwipeStart, { passive: true });
+        view.addEventListener("touchmove", hokangSwipeMove, { passive: false });
+        view.addEventListener("touchend", hokangSwipeEnd, { passive: true });
+        view.addEventListener("touchcancel", hokangSwipeCancel, { passive: true });
+      }
       const detail = document.getElementById("hokangDetail");
       if (detail && detail.addEventListener) {
         detail.addEventListener("click", hokangDetailClick);
-        detail.addEventListener("touchstart", hokangHeroTouchStart, { passive: true });
-        detail.addEventListener("touchend", hokangHeroTouchEnd, { passive: true });
+        detail.addEventListener("touchstart", hokangSwipeStart, { passive: true });
+        detail.addEventListener("touchmove", hokangSwipeMove, { passive: false });
+        detail.addEventListener("touchend", hokangSwipeEnd, { passive: true });
+        detail.addEventListener("touchcancel", hokangSwipeCancel, { passive: true });
       }
-      if (document.addEventListener) document.addEventListener("click", hokangSyncCardCredit, false);
+      if (document.addEventListener) {
+        document.addEventListener("click", hokangSyncCardCredit, false);
+        document.addEventListener("click", hokangSwipeClickGuard, true);
+      }
     })();
 
     // ?hotel=<숙소 id> 딥링크 — 공유 링크로 들어오면 그 숙소 상세(역방향)를 바로 연다. 없는 id 면 조용히 일반 화면.
